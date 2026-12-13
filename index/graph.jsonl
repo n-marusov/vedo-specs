@@ -118,6 +118,7 @@
 {"derived":true,"from":"ADR-DES.SECURITY.supply-chain-vulnerability-policy","status":"derived","to":"ADR-DES.INFRA.airgap-offline-deployment-strategy","type":"references"}
 {"derived":true,"from":"ADR-DES.SECURITY.supply-chain-vulnerability-policy","status":"derived","to":"ADR-DES.PROCESS.deployment-integrity-strategy","type":"references"}
 {"derived":true,"from":"ADR-DES.SECURITY.supply-chain-vulnerability-policy","status":"derived","to":"ADR-DES.PROCESS.gitlab-ci-cd-strategy","type":"references"}
+{"derived":true,"from":"ADR-DES.UI.accessibility-manual-testing-strategy","status":"derived","to":"US-browse.public.view-accessible","type":"references"}
 {"derived":true,"from":"ADR-DES.UI.ai-suggestion-ux-strategy","status":"derived","to":"ADR-BIZ.SUP.credit-billing-model","type":"references"}
 {"derived":true,"from":"ADR-DES.UI.ai-suggestion-ux-strategy","status":"derived","to":"ADR-DES.API.llm-policy-router-strategy","type":"references"}
 {"derived":true,"from":"ADR-DES.UI.ai-suggestion-ux-strategy","status":"derived","to":"ADR-DES.UI.ontology-mental-model-strategy","type":"references"}

@@ -2,14 +2,15 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 134,
+    "artifacts": 226,
     "contracts": 3,
     "registrations": 189,
     "ADR": 126,
     "BR": 1,
     "C4": 1,
     "DOMAIN": 5,
-    "GATES": 1
+    "GATES": 1,
+    "US": 92
   },
   "artifacts": [
     {
@@ -1510,6 +1511,1386 @@
         "TBD-process3",
         "VF17",
         "VF3"
+      ]
+    },
+    {
+      "id": "US-a11y.account.close-confirm",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.account.close-confirm.feature",
+      "sha256": "c98e5ec0724cb90bc3037f9ed7a919f5122567fa947003c1a47ec627a24a535b",
+      "title": "Закрытие аккаунта через typed confirmation с клавиатуры",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-admin.access.manage-membership-and-permissions",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.auth.authentication",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.auth.authentication.feature",
+      "sha256": "5290e570b28b123272540151b8f985c50b02891c93dd57743579f85a928a23ef",
+      "title": "Прохождение аутентификации с клавиатуры",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-api.auth.issue-and-validate-jwt-tokens",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.classes.create-reader",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.classes.create-reader.feature",
+      "sha256": "217739c4d38f898b6f6f2796af03f58766fa15c226efaef6845defb5e5f34e52",
+      "title": "Создание класса через screen reader",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-editor.classes.manage-class-lifecycle",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.classes.edit-validated",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.classes.edit-validated.feature",
+      "sha256": "21601fa5a0b261507f37f46b0841973e06098a0d1988106185415ef6dbc088b8",
+      "title": "Редактирование класса с доступной валидацией",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-editor.classes.manage-class-lifecycle",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.classes.property-panel",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.classes.property-panel.feature",
+      "sha256": "0c8c7e5fba97b22d2ad07bc2f6808a6144f48f86592363bfb97b253e7258515b",
+      "title": "Просмотр панели свойств класса с клавиатуры",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-editor.classes.manage-class-lifecycle",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.comments.add-keyboard",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.comments.add-keyboard.feature",
+      "sha256": "afc72cf43e34dd922508f04fe70a60472f9d5a2ba3309c517b9f84da4a5bef5b",
+      "title": "Добавление комментария с клавиатуры",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-team.comments.discuss-merge-request-changes",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.comments.view-add",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.comments.view-add.feature",
+      "sha256": "b606364e4b274a1373e4c6319a39da75f5983f612ba7d60f200cc7475ad9a47b",
+      "title": "Просмотр и добавление комментариев с клавиатуры",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-team.comments.discuss-merge-request-changes",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.editing.cancel",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.editing.cancel.feature",
+      "sha256": "3a674f452c704ccac2fc20233402910037e293111691d0045e51c8c858692478",
+      "title": "Отмена редактирования без сохранения",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-editor.classes.manage-class-lifecycle",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.i18n.switch-language",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.i18n.switch-language.feature",
+      "sha256": "fd46b37027318c23a041b78d87ab629f0f640541aeaa9338c2391342c5e000c2",
+      "title": "Переключение языка интерфейса с сохранением контекста",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-admin.system.manage-platform-configuration",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.individuals.edit-dynamic",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.individuals.edit-dynamic.feature",
+      "sha256": "a00b90b4c83e7ea49004f65b80eb864fad9da3ae3b57cfbc9ff2442c9fc294eb",
+      "title": "Редактирование индивида с динамическими полями",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.manage-individual-lifecycle",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.navigation.graph-fallback",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.navigation.graph-fallback.feature",
+      "sha256": "9cf0da161dc82faf3b181a944b68e9c4f6741434f09038e98cb38ac90707e47f",
+      "title": "Навигация по графу через screen reader (fallback)",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-browse.tree.view-ontology-tree-and-graph",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.navigation.tree-reader",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.navigation.tree-reader.feature",
+      "sha256": "4d7d4131f80c2c077884783e471789ba61d6c715603a6611c2642896d2bd6335",
+      "title": "Навигация по дереву классов через screen reader",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-browse.tree.view-ontology-tree-and-graph",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.properties.create-object",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.properties.create-object.feature",
+      "sha256": "2534575df4e158920b98b9129ebfb42f85a57bb314f46ceace43817458763ac5",
+      "title": "Создание ObjectProperty с клавиатуры",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-editor.properties.manage-property-lifecycle",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.publish.view-public",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.publish.view-public.feature",
+      "sha256": "eb88ab57d8c54afd40f2cf019447ca9785904a42af3e030b580625663476918b",
+      "title": "Открытие публичной ссылки на онтологию",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-browse.public.view-published-ontology",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.search.fulltext-keyboard",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.search.fulltext-keyboard.feature",
+      "sha256": "ad15048a30f01ba607c64ee041e810f042fcd3201bbad6c632e96f0695d227ce",
+      "title": "Полнотекстовый поиск с клавиатуры",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-browse.search.search-ontology-elements",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.versioning.commit-history",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.versioning.commit-history.feature",
+      "sha256": "5d6aff19e6456e8a1dd307c0918847605be68d6c623a0381f207622e136bc7e2",
+      "title": "Просмотр истории коммитов и diff с клавиатуры",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-git.commits.manage-commit-history",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.versioning.create-commit",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.versioning.create-commit.feature",
+      "sha256": "4a5889146292aca40a86913c702c9551a5a6ff47616e57ff856dad292ad3a35e",
+      "title": "Создание коммита с клавиатуры",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-git.commits.manage-commit-history",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-a11y.versioning.switch-branch",
+      "type": "US",
+      "path": "specs/user-stories/US-a11y.versioning.switch-branch.feature",
+      "sha256": "cf30eca47cda5b18e46a47b02a08b31d49468d7b91094dc1c36649ac646c7d03",
+      "title": "Переключение веток с клавиатуры",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-git.commits.manage-commit-history",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-abox.individuals.create",
+      "type": "US",
+      "path": "specs/user-stories/US-abox.individuals.create.feature",
+      "sha256": "6f4010e132543124bab167c0a7011de81a7d5b66e863ee2ffe58d8dc7dd249cc",
+      "title": "Создание индивида класса с заполнением свойств",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.manage-individual-lifecycle",
+        "VF4"
+      ]
+    },
+    {
+      "id": "US-abox.individuals.edit-property-values",
+      "type": "US",
+      "path": "specs/user-stories/US-abox.individuals.edit-property-values.feature",
+      "sha256": "a07341922b7c1099353012ab1566e7701f1b8ccca5ca456bd4147e31d6431144",
+      "title": "Установка и изменение значений свойств индивида",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.manage-individual-lifecycle",
+        "VF4"
+      ]
+    },
+    {
+      "id": "US-abox.individuals.export-xlsx",
+      "type": "US",
+      "path": "specs/user-stories/US-abox.individuals.export-xlsx.feature",
+      "sha256": "4ff1e2aeb2ab4ea9f86e902274b176ecad33039480612f5f8da13b958ca03a6e",
+      "title": "Экспорт выбранных индивидов в XLSX",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.export-individuals-to-xlsx",
+        "VF4"
+      ]
+    },
+    {
+      "id": "US-abox.individuals.navigate-link",
+      "type": "US",
+      "path": "specs/user-stories/US-abox.individuals.navigate-link.feature",
+      "sha256": "7dd1d3a413b59b016c07fd4978edab484f46bec8ca4c922b4fa25522cca97d8f",
+      "title": "Переход к связанному индивиду по ссылочному свойству",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.navigate-linked-individuals",
+        "VF4"
+      ]
+    },
+    {
+      "id": "US-admin.access.assign-role",
+      "type": "US",
+      "path": "specs/user-stories/US-admin.access.assign-role.feature",
+      "sha256": "e43ec8b325135c91605062469a5754eee96ddfd29d776f1209baf2255b61e408",
+      "title": "Owner назначает пользователю роль Editor",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-admin.access.manage-membership-and-permissions",
+        "VF9"
+      ]
+    },
+    {
+      "id": "US-admin.airgap.prepare",
+      "type": "US",
+      "path": "specs/user-stories/US-admin.airgap.prepare.feature",
+      "sha256": "706541d520a862776bd791e87971f2b9b857630039c110967dbe26c7f626d0d9",
+      "title": "Подготовка air-gapped package",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-admin.airgap.prepare-air-gapped-package-via-cli",
+        "VF9"
+      ]
+    },
+    {
+      "id": "US-admin.backup.daily",
+      "type": "US",
+      "path": "specs/user-stories/US-admin.backup.daily.feature",
+      "sha256": "f40a0d12b001353c93589fffeea469a237c0935f1c49fcd86970600081765614",
+      "title": "Ежедневный автоматический backup всей онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-admin.backup.manage-backup-and-restore-via-cli",
+        "VF9"
+      ]
+    },
+    {
+      "id": "US-admin.endpoints.create-bind",
+      "type": "US",
+      "path": "specs/user-stories/US-admin.endpoints.create-bind.feature",
+      "sha256": "f227c914c6d4e52d18ac9d4718d720e2be24f6cf25fe5602de03083e61785e8c",
+      "title": "Создание точки доступа и привязка хранилища",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-admin.system.manage-platform-configuration",
+        "VF9"
+      ]
+    },
+    {
+      "id": "US-admin.migration.diff",
+      "type": "US",
+      "path": "specs/user-stories/US-admin.migration.diff.feature",
+      "sha256": "e5e9f659e777064c06ab6b6e0fa9d4043d0167000f3a422082e0b1ee68e78e74",
+      "title": "Сравнение двух версий онтологии через diff",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-admin.migration.transfer-and-diff-ontologies-via-cli",
+        "VF9"
+      ]
+    },
+    {
+      "id": "US-admin.migration.schema-rollback",
+      "type": "US",
+      "path": "specs/user-stories/US-admin.migration.schema-rollback.feature",
+      "sha256": "65ab632d91c6fc8612f3a2bca293763d80e1cee97a0c3153c82aa32cff595230",
+      "title": "Миграция схемы Neo4j/PostgreSQL с rollback",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-admin.migration.apply-migrations-with-rollback-via-cli",
+        "VF9"
+      ]
+    },
+    {
+      "id": "US-admin.migration.transfer-staging",
+      "type": "US",
+      "path": "specs/user-stories/US-admin.migration.transfer-staging.feature",
+      "sha256": "99bd80a83df638ba618b977c3cdac9b7831b0b191be7a33cecc2ff9d6dc5f497",
+      "title": "Экспорт production ontology в staging",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-admin.migration.transfer-and-diff-ontologies-via-cli",
+        "VF9"
+      ]
+    },
+    {
+      "id": "US-api.auth.jwt",
+      "type": "US",
+      "path": "specs/user-stories/US-api.auth.jwt.feature",
+      "sha256": "ddd9fa2b1ee4fee8f22af6208983220652a4eb306ba543f05726e40013beeed7",
+      "title": "Получение и проверка JWT для вызова API",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-api.auth.issue-and-validate-jwt-tokens",
+        "VF16"
+      ]
+    },
+    {
+      "id": "US-api.classes.create-rest",
+      "type": "US",
+      "path": "specs/user-stories/US-api.classes.create-rest.feature",
+      "sha256": "561e9665738e517d72dbd735e2cb3972fd3f6061d087b4ccf93a55ce248d293f",
+      "title": "Создание класса через REST API",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-api.integration.integrate-through-platform-apis",
+        "VF16"
+      ]
+    },
+    {
+      "id": "US-api.cypher.execute",
+      "type": "US",
+      "path": "specs/user-stories/US-api.cypher.execute.feature",
+      "sha256": "6202163e4c9ae211e3ec2b63dd2b744c0395aeae9647014f18b53babd632b54a",
+      "title": "Выполнение CYPHER MATCH запроса через API",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-browse.search.execute-sparql-query-through-gui",
+        "VF16"
+      ]
+    },
+    {
+      "id": "US-api.docs.openapi",
+      "type": "US",
+      "path": "specs/user-stories/US-api.docs.openapi.feature",
+      "sha256": "d3c4f6cf6619ace4c360a2e14bd9ae8b1d283098fdac2a2fda0e84bdc0155cc6",
+      "title": "Использование OpenAPI/Swagger для тестирования API",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-api.docs.view-openapi-specification",
+        "VF16"
+      ]
+    },
+    {
+      "id": "US-api.ontologies.read-rest",
+      "type": "US",
+      "path": "specs/user-stories/US-api.ontologies.read-rest.feature",
+      "sha256": "146496ea51cd93beae8c7d32ae076bbb336739b62abcbd3465f08f75e23ff781",
+      "title": "Чтение списка онтологий, классов, свойств и индивидов через REST API",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-api.integration.integrate-through-platform-apis",
+        "VF16"
+      ]
+    },
+    {
+      "id": "US-api.sparql.execute",
+      "type": "US",
+      "path": "specs/user-stories/US-api.sparql.execute.feature",
+      "sha256": "d0b4d863afc41318b4c8313953921394496f72d0ae34b27153540439be6bf045",
+      "title": "Выполнение SPARQL SELECT запроса через API",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-browse.search.execute-sparql-query-through-gui",
+        "VF16"
+      ]
+    },
+    {
+      "id": "US-api.webhooks.manage",
+      "type": "US",
+      "path": "specs/user-stories/US-api.webhooks.manage.feature",
+      "sha256": "db8e35dfd20839b68b6be20f143f3b36a55192c797c429f9a0654fa8404f6142",
+      "title": "Управление webhook-подписками и доставка событий",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-api.webhooks.manage-subscriptions-and-delivery",
+        "VF16"
+      ]
+    },
+    {
+      "id": "US-auth.login.keycloak-login",
+      "type": "US",
+      "path": "specs/user-stories/US-auth.login.keycloak-login.feature",
+      "sha256": "9fac5d417be9b694e9dba2f838cf59e769637f4a5a1cc39c66c54d1a981b02a3",
+      "title": "Аутентификация через Keycloak по логину и паролю",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-api.auth.issue-and-validate-jwt-tokens",
+        "VF17"
+      ]
+    },
+    {
+      "id": "US-browse.graph.paginated",
+      "type": "US",
+      "path": "specs/user-stories/US-browse.graph.paginated.feature",
+      "sha256": "8cee966e42063ee219a20e8abe4de27d9375f4fdb5670f235ddd3579871d3a54",
+      "title": "Просмотр графа онтологии с пагинацией и ленивой подгрузкой",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-browse.graph.view-ontology-graph-with-pagination",
+        "VF1"
+      ]
+    },
+    {
+      "id": "US-browse.individuals.filter-by-property",
+      "type": "US",
+      "path": "specs/user-stories/US-browse.individuals.filter-by-property.feature",
+      "sha256": "866b63a80755bcbe061f253ee91021a2996fc1da0eb209e3aa98b8302cd5395f",
+      "title": "Фильтрация списка индивидов по значениям свойств",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.manage-individual-lifecycle",
+        "VF1"
+      ]
+    },
+    {
+      "id": "US-browse.individuals.list-by-class",
+      "type": "US",
+      "path": "specs/user-stories/US-browse.individuals.list-by-class.feature",
+      "sha256": "49d405d14659c166f28c1262c513988b4110511ddc495e9e37a3eaba361f5dee",
+      "title": "Просмотр списка индивидов, отфильтрованных по классу",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.manage-individual-lifecycle",
+        "VF1"
+      ]
+    },
+    {
+      "id": "US-browse.public.view",
+      "type": "US",
+      "path": "specs/user-stories/US-browse.public.view.feature",
+      "sha256": "c6dfed5ff48387cf65d9746776a1ad36c05a8cd39b94470c26568430180cbae8",
+      "title": "Просмотр опубликованной онтологии без авторизации",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-browse.public.view-published-ontology",
+        "VF1"
+      ]
+    },
+    {
+      "id": "US-browse.public.view-accessible",
+      "type": "US",
+      "path": "specs/user-stories/US-browse.public.view-accessible.feature",
+      "sha256": "27d38f1462d6ac76e1f647d1ec446d318a1f4bd14a4ba0119dadb21ad40af752",
+      "title": "Просмотр опубликованной онтологии без авторизации (accessible)",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-browse.public.view-published-ontology",
+        "VF1"
+      ]
+    },
+    {
+      "id": "US-browse.search.fulltext",
+      "type": "US",
+      "path": "specs/user-stories/US-browse.search.fulltext.feature",
+      "sha256": "766d206a9d5516ef62c8cc2b2a364a128fcc7bdcd050e98653f6e3972a9d0986",
+      "title": "Поиск классов и свойств по наименованию",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-browse.search.search-ontology-elements",
+        "VF1"
+      ]
+    },
+    {
+      "id": "US-browse.search.parametric",
+      "type": "US",
+      "path": "specs/user-stories/US-browse.search.parametric.feature",
+      "sha256": "bce086131d281ab88d32f1b9e6d03009caeccdfc6189274ff3fa67f931807008",
+      "title": "Параметрический поиск индивидов по значениям свойств",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-browse.search.search-ontology-elements",
+        "VF1"
+      ]
+    },
+    {
+      "id": "US-browse.tree.graph-view",
+      "type": "US",
+      "path": "specs/user-stories/US-browse.tree.graph-view.feature",
+      "sha256": "d8269cdd2267593f2dcea77c81ac18e5ebf4263ed006e1002488388200d74d24",
+      "title": "Просмотр онтологии в виде дерева и графа",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-browse.tree.view-ontology-tree-and-graph",
+        "VF1"
+      ]
+    },
+    {
+      "id": "US-diagnostics.trace.diagnose",
+      "type": "US",
+      "path": "specs/user-stories/US-diagnostics.trace.diagnose.feature",
+      "sha256": "b8fcfd9049ef06010f78010426c249f59fa14d2fcf6c5cfb4111f75fb7b4e61b",
+      "title": "Диагностика инцидента по trace_id",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-diagnostics.trace.diagnose-incident-by-trace-id",
+        "VF9"
+      ]
+    },
+    {
+      "id": "US-diagnostics.trace.llm-recommend",
+      "type": "US",
+      "path": "specs/user-stories/US-diagnostics.trace.llm-recommend.feature",
+      "sha256": "84d2ec7fd2c4e924172de1549022fc7ffab29a6388a0ee613ff5a52357fc16b1",
+      "title": "LLM-рекомендации по устранению инцидента",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-diagnostics.trace.diagnose-incident-by-trace-id",
+        "VF9"
+      ]
+    },
+    {
+      "id": "US-editor.annotations.add-label",
+      "type": "US",
+      "path": "specs/user-stories/US-editor.annotations.add-label.feature",
+      "sha256": "a6fe1356050e8a1c5da3d948d0dd63d322b7a7879e529d8eedc5726683cdaa14",
+      "title": "Добавление rdfs:label на нескольких языках",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-editor.properties.manage-ontology-annotations",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-editor.classes.create-parents",
+      "type": "US",
+      "path": "specs/user-stories/US-editor.classes.create-parents.feature",
+      "sha256": "375436726fc3a67824e863ea2b4653579d6be92405592e62904158e4acd82c0e",
+      "title": "Создание класса с несколькими родителями",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-editor.classes.manage-class-lifecycle",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-editor.classes.delete",
+      "type": "US",
+      "path": "specs/user-stories/US-editor.classes.delete.feature",
+      "sha256": "661ad5d8a801f19a88c4a4fe1aa45ba18859d02a89549a9e2cfd69f63cfcc94b",
+      "title": "Удаление класса с проверкой зависимостей",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-editor.classes.manage-class-lifecycle",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-editor.classes.edit",
+      "type": "US",
+      "path": "specs/user-stories/US-editor.classes.edit.feature",
+      "sha256": "58087b6ca83d3456630efbf6391c1c077a1a41be8e1e2bb7bb6d17055e5fa166",
+      "title": "Редактирование свойств класса",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-editor.classes.manage-class-lifecycle",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-editor.classes.hierarchy-drag-drop",
+      "type": "US",
+      "path": "specs/user-stories/US-editor.classes.hierarchy-drag-drop.feature",
+      "sha256": "10e305c9de5c4eb719624905ba3984c2c70670553be6f7b6497bd8205884fdb5",
+      "title": "Изменение иерархии классов через drag-n-drop",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-editor.classes.manage-class-lifecycle",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-editor.classes.validate-shacl",
+      "type": "US",
+      "path": "specs/user-stories/US-editor.classes.validate-shacl.feature",
+      "sha256": "6a5b69e7d8518ba8cfee724a06eabfc62d770f6148509c058fca1c03e31950ed",
+      "title": "Проверка класса на соответствие SHACL-правилам",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-editor.classes.validate-ontology-with-shacl",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-editor.properties.create-datatype",
+      "type": "US",
+      "path": "specs/user-stories/US-editor.properties.create-datatype.feature",
+      "sha256": "4c0a23a0a0ff94c5ec04c942a6cdd7d19d5d8f214840a37912db80eec4afea1f",
+      "title": "Создание DatatypeProperty с XSD-типом",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-editor.properties.manage-property-lifecycle",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-editor.properties.create-object",
+      "type": "US",
+      "path": "specs/user-stories/US-editor.properties.create-object.feature",
+      "sha256": "fd0b692813d570d25babe28545cdfe8a60282b2062acdc5e879f51f6773ff084",
+      "title": "Создание ObjectProperty с domain и range",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-editor.properties.manage-property-lifecycle",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-editor.properties.edit-delete",
+      "type": "US",
+      "path": "specs/user-stories/US-editor.properties.edit-delete.feature",
+      "sha256": "2555f74af0b756f17035db3ed036ffe058adf6df38eb0d8ca64a75dc3f3be8a2",
+      "title": "Редактирование и удаление ObjectProperty и DatatypeProperty",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-editor.properties.manage-property-lifecycle",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-editor.rules.create-visual",
+      "type": "US",
+      "path": "specs/user-stories/US-editor.rules.create-visual.feature",
+      "sha256": "6a26534eab20705acd4da6c45681a64c4fe794e3f03ce769ef1e532375723da1",
+      "title": "Настройка правила контроля качества данных через визуальный конструктор",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-editor.classes.manage-data-quality-rules",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-editor.rules.deduplicate",
+      "type": "US",
+      "path": "specs/user-stories/US-editor.rules.deduplicate.feature",
+      "sha256": "a00e6606a7fe4b4d59bfa69d06aed7bfae4c9314f4b737345000060d1f90cb33",
+      "title": "Поиск и объединение дубликатов индивидов по ИНН",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-editor.classes.manage-data-quality-rules",
+        "VF2"
+      ]
+    },
+    {
+      "id": "US-git.branches.create-merge",
+      "type": "US",
+      "path": "specs/user-stories/US-git.branches.create-merge.feature",
+      "sha256": "8184e70b3d91226e63f0ec55d01d4395b4374eb0cdb41e87d44c64c41875d81e",
+      "title": "Создание ветки и выполнение merge",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-git.branches.manage-branch-workflow",
+        "VF3"
+      ]
+    },
+    {
+      "id": "US-git.branches.create-switch",
+      "type": "US",
+      "path": "specs/user-stories/US-git.branches.create-switch.feature",
+      "sha256": "57070a8a7f625e071f81337b9720d0bcc3f088736835770f5217c504c37a3e29",
+      "title": "Создание и переключение между ветками",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-git.branches.manage-branch-workflow",
+        "VF3"
+      ]
+    },
+    {
+      "id": "US-git.commits.compare",
+      "type": "US",
+      "path": "specs/user-stories/US-git.commits.compare.feature",
+      "sha256": "9b65b1df356eddd75bc2d3d6eeaa0de6c54ca060f8f19cfef3b1a85c753e1ac1",
+      "title": "Сравнение двух версий онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-git.commits.compare-ontology-versions",
+        "VF3"
+      ]
+    },
+    {
+      "id": "US-git.commits.create",
+      "type": "US",
+      "path": "specs/user-stories/US-git.commits.create.feature",
+      "sha256": "a8b86ec0913c2a807c746fcda050647db992caa5b0be7be4b8778cdb9325bb11",
+      "title": "Фиксация изменений с сообщением коммита",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-git.commits.manage-commit-history",
+        "VF3"
+      ]
+    },
+    {
+      "id": "US-git.commits.rollback",
+      "type": "US",
+      "path": "specs/user-stories/US-git.commits.rollback.feature",
+      "sha256": "85970c4aefba9111775551be099a955a58d38f14fd5b4f519f1f2e0200461b78",
+      "title": "Откат онтологии к предыдущему коммиту",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-git.commits.manage-commit-history",
+        "VF3"
+      ]
+    },
+    {
+      "id": "US-io.document.batch-extract",
+      "type": "US",
+      "path": "specs/user-stories/US-io.document.batch-extract.feature",
+      "sha256": "430605936514e4d7f521b71e7eb7c2cc23e63631d08469bdf3160e7c6b8d18bc",
+      "title": "Пакетное извлечение из нескольких документов",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-io.import.batch-extract-ontology",
+        "VF8"
+      ]
+    },
+    {
+      "id": "US-io.document.extract-md-txt",
+      "type": "US",
+      "path": "specs/user-stories/US-io.document.extract-md-txt.feature",
+      "sha256": "816cf69793dff1db57c6226854b88be4d33afb9120497907ade1821e233b87b9",
+      "title": "Извлечение онтологии из текстовых файлов",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-io.import.extract-ontology-from-document",
+        "VF8"
+      ]
+    },
+    {
+      "id": "US-io.document.extract-pdf-docx",
+      "type": "US",
+      "path": "specs/user-stories/US-io.document.extract-pdf-docx.feature",
+      "sha256": "95050730912eae6af72081aa62c43790152b73feb0348f752469ffa46c72538d",
+      "title": "Извлечение онтологии из PDF и DOCX",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-io.import.extract-ontology-from-document",
+        "VF8"
+      ]
+    },
+    {
+      "id": "US-io.document.extract-structured",
+      "type": "US",
+      "path": "specs/user-stories/US-io.document.extract-structured.feature",
+      "sha256": "b06554036ced6bc903cf1e68217eb15b02b59c90dd350532e0ffb8f503cee27e",
+      "title": "Извлечение онтологии из структурированных данных",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-io.import.import-structured-data",
+        "VF8"
+      ]
+    },
+    {
+      "id": "US-io.document.preview-sequence",
+      "type": "US",
+      "path": "specs/user-stories/US-io.document.preview-sequence.feature",
+      "sha256": "694ee9635553ede901473469f1504d757ff6a48d6c44b68c252791ee2c4665fb",
+      "title": "Предпросмотр и редактирование sequence перед импортом",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-io.import.extract-ontology-from-document",
+        "VF8"
+      ]
+    },
+    {
+      "id": "US-io.export.canonical-turtle",
+      "type": "US",
+      "path": "specs/user-stories/US-io.export.canonical-turtle.feature",
+      "sha256": "bf71e9ae590c0a6f7f31dc5344d6b8c9cda6c7a6b591ae532760213b699bf6a1",
+      "title": "Экспорт онтологии в канонический Turtle",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-io.import.import-and-export-ontology-data",
+        "VF8"
+      ]
+    },
+    {
+      "id": "US-io.export.docx",
+      "type": "US",
+      "path": "specs/user-stories/US-io.export.docx.feature",
+      "sha256": "2bbb11aa3bc8f93b2be766c99058114d1b6cd3530adc54cb6711b5971210fc3c",
+      "title": "Экспорт онтологии в DOCX",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-io.export.export-ontology-to-docx",
+        "VF8"
+      ]
+    },
+    {
+      "id": "US-io.forms.configure-templates",
+      "type": "US",
+      "path": "specs/user-stories/US-io.forms.configure-templates.feature",
+      "sha256": "6542df422b86d3f4e820e50b9a59de9717a63266f8a98bed5c74c68cc49d6b4d",
+      "title": "Настройка шаблонов форм импорта",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-io.forms.configure-import-form-templates",
+        "VF8"
+      ]
+    },
+    {
+      "id": "US-io.import.turtle",
+      "type": "US",
+      "path": "specs/user-stories/US-io.import.turtle.feature",
+      "sha256": "10775b2f1afd3801420bc06e389c6aa46bc09f7b420c4f5ec1ec2faae8faa3f6",
+      "title": "Импорт онтологии из Turtle-файла",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-io.import.import-and-export-ontology-data",
+        "VF8"
+      ]
+    },
+    {
+      "id": "US-io.publish.snapshot",
+      "type": "US",
+      "path": "specs/user-stories/US-io.publish.snapshot.feature",
+      "sha256": "9a6165e6b7a79a800e367116786e9f2faa28a6b44a8fcb0a6e86793f853f1052",
+      "title": "Публикация снэпшота онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-io.publish.publish-ontology-snapshot",
+        "VF8"
+      ]
+    },
+    {
+      "id": "US-io.reports.generate",
+      "type": "US",
+      "path": "specs/user-stories/US-io.reports.generate.feature",
+      "sha256": "0337cd05a9c1c01cb766eabc9acaedaf5a4d885beb3886909a542eea1a9e02e7",
+      "title": "Формирование отчетов по онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-io.reports.generate-ontology-reports",
+        "VF8"
+      ]
+    },
+    {
+      "id": "US-io.xlsx.import-export",
+      "type": "US",
+      "path": "specs/user-stories/US-io.xlsx.import-export.feature",
+      "sha256": "025b2e895a46bb335d2efc72fcbbcf046da29f13808d827a1581a39313e59470",
+      "title": "Импорт и экспорт онтологии в XLSX",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-io.import.import-and-export-ontology-xlsx",
+        "VF8"
+      ]
+    },
+    {
+      "id": "US-metrics.analytics.complexity",
+      "type": "US",
+      "path": "specs/user-stories/US-metrics.analytics.complexity.feature",
+      "sha256": "182faec82f9faa5a8e0d082f74dda5547b49951d5dd69a600d2d70a3c7959117",
+      "title": "Просмотр графиков сложности онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-metrics.analytics.view-ontology-complexity-trends",
+        "VF7"
+      ]
+    },
+    {
+      "id": "US-metrics.analytics.feedback",
+      "type": "US",
+      "path": "specs/user-stories/US-metrics.analytics.feedback.feature",
+      "sha256": "a713e0543b0195a10459d3ab8713d6792ca1a8cf089b53246d2f39528b157422",
+      "title": "Анализ дашборда обратной связи",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-support.feedback.review-feedback-analytics",
+        "VF7"
+      ]
+    },
+    {
+      "id": "US-org.groups.create",
+      "type": "US",
+      "path": "specs/user-stories/US-org.groups.create.feature",
+      "sha256": "57c8cb54e9f619b81b92b3dbee9c9bcd9ce396ab7b645c422e985a2b6780457c",
+      "title": "Создание группы",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-org.groups.manage-group-lifecycle",
+        "VF17"
+      ]
+    },
+    {
+      "id": "US-org.projects.create",
+      "type": "US",
+      "path": "specs/user-stories/US-org.projects.create.feature",
+      "sha256": "c113d0e1d66899ef85cf108f4b5d4397e4bbd49e2ccafb5a0244e36ca77b0bae",
+      "title": "Создание проекта в группе",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-org.projects.manage-project-lifecycle",
+        "VF17"
+      ]
+    },
+    {
+      "id": "US-platform.landing.first-visit",
+      "type": "US",
+      "path": "specs/user-stories/US-platform.landing.first-visit.feature",
+      "sha256": "b1d5dd8bc38615cd63e3b48b51fbe90a79c9e673bee8b09ff74511350f075925",
+      "title": "Первое знакомство с платформой и регистрация",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-platform.landing.first-visit-and-signup",
+        "VF13"
+      ]
+    },
+    {
+      "id": "US-projects.lifecycle.fork",
+      "type": "US",
+      "path": "specs/user-stories/US-projects.lifecycle.fork.feature",
+      "sha256": "d4dc8e36b60bd84fbb013aaa44a452ff5d01d96e571f3eb4d6dc31dc38ca1e37",
+      "title": "Fork demo project into user workspace",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-projects.fork",
+        "VF17"
+      ]
+    },
+    {
+      "id": "US-support.community.forum",
+      "type": "US",
+      "path": "specs/user-stories/US-support.community.forum.feature",
+      "sha256": "0889159eae5c927a1fe5ad9f92a2f69392602a5856d02909b6a990337e2dd117",
+      "title": "Участие в community-форуме",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-support.community.participate-in-community-forum",
+        "VF12"
+      ]
+    },
+    {
+      "id": "US-support.feedback.in-app-nps",
+      "type": "US",
+      "path": "specs/user-stories/US-support.feedback.in-app-nps.feature",
+      "sha256": "dc8e9b9585c408532f88003da9cfccef28bb30e8eb4a396596b41426ee64bac6",
+      "title": "Отправка in-app feedback и NPS",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-support.feedback.submit-in-app-feedback-and-nps",
+        "VF12"
+      ]
+    },
+    {
+      "id": "US-support.knowledge.search",
+      "type": "US",
+      "path": "specs/user-stories/US-support.knowledge.search.feature",
+      "sha256": "f1c90b05a46988f7967cd359b6f19e46583886812f1656273b83b3919c99580d",
+      "title": "Поиск решения в базе знаний и FAQ",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-support.knowledge.search-knowledge-base-and-faq",
+        "VF12"
+      ]
+    },
+    {
+      "id": "US-support.roadmap.vote-comment",
+      "type": "US",
+      "path": "specs/user-stories/US-support.roadmap.vote-comment.feature",
+      "sha256": "31f778409b0599cb9594e08bf9f6b51f353d6d9ac1e94f9ddf1298fa1322f126",
+      "title": "Голосование и комментарии в публичном roadmap",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-support.roadmap.vote-and-comment-roadmap-items",
+        "VF12"
+      ]
+    },
+    {
+      "id": "US-support.status.incident",
+      "type": "US",
+      "path": "specs/user-stories/US-support.status.incident.feature",
+      "sha256": "5c32405f902a51b910a88b8329bddcf7028267d603bccf8c697e9f376932a921",
+      "title": "Просмотр публичной статус-страницы при инциденте",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-support.status.view-public-status-page",
+        "VF12"
+      ]
+    },
+    {
+      "id": "US-support.telemetry.opt-in",
+      "type": "US",
+      "path": "specs/user-stories/US-support.telemetry.opt-in.feature",
+      "sha256": "fdfc1c02e5b10a95c57d4e99bbfc5d7cfde53ebeef52a63010c0b5be8b4387f7",
+      "title": "Управление opt-in телеметрии использования",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-support.telemetry.manage-usage-telemetry-opt-in",
+        "VF12"
+      ]
+    },
+    {
+      "id": "US-support.tickets.create-track",
+      "type": "US",
+      "path": "specs/user-stories/US-support.tickets.create-track.feature",
+      "sha256": "4dd1257bb4b0c046a054e90dee6764ed085a85e240a75688e8266b911d974368",
+      "title": "Создание и отслеживание тикета поддержки",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-support.tickets.create-and-track-support-ticket",
+        "VF12"
+      ]
+    },
+    {
+      "id": "US-team.comments.feed",
+      "type": "US",
+      "path": "specs/user-stories/US-team.comments.feed.feature",
+      "sha256": "6af71246a661b5160a585c1600db94d1f951e9762f1025d598e1e9159f3ea780",
+      "title": "Просмотр общей ленты комментариев проекта",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-team.comments.view-project-comment-feed",
+        "VF5"
+      ]
+    },
+    {
+      "id": "US-team.comments.mention",
+      "type": "US",
+      "path": "specs/user-stories/US-team.comments.mention.feature",
+      "sha256": "5d68084eb527a8ab5f814c4f8cae8061230f77a25c4e6c6d3c8720bc973968b7",
+      "title": "Добавление комментария к Merge Request с упоминанием коллеги",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-team.comments.discuss-merge-request-changes",
+        "VF5"
+      ]
+    },
+    {
+      "id": "US-team.comments.visibility",
+      "type": "US",
+      "path": "specs/user-stories/US-team.comments.visibility.feature",
+      "sha256": "0f6c7d8763c652674961389e2acab7729d288622713cf6297508c426fc05e208",
+      "title": "Ограничение видимости комментариев по правам доступа",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-team.comments.enforce-comment-visibility-by-access",
+        "VF5"
+      ]
+    },
+    {
+      "id": "US-team.reviews.approve",
+      "type": "US",
+      "path": "specs/user-stories/US-team.reviews.approve.feature",
+      "sha256": "20162067ce19e693a8ff17a5c0fb4e35c241572885a5ca541ac5e1f93dfc85a8",
+      "title": "Ревью Merge Request перед слиянием",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-team.reviews.review-merge-request",
+        "VF5"
       ]
     },
     {

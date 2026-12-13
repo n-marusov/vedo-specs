@@ -3,3 +3,4 @@
 {"derived":false,"from":"UC-<domain>.<subdomain>.<action>","status":"proposed","to":"REQ-FR-<domain>.<qualifier>.<action>","type":"derives"}
 {"derived":false,"from":"US-<domain>.<subdomain>.<action>","status":"proposed","to":"UC-<domain>.<subdomain>.<action>","type":"derives"}
 {"derived":false,"from":"VF1","status":"proposed","to":"US-<domain>.<subdomain>.<action>","type":"derives"}
+{"derived":true,"from":"known-issues","status":"derived","to":"BR-action.merge-request-workflow","type":"references"}

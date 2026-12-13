@@ -2,14 +2,39 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 7,
+    "artifacts": 8,
     "contracts": 3,
-    "registrations": 11,
+    "registrations": 179,
+    "BR": 1,
     "C4": 1,
     "DOMAIN": 5,
     "GATES": 1
   },
   "artifacts": [
+    {
+      "id": "BR-action.merge-request-workflow",
+      "type": "BR",
+      "path": "specs/business-rules/BR-action.merge-request-workflow.yaml",
+      "sha256": "5dd440c262b5eb12996d67d9516486fc8fe52d05f210afd416f0aadb862e29fb",
+      "title": "Изменение онтологии становится частью защищённой ветки только после слияния Merge Request, прошедшего ревью Semantic Diff; коммиты вне MR не влияют на защищённую ветку.",
+      "status": "approved",
+      "maturity": null,
+      "priority": "High",
+      "topics": [
+        "branching",
+        "merge-request",
+        "review",
+        "versioning"
+      ],
+      "sources": [
+        "G2",
+        "G9",
+        "TBD-auth4",
+        "TBD-process3",
+        "VF17",
+        "VF3"
+      ]
+    },
     {
       "id": "behavior",
       "type": "DOMAIN",
@@ -129,18 +154,158 @@
       "id": "KI-001",
       "type": "KI",
       "path": "specs/known-issues.md",
-      "title": "<краткое название>",
+      "title": "Публикация онтологий не реализована",
       "status": "open"
     },
     {
-      "id": "TBD-VM1",
+      "id": "KI-002",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Нарушение инварианта пути записи",
+      "status": "open"
+    },
+    {
+      "id": "KI-003",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Коммиты версионирования не применяют дельты к Neo4j",
+      "status": "open"
+    },
+    {
+      "id": "KI-004",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Роли не соответствуют модели веток",
+      "status": "open"
+    },
+    {
+      "id": "KI-005",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Битая ссылка на `requirements/branching-model.md`",
+      "status": "open"
+    },
+    {
+      "id": "KI-006",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Инвариант пути записи покрыт требованиями частично",
+      "status": "open"
+    },
+    {
+      "id": "KI-007",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Реестр прецедентов и матрица US→UC расходятся с файлами",
+      "status": "open"
+    },
+    {
+      "id": "TBD-api1",
       "type": "TBD",
       "path": "specs/open-questions.md",
-      "title": "<формулировка: какая лакуна, какое решение требуется>",
+      "title": "Убрать `/api/v1/ontologies/{id}` из публичной поверхности и оставить только project-scoped пути?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-api2",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Перейти в GraphQL с `ontology_id` на `project_id` + `branch`, добавить cursor-пагинацию и DataLoader?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-auth4",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Модель capability: отдельный bot-пользователь или `principal_type` в membership?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-infra6",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Механизм загрузки serving-store: neosemantics или собственный mapper?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-process3",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Оставить HITL (человеческое утверждение) для ИИ-записей или заменить детерминированными гейтами?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-public5",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Форма публичного API: плоский `/public/snapshots/{id}` или вложенный `/public/projects/{pid}/releases/{id}`?",
       "status": "open"
     },
     {
       "id": "A1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "A10",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "A2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "A3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "A4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "A5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "A6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "A7",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "A8",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "A9",
       "type": "VISION",
       "path": "specs/vision.md",
       "title": null,
@@ -154,10 +319,122 @@
       "status": null
     },
     {
-      "id": "G1",
+      "id": "D2",
       "type": "VISION",
       "path": "specs/vision.md",
       "title": null,
+      "status": null
+    },
+    {
+      "id": "D3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "D4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "D5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "D6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "D7",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "D8",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "D9",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "G1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Обеспечить молниеносную работу с онтологиями любого размера",
+      "status": null
+    },
+    {
+      "id": "G2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Обеспечить бесшовную командную работу и контроль качества",
+      "status": null
+    },
+    {
+      "id": "G3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Сократить время интеграции онтологий с корпоративными ИТ-системами",
+      "status": null
+    },
+    {
+      "id": "G4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Стать стандартом де-факто для обмена онтологиями и инфраструктурным слоем для приложений",
+      "status": null
+    },
+    {
+      "id": "G5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Снизить порог входа в семантическое моделирование",
+      "status": null
+    },
+    {
+      "id": "G6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Обеспечить социальные механики и академическую ценность",
+      "status": null
+    },
+    {
+      "id": "G7",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Обеспечить эксплуатационную надёжность и Enterprise-поддержку",
+      "status": null
+    },
+    {
+      "id": "G8",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Внедрить data-driven подход к развитию продукта",
+      "status": null
+    },
+    {
+      "id": "G9",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Обеспечить иерархическое управление группами и проектами как в GitLab",
       "status": null
     },
     {
@@ -171,28 +448,952 @@
       "id": "P1",
       "type": "VISION",
       "path": "specs/vision.md",
-      "title": null,
+      "title": "**Инженер знаний Сергей** работает с корпоративной онтологией (1300 классов, 6000 аксиом). Ни один веб-инструмент не тянет такой объём — приходится использовать десктопный редактор. При открытии узла с 500 потомками интерфейс зависает на 45 секунд. При сохранении файла (RDF/XML) он перезаписывается в другом порядке элементов — Git показывает, что изменились 4000 строк, хотя добавлена одна аннотация.",
+      "status": null
+    },
+    {
+      "id": "P10",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "**DevOps-инженер Павел** в 3 часа ночи по местному времени видит P0-инцидент (недоступен API Gateway). Ему не у кого спросить, что делать, runbook описывает только базовые шаги, а тикет в поддержку остаётся без ответа до утра. Система простаивает 4 часа. **Пользователи не могут сохранить результаты работы.**",
+      "status": null
+    },
+    {
+      "id": "P11",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "**Продукт-менеджер Вера** хочет узнать, какие функции онтологии наиболее востребованы и где пользователи испытывают трудности. Сейчас она полагается на эпизодические разговоры с клиентами и догадки. **Функция X, на которую потратили 2 месяца разработки, никому не нужна.**",
+      "status": null
+    },
+    {
+      "id": "P12",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "**Аналитик Елена** работает над онтологией логистики. У неё есть: спецификация в DOCX, справочник контрагентов в XLSX, API-спецификация в JSON, техзадание в PDF. Она хочет построить онтологию, но вынуждена вручную вычитывать каждый документ и создавать классы по одному. **80% времени уходит на перенос знаний из документов в онтологию.**",
+      "status": null
+    },
+    {
+      "id": "P13",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "**Администратор платформы Дмитрий** настраивает VEDO Hub для организации с 15 командами и 80 проектами онтологий. Все проекты свалены в плоский список без иерархической структуры. Чтобы выдать доступ отделу R&D (5 команд, 30 проектов) для 12 сотрудников, ему нужно зайти в каждый проект отдельно и добавить каждого участника — **360 ручных операций**. При реорганизации отдела (переименование, разделение, слияние команд) он вынужден заново настраивать доступ для каждого проекта с нуля. Роль, выданная на уровне департамента, не наследуется вложенными проектами — нет иерархического RBAC. Невозможно посмотреть все проекты отдела на одном экране или настроить общие политики для группы проектов.",
+      "status": null
+    },
+    {
+      "id": "P2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "**Группа аналитиков** (3 человека) работает над общей онтологией для нефтегазовой компании. Семантические технологии не предусматривают командной работы «из коробки» — они вынуждены делить один файл `.owl`, пересылать его по электронной почте, вручную склеивать изменения и тратить 2 часа в день на решение конфликтов в Notepad++.",
+      "status": null
+    },
+    {
+      "id": "P3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "**Архитектор данных** провёл ревью онтологии и нашёл логическую ошибку. Он пишет комментарий в десктопном редакторе. **Разработчик** через месяц не видит этого комментария (они хранятся локально) и проектирует API с ошибкой.",
+      "status": null
+    },
+    {
+      "id": "P4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "**Агроном-любитель Мария** хочет создать онтологию по выращиванию томатов: сорта, болезни, почвы, сроки посадки. Она открывает Protégé и видит интерфейс с тысячей опций: метаклассы, DL-аксиомы, различие Object/Datatype/AnnotationProperty, вкладки Reasoner, SWRL, SPARQL — без малейшего понимания, с чего начать. Чтобы просто создать класс «Томат» и связать его со свойством «имеет сорт», ей нужно изучить дескриптивную логику (ALC, SROIQ), OWL-синтаксис и интерфейс редактора. Она закрывает программу через 10 минут.",
+      "status": null
+    },
+    {
+      "id": "P5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "**Биолог-исследователь Ольга** слышала, что есть био-онтологии на BioPortal. Она хочет найти готовую онтологию по растениям, чтобы не создавать с нуля. BioPortal находит 20 онтологий по запросу «plant» — но у каждой нет простого, понятного просмотрщика: нужно либо скачать .owl и открыть в десктопном редакторе, либо разбираться в сырых списках классов. Ни одна онтология не показывает свою структуру как красивый, кликабельный граф прямо в браузере. Поделиться онтологией с коллегой тоже проблема: можно только отправить файл .owl, который коллега тоже не сможет нормально посмотреть без специального ПО.",
+      "status": null
+    },
+    {
+      "id": "P6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "**ИТ-директор** хочет внедрить онтологии на предприятии. Сотрудники (аналитики, разработчики) жалуются, что стек семантических технологий сложен: нужно учить синтаксис OWL, RDF, SPARQL, разбираться в логике дескрипций, настраивать RDF-хранилище. Нет инструмента, который скрыл бы эту сложность.",
+      "status": null
+    },
+    {
+      "id": "P7",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "**Системный интегратор** пытается подключить онтологию к корпоративной базе данных. Чтобы настроить маппинг (таблица → класс, столбец → свойство), ему нужно писать код на Java или Python. При изменении модели интеграцию приходится переписывать.",
+      "status": null
+    },
+    {
+      "id": "P8",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "**DevOps-инженер** пытается развернуть окружение для работы с онтологией: поднять Fuseki, настроить мониторинг, резервное копирование. Для тестов нужно поднимать ещё одно окружение. Это занимает неделю.",
+      "status": null
+    },
+    {
+      "id": "P9",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "**DevOps, инженер поддержки или администратор онтологий** вынужден администрировать VEDO Hub через разрозненные инструменты: `kubectl`, `helm`, `neo4j-admin`, `psql`, S3-клиенты, Grafana/Loki/Tempo/Prometheus. Нет единого интерфейса для бэкапов, миграций, диагностики, восстановления и air-gapped подготовки.",
       "status": null
     },
     {
       "id": "VF1",
       "type": "VISION",
       "path": "specs/vision.md",
-      "title": null,
+      "title": "Просмотр и навигация",
       "status": null
     },
     {
       "id": "VF1.1",
       "type": "VISION",
       "path": "specs/vision.md",
-      "title": null,
+      "title": "2D/3D навигация по онтологии",
       "status": null
     },
     {
       "id": "VF1.2",
       "type": "VISION",
       "path": "specs/vision.md",
+      "title": "Пагинация и ленивая загрузка",
+      "status": null
+    },
+    {
+      "id": "VF1.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Детализация узла",
+      "status": null
+    },
+    {
+      "id": "VF1.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Гибкий поиск сложных зависимостей",
+      "status": null
+    },
+    {
+      "id": "VF10",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Гибкие запросы к графу знаний",
+      "status": null
+    },
+    {
+      "id": "VF10.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "SPARQL-запросы",
+      "status": null
+    },
+    {
+      "id": "VF10.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "CYPHER-запросы",
+      "status": null
+    },
+    {
+      "id": "VF10.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "MCP-сервер для запросов к графу знаний",
+      "status": null
+    },
+    {
+      "id": "VF10.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Introspection онтологии",
+      "status": null
+    },
+    {
+      "id": "VF10.5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Endpoints для запросов",
+      "status": null
+    },
+    {
+      "id": "VF10.6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Защита выполнения запросов",
+      "status": null
+    },
+    {
+      "id": "VF10.7",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Единый формат ответа",
+      "status": null
+    },
+    {
+      "id": "VF11",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Публикация онтологий",
+      "status": null
+    },
+    {
+      "id": "VF11.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Публичная посадочная страница и витрина демо-онтологий",
+      "status": null
+    },
+    {
+      "id": "VF11.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Публичный просмотр",
+      "status": null
+    },
+    {
+      "id": "VF11.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Быстрая навигация",
+      "status": null
+    },
+    {
+      "id": "VF11.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Полнотекстовый поиск",
+      "status": null
+    },
+    {
+      "id": "VF12",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Поддержка и сбор обратной связи",
+      "status": null
+    },
+    {
+      "id": "VF12.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Портал поддержки (Service Desk)",
+      "status": null
+    },
+    {
+      "id": "VF12.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "База знаний (Knowledge Base)",
+      "status": null
+    },
+    {
+      "id": "VF12.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "In-app сбор обратной связи",
+      "status": null
+    },
+    {
+      "id": "VF12.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Телеметрия использования",
+      "status": null
+    },
+    {
+      "id": "VF12.5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Публичный roadmap и голосование",
+      "status": null
+    },
+    {
+      "id": "VF12.6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Community-форум",
+      "status": null
+    },
+    {
+      "id": "VF12.7",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Статус-страница (Status Page)",
+      "status": null
+    },
+    {
+      "id": "VF12.8",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Аналитика обратной связи",
+      "status": null
+    },
+    {
+      "id": "VF13",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Социальный хаб (GitHub-стиль)",
+      "status": null
+    },
+    {
+      "id": "VF13.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Форки онтологий",
+      "status": null
+    },
+    {
+      "id": "VF13.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Pull Requests",
+      "status": null
+    },
+    {
+      "id": "VF13.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Звёзды (Stars)",
+      "status": null
+    },
+    {
+      "id": "VF13.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Issues с шаблонами",
+      "status": null
+    },
+    {
+      "id": "VF13.5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Профиль автора",
+      "status": null
+    },
+    {
+      "id": "VF13.6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "DOI для цитирования",
+      "status": null
+    },
+    {
+      "id": "VF13.7",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Спонсорство авторов",
+      "status": null
+    },
+    {
+      "id": "VF13.8",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Партнёрские комиссии",
+      "status": null
+    },
+    {
+      "id": "VF13.9",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "CI/CD для деплоя",
+      "status": null
+    },
+    {
+      "id": "VF14",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "LLM-генерация онтологий (NLP → OWL, документ → OWL)",
+      "status": null
+    },
+    {
+      "id": "VF14.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "NL-описание → OWL",
+      "status": null
+    },
+    {
+      "id": "VF14.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Доработка и уточнение",
+      "status": null
+    },
+    {
+      "id": "VF14.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Подсказки по связям",
+      "status": null
+    },
+    {
+      "id": "VF14.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Импорт из структурированных данных → OWL",
+      "status": null
+    },
+    {
+      "id": "VF14.5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Демо-проекты (Demos Group)",
+      "status": null
+    },
+    {
+      "id": "VF14.6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Извлечение онтологии из текстовых документов",
+      "status": null
+    },
+    {
+      "id": "VF14.7",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Пакетная загрузка документов",
+      "status": null
+    },
+    {
+      "id": "VF14.8",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Настройка промпта для LLM",
+      "status": null
+    },
+    {
+      "id": "VF15",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Визуальный конструктор SPARQL",
+      "status": null
+    },
+    {
+      "id": "VF15.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Drag-n-drop построитель",
+      "status": null
+    },
+    {
+      "id": "VF15.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Выполнение и результаты",
+      "status": null
+    },
+    {
+      "id": "VF15.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Сохранение запросов",
+      "status": null
+    },
+    {
+      "id": "VF15.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Экспорт результатов",
+      "status": null
+    },
+    {
+      "id": "VF16",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "API как инфраструктурный слой",
+      "status": null
+    },
+    {
+      "id": "VF16.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "CRUD онтологий через API",
+      "status": null
+    },
+    {
+      "id": "VF16.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Семантический поиск",
+      "status": null
+    },
+    {
+      "id": "VF16.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Валидация OWL",
+      "status": null
+    },
+    {
+      "id": "VF16.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Разрешение связей",
+      "status": null
+    },
+    {
+      "id": "VF16.5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "SPARQL-эндпоинт",
+      "status": null
+    },
+    {
+      "id": "VF16.6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "LLM-генерация через API",
+      "status": null
+    },
+    {
+      "id": "VF16.7",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Форки и версионирование через API",
+      "status": null
+    },
+    {
+      "id": "VF16.8",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Webhooks",
+      "status": null
+    },
+    {
+      "id": "VF16.9",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "OpenAPI / Swagger",
+      "status": null
+    },
+    {
+      "id": "VF17",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Управление группами и проектами (GitLab-стиль)",
+      "status": null
+    },
+    {
+      "id": "VF17.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "CRUD групп",
+      "status": null
+    },
+    {
+      "id": "VF17.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Иерархия групп",
+      "status": null
+    },
+    {
+      "id": "VF17.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "CRUD проектов",
+      "status": null
+    },
+    {
+      "id": "VF17.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Управление участниками и ролями",
+      "status": null
+    },
+    {
+      "id": "VF17.5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Наследование RBAC",
+      "status": null
+    },
+    {
+      "id": "VF17.6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Групповые настройки видимости",
+      "status": null
+    },
+    {
+      "id": "VF17.7",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Аудит действий",
+      "status": null
+    },
+    {
+      "id": "VF2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Редактор онтологий",
+      "status": null
+    },
+    {
+      "id": "VF2.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Управление классами",
+      "status": null
+    },
+    {
+      "id": "VF2.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Управление ObjectProperty",
+      "status": null
+    },
+    {
+      "id": "VF2.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Управление DatatypeProperty",
+      "status": null
+    },
+    {
+      "id": "VF2.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Управление аннотациями",
+      "status": null
+    },
+    {
+      "id": "VF2.5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Дерево классов",
+      "status": null
+    },
+    {
+      "id": "VF2.6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Поиск по онтологии",
+      "status": null
+    },
+    {
+      "id": "VF3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Управление версиями (Git-подобное)",
+      "status": null
+    },
+    {
+      "id": "VF3.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Коммиты",
+      "status": null
+    },
+    {
+      "id": "VF3.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Ветки",
+      "status": null
+    },
+    {
+      "id": "VF3.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Слияние (Merge)",
+      "status": null
+    },
+    {
+      "id": "VF3.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "История",
+      "status": null
+    },
+    {
+      "id": "VF3.5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Сравнение версий (Semantic Diff)",
+      "status": null
+    },
+    {
+      "id": "VF3.6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Откат (Rollback)",
+      "status": null
+    },
+    {
+      "id": "VF3.7",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Материализованный кэш",
+      "status": null
+    },
+    {
+      "id": "VF4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Управление индивидами",
+      "status": null
+    },
+    {
+      "id": "VF4.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Создание индивида",
+      "status": null
+    },
+    {
+      "id": "VF4.10",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Экспорт индивидов",
+      "status": null
+    },
+    {
+      "id": "VF4.11",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Переход по ссылке",
+      "status": null
+    },
+    {
+      "id": "VF4.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Редактирование индивида",
+      "status": null
+    },
+    {
+      "id": "VF4.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Просмотр индивида",
+      "status": null
+    },
+    {
+      "id": "VF4.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Удаление индивида",
+      "status": null
+    },
+    {
+      "id": "VF4.5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Список индивидов",
+      "status": null
+    },
+    {
+      "id": "VF4.6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Фильтрация индивидов",
+      "status": null
+    },
+    {
+      "id": "VF4.7",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Поиск индивидов",
+      "status": null
+    },
+    {
+      "id": "VF4.8",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Групповое редактирование",
+      "status": null
+    },
+    {
+      "id": "VF4.9",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Групповое удаление",
+      "status": null
+    },
+    {
+      "id": "VF5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Комментарии и обсуждения",
+      "status": null
+    },
+    {
+      "id": "VF5.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Комментирование сущностей",
+      "status": null
+    },
+    {
+      "id": "VF5.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Лента обсуждений (чат)",
+      "status": null
+    },
+    {
+      "id": "VF5.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "История и контекст",
+      "status": null
+    },
+    {
+      "id": "VF5.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Доступность для команды",
+      "status": null
+    },
+    {
+      "id": "VF5.5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Уведомления",
+      "status": null
+    },
+    {
+      "id": "VF6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Интеграция",
+      "status": null
+    },
+    {
+      "id": "VF6.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "REST API",
+      "status": null
+    },
+    {
+      "id": "VF6.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Аутентификация",
+      "status": null
+    },
+    {
+      "id": "VF6.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Webhooks",
+      "status": null
+    },
+    {
+      "id": "VF6.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Swagger / OpenAPI",
+      "status": null
+    },
+    {
+      "id": "VF7",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Метрики и аналитика",
+      "status": null
+    },
+    {
+      "id": "VF7.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
       "title": null,
+      "status": null
+    },
+    {
+      "id": "VF7.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "VF8",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Импорт/экспорт",
+      "status": null
+    },
+    {
+      "id": "VF8.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "VF8.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "VF8.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "VF8.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "VF8.5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "VF8.6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "VF9",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Администрирование через `vedo-cli`",
+      "status": null
+    },
+    {
+      "id": "VF9.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Backup/restore",
+      "status": null
+    },
+    {
+      "id": "VF9.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Миграции с rollback",
+      "status": null
+    },
+    {
+      "id": "VF9.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Air-gapped подготовка",
+      "status": null
+    },
+    {
+      "id": "VF9.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Экспорт/импорт онтологий",
+      "status": null
+    },
+    {
+      "id": "VF9.5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Smart diagnostics",
       "status": null
     }
   ]

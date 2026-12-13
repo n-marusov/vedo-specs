@@ -1,2 +1,263 @@
-{"aliases":["<английская аббревиатура>","<ошибочное написание>","<русский синоним>"],"ids":[],"term":"<Термин>"}
-{"aliases":["<abbreviation>","<синоним>"],"ids":[],"term":"<Термин>"}
+{"aliases":["152-фз / пдн"],"ids":[],"term":"152-ФЗ / ПДн"}
+{"aliases":["3-2-1 backup strategy"],"ids":[],"term":"3-2-1 Backup Strategy"}
+{"aliases":["ABox","ABox-данные","Assertion Box"],"ids":[],"term":"ABox"}
+{"aliases":["Architecture Decision Record","adr"],"ids":[],"term":"ADR"}
+{"aliases":["adr naming convention"],"ids":[],"term":"ADR Naming Convention"}
+{"aliases":["api coverage gate"],"ids":[],"term":"API Coverage Gate"}
+{"aliases":["api gateway"],"ids":[],"term":"API Gateway"}
+{"aliases":["api key"],"ids":[],"term":"API Key"}
+{"aliases":["Accessible Rich Internet Applications","aria"],"ids":[],"term":"ARIA"}
+{"aliases":["advisory database"],"ids":[],"term":"Advisory Database"}
+{"aliases":["alert fatigue"],"ids":[],"term":"Alert Fatigue"}
+{"aliases":["apollo client"],"ids":[],"term":"Apollo Client"}
+{"aliases":["audit cold archive"],"ids":[],"term":"Audit Cold Archive"}
+{"aliases":["auth service"],"ids":[],"term":"Auth Service"}
+{"aliases":["authsessionmanager"],"ids":[],"term":"AuthSessionManager"}
+{"aliases":["availability slo"],"ids":[],"term":"Availability SLO"}
+{"aliases":["Broken Function Level Authorization","bfla"],"ids":[],"term":"BFLA"}
+{"aliases":["Broken Object Level Authorization","bola"],"ids":[],"term":"BOLA"}
+{"aliases":["Bring Your Own Cloud","byoc"],"ids":[],"term":"BYOC"}
+{"aliases":["Bring Your Own License","byol"],"ids":[],"term":"BYOL"}
+{"aliases":["branch snapshot"],"ids":[],"term":"Branch Snapshot"}
+{"aliases":["c4 model"],"ids":[],"term":"C4 Model"}
+{"aliases":["Customer Effort Score","ces"],"ids":[],"term":"CES"}
+{"aliases":["Continuous Integration / Continuous Deployment","ci/cd"],"ids":[],"term":"CI/CD"}
+{"aliases":["Call-to-Action","cta"],"ids":[],"term":"CTA"}
+{"aliases":["Common Vulnerabilities and Exposures","cve"],"ids":[],"term":"CVE"}
+{"aliases":["canonical workload profile"],"ids":[],"term":"Canonical Workload Profile"}
+{"aliases":["Capital Expenditure","capex"],"ids":[],"term":"CapEx"}
+{"aliases":["capability scope"],"ids":[],"term":"Capability Scope"}
+{"aliases":["cobra"],"ids":[],"term":"Cobra"}
+{"aliases":["commenting service"],"ids":[],"term":"Commenting Service"}
+{"aliases":["compliance evidence"],"ids":[],"term":"Compliance Evidence"}
+{"aliases":["composition api"],"ids":[],"term":"Composition API"}
+{"aliases":["Dynamic Application Security Testing","dast"],"ids":[],"term":"DAST"}
+{"aliases":["Distributed Denial of Service","ddos"],"ids":[],"term":"DDoS"}
+{"aliases":["deprecation period"],"ids":[],"term":"Deprecation Period"}
+{"aliases":["DevOps","DevOps Engineer","DevOps-инженер","SRE"],"ids":[],"term":"DevOps-инженер"}
+{"aliases":["Developer","разработчик","участник с правом записи"],"ids":[],"term":"Developer"}
+{"aliases":["docker"],"ids":[],"term":"Docker"}
+{"aliases":["document extractor"],"ids":[],"term":"Document Extractor"}
+{"aliases":["Enterprise Resource Planning","erp"],"ids":[],"term":"ERP"}
+{"aliases":["error budget"],"ids":[],"term":"Error Budget"}
+{"aliases":["Feature Toggles","feature flags"],"ids":[],"term":"Feature Flags"}
+{"aliases":["fluent editor"],"ids":[],"term":"Fluent Editor"}
+{"aliases":["frontend"],"ids":[],"term":"Frontend"}
+{"aliases":["gdpr"],"ids":[],"term":"GDPR"}
+{"aliases":["gate"],"ids":[],"term":"Gate"}
+{"aliases":["geo-репликация"],"ids":[],"term":"Geo-репликация"}
+{"aliases":["Git Large File Storage","git lfs"],"ids":[],"term":"Git LFS"}
+{"aliases":["gitops"],"ids":[],"term":"GitOps"}
+{"aliases":["GraphQL","GraphQL API"],"ids":[],"term":"GraphQL"}
+{"aliases":["Guest","внешний читатель","гость"],"ids":[],"term":"Guest"}
+{"aliases":["High Availability","ha"],"ids":[],"term":"HA"}
+{"aliases":["Human-Led Validation","hlv"],"ids":[],"term":"HLV"}
+{"aliases":["helm chart"],"ids":[],"term":"Helm Chart"}
+{"aliases":["Insecure Direct Object Reference","idor"],"ids":[],"term":"IDOR"}
+{"aliases":["Infrastructure as a Service","iaas"],"ids":[],"term":"IaaS"}
+{"aliases":["IdP","identity provider"],"ids":[],"term":"Identity Provider"}
+{"aliases":["incident commander / communications lead / operations lead"],"ids":[],"term":"Incident Commander / Communications Lead / Operations Lead"}
+{"aliases":["introspection"],"ids":[],"term":"Introspection"}
+{"aliases":["JSON for Linked Data","JSON-LD"],"ids":[],"term":"JSON-LD"}
+{"aliases":["jsonb"],"ids":[],"term":"JSONB"}
+{"aliases":["JSON Web Token","JWT","токен доступа"],"ids":[],"term":"JWT"}
+{"aliases":["keycloak"],"ids":[],"term":"Keycloak"}
+{"aliases":["kubernetes / k8s"],"ids":[],"term":"Kubernetes / K8s"}
+{"aliases":["Large Object Promisor","lop"],"ids":[],"term":"LOP"}
+{"aliases":["local registry"],"ids":[],"term":"Local Registry"}
+{"aliases":["Machine-to-Machine token","m2m-токен"],"ids":[],"term":"M2M-токен"}
+{"aliases":["Manufacturing Execution System","mes"],"ids":[],"term":"MES"}
+{"aliases":["MVC","Model-View-Controller"],"ids":[],"term":"MVC"}
+{"aliases":["Maintainer","мейнтейнер","сопровождающий"],"ids":[],"term":"Maintainer"}
+{"aliases":["maintenance window"],"ids":[],"term":"Maintenance Window"}
+{"aliases":["MR","Merge Request","merge request","запрос на слияние"],"ids":["BR-action.merge-request-workflow"],"term":"Merge Request"}
+{"aliases":["metrics service"],"ids":[],"term":"Metrics Service"}
+{"aliases":["minio"],"ids":[],"term":"MinIO"}
+{"aliases":["multi-az"],"ids":[],"term":"Multi-AZ"}
+{"aliases":["n-triples"],"ids":[],"term":"N-Triples"}
+{"aliases":["Non-Functional Requirement","nfr"],"ids":[],"term":"NFR"}
+{"aliases":["Net Promoter Score","nps"],"ids":[],"term":"NPS"}
+{"aliases":["negative authorization test"],"ids":[],"term":"Negative Authorization Test"}
+{"aliases":["oauth2 / oidc"],"ids":[],"term":"OAuth2 / OIDC"}
+{"aliases":["owasp asvs"],"ids":[],"term":"OWASP ASVS"}
+{"aliases":["OWL","Web Ontology Language"],"ids":[],"term":"OWL"}
+{"aliases":["owl api"],"ids":[],"term":"OWL API"}
+{"aliases":["object storage / s3-compatible storage"],"ids":[],"term":"Object Storage / S3-compatible Storage"}
+{"aliases":["on-premise"],"ids":[],"term":"On-premise"}
+{"aliases":["ontology service"],"ids":[],"term":"Ontology Service"}
+{"aliases":["Operational Expenditure","opex"],"ids":[],"term":"OpEx"}
+{"aliases":["OpenAPI","OpenAPI Specification","Swagger"],"ids":[],"term":"OpenAPI"}
+{"aliases":["OTel","opentelemetry"],"ids":[],"term":"OpenTelemetry"}
+{"aliases":["operation inventory"],"ids":[],"term":"Operation Inventory"}
+{"aliases":["Owner","владелец","владелец группы"],"ids":[],"term":"Owner"}
+{"aliases":["p0/p1/p2/p3 alert severity"],"ids":[],"term":"P0/P1/P2/P3 Alert Severity"}
+{"aliases":["Property-Based Testing","pbt"],"ids":[],"term":"PBT"}
+{"aliases":["Point-in-Time Recovery","pitr"],"ids":[],"term":"PITR"}
+{"aliases":["Product Lifecycle Management","plm"],"ids":[],"term":"PLM"}
+{"aliases":["Protobuf","Protocol Buffers","gRPC-контракт"],"ids":[],"term":"Protocol Buffers / Protobuf"}
+{"aliases":["protégé"],"ids":[],"term":"Protégé"}
+{"aliases":["public browse api"],"ids":[],"term":"Public Browse API"}
+{"aliases":["publish browse ui"],"ids":[],"term":"Publish Browse UI"}
+{"aliases":["publisher service"],"ids":[],"term":"Publisher Service"}
+{"aliases":["query complexity"],"ids":[],"term":"Query complexity"}
+{"aliases":["Role-Based Access Control","rbac"],"ids":[],"term":"RBAC"}
+{"aliases":["RBox","Role Box"],"ids":[],"term":"RBox"}
+{"aliases":["RDF","Resource Description Framework"],"ids":[],"term":"RDF"}
+{"aliases":["rdf/xml"],"ids":[],"term":"RDF/XML"}
+{"aliases":["RDF Schema","RDFS"],"ids":[],"term":"RDFS"}
+{"aliases":["red method"],"ids":[],"term":"RED Method"}
+{"aliases":["rest api vedo core"],"ids":[],"term":"REST API VEDO Core"}
+{"aliases":["Resource Owner Password Grant","ropg"],"ids":[],"term":"ROPG"}
+{"aliases":["Recovery Point Objective","rpo"],"ids":[],"term":"RPO"}
+{"aliases":["Recovery Time Objective","rto"],"ids":[],"term":"RTO"}
+{"aliases":["rate limiting"],"ids":[],"term":"Rate Limiting"}
+{"aliases":["Reporter","репортёр","читатель с обсуждением"],"ids":[],"term":"Reporter"}
+{"aliases":["Static Application Security Testing","sast"],"ids":[],"term":"SAST"}
+{"aliases":["Software Bill of Materials","sbom"],"ids":[],"term":"SBOM"}
+{"aliases":["Software Composition Analysis","sca"],"ids":[],"term":"SCA"}
+{"aliases":["SHACL","Shapes Constraint Language"],"ids":[],"term":"SHACL"}
+{"aliases":["Service Level Agreement","sla"],"ids":[],"term":"SLA"}
+{"aliases":["Service Level Indicator","sli"],"ids":[],"term":"SLI"}
+{"aliases":["Service Level Objective","slo"],"ids":[],"term":"SLO"}
+{"aliases":["SPARQL","SPARQL 1.1"],"ids":[],"term":"SPARQL"}
+{"aliases":["SPARQL Endpoint","SPARQL endpoint","точка доступа SPARQL"],"ids":[],"term":"SPARQL Endpoint"}
+{"aliases":["sparql-инъекция"],"ids":[],"term":"SPARQL-инъекция"}
+{"aliases":["SWRL","Semantic Web Rule Language"],"ids":[],"term":"SWRL"}
+{"aliases":["Software as a Service","saas"],"ids":[],"term":"SaaS"}
+{"aliases":["saga pattern"],"ids":[],"term":"Saga Pattern"}
+{"aliases":["screen reader"],"ids":[],"term":"Screen Reader"}
+{"aliases":["secret rotation"],"ids":[],"term":"Secret Rotation"}
+{"aliases":["secret scanning"],"ids":[],"term":"Secret Scanning"}
+{"aliases":["secure erase"],"ids":[],"term":"Secure Erase"}
+{"aliases":["service account","учётная запись службы"],"ids":[],"term":"Service Account"}
+{"aliases":["Release","snapshot"],"ids":[],"term":"Snapshot"}
+{"aliases":["support db"],"ids":[],"term":"Support DB"}
+{"aliases":["support metadata"],"ids":[],"term":"Support Metadata"}
+{"aliases":["swagger ui"],"ids":[],"term":"Swagger UI"}
+{"aliases":["TBox","TBox-аксиомы","Terminology Box"],"ids":[],"term":"TBox"}
+{"aliases":["Time-based One-Time Password","totp"],"ids":[],"term":"TOTP"}
+{"aliases":["ticket api"],"ids":[],"term":"Ticket API"}
+{"aliases":["ticket classifier"],"ids":[],"term":"Ticket Classifier"}
+{"aliases":["ticket notifier"],"ids":[],"term":"Ticket Notifier"}
+{"aliases":["ticket telemetry listener"],"ids":[],"term":"Ticket Telemetry Listener"}
+{"aliases":["topbraid composer"],"ids":[],"term":"TopBraid Composer"}
+{"aliases":["traceability"],"ids":[],"term":"Traceability"}
+{"aliases":["RDF Store","triple store"],"ids":[],"term":"Triple Store"}
+{"aliases":["TTL","Terse RDF Triple Language","Turtle"],"ids":[],"term":"Turtle"}
+{"aliases":["IRI","URI","Uniform Resource Identifier"],"ids":[],"term":"URI / IRI"}
+{"aliases":["GUID","UUID"],"ids":[],"term":"UUID"}
+{"aliases":["UX Debt","ux-долг"],"ids":[],"term":"UX-долг"}
+{"aliases":["vedo"],"ids":["known-issues","open-questions","vision"],"term":"VEDO"}
+{"aliases":["vedo core"],"ids":[],"term":"VEDO Core"}
+{"aliases":["vedo editor"],"ids":[],"term":"VEDO Editor"}
+{"aliases":["versioning service"],"ids":[],"term":"Versioning Service"}
+{"aliases":["vite"],"ids":[],"term":"Vite"}
+{"aliases":["vue 3"],"ids":[],"term":"Vue 3"}
+{"aliases":["vue flow"],"ids":[],"term":"Vue Flow"}
+{"aliases":["Web Application Firewall","waf"],"ids":[],"term":"WAF"}
+{"aliases":["Write-Ahead Logging","wal"],"ids":[],"term":"WAL"}
+{"aliases":["Web Content Accessibility Guidelines","wcag"],"ids":[],"term":"WCAG"}
+{"aliases":["Write Once Read Many","worm"],"ids":[],"term":"WORM"}
+{"aliases":["webprotégé"],"ids":[],"term":"WebProtégé"}
+{"aliases":["WS","WebSocket"],"ids":[],"term":"WebSocket"}
+{"aliases":["webhook онтологии"],"ids":[],"term":"Webhook онтологии"}
+{"aliases":["write-path invariant"],"ids":[],"term":"Write-Path Invariant"}
+{"aliases":["XML","eXtensible Markup Language"],"ids":[],"term":"XML"}
+{"aliases":["xpath / xslt"],"ids":[],"term":"XPath / XSLT"}
+{"aliases":["XML Schema","XSD"],"ids":[],"term":"XSD"}
+{"aliases":["grpc api"],"ids":[],"term":"gRPC API"}
+{"aliases":["gitleaks"],"ids":[],"term":"gitleaks"}
+{"aliases":["Not Only SQL","noSQL"],"ids":[],"term":"noSQL"}
+{"aliases":["p95 / p99 latency"],"ids":[],"term":"p95 / p99 latency"}
+{"aliases":["vedo-cli"],"ids":[],"term":"vedo-cli"}
+{"aliases":["Kill Switch","аварийный выключатель"],"ids":[],"term":"Аварийный выключатель"}
+{"aliases":["Annotation Property","аннотационное свойство"],"ids":[],"term":"Аннотационное свойство"}
+{"aliases":["Archigraph","архиграф"],"ids":[],"term":"АрхиГраф"}
+{"aliases":["Performance Baseline","базовая линия производительности"],"ids":[],"term":"Базовая линия производительности"}
+{"aliases":["Business Analyst","аналитик","бизнес-аналитик"],"ids":[],"term":"Бизнес-аналитик"}
+{"aliases":["Ontology Branch","ветка онтологии"],"ids":[],"term":"Ветка онтологии"}
+{"aliases":["Visibility","internal","private","public","видимость"],"ids":[],"term":"Видимость"}
+{"aliases":["Graph Visualization","визуализация графа"],"ids":[],"term":"Визуализация графа"}
+{"aliases":["Depth limit","глубина запроса"],"ids":[],"term":"Глубина запроса"}
+{"aliases":["Group","группа","группа проектов"],"ids":[],"term":"Группа"}
+{"aliases":["Data","данные"],"ids":[],"term":"Данные"}
+{"aliases":["Dashboard","дашборд"],"ids":[],"term":"Дашборд"}
+{"aliases":["Decomposition","декомпозиция"],"ids":[],"term":"Декомпозиция"}
+{"aliases":["Demo Project","демо-проект"],"ids":[],"term":"Демо-проект"}
+{"aliases":["Class Tree","дерево классов"],"ids":[],"term":"Дерево классов"}
+{"aliases":["Description Logic","дескрипционная логика"],"ids":[],"term":"Дескрипционная логика"}
+{"aliases":["Deployment Evidence","доказательство развёртывания"],"ids":[],"term":"Доказательство развёртывания"}
+{"aliases":["LTS","Long Term Support","долгосрочная поддержка"],"ids":[],"term":"Долгосрочная поддержка"}
+{"aliases":["Runtime Protection","защита во время выполнения"],"ids":[],"term":"Защита во время выполнения"}
+{"aliases":["Environment Guard","защита окружения"],"ids":[],"term":"Защита окружения"}
+{"aliases":["Value","значение свойства"],"ids":[],"term":"Значение свойства"}
+{"aliases":["IT Architect","solution architect","ИТ-архитектор","архитектор"],"ids":[],"term":"ИТ-архитектор"}
+{"aliases":["Identification","идентификация"],"ids":[],"term":"Идентификация"}
+{"aliases":["Air-gapped Deployment","изолированное развёртывание"],"ids":[],"term":"Изолированное развёртывание"}
+{"aliases":["Simulation Modeling","имитационное моделирование"],"ids":[],"term":"Имитационное моделирование"}
+{"aliases":["branch-scoped writes","no direct writes","write-path invariant","инвариант пути записи"],"ids":[],"term":"Инвариант пути записи"}
+{"aliases":["Individual","индивидуальный объект"],"ids":[],"term":"Индивидуальный объект"}
+{"aliases":["Knowledge Engineer","ontology engineer","инженер знаний","онтолог"],"ids":["BR-action.merge-request-workflow"],"term":"Инженер знаний"}
+{"aliases":["L1","L2","Support Engineer","инженер поддержки"],"ids":[],"term":"Инженер поддержки"}
+{"aliases":["Intension","интенсионал"],"ids":[],"term":"Интенсионал"}
+{"aliases":["Canary Release","канареечный выпуск"],"ids":[],"term":"Канареечный выпуск"}
+{"aliases":["Canonical Serialization","каноническая сериализация"],"ids":[],"term":"Каноническая сериализация"}
+{"aliases":["канонический turtle"],"ids":[],"term":"Канонический Turtle"}
+{"aliases":["Class","класс"],"ids":[],"term":"Класс"}
+{"aliases":["Classification","классификация"],"ids":[],"term":"Классификация"}
+{"aliases":["Ontology Commit","коммит онтологии"],"ids":[],"term":"Коммит онтологии"}
+{"aliases":["Conceptualization","концептуализация"],"ids":[],"term":"Концептуализация"}
+{"aliases":["курсорная пагинация"],"ids":[],"term":"Курсорная пагинация"}
+{"aliases":["Escalation Matrix","матрица эскалации"],"ids":[],"term":"Матрица эскалации"}
+{"aliases":["Reasoner","машина логического вывода"],"ids":[],"term":"Машина логического вывода"}
+{"aliases":["Model","модель"],"ids":["domain-model"],"term":"Модель"}
+{"aliases":["Data model","модель данных","схема данных"],"ids":[],"term":"Модель данных, схема данных"}
+{"aliases":["Multi-tenant","мультитенантность"],"ids":[],"term":"Мультитенантность"}
+{"aliases":["Immutable Backup","неизменяемая резервная копия"],"ids":[],"term":"Неизменяемая резервная копия"}
+{"aliases":["API Backward Compatibility","обратная совместимость api"],"ids":[],"term":"Обратная совместимость API"}
+{"aliases":["Ontology","онтология"],"ids":[],"term":"Онтология"}
+{"aliases":["Rollback","откат"],"ids":[],"term":"Откат"}
+{"aliases":["Property Panel","панель свойств"],"ids":[],"term":"Панель свойств"}
+{"aliases":["Open World Assumption","парадигма открытого мира"],"ids":[],"term":"Парадигма открытого мира"}
+{"aliases":["параметризованный запрос"],"ids":[],"term":"Параметризованный запрос"}
+{"aliases":["Failover","переключение при отказе"],"ids":[],"term":"Переключение при отказе"}
+{"aliases":["Cooling-off Period","период охлаждения"],"ids":[],"term":"Период охлаждения"}
+{"aliases":["Graceful Degradation","плавная деградация"],"ids":[],"term":"Плавная деградация"}
+{"aliases":["Decision Support","поддержка принятия решений"],"ids":[],"term":"Поддержка принятия решений"}
+{"aliases":["Ontology Build Sequence","последовательность построения онтологии"],"ids":[],"term":"Последовательность построения онтологии"}
+{"aliases":["Rolling Update","постепенное обновление"],"ids":[],"term":"Постепенное обновление"}
+{"aliases":["Pre-flight Check","предварительная проверка"],"ids":[],"term":"Предварительная проверка"}
+{"aliases":["Circuit Breaker","предохранитель"],"ids":[],"term":"Предохранитель"}
+{"aliases":["Private Cloud","приватное облако"],"ids":[],"term":"Приватное облако"}
+{"aliases":["Dry-run","пробный прогон"],"ids":[],"term":"Пробный прогон"}
+{"aliases":["Project","ontology project","проект"],"ids":["behavior","domain-model","vision","workspace"],"term":"Проект"}
+{"aliases":["Blank Node","пустой узел"],"ids":[],"term":"Пустой узел"}
+{"aliases":["Diff Mode","режим сравнения версий"],"ids":[],"term":"Режим сравнения версий"}
+{"aliases":["Reification","реификация"],"ids":[],"term":"Реификация"}
+{"aliases":["Reflow","рефлоу"],"ids":[],"term":"Рефлоу"}
+{"aliases":["Datatype Property","свойство-литерал"],"ids":[],"term":"Свойство-литерал"}
+{"aliases":["Blue-Green Deployment","сине-зелёное развёртывание"],"ids":[],"term":"Сине-зелёное развёртывание"}
+{"aliases":["Ontology Merge","слияние онтологий"],"ids":[],"term":"Слияние онтологий"}
+{"aliases":["Query complexity","сложность запроса"],"ids":[],"term":"Сложность запроса"}
+{"aliases":["Backup Retention","срок хранения резервных копий"],"ids":[],"term":"Срок хранения резервных копий"}
+{"aliases":["Property","ссылочное свойство"],"ids":[],"term":"Ссылочное свойство"}
+{"aliases":["Shamir Secret Sharing","схема разделения секрета шамира"],"ids":[],"term":"Схема разделения секрета Шамира"}
+{"aliases":["Taxonomy","таксономия"],"ids":[],"term":"Таксономия"}
+{"aliases":["Shadow Mode","теневое развёртывание"],"ids":[],"term":"Теневое развёртывание"}
+{"aliases":["PropertyType","тип свойства"],"ids":[],"term":"Тип свойства"}
+{"aliases":["Point of Access","точка доступа"],"ids":[],"term":"Точка доступа"}
+{"aliases":["Trace","трассировка"],"ids":[],"term":"Трассировка"}
+{"aliases":["Triple","триплет"],"ids":[],"term":"Триплет"}
+{"aliases":["Carbon Footprint","углеродный след"],"ids":[],"term":"Углеродный след"}
+{"aliases":["Result Truncation","усечение результата"],"ids":[],"term":"Усечение результата"}
+{"aliases":["Drill","учебная тренировка"],"ids":[],"term":"Учебная тренировка"}
+{"aliases":["фстэк"],"ids":[],"term":"ФСТЭК"}
+{"aliases":["Fuzz Testing","фаззинг-тестирование"],"ids":[],"term":"Фаззинг-тестирование"}
+{"aliases":["Faceted Classification","фасетная классификация"],"ids":[],"term":"Фасетная классификация"}
+{"aliases":["Ontology Fork","форк онтологии"],"ids":[],"term":"Форк онтологии"}
+{"aliases":["Digital Twin","цифровой двойник"],"ids":[],"term":"Цифровой двойник"}
+{"aliases":["Membership","membership record","участник","членство"],"ids":[],"term":"Членство"}
+{"aliases":["Read-after-write","чтение после записи"],"ids":[],"term":"Чтение после записи"}
+{"aliases":["Runbook","эксплуатационная инструкция"],"ids":[],"term":"Эксплуатационная инструкция"}
+{"aliases":["Extension","экстенсионал"],"ids":[],"term":"Экстенсионал"}
+{"aliases":["Break-glass / Emergency Admin","экстренный доступ"],"ids":[],"term":"Экстренный доступ"}

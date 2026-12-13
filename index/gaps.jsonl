@@ -1,2 +1,13 @@
 {"affects":[],"id":"KI-001","lines":[24,24],"path":"specs/known-issues.md","status":"open","type":"ki"}
-{"affects":[],"id":"TBD-VM1","lines":[30,30],"path":"specs/open-questions.md","status":"open","type":"tbd"}
+{"affects":[],"id":"KI-002","lines":[25,25],"path":"specs/known-issues.md","status":"open","type":"ki"}
+{"affects":[],"id":"KI-003","lines":[26,26],"path":"specs/known-issues.md","status":"open","type":"ki"}
+{"affects":[],"id":"KI-004","lines":[27,27],"path":"specs/known-issues.md","status":"open","type":"ki"}
+{"affects":[],"id":"KI-005","lines":[28,28],"path":"specs/known-issues.md","status":"open","type":"ki"}
+{"affects":[],"id":"KI-006","lines":[29,29],"path":"specs/known-issues.md","status":"open","type":"ki"}
+{"affects":[],"id":"KI-007","lines":[30,30],"path":"specs/known-issues.md","status":"open","type":"ki"}
+{"affects":[],"id":"TBD-api1","lines":[31,31],"path":"specs/open-questions.md","status":"open","type":"tbd"}
+{"affects":[],"id":"TBD-api2","lines":[32,32],"path":"specs/open-questions.md","status":"open","type":"tbd"}
+{"affects":[],"id":"TBD-auth4","lines":[34,34],"path":"specs/open-questions.md","status":"open","type":"tbd"}
+{"affects":[],"id":"TBD-infra6","lines":[36,36],"path":"specs/open-questions.md","status":"open","type":"tbd"}
+{"affects":[],"id":"TBD-process3","lines":[33,33],"path":"specs/open-questions.md","status":"open","type":"tbd"}
+{"affects":[],"id":"TBD-public5","lines":[35,35],"path":"specs/open-questions.md","status":"open","type":"tbd"}

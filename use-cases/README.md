@@ -99,17 +99,54 @@ Markdown-карточки нет: метаданные и потоки фикс�
 
 ## Домены UC
 
-| Домен (L1) | Функция (vision.md) | Описание | Пример UC-ID |
-|------------|--------------------|----------|--------------|
-| `<domain>` | VF* | <описание домена> | `UC-<domain>.<subdomain>.<action>` |
+Единственный источник доменов и поддоменов — `tools/sdd-migration/vocabulary.yaml`;
+таблица ниже — его сгенерированное представление, не второй словарь.
+
+| Домен (L1) | Функция (vision.md) | L2 (поддомены) | Описание |
+|------------|--------------------|----------------|----------|
+| `a11y` | `VF2` | `account`, `auth`, `classes`, `comments`, `editing`, `i18n`, `individuals`, `navigation`, `properties`, `publish`, `search`, `versioning` | Доступность: клавиатура, screen reader, i18n, контраст |
+| `abox` | `VF4` | `individuals` | Индивиды: создание, редактирование, навигация по связям |
+| `admin` | `VF9` | `access`, `airgap`, `backup`, `endpoints`, `migration`, `system` | Администрирование: доступ, backup/restore, миграции, air-gap |
+| `api` | `VF16` | `auth`, `classes`, `cypher`, `docs`, `integration`, `ontologies`, `sparql`, `webhooks` | Публичный API: REST/GraphQL/gRPC, JWT, webhooks, OpenAPI |
+| `auth` | `VF17` | `login` | Аутентификация через Keycloak/OIDC |
+| `browse` | `VF1` | `graph`, `individuals`, `public`, `search`, `tree` | Просмотр и поиск: дерево, граф, публичный просмотр |
+| `diagnostics` | `VF9` | `trace` | Диагностика инцидентов по trace_id |
+| `editor` | `VF2` | `annotations`, `classes`, `properties`, `rules` | Редактор TBox: классы, свойства, аннотации, правила |
+| `git` | `VF3` | `branches`, `commits` | Версионирование: коммиты, ветки, diff, rollback |
+| `io` | `VF8` | `document`, `export`, `forms`, `import`, `publish`, `reports`, `xlsx` | Импорт/экспорт: документы, XLSX, Turtle, публикация, отчёты |
+| `metrics` | `VF7` | `analytics` | Метрики и аналитика онтологии |
+| `ops` | `VF9` | `operations` | Эксплуатационные операции (резерв L1, пока нет US/UC) |
+| `org` | `VF17` | `groups`, `projects` | Организационная модель: группы и проекты |
+| `platform` | `VF13` | `landing` | Публичная платформа: посадочная страница и вход |
+| `projects` | `VF17` | `fork`, `lifecycle` | Жизненный цикл проекта и форки |
+| `support` | `VF12` | `community`, `feedback`, `knowledge`, `roadmap`, `status`, `telemetry`, `tickets` | Поддержка: тикеты, база знаний, feedback, roadmap, статус |
+| `team` | `VF5` | `comments`, `reviews` | Командная работа: комментарии и ревью Merge Request |
 
 ### Маппинг функций vision.md (VF*) → домены UC (для трассируемости)
 
 > Цепочка трассируемости: `Vision (VF) → US → UC → FR → ADR → COMP → TEST`.
+> Каждый L1 привязан к функции `VF*`; обратное отображение используется
+> валидатором `check_ids.py` и `traceability.yaml`.
 
-| Функция (vision.md §2.2) | L1/L2 | Пример UC-ID |
-|---|---|---|
-| VF*. <название подфункции> | `<domain>.<subdomain>` | `UC-<domain>.<subdomain>.<action>` |
+| Функция (vision.md §2.2) | L1 |
+|---|---|
+| `VF1` | `browse` |
+| `VF2` | `a11y` |
+| `VF2` | `editor` |
+| `VF3` | `git` |
+| `VF4` | `abox` |
+| `VF5` | `team` |
+| `VF7` | `metrics` |
+| `VF8` | `io` |
+| `VF9` | `admin` |
+| `VF9` | `diagnostics` |
+| `VF9` | `ops` |
+| `VF12` | `support` |
+| `VF13` | `platform` |
+| `VF16` | `api` |
+| `VF17` | `auth` |
+| `VF17` | `org` |
+| `VF17` | `projects` |
 
 ---
 

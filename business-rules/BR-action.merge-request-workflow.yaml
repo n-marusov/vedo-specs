@@ -1,0 +1,44 @@
+# Правило процесса: изменения только через Merge Request.
+# Источник: легаси-ADR о стратегии Merge Request и context.md (модель GitLab-стиль).
+id: BR-action.merge-request-workflow
+type: action
+domain: git
+priority: High
+
+summary: >
+  Любое изменение защищённой ветки (`main`) выполняется только через Merge
+  Request: автор создаёт ветку, коммиты и MR, ревьюер с ролью Maintainer
+  проверяет Semantic Diff и сливает изменения. Прямой push в защищённую ветку
+  запрещён для всех ролей, включая Owner.
+topics: [versioning, branching, merge-request, review]
+parameters:
+  - id: PR1
+    name: required-reviewer-role
+    value: "Maintainer"
+    source: "TBD-auth4"
+  - id: PR2
+    name: protected-branch
+    value: "main"
+    source: "TBD-process3"
+tbd:
+  - TBD-process3
+
+statement: >
+  Изменение онтологии становится частью защищённой ветки только после слияния
+  Merge Request, прошедшего ревью Semantic Diff; коммиты вне MR не влияют на
+  защищённую ветку.
+
+functions: [VF3, VF17]
+goals: [G2, G9]
+
+boundaries: >
+  Действует для всех проектов онтологий на платформе, во всех каналах (GUI, API,
+  CLI, ИИ-агент). Не действует для служебных операций платформы с данными
+  (backup/restore, миграции), которые не меняют содержимое онтологии.
+
+source: "Легаси-ADR о стратегии Merge Request; context.md; модель GitLab-стиль"
+status: approved
+
+related:
+  - TBD-process3
+  - TBD-auth4

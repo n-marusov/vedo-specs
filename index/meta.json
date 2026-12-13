@@ -1,33 +1,43 @@
 {
   "contract_schema": 1,
-  "corpus_sha256": "9517c488ae4610af955682a4f5d30fe6a5d8e19154df10e4f2a7c23262973538",
+  "corpus_sha256": "91c9b67b818e0a0ada72a4f23ccc22b4dc35111a803c84b80988f507760a7231",
   "counts": {
-    "aliases": 2,
-    "artifacts": 7,
+    "aliases": 263,
+    "artifacts": 8,
     "contract_operations": 0,
     "contracts": 3,
-    "fragments": 99,
-    "gaps": 2,
-    "graph": 5,
-    "records": 14,
+    "fragments": 588,
+    "gaps": 13,
+    "graph": 6,
+    "records": 15,
     "root_docs": 4,
     "slices": 0
   },
   "coverage": {
     "by_kind": {
+      "criterion": 2,
+      "document": 1,
       "element": 6,
       "event": 2,
       "gate": 6,
-      "header": 9,
-      "heading": 44,
+      "header": 10,
+      "heading": 246,
+      "refs": 5,
       "relationship": 7,
       "section": 14,
+      "statement": 1,
       "table": 2,
-      "table-row": 7,
+      "table-row": 284,
       "view": 2
     },
-    "by_topic": {},
+    "by_topic": {
+      "branching": 1,
+      "merge-request": 1,
+      "review": 1,
+      "versioning": 1
+    },
     "by_type": {
+      "BR": 1,
       "C4": 1,
       "CONTRACT": 3,
       "DOMAIN": 5,
@@ -45,7 +55,7 @@
   "protocol": "specs/AGENTS.md",
   "schema": 1,
   "tokens": {
-    "max_fragment": 457,
-    "total": 5372
+    "max_fragment": 18084,
+    "total": 127961
   }
 }

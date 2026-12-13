@@ -1,12 +1,12 @@
 {"aliases":["152-фз / пдн"],"ids":[],"term":"152-ФЗ / ПДн"}
 {"aliases":["3-2-1 backup strategy"],"ids":[],"term":"3-2-1 Backup Strategy"}
 {"aliases":["ABox","ABox-данные","Assertion Box"],"ids":[],"term":"ABox"}
-{"aliases":["Architecture Decision Record","adr"],"ids":[],"term":"ADR"}
+{"aliases":["Architecture Decision Record","adr"],"ids":["ADR-BIZ.INFRA.saas-deployment-strategy","ADR-BIZ.PROCESS.decommission-notification-mandate","ADR-BIZ.PROCESS.vendor-retirement-notice-mandate","ADR-BIZ.SUP.credit-billing-model","ADR-DES.API.backward-compatibility-strategy","ADR-DES.API.cypher-query-language-adoption","ADR-DES.API.deprecation-policy-strategy","ADR-DES.API.graphql-sparql-split-strategy","ADR-DES.API.llm-policy-router-strategy","ADR-DES.API.organization-rest-endpoints","ADR-DES.API.protocol-stack-strategy","ADR-DES.API.rest-gitlab-alignment","ADR-DES.API.rest-graphql-mutation-boundary","ADR-DES.API.sparql-dos-protection","ADR-DES.API.sparql-query-language-strategy","ADR-DES.API.swagger-ui-dev-only-strategy","ADR-DES.API.unified-root-endpoint-adoption","ADR-DES.API.write-idempotency-strategy","ADR-DES.API.write-path-invariant","ADR-DES.DATA.account-closure-retention-strategy","ADR-DES.DATA.config-overrides-retention-strategy","ADR-DES.DATA.decommission-archive-retention-strategy","ADR-DES.DATA.decommission-export-format-strategy","ADR-DES.DATA.mcp-audit-strategy","ADR-DES.DATA.owl-validation-strategy","ADR-DES.DATA.query-export-strategy","ADR-DES.DATA.secure-erase-responsibility-strategy","ADR-DES.DATA.storage-stack-strategy","ADR-DES.DATA.uuid-identifiers-for-groups-projects-mandate","ADR-DES.DOC.localization-language-policy","ADR-DES.INFRA.ai-orchestration-service-strategy","ADR-DES.INFRA.airgap-offline-deployment-strategy","ADR-DES.INFRA.backup-policy-strategy","ADR-DES.INFRA.control-plane-isolation-strategy","ADR-DES.INFRA.critical-alerts-strategy","ADR-DES.INFRA.data-residency-region-strategy","ADR-DES.INFRA.doc-extractor-service-strategy","ADR-DES.INFRA.edge-region-failover-strategy","ADR-DES.INFRA.emergency-kill-switch-strategy","ADR-DES.INFRA.fault-tolerance-strategy","ADR-DES.INFRA.immutable-backup-strategy","ADR-DES.INFRA.monolith-vs-microservices","ADR-DES.INFRA.ontology-publishing","ADR-DES.INFRA.otel-observability-strategy","ADR-DES.INFRA.publishing-extension","ADR-DES.INFRA.recovery-objectives-mandate","ADR-DES.INFRA.restore-drill-strategy","ADR-DES.INFRA.support-metadata-isolation-strategy","ADR-DES.INFRA.sustainability-energy-efficiency-strategy","ADR-DES.INFRA.telemetry-retention-strategy","ADR-DES.INFRA.vedo-cli-admin-boundary","ADR-DES.INFRA.vedo-cli-diagnostics-entrypoint","ADR-DES.INTEGRATION.mcp-server-query-adoption","ADR-DES.INTEGRATION.saga-pattern-strategy","ADR-DES.OPS.support-sla-and-escalation-strategy","ADR-DES.PROCESS.decommission-drill-strategy","ADR-DES.PROCESS.deployment-integrity-strategy","ADR-DES.PROCESS.deployment-strategy-policy","ADR-DES.PROCESS.gitlab-ci-cd-strategy","ADR-DES.PROCESS.gitops-helm-config-strategy","ADR-DES.PROCESS.incident-response-slo-strategy","ADR-DES.PROCESS.major-version-migration-strategy","ADR-DES.PROCESS.merge-request-strategy","ADR-DES.PROCESS.preprod-release-gates-strategy","ADR-DES.PROCESS.rollback-data-strategy","ADR-DES.PROCESS.staged-rollout-auto-rollback-strategy","ADR-DES.PROCESS.templates-via-forks","ADR-DES.SECURITY.authorization-policy-gates-strategy","ADR-DES.SECURITY.break-glass-access-strategy","ADR-DES.SECURITY.cli-mfa-strategy","ADR-DES.SECURITY.data-transparency-strategy","ADR-DES.SECURITY.destructive-command-guardrails","ADR-DES.SECURITY.emergency-policy-disable-strategy","ADR-DES.SECURITY.gitlab-like-organization-model","ADR-DES.SECURITY.incident-secret-rotation-strategy","ADR-DES.SECURITY.mfa-critical-ops-mandate","ADR-DES.SECURITY.nl-query-opt-in-mandate","ADR-DES.SECURITY.privileged-access-jit-pam-strategy","ADR-DES.SECURITY.prompt-injection-defense","ADR-DES.SECURITY.public-ontology-access","ADR-DES.SECURITY.supply-chain-vulnerability-policy","ADR-DES.UI.accessibility-manual-testing-strategy","ADR-DES.UI.ai-suggestion-ux-strategy","ADR-DES.UI.dangerous-actions-recovery-strategy","ADR-DES.UI.data-loss-prevention-strategy","ADR-DES.UI.degraded-mode-ux-strategy","ADR-DES.UI.design-system-customization-strategy","ADR-DES.UI.error-feedback-strategy","ADR-DES.UI.excel-import-strategy","ADR-DES.UI.import-export-safety-strategy","ADR-DES.UI.incident-communication-sla-strategy","ADR-DES.UI.navigation-state-strategy","ADR-DES.UI.ontology-mental-model-strategy","ADR-DES.UI.public-landing-architecture","ADR-DES.UI.usability-release-gates-strategy","ADR-DES.UI.ux-delight-implementation-strategy","ADR-DES.UI.version-context-visibility-strategy","ADR-DES.UI.wcag-accessibility-strategy","ADR-IMPL.DATA.support-db-sync-strategy","ADR-IMPL.INFRA.docker-adoption","ADR-IMPL.INTEGRATION.commenting-service-architecture","ADR-IMPL.OPS.ticket-management-system-architecture","ADR-IMPL.PROCESS.c4-notation-adoption","ADR-IMPL.PROCESS.deployment-checklist-mandate","ADR-IMPL.PROCESS.repository-layout-strategy","ADR-IMPL.PROCESS.ui-design-pencil-adoption","ADR-IMPL.SECURITY.bola-bfla-negative-tests-mandate","ADR-IMPL.SECURITY.parser-query-fuzz-gates-mandate","ADR-IMPL.SECURITY.vedo-cli-credentials-strategy","ADR-IMPL.STACK.antora-docs-adoption","ADR-IMPL.STACK.api-gateway-go-strategy","ADR-IMPL.STACK.auth-service-go-strategy","ADR-IMPL.STACK.frontend-vue-strategy","ADR-IMPL.STACK.metrics-python-strategy","ADR-IMPL.STACK.microservice-language-stack-strategy","ADR-IMPL.STACK.ontology-rust-strategy","ADR-IMPL.STACK.port-mapping-strategy","ADR-IMPL.STACK.public-browse-api-rust-strategy","ADR-IMPL.STACK.publisher-rust-strategy","ADR-IMPL.STACK.ticket-service-go-strategy","ADR-IMPL.STACK.ticketing-language-strategy","ADR-IMPL.STACK.vedo-cli-framework-strategy","ADR-IMPL.STACK.vedo-cli-language-strategy","ADR-IMPL.STACK.version-control-rust-strategy","ADR-IMPL.SUP.ticket-operations-channels","ADR-IMPL.UI.volt-vs-primevue-vs-vuetify"],"term":"ADR"}
 {"aliases":["adr naming convention"],"ids":[],"term":"ADR Naming Convention"}
 {"aliases":["api coverage gate"],"ids":[],"term":"API Coverage Gate"}
 {"aliases":["api gateway"],"ids":[],"term":"API Gateway"}
 {"aliases":["api key"],"ids":[],"term":"API Key"}
-{"aliases":["Accessible Rich Internet Applications","aria"],"ids":[],"term":"ARIA"}
+{"aliases":["Accessible Rich Internet Applications","aria"],"ids":["ADR-DES.API.write-path-invariant"],"term":"ARIA"}
 {"aliases":["advisory database"],"ids":[],"term":"Advisory Database"}
 {"aliases":["alert fatigue"],"ids":[],"term":"Alert Fatigue"}
 {"aliases":["apollo client"],"ids":[],"term":"Apollo Client"}
@@ -14,13 +14,13 @@
 {"aliases":["auth service"],"ids":[],"term":"Auth Service"}
 {"aliases":["authsessionmanager"],"ids":[],"term":"AuthSessionManager"}
 {"aliases":["availability slo"],"ids":[],"term":"Availability SLO"}
-{"aliases":["Broken Function Level Authorization","bfla"],"ids":[],"term":"BFLA"}
-{"aliases":["Broken Object Level Authorization","bola"],"ids":[],"term":"BOLA"}
+{"aliases":["Broken Function Level Authorization","bfla"],"ids":["ADR-IMPL.SECURITY.bola-bfla-negative-tests-mandate"],"term":"BFLA"}
+{"aliases":["Broken Object Level Authorization","bola"],"ids":["ADR-IMPL.SECURITY.bola-bfla-negative-tests-mandate"],"term":"BOLA"}
 {"aliases":["Bring Your Own Cloud","byoc"],"ids":[],"term":"BYOC"}
 {"aliases":["Bring Your Own License","byol"],"ids":[],"term":"BYOL"}
 {"aliases":["branch snapshot"],"ids":[],"term":"Branch Snapshot"}
 {"aliases":["c4 model"],"ids":[],"term":"C4 Model"}
-{"aliases":["Customer Effort Score","ces"],"ids":[],"term":"CES"}
+{"aliases":["Customer Effort Score","ces"],"ids":["ADR-BIZ.PROCESS.decommission-notification-mandate","ADR-BIZ.PROCESS.vendor-retirement-notice-mandate","ADR-DES.INFRA.monolith-vs-microservices","ADR-DES.PROCESS.decommission-drill-strategy","ADR-DES.PROCESS.deployment-integrity-strategy","ADR-DES.PROCESS.deployment-strategy-policy","ADR-DES.PROCESS.gitlab-ci-cd-strategy","ADR-DES.PROCESS.gitops-helm-config-strategy","ADR-DES.PROCESS.incident-response-slo-strategy","ADR-DES.PROCESS.major-version-migration-strategy","ADR-DES.PROCESS.merge-request-strategy","ADR-DES.PROCESS.preprod-release-gates-strategy","ADR-DES.PROCESS.rollback-data-strategy","ADR-DES.PROCESS.staged-rollout-auto-rollback-strategy","ADR-DES.PROCESS.templates-via-forks","ADR-DES.SECURITY.break-glass-access-strategy","ADR-DES.SECURITY.privileged-access-jit-pam-strategy","ADR-DES.SECURITY.public-ontology-access","ADR-DES.UI.accessibility-manual-testing-strategy","ADR-DES.UI.wcag-accessibility-strategy","ADR-IMPL.PROCESS.c4-notation-adoption","ADR-IMPL.PROCESS.deployment-checklist-mandate","ADR-IMPL.PROCESS.repository-layout-strategy","ADR-IMPL.PROCESS.ui-design-pencil-adoption"],"term":"CES"}
 {"aliases":["Continuous Integration / Continuous Deployment","ci/cd"],"ids":[],"term":"CI/CD"}
 {"aliases":["Call-to-Action","cta"],"ids":[],"term":"CTA"}
 {"aliases":["Common Vulnerabilities and Exposures","cve"],"ids":[],"term":"CVE"}
@@ -36,19 +36,19 @@
 {"aliases":["deprecation period"],"ids":[],"term":"Deprecation Period"}
 {"aliases":["DevOps","DevOps Engineer","DevOps-инженер","SRE"],"ids":[],"term":"DevOps-инженер"}
 {"aliases":["Developer","разработчик","участник с правом записи"],"ids":[],"term":"Developer"}
-{"aliases":["docker"],"ids":[],"term":"Docker"}
+{"aliases":["docker"],"ids":["ADR-IMPL.INFRA.docker-adoption"],"term":"Docker"}
 {"aliases":["document extractor"],"ids":[],"term":"Document Extractor"}
 {"aliases":["Enterprise Resource Planning","erp"],"ids":[],"term":"ERP"}
 {"aliases":["error budget"],"ids":[],"term":"Error Budget"}
 {"aliases":["Feature Toggles","feature flags"],"ids":[],"term":"Feature Flags"}
 {"aliases":["fluent editor"],"ids":[],"term":"Fluent Editor"}
-{"aliases":["frontend"],"ids":[],"term":"Frontend"}
+{"aliases":["frontend"],"ids":["ADR-IMPL.STACK.frontend-vue-strategy"],"term":"Frontend"}
 {"aliases":["gdpr"],"ids":[],"term":"GDPR"}
-{"aliases":["gate"],"ids":[],"term":"Gate"}
+{"aliases":["gate"],"ids":["ADR-DES.PROCESS.preprod-release-gates-strategy","ADR-DES.SECURITY.authorization-policy-gates-strategy","ADR-DES.UI.usability-release-gates-strategy","ADR-IMPL.SECURITY.parser-query-fuzz-gates-mandate","ADR-IMPL.STACK.api-gateway-go-strategy"],"term":"Gate"}
 {"aliases":["geo-репликация"],"ids":[],"term":"Geo-репликация"}
 {"aliases":["Git Large File Storage","git lfs"],"ids":[],"term":"Git LFS"}
-{"aliases":["gitops"],"ids":[],"term":"GitOps"}
-{"aliases":["GraphQL","GraphQL API"],"ids":[],"term":"GraphQL"}
+{"aliases":["gitops"],"ids":["ADR-DES.PROCESS.gitops-helm-config-strategy"],"term":"GitOps"}
+{"aliases":["GraphQL","GraphQL API"],"ids":["ADR-DES.API.graphql-sparql-split-strategy","ADR-DES.API.rest-graphql-mutation-boundary"],"term":"GraphQL"}
 {"aliases":["Guest","внешний читатель","гость"],"ids":[],"term":"Guest"}
 {"aliases":["High Availability","ha"],"ids":[],"term":"HA"}
 {"aliases":["Human-Led Validation","hlv"],"ids":[],"term":"HLV"}
@@ -75,19 +75,19 @@
 {"aliases":["minio"],"ids":[],"term":"MinIO"}
 {"aliases":["multi-az"],"ids":[],"term":"Multi-AZ"}
 {"aliases":["n-triples"],"ids":[],"term":"N-Triples"}
-{"aliases":["Non-Functional Requirement","nfr"],"ids":[],"term":"NFR"}
+{"aliases":["Non-Functional Requirement","nfr"],"ids":["ADR-BIZ.INFRA.saas-deployment-strategy","ADR-DES.INFRA.ai-orchestration-service-strategy","ADR-DES.INFRA.airgap-offline-deployment-strategy","ADR-DES.INFRA.backup-policy-strategy","ADR-DES.INFRA.control-plane-isolation-strategy","ADR-DES.INFRA.critical-alerts-strategy","ADR-DES.INFRA.data-residency-region-strategy","ADR-DES.INFRA.doc-extractor-service-strategy","ADR-DES.INFRA.edge-region-failover-strategy","ADR-DES.INFRA.emergency-kill-switch-strategy","ADR-DES.INFRA.fault-tolerance-strategy","ADR-DES.INFRA.immutable-backup-strategy","ADR-DES.INFRA.monolith-vs-microservices","ADR-DES.INFRA.ontology-publishing","ADR-DES.INFRA.otel-observability-strategy","ADR-DES.INFRA.publishing-extension","ADR-DES.INFRA.recovery-objectives-mandate","ADR-DES.INFRA.restore-drill-strategy","ADR-DES.INFRA.support-metadata-isolation-strategy","ADR-DES.INFRA.sustainability-energy-efficiency-strategy","ADR-DES.INFRA.telemetry-retention-strategy","ADR-DES.INFRA.vedo-cli-admin-boundary","ADR-DES.INFRA.vedo-cli-diagnostics-entrypoint","ADR-IMPL.INFRA.docker-adoption"],"term":"NFR"}
 {"aliases":["Net Promoter Score","nps"],"ids":[],"term":"NPS"}
 {"aliases":["negative authorization test"],"ids":[],"term":"Negative Authorization Test"}
 {"aliases":["oauth2 / oidc"],"ids":[],"term":"OAuth2 / OIDC"}
 {"aliases":["owasp asvs"],"ids":[],"term":"OWASP ASVS"}
-{"aliases":["OWL","Web Ontology Language"],"ids":[],"term":"OWL"}
+{"aliases":["OWL","Web Ontology Language"],"ids":["ADR-DES.DATA.owl-validation-strategy"],"term":"OWL"}
 {"aliases":["owl api"],"ids":[],"term":"OWL API"}
 {"aliases":["object storage / s3-compatible storage"],"ids":[],"term":"Object Storage / S3-compatible Storage"}
 {"aliases":["on-premise"],"ids":[],"term":"On-premise"}
 {"aliases":["ontology service"],"ids":[],"term":"Ontology Service"}
 {"aliases":["Operational Expenditure","opex"],"ids":[],"term":"OpEx"}
-{"aliases":["OpenAPI","OpenAPI Specification","Swagger"],"ids":[],"term":"OpenAPI"}
-{"aliases":["OTel","opentelemetry"],"ids":[],"term":"OpenTelemetry"}
+{"aliases":["OpenAPI","OpenAPI Specification","Swagger"],"ids":["ADR-DES.API.swagger-ui-dev-only-strategy"],"term":"OpenAPI"}
+{"aliases":["OTel","opentelemetry"],"ids":["ADR-DES.INFRA.otel-observability-strategy"],"term":"OpenTelemetry"}
 {"aliases":["operation inventory"],"ids":[],"term":"Operation Inventory"}
 {"aliases":["Owner","владелец","владелец группы"],"ids":[],"term":"Owner"}
 {"aliases":["p0/p1/p2/p3 alert severity"],"ids":[],"term":"P0/P1/P2/P3 Alert Severity"}
@@ -114,23 +114,23 @@
 {"aliases":["Reporter","репортёр","читатель с обсуждением"],"ids":[],"term":"Reporter"}
 {"aliases":["Static Application Security Testing","sast"],"ids":[],"term":"SAST"}
 {"aliases":["Software Bill of Materials","sbom"],"ids":[],"term":"SBOM"}
-{"aliases":["Software Composition Analysis","sca"],"ids":[],"term":"SCA"}
+{"aliases":["Software Composition Analysis","sca"],"ids":["ADR-DES.OPS.support-sla-and-escalation-strategy"],"term":"SCA"}
 {"aliases":["SHACL","Shapes Constraint Language"],"ids":[],"term":"SHACL"}
-{"aliases":["Service Level Agreement","sla"],"ids":[],"term":"SLA"}
+{"aliases":["Service Level Agreement","sla"],"ids":["ADR-DES.OPS.support-sla-and-escalation-strategy","ADR-DES.UI.incident-communication-sla-strategy"],"term":"SLA"}
 {"aliases":["Service Level Indicator","sli"],"ids":[],"term":"SLI"}
-{"aliases":["Service Level Objective","slo"],"ids":[],"term":"SLO"}
-{"aliases":["SPARQL","SPARQL 1.1"],"ids":[],"term":"SPARQL"}
+{"aliases":["Service Level Objective","slo"],"ids":["ADR-DES.PROCESS.incident-response-slo-strategy"],"term":"SLO"}
+{"aliases":["SPARQL","SPARQL 1.1"],"ids":["ADR-DES.API.graphql-sparql-split-strategy","ADR-DES.API.sparql-dos-protection","ADR-DES.API.sparql-query-language-strategy"],"term":"SPARQL"}
 {"aliases":["SPARQL Endpoint","SPARQL endpoint","точка доступа SPARQL"],"ids":[],"term":"SPARQL Endpoint"}
 {"aliases":["sparql-инъекция"],"ids":[],"term":"SPARQL-инъекция"}
 {"aliases":["SWRL","Semantic Web Rule Language"],"ids":[],"term":"SWRL"}
-{"aliases":["Software as a Service","saas"],"ids":[],"term":"SaaS"}
+{"aliases":["Software as a Service","saas"],"ids":["ADR-BIZ.INFRA.saas-deployment-strategy"],"term":"SaaS"}
 {"aliases":["saga pattern"],"ids":[],"term":"Saga Pattern"}
 {"aliases":["screen reader"],"ids":[],"term":"Screen Reader"}
 {"aliases":["secret rotation"],"ids":[],"term":"Secret Rotation"}
 {"aliases":["secret scanning"],"ids":[],"term":"Secret Scanning"}
 {"aliases":["secure erase"],"ids":[],"term":"Secure Erase"}
 {"aliases":["service account","учётная запись службы"],"ids":[],"term":"Service Account"}
-{"aliases":["Release","snapshot"],"ids":[],"term":"Snapshot"}
+{"aliases":["Release","snapshot"],"ids":["ADR-DES.PROCESS.preprod-release-gates-strategy","ADR-DES.UI.usability-release-gates-strategy"],"term":"Snapshot"}
 {"aliases":["support db"],"ids":[],"term":"Support DB"}
 {"aliases":["support metadata"],"ids":[],"term":"Support Metadata"}
 {"aliases":["swagger ui"],"ids":[],"term":"Swagger UI"}
@@ -144,10 +144,10 @@
 {"aliases":["traceability"],"ids":[],"term":"Traceability"}
 {"aliases":["RDF Store","triple store"],"ids":[],"term":"Triple Store"}
 {"aliases":["TTL","Terse RDF Triple Language","Turtle"],"ids":[],"term":"Turtle"}
-{"aliases":["IRI","URI","Uniform Resource Identifier"],"ids":[],"term":"URI / IRI"}
-{"aliases":["GUID","UUID"],"ids":[],"term":"UUID"}
+{"aliases":["IRI","URI","Uniform Resource Identifier"],"ids":["ADR-DES.SECURITY.authorization-policy-gates-strategy","ADR-DES.SECURITY.break-glass-access-strategy","ADR-DES.SECURITY.cli-mfa-strategy","ADR-DES.SECURITY.data-transparency-strategy","ADR-DES.SECURITY.destructive-command-guardrails","ADR-DES.SECURITY.emergency-policy-disable-strategy","ADR-DES.SECURITY.gitlab-like-organization-model","ADR-DES.SECURITY.incident-secret-rotation-strategy","ADR-DES.SECURITY.mfa-critical-ops-mandate","ADR-DES.SECURITY.nl-query-opt-in-mandate","ADR-DES.SECURITY.privileged-access-jit-pam-strategy","ADR-DES.SECURITY.prompt-injection-defense","ADR-DES.SECURITY.public-ontology-access","ADR-DES.SECURITY.supply-chain-vulnerability-policy","ADR-IMPL.SECURITY.bola-bfla-negative-tests-mandate","ADR-IMPL.SECURITY.parser-query-fuzz-gates-mandate","ADR-IMPL.SECURITY.vedo-cli-credentials-strategy"],"term":"URI / IRI"}
+{"aliases":["GUID","UUID"],"ids":["ADR-DES.DATA.uuid-identifiers-for-groups-projects-mandate"],"term":"UUID"}
 {"aliases":["UX Debt","ux-долг"],"ids":[],"term":"UX-долг"}
-{"aliases":["vedo"],"ids":["known-issues","open-questions","vision"],"term":"VEDO"}
+{"aliases":["vedo"],"ids":["ADR-DES.INFRA.vedo-cli-admin-boundary","ADR-DES.INFRA.vedo-cli-diagnostics-entrypoint","ADR-IMPL.SECURITY.vedo-cli-credentials-strategy","ADR-IMPL.STACK.vedo-cli-framework-strategy","ADR-IMPL.STACK.vedo-cli-language-strategy","known-issues","open-questions","vision"],"term":"VEDO"}
 {"aliases":["vedo core"],"ids":[],"term":"VEDO Core"}
 {"aliases":["vedo editor"],"ids":[],"term":"VEDO Editor"}
 {"aliases":["versioning service"],"ids":[],"term":"Versioning Service"}
@@ -156,7 +156,7 @@
 {"aliases":["vue flow"],"ids":[],"term":"Vue Flow"}
 {"aliases":["Web Application Firewall","waf"],"ids":[],"term":"WAF"}
 {"aliases":["Write-Ahead Logging","wal"],"ids":[],"term":"WAL"}
-{"aliases":["Web Content Accessibility Guidelines","wcag"],"ids":[],"term":"WCAG"}
+{"aliases":["Web Content Accessibility Guidelines","wcag"],"ids":["ADR-DES.UI.wcag-accessibility-strategy"],"term":"WCAG"}
 {"aliases":["Write Once Read Many","worm"],"ids":[],"term":"WORM"}
 {"aliases":["webprotégé"],"ids":[],"term":"WebProtégé"}
 {"aliases":["WS","WebSocket"],"ids":[],"term":"WebSocket"}
@@ -169,18 +169,18 @@
 {"aliases":["gitleaks"],"ids":[],"term":"gitleaks"}
 {"aliases":["Not Only SQL","noSQL"],"ids":[],"term":"noSQL"}
 {"aliases":["p95 / p99 latency"],"ids":[],"term":"p95 / p99 latency"}
-{"aliases":["vedo-cli"],"ids":[],"term":"vedo-cli"}
+{"aliases":["vedo-cli"],"ids":["ADR-DES.INFRA.vedo-cli-admin-boundary","ADR-DES.INFRA.vedo-cli-diagnostics-entrypoint","ADR-IMPL.SECURITY.vedo-cli-credentials-strategy","ADR-IMPL.STACK.vedo-cli-framework-strategy","ADR-IMPL.STACK.vedo-cli-language-strategy"],"term":"vedo-cli"}
 {"aliases":["Kill Switch","аварийный выключатель"],"ids":[],"term":"Аварийный выключатель"}
 {"aliases":["Annotation Property","аннотационное свойство"],"ids":[],"term":"Аннотационное свойство"}
 {"aliases":["Archigraph","архиграф"],"ids":[],"term":"АрхиГраф"}
 {"aliases":["Performance Baseline","базовая линия производительности"],"ids":[],"term":"Базовая линия производительности"}
 {"aliases":["Business Analyst","аналитик","бизнес-аналитик"],"ids":[],"term":"Бизнес-аналитик"}
 {"aliases":["Ontology Branch","ветка онтологии"],"ids":[],"term":"Ветка онтологии"}
-{"aliases":["Visibility","internal","private","public","видимость"],"ids":[],"term":"Видимость"}
+{"aliases":["Visibility","internal","private","public","видимость"],"ids":["ADR-DES.SECURITY.public-ontology-access","ADR-DES.UI.public-landing-architecture","ADR-DES.UI.version-context-visibility-strategy","ADR-IMPL.STACK.public-browse-api-rust-strategy"],"term":"Видимость"}
 {"aliases":["Graph Visualization","визуализация графа"],"ids":[],"term":"Визуализация графа"}
 {"aliases":["Depth limit","глубина запроса"],"ids":[],"term":"Глубина запроса"}
-{"aliases":["Group","группа","группа проектов"],"ids":[],"term":"Группа"}
-{"aliases":["Data","данные"],"ids":[],"term":"Данные"}
+{"aliases":["Group","группа","группа проектов"],"ids":["ADR-DES.DATA.uuid-identifiers-for-groups-projects-mandate"],"term":"Группа"}
+{"aliases":["Data","данные"],"ids":["ADR-DES.DATA.account-closure-retention-strategy","ADR-DES.DATA.config-overrides-retention-strategy","ADR-DES.DATA.decommission-archive-retention-strategy","ADR-DES.DATA.decommission-export-format-strategy","ADR-DES.DATA.mcp-audit-strategy","ADR-DES.DATA.owl-validation-strategy","ADR-DES.DATA.query-export-strategy","ADR-DES.DATA.secure-erase-responsibility-strategy","ADR-DES.DATA.storage-stack-strategy","ADR-DES.DATA.uuid-identifiers-for-groups-projects-mandate","ADR-DES.INFRA.data-residency-region-strategy","ADR-DES.INFRA.support-metadata-isolation-strategy","ADR-DES.PROCESS.rollback-data-strategy","ADR-DES.SECURITY.data-transparency-strategy","ADR-DES.UI.data-loss-prevention-strategy","ADR-IMPL.DATA.support-db-sync-strategy"],"term":"Данные"}
 {"aliases":["Dashboard","дашборд"],"ids":[],"term":"Дашборд"}
 {"aliases":["Decomposition","декомпозиция"],"ids":[],"term":"Декомпозиция"}
 {"aliases":["Demo Project","демо-проект"],"ids":[],"term":"Демо-проект"}
@@ -210,17 +210,17 @@
 {"aliases":["курсорная пагинация"],"ids":[],"term":"Курсорная пагинация"}
 {"aliases":["Escalation Matrix","матрица эскалации"],"ids":[],"term":"Матрица эскалации"}
 {"aliases":["Reasoner","машина логического вывода"],"ids":[],"term":"Машина логического вывода"}
-{"aliases":["Model","модель"],"ids":["domain-model"],"term":"Модель"}
+{"aliases":["Model","модель"],"ids":["ADR-BIZ.SUP.credit-billing-model","ADR-DES.SECURITY.gitlab-like-organization-model","ADR-DES.UI.ontology-mental-model-strategy","domain-model"],"term":"Модель"}
 {"aliases":["Data model","модель данных","схема данных"],"ids":[],"term":"Модель данных, схема данных"}
 {"aliases":["Multi-tenant","мультитенантность"],"ids":[],"term":"Мультитенантность"}
 {"aliases":["Immutable Backup","неизменяемая резервная копия"],"ids":[],"term":"Неизменяемая резервная копия"}
 {"aliases":["API Backward Compatibility","обратная совместимость api"],"ids":[],"term":"Обратная совместимость API"}
-{"aliases":["Ontology","онтология"],"ids":[],"term":"Онтология"}
-{"aliases":["Rollback","откат"],"ids":[],"term":"Откат"}
+{"aliases":["Ontology","онтология"],"ids":["ADR-DES.INFRA.ontology-publishing","ADR-DES.SECURITY.public-ontology-access","ADR-DES.UI.ontology-mental-model-strategy","ADR-IMPL.STACK.ontology-rust-strategy"],"term":"Онтология"}
+{"aliases":["Rollback","откат"],"ids":["ADR-DES.PROCESS.rollback-data-strategy","ADR-DES.PROCESS.staged-rollout-auto-rollback-strategy"],"term":"Откат"}
 {"aliases":["Property Panel","панель свойств"],"ids":[],"term":"Панель свойств"}
 {"aliases":["Open World Assumption","парадигма открытого мира"],"ids":[],"term":"Парадигма открытого мира"}
 {"aliases":["параметризованный запрос"],"ids":[],"term":"Параметризованный запрос"}
-{"aliases":["Failover","переключение при отказе"],"ids":[],"term":"Переключение при отказе"}
+{"aliases":["Failover","переключение при отказе"],"ids":["ADR-DES.INFRA.edge-region-failover-strategy"],"term":"Переключение при отказе"}
 {"aliases":["Cooling-off Period","период охлаждения"],"ids":[],"term":"Период охлаждения"}
 {"aliases":["Graceful Degradation","плавная деградация"],"ids":[],"term":"Плавная деградация"}
 {"aliases":["Decision Support","поддержка принятия решений"],"ids":[],"term":"Поддержка принятия решений"}
@@ -230,7 +230,7 @@
 {"aliases":["Circuit Breaker","предохранитель"],"ids":[],"term":"Предохранитель"}
 {"aliases":["Private Cloud","приватное облако"],"ids":[],"term":"Приватное облако"}
 {"aliases":["Dry-run","пробный прогон"],"ids":[],"term":"Пробный прогон"}
-{"aliases":["Project","ontology project","проект"],"ids":["behavior","domain-model","vision","workspace"],"term":"Проект"}
+{"aliases":["Project","ontology project","проект"],"ids":["ADR-DES.DATA.uuid-identifiers-for-groups-projects-mandate","behavior","domain-model","vision","workspace"],"term":"Проект"}
 {"aliases":["Blank Node","пустой узел"],"ids":[],"term":"Пустой узел"}
 {"aliases":["Diff Mode","режим сравнения версий"],"ids":[],"term":"Режим сравнения версий"}
 {"aliases":["Reification","реификация"],"ids":[],"term":"Реификация"}
@@ -250,7 +250,7 @@
 {"aliases":["Triple","триплет"],"ids":[],"term":"Триплет"}
 {"aliases":["Carbon Footprint","углеродный след"],"ids":[],"term":"Углеродный след"}
 {"aliases":["Result Truncation","усечение результата"],"ids":[],"term":"Усечение результата"}
-{"aliases":["Drill","учебная тренировка"],"ids":[],"term":"Учебная тренировка"}
+{"aliases":["Drill","учебная тренировка"],"ids":["ADR-DES.INFRA.restore-drill-strategy","ADR-DES.PROCESS.decommission-drill-strategy"],"term":"Учебная тренировка"}
 {"aliases":["фстэк"],"ids":[],"term":"ФСТЭК"}
 {"aliases":["Fuzz Testing","фаззинг-тестирование"],"ids":[],"term":"Фаззинг-тестирование"}
 {"aliases":["Faceted Classification","фасетная классификация"],"ids":[],"term":"Фасетная классификация"}
@@ -259,5 +259,5 @@
 {"aliases":["Membership","membership record","участник","членство"],"ids":[],"term":"Членство"}
 {"aliases":["Read-after-write","чтение после записи"],"ids":[],"term":"Чтение после записи"}
 {"aliases":["Runbook","эксплуатационная инструкция"],"ids":[],"term":"Эксплуатационная инструкция"}
-{"aliases":["Extension","экстенсионал"],"ids":[],"term":"Экстенсионал"}
+{"aliases":["Extension","экстенсионал"],"ids":["ADR-DES.INFRA.publishing-extension"],"term":"Экстенсионал"}
 {"aliases":["Break-glass / Emergency Admin","экстренный доступ"],"ids":[],"term":"Экстренный доступ"}

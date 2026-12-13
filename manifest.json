@@ -2,15 +2,1492 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 8,
+    "artifacts": 134,
     "contracts": 3,
-    "registrations": 179,
+    "registrations": 189,
+    "ADR": 126,
     "BR": 1,
     "C4": 1,
     "DOMAIN": 5,
     "GATES": 1
   },
   "artifacts": [
+    {
+      "id": "ADR-BIZ.INFRA.saas-deployment-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-BIZ.INFRA.saas-deployment-strategy.md",
+      "sha256": "24d2a72087092d1f60008696a73408bf0158d2c673bd6f14244a3193b62afc48",
+      "title": "# ADR-BIZ.INFRA.saas-deployment-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-BIZ.PROCESS.decommission-notification-mandate",
+      "type": "ADR",
+      "path": "specs/adr/ADR-BIZ.PROCESS.decommission-notification-mandate.md",
+      "sha256": "50ca07ee34e1ddc37faca8e4b854458a3067db2b2ae4d5e8d16a2dc203f14bdd",
+      "title": "# ADR-BIZ.PROCESS.decommission-notification-mandate",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-BIZ.PROCESS.vendor-retirement-notice-mandate",
+      "type": "ADR",
+      "path": "specs/adr/ADR-BIZ.PROCESS.vendor-retirement-notice-mandate.md",
+      "sha256": "5ad101dc28a018e26101e27206c06cdf9811070111aec7bc2794af3043fe0ea8",
+      "title": "# ADR-BIZ.PROCESS.vendor-retirement-notice-mandate",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-BIZ.SUP.credit-billing-model",
+      "type": "ADR",
+      "path": "specs/adr/ADR-BIZ.SUP.credit-billing-model.md",
+      "sha256": "79e825c6396b8d51e842ea859156ca81f9313a3290e48760c5a67b6048e9b3c9",
+      "title": "# ADR-BIZ.SUP.credit-billing-model",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.API.backward-compatibility-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.API.backward-compatibility-strategy.md",
+      "sha256": "d8b06978aedfe4804a328d68b043294f2d980ffdafea8655bf53e56dd01099d0",
+      "title": "# ADR-DES.API.backward-compatibility-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.API.cypher-query-language-adoption",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.API.cypher-query-language-adoption.md",
+      "sha256": "f4732f237867876e2fd2a0ccbf0fcc72616370e160f0bd55f2063dce8eac9325",
+      "title": "# ADR-DES.API.cypher-query-language-adoption",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.API.deprecation-policy-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.API.deprecation-policy-strategy.md",
+      "sha256": "a8bc48476a434c67c06866ae9f9d491d86c3d6cc67e0c75623c22a2b8f0489fc",
+      "title": "# ADR-DES.API.deprecation-policy-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.API.graphql-sparql-split-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.API.graphql-sparql-split-strategy.md",
+      "sha256": "984e38282c97be24790f8205b60a8bad485b0ffd8ebc0f2dc872c99d97ab8756",
+      "title": "# ADR-DES.API.graphql-sparql-split-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.API.llm-policy-router-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.API.llm-policy-router-strategy.md",
+      "sha256": "1b4b4dbbc4e3f91e54b4a2dba9f3df1ed2265c31141031488ac465b14aa6c0ec",
+      "title": "# ADR-DES.API.llm-policy-router-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.API.organization-rest-endpoints",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.API.organization-rest-endpoints.md",
+      "sha256": "a97719d78e42773eaaa83a348d015eb8947b8c9a59585688e20f83d299565521",
+      "title": "# ADR-DES.API.organization-rest-endpoints",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.API.write-idempotency-strategy",
+        "ADR-DES.SECURITY.gitlab-like-organization-model"
+      ]
+    },
+    {
+      "id": "ADR-DES.API.protocol-stack-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.API.protocol-stack-strategy.md",
+      "sha256": "7d144085ef27327847f53078ab9787b7e93ecb9d1e3b3c197a9736cf0853f9f0",
+      "title": "# ADR-DES.API.protocol-stack-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.API.rest-gitlab-alignment",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.API.rest-gitlab-alignment.md",
+      "sha256": "7a2de99481285b9bc04fc3a5fbf81b7f79499a4b888a9410e6b3312b885c65a9",
+      "title": "# ADR-DES.API.rest-gitlab-alignment",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.API.organization-rest-endpoints",
+        "ADR-DES.API.rest-graphql-mutation-boundary"
+      ]
+    },
+    {
+      "id": "ADR-DES.API.rest-graphql-mutation-boundary",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.API.rest-graphql-mutation-boundary.md",
+      "sha256": "f710e8ebc158aec931b840e553a657f65954a4a73da583e9d495732185ed9bb6",
+      "title": "# ADR-DES.API.rest-graphql-mutation-boundary",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.API.graphql-sparql-split-strategy",
+        "ADR-DES.API.protocol-stack-strategy",
+        "ADR-DES.API.sparql-dos-protection"
+      ]
+    },
+    {
+      "id": "ADR-DES.API.sparql-dos-protection",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.API.sparql-dos-protection.md",
+      "sha256": "2fde0a920f9e16171c5320aef3630198ce184aa95322b17bf6bacee0820e66da",
+      "title": "# ADR-DES.API.sparql-dos-protection",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.API.sparql-query-language-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.API.sparql-query-language-strategy.md",
+      "sha256": "12d59b9b4b79652baf5198b399481f288c453089f077bed3d98c2831c44c60ca",
+      "title": "# ADR-DES.API.sparql-query-language-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.API.swagger-ui-dev-only-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.API.swagger-ui-dev-only-strategy.md",
+      "sha256": "b0e816d8393adae0bbf178a1097f5822afe9151ee0785348f3f91313d87f721a",
+      "title": "# ADR-DES.API.swagger-ui-dev-only-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.API.unified-root-endpoint-adoption",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.API.unified-root-endpoint-adoption.md",
+      "sha256": "3f80dfc3f9290a7943e407d4cf4881b50c0174da6523b63df1f4516541aa571a",
+      "title": "# ADR-DES.API.unified-root-endpoint-adoption",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.API.write-idempotency-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.API.write-idempotency-strategy.md",
+      "sha256": "f225c2750f17e96d2bfee36211d681343d9035dccb9c1e912da7393fc668e5c9",
+      "title": "# ADR-DES.API.write-idempotency-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.API.write-path-invariant",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.API.write-path-invariant.md",
+      "sha256": "4576a1e960fb13ba95422823d69128f4cf2491440ca1a4ef7e1b08c07d9a83c5",
+      "title": "# ADR-DES.API.write-path-invariant",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.DATA.storage-stack-strategy",
+        "ADR-DES.PROCESS.merge-request-strategy"
+      ]
+    },
+    {
+      "id": "ADR-DES.DATA.account-closure-retention-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.DATA.account-closure-retention-strategy.md",
+      "sha256": "cca999c873f7f55dd7a86da40a88e5964369d5c2cb048b1d7ae421b5a4519a21",
+      "title": "# ADR-DES.DATA.account-closure-retention-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.DATA.config-overrides-retention-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.DATA.config-overrides-retention-strategy.md",
+      "sha256": "3501630fc675754055808f34cafbda979b5cbbcd9ba15afa8a4d361bee314acf",
+      "title": "# ADR-DES.DATA.config-overrides-retention-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.DATA.account-closure-retention-strategy",
+        "ADR-DES.INFRA.support-metadata-isolation-strategy"
+      ]
+    },
+    {
+      "id": "ADR-DES.DATA.decommission-archive-retention-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.DATA.decommission-archive-retention-strategy.md",
+      "sha256": "d473237bd2443cce30cfaef50a665f3092b10943e91c7f658258fa69f35c2736",
+      "title": "# ADR-DES.DATA.decommission-archive-retention-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.DATA.decommission-export-format-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.DATA.decommission-export-format-strategy.md",
+      "sha256": "bf173b17b44e744c0b418b26cb8652a633181f83905c61272e1d964ec21f8596",
+      "title": "# ADR-DES.DATA.decommission-export-format-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.DATA.mcp-audit-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.DATA.mcp-audit-strategy.md",
+      "sha256": "bf097a5b076ed3c7354bd90db59fdb272e5c1ece3682231e574f39dc51298959",
+      "title": "# ADR-DES.DATA.mcp-audit-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.DATA.owl-validation-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.DATA.owl-validation-strategy.md",
+      "sha256": "b6074713fc765da90d9e9f60640209f7d099192523fa7f0fee340539098ac3c1",
+      "title": "# ADR-DES.DATA.owl-validation-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.DATA.query-export-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.DATA.query-export-strategy.md",
+      "sha256": "1a65a32a8c8b7b87edeb93cec4d4abe66cd8ed327721c54df31cfec5faa686be",
+      "title": "# ADR-DES.DATA.query-export-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.DATA.secure-erase-responsibility-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.DATA.secure-erase-responsibility-strategy.md",
+      "sha256": "bb17d681b45f0da89f6703e27fdd21aadfa5a0604950b98480ccdd766aa7d631",
+      "title": "# ADR-DES.DATA.secure-erase-responsibility-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.DATA.storage-stack-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.DATA.storage-stack-strategy.md",
+      "sha256": "b387fdcdcb11acce3c9ade9309f9a4dbd94d6a1a164b882c52bc899eb7f755d7",
+      "title": "# ADR-DES.DATA.storage-stack-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.DATA.uuid-identifiers-for-groups-projects-mandate",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.DATA.uuid-identifiers-for-groups-projects-mandate.md",
+      "sha256": "3c7ff501cf26cddd915b0e472b337c4fd9ce22c000e91921d146674f18ed6da9",
+      "title": "# ADR-DES.DATA.uuid-identifiers-for-groups-projects-mandate",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.API.organization-rest-endpoints",
+        "ADR-DES.INFRA.ontology-publishing"
+      ]
+    },
+    {
+      "id": "ADR-DES.DOC.localization-language-policy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.DOC.localization-language-policy.md",
+      "sha256": "2e49b8b86aba1cd1858dac892bf82ca2d5c36e03ec701ae279bfed47e37afb40",
+      "title": "# ADR-DES.DOC.localization-language-policy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.ai-orchestration-service-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.ai-orchestration-service-strategy.md",
+      "sha256": "02f1ac7ba4e4456af6d30660faad734bd6de63735508d47ada16c837779d7dd4",
+      "title": "# ADR-DES.INFRA.ai-orchestration-service-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.API.llm-policy-router-strategy",
+        "ADR-DES.API.protocol-stack-strategy",
+        "ADR-DES.INFRA.doc-extractor-service-strategy",
+        "ADR-DES.INFRA.monolith-vs-microservices",
+        "ADR-DES.SECURITY.prompt-injection-defense",
+        "ADR-IMPL.STACK.api-gateway-go-strategy"
+      ]
+    },
+    {
+      "id": "ADR-DES.INFRA.airgap-offline-deployment-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.airgap-offline-deployment-strategy.md",
+      "sha256": "a9b7460ec0343c6e2bb88346a9d857e678bed22ac6f352f9a5d67a78b289e7bf",
+      "title": "# ADR-DES.INFRA.airgap-offline-deployment-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.backup-policy-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.backup-policy-strategy.md",
+      "sha256": "a2153ea02de75a4d66b512c12e517e295d8026f4c99a7844c09866a46075d496",
+      "title": "# ADR-DES.INFRA.backup-policy-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.control-plane-isolation-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.control-plane-isolation-strategy.md",
+      "sha256": "90ad466da5b3478d0702cbbfbe647cc60fddd5b3dd928934aa899335a1c1d82d",
+      "title": "# ADR-DES.INFRA.control-plane-isolation-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.critical-alerts-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.critical-alerts-strategy.md",
+      "sha256": "66f9a89a7ddafb185b3c6f1af08738ef7c2b83011690132ee2239b1f02571c9c",
+      "title": "# ADR-DES.INFRA.critical-alerts-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.data-residency-region-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.data-residency-region-strategy.md",
+      "sha256": "093b8bb9db2e00028856d467513eb5608b37e8d7d8d7a83cff6a18bfebe7fd02",
+      "title": "# ADR-DES.INFRA.data-residency-region-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.doc-extractor-service-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.doc-extractor-service-strategy.md",
+      "sha256": "a5ba9c6f2d476b3a949283afcdafaad617bc6c8764567505a6fcd53bad2be5d4",
+      "title": "# ADR-DES.INFRA.doc-extractor-service-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.edge-region-failover-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.edge-region-failover-strategy.md",
+      "sha256": "c26a37bb025d31c29b9982431f62995ec5cda0a16f8c98488c8ec3ed0203ff61",
+      "title": "# ADR-DES.INFRA.edge-region-failover-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.INFRA.critical-alerts-strategy",
+        "ADR-DES.INFRA.data-residency-region-strategy",
+        "ADR-DES.INFRA.fault-tolerance-strategy",
+        "ADR-DES.INFRA.recovery-objectives-mandate",
+        "ADR-DES.PROCESS.deployment-strategy-policy"
+      ]
+    },
+    {
+      "id": "ADR-DES.INFRA.emergency-kill-switch-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.emergency-kill-switch-strategy.md",
+      "sha256": "c2ba0d6497afa48474b00ebe69b84849a25d6b980f7ebcd71f70a75848ce0069",
+      "title": "# ADR-DES.INFRA.emergency-kill-switch-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.fault-tolerance-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.fault-tolerance-strategy.md",
+      "sha256": "b88333c23fd554011241a27a6db24ec84602e2c084a59389fb5ed8ae078ffd6d",
+      "title": "# ADR-DES.INFRA.fault-tolerance-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.immutable-backup-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.immutable-backup-strategy.md",
+      "sha256": "456ce3530d1629a441ac3ea4d6e93a9c4d255acccf4e390508f009a5037ac01e",
+      "title": "# ADR-DES.INFRA.immutable-backup-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.monolith-vs-microservices",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.monolith-vs-microservices.md",
+      "sha256": "dde496f393ad3b8bff1673a8de4bfaf406b10d8db58b563f2819f3b8f83b347d",
+      "title": "# ADR-DES.INFRA.monolith-vs-microservices",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.ontology-publishing",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.ontology-publishing.md",
+      "sha256": "8f7b9176bd51a715e0f41c3b7e46b2ab4461ef3a0a317623bc4e0943e8482f28",
+      "title": "# ADR-DES.INFRA.ontology-publishing",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.otel-observability-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.otel-observability-strategy.md",
+      "sha256": "c5158f988cc684eea81a53a9cf28cacebc2dbe09adbe9fcdff162d14f400be0d",
+      "title": "# ADR-DES.INFRA.otel-observability-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.publishing-extension",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.publishing-extension.md",
+      "sha256": "12ad8ec340f9cc89a1e64d3f7daed8ccb172edb12dcd3ead8f3e4dae1e6bfc4c",
+      "title": "# ADR-DES.INFRA.publishing-extension",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.INFRA.ontology-publishing"
+      ]
+    },
+    {
+      "id": "ADR-DES.INFRA.recovery-objectives-mandate",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.recovery-objectives-mandate.md",
+      "sha256": "b4ffc49bbdf80d6ef41342036897da1a9c91320980e5103643a9869e19187ff6",
+      "title": "# ADR-DES.INFRA.recovery-objectives-mandate",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.restore-drill-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.restore-drill-strategy.md",
+      "sha256": "34aef878cf610e37f9bb37b619e825143b16b065091f0dafef3096726d7afc92",
+      "title": "# ADR-DES.INFRA.restore-drill-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.support-metadata-isolation-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.support-metadata-isolation-strategy.md",
+      "sha256": "42b08d06ecb12030ae811adb8935603300de4e1c3086b36303438e53d53ce9db",
+      "title": "# ADR-DES.INFRA.support-metadata-isolation-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.DATA.account-closure-retention-strategy",
+        "ADR-DES.INFRA.backup-policy-strategy",
+        "ADR-DES.INFRA.recovery-objectives-mandate",
+        "ADR-DES.OPS.support-sla-and-escalation-strategy",
+        "ADR-DES.SECURITY.break-glass-access-strategy"
+      ]
+    },
+    {
+      "id": "ADR-DES.INFRA.sustainability-energy-efficiency-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.sustainability-energy-efficiency-strategy.md",
+      "sha256": "3ad8e6fce77dc4da5e7c28e1bacee6b9ec2c933c2c7007a48e7378d0c6801974",
+      "title": "# ADR-DES.INFRA.sustainability-energy-efficiency-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.telemetry-retention-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.telemetry-retention-strategy.md",
+      "sha256": "1c8f789812c28c60b9e812cfc6784994f76c86a14025f4c3be6775292510c67c",
+      "title": "# ADR-DES.INFRA.telemetry-retention-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.vedo-cli-admin-boundary",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.vedo-cli-admin-boundary.md",
+      "sha256": "e4e244ab150add47baaf90274bada782b0340b75ec92a8f79be63257e2446c36",
+      "title": "# ADR-DES.INFRA.vedo-cli-admin-boundary",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INFRA.vedo-cli-diagnostics-entrypoint",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INFRA.vedo-cli-diagnostics-entrypoint.md",
+      "sha256": "3a7400ccb53124f09739d02653ca439a37fc4209c1454424602ac8ad7317af7d",
+      "title": "# ADR-DES.INFRA.vedo-cli-diagnostics-entrypoint",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INTEGRATION.mcp-server-query-adoption",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INTEGRATION.mcp-server-query-adoption.md",
+      "sha256": "49508fdb2228704425f8b02aeb405c285f6da8341069e129902a72ff611e8d5e",
+      "title": "# ADR-DES.INTEGRATION.mcp-server-query-adoption",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.INTEGRATION.saga-pattern-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INTEGRATION.saga-pattern-strategy.md",
+      "sha256": "70e83a9ccb7f77f313a6fec80fedfab0f27acee04e053926084b3ced82f0da9b",
+      "title": "# ADR-DES.INTEGRATION.saga-pattern-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.OPS.support-sla-and-escalation-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.OPS.support-sla-and-escalation-strategy.md",
+      "sha256": "b579437badffc33db68420d32647722e62e6b7f4ae212e6fdf077727f1a80dfe",
+      "title": "# ADR-DES.OPS.support-sla-and-escalation-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.PROCESS.decommission-drill-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.PROCESS.decommission-drill-strategy.md",
+      "sha256": "a247e081df89311fae333b25ca5b2e9160ef8460325f7e3b507de26d4d08542a",
+      "title": "# ADR-DES.PROCESS.decommission-drill-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.PROCESS.deployment-integrity-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.PROCESS.deployment-integrity-strategy.md",
+      "sha256": "93e1d3719a263a938c6819db452a05c82dd34a5856a75e431bf9ca5615652687",
+      "title": "# ADR-DES.PROCESS.deployment-integrity-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.PROCESS.deployment-strategy-policy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.PROCESS.deployment-strategy-policy.md",
+      "sha256": "ad9266d9e9c0a8ed8376aa264242c8d2b454294ec488e673b8f28da8f3890692",
+      "title": "# ADR-DES.PROCESS.deployment-strategy-policy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.PROCESS.gitlab-ci-cd-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.PROCESS.gitlab-ci-cd-strategy.md",
+      "sha256": "79e18a1038cd4911041bd25fd3fd8fe3d586f3d0bd9a0783ccfc988e42e0f28a",
+      "title": "# ADR-DES.PROCESS.gitlab-ci-cd-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.PROCESS.gitops-helm-config-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.PROCESS.gitops-helm-config-strategy.md",
+      "sha256": "f8b3b76d3cecc3b15fabc7d820cb895239362b9497465707de5e922bf9333704",
+      "title": "# ADR-DES.PROCESS.gitops-helm-config-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.PROCESS.incident-response-slo-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.PROCESS.incident-response-slo-strategy.md",
+      "sha256": "ef2f1d069da5a4dc6b79593441dba6805672b783fe4be373e62d8717b164a2b8",
+      "title": "# ADR-DES.PROCESS.incident-response-slo-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.PROCESS.major-version-migration-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.PROCESS.major-version-migration-strategy.md",
+      "sha256": "63f9becfa79fa3704ecb880a619d602ccc0b222f2f2cc1e6dd401b30672debe4",
+      "title": "# ADR-DES.PROCESS.major-version-migration-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.PROCESS.merge-request-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.PROCESS.merge-request-strategy.md",
+      "sha256": "7a962dc6931d5d680209570cc9a8b3ff29609aeea9aa13b7207ecc5a82cbd758",
+      "title": "# ADR-DES.PROCESS.merge-request-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.PROCESS.preprod-release-gates-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.PROCESS.preprod-release-gates-strategy.md",
+      "sha256": "32fc39f335d4d7abc59cba83c7c87d82456fea48df03c82290dad687499e0cb6",
+      "title": "# ADR-DES.PROCESS.preprod-release-gates-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.PROCESS.rollback-data-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.PROCESS.rollback-data-strategy.md",
+      "sha256": "46897bc9cf79d66e29e71f99c1000a418c405faf01544bd7bf5dfd751172d302",
+      "title": "# ADR-DES.PROCESS.rollback-data-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.PROCESS.staged-rollout-auto-rollback-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.PROCESS.staged-rollout-auto-rollback-strategy.md",
+      "sha256": "d9980b25b55d828ca7a1d6e382f1f1cf12198fd8f69a02c6e0d8c9d8b89b3834",
+      "title": "# ADR-DES.PROCESS.staged-rollout-auto-rollback-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.PROCESS.templates-via-forks",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.PROCESS.templates-via-forks.md",
+      "sha256": "b1e8a3de43ff06465b26e5c26c536633e233cc160e466ad0276bd619abc0a59d",
+      "title": "# ADR-DES.PROCESS.templates-via-forks",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.SECURITY.authorization-policy-gates-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.SECURITY.authorization-policy-gates-strategy.md",
+      "sha256": "5b1c8ccbefb0b8e31baf76bc5d9f5f9834ef0afe81f46b356099d66d3da0d81c",
+      "title": "# ADR-DES.SECURITY.authorization-policy-gates-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.SECURITY.break-glass-access-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.SECURITY.break-glass-access-strategy.md",
+      "sha256": "2ef24bfd44ef6a90f13ce93c1d48cf850041988ab43139f04a58982966b745e5",
+      "title": "# ADR-DES.SECURITY.break-glass-access-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "UC-admin.backup.manage-backup-and-restore-via-cli",
+        "UC-diagnostics.trace.diagnose-incident-by-trace-id"
+      ]
+    },
+    {
+      "id": "ADR-DES.SECURITY.cli-mfa-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.SECURITY.cli-mfa-strategy.md",
+      "sha256": "aa0a22c4e2f655d4a9126cc1131bad4cc9fd0c674a47da6eac68f3fa2f40760f",
+      "title": "# ADR-DES.SECURITY.cli-mfa-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.INFRA.vedo-cli-admin-boundary",
+        "ADR-DES.SECURITY.break-glass-access-strategy",
+        "ADR-DES.SECURITY.mfa-critical-ops-mandate"
+      ]
+    },
+    {
+      "id": "ADR-DES.SECURITY.data-transparency-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.SECURITY.data-transparency-strategy.md",
+      "sha256": "234c5821a2019a1a7ed8c12ceda4653d70be791600c7c3b03172425ba66fb5d9",
+      "title": "# ADR-DES.SECURITY.data-transparency-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.API.llm-policy-router-strategy"
+      ]
+    },
+    {
+      "id": "ADR-DES.SECURITY.destructive-command-guardrails",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.SECURITY.destructive-command-guardrails.md",
+      "sha256": "2a31916a4a36e91f3d295705c0340470d09fc4d10591531d5c6b7f14193e5809",
+      "title": "# ADR-DES.SECURITY.destructive-command-guardrails",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.SECURITY.emergency-policy-disable-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.SECURITY.emergency-policy-disable-strategy.md",
+      "sha256": "cff164808a2b1208c550bb9b2a953cea9e48be6e78d34881bd318f70f05226cf",
+      "title": "# ADR-DES.SECURITY.emergency-policy-disable-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.SECURITY.gitlab-like-organization-model",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.SECURITY.gitlab-like-organization-model.md",
+      "sha256": "7f587a095c53d3827d14f71039fc37e3dfe49d7621427f17ed1358de9b51cbf3",
+      "title": "# ADR-DES.SECURITY.gitlab-like-organization-model",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.SECURITY.incident-secret-rotation-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.SECURITY.incident-secret-rotation-strategy.md",
+      "sha256": "0691a3d6152de1388be7e9a9c873619add2f4b3a675fbabd1a8dae19482b1baf",
+      "title": "# ADR-DES.SECURITY.incident-secret-rotation-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.SECURITY.mfa-critical-ops-mandate",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.SECURITY.mfa-critical-ops-mandate.md",
+      "sha256": "7e0d9f64eec5c5cea954b676bbacdf8fd56f1bee8de6e11b2c14acc30fe9e2d3",
+      "title": "# ADR-DES.SECURITY.mfa-critical-ops-mandate",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.SECURITY.nl-query-opt-in-mandate",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.SECURITY.nl-query-opt-in-mandate.md",
+      "sha256": "009afe78f6468297d02b0cbb3214a75bdb9d71f0d9a4681509806d3ff524881d",
+      "title": "# ADR-DES.SECURITY.nl-query-opt-in-mandate",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.SECURITY.privileged-access-jit-pam-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.SECURITY.privileged-access-jit-pam-strategy.md",
+      "sha256": "1604e4db1a7165b95ab2131f66e4010f13ba80a7c20f0a17d0b20c40eb322fa4",
+      "title": "# ADR-DES.SECURITY.privileged-access-jit-pam-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.SECURITY.prompt-injection-defense",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.SECURITY.prompt-injection-defense.md",
+      "sha256": "3380a46390d99673ad72c419029e7d661014421cd7727eb9ef2d6e4c66f31da1",
+      "title": "# ADR-DES.SECURITY.prompt-injection-defense",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.SECURITY.public-ontology-access",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.SECURITY.public-ontology-access.md",
+      "sha256": "fcef097082aff79407a63601f789eafe2a334732d232a707ef2e6068e821fb6d",
+      "title": "# ADR-DES.SECURITY.public-ontology-access",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.SECURITY.supply-chain-vulnerability-policy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.SECURITY.supply-chain-vulnerability-policy.md",
+      "sha256": "984b5532bd8b78bc4ac4fe574f06518f7d4341485aca8cacc0657aa4b46249b5",
+      "title": "# ADR-DES.SECURITY.supply-chain-vulnerability-policy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.INFRA.airgap-offline-deployment-strategy",
+        "ADR-DES.PROCESS.deployment-integrity-strategy",
+        "ADR-DES.PROCESS.gitlab-ci-cd-strategy"
+      ]
+    },
+    {
+      "id": "ADR-DES.UI.accessibility-manual-testing-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.accessibility-manual-testing-strategy.md",
+      "sha256": "cc3e9044955be4eb2d2dbbe8195632c58f8916cefa72d4fa3e79824816d936c3",
+      "title": "# ADR-DES.UI.accessibility-manual-testing-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.ai-suggestion-ux-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.ai-suggestion-ux-strategy.md",
+      "sha256": "3637f5eebd5f94fcc856ad31bb913ea8bfac848f11740ec94204d925d0cd7ab9",
+      "title": "# ADR-DES.UI.ai-suggestion-ux-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.dangerous-actions-recovery-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.dangerous-actions-recovery-strategy.md",
+      "sha256": "24b3bf11aeaf0bf8f2e50e713ea7245fa7d6c3747030d624618b44a94ea13b7c",
+      "title": "# ADR-DES.UI.dangerous-actions-recovery-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.data-loss-prevention-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.data-loss-prevention-strategy.md",
+      "sha256": "3231b3ed1f7887637fcdc9ea20d8ee5ad6a4c3e1c08086dadf2ecebe9236c50c",
+      "title": "# ADR-DES.UI.data-loss-prevention-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.degraded-mode-ux-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.degraded-mode-ux-strategy.md",
+      "sha256": "1140c80d3feccc9ad869089ab7f2c3c6fe8f59a285e2f837b1ab400198a5e698",
+      "title": "# ADR-DES.UI.degraded-mode-ux-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.design-system-customization-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.design-system-customization-strategy.md",
+      "sha256": "7e901d0b8b52cd334227e621a17874b4e4820e735e7dd3d49f18d30a5a4aabd9",
+      "title": "# ADR-DES.UI.design-system-customization-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.error-feedback-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.error-feedback-strategy.md",
+      "sha256": "df8d77a53f3ce9c2fa2563f176f6a631ccb3963281cfb40ffd55f0b2b7e6dd1e",
+      "title": "# ADR-DES.UI.error-feedback-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.excel-import-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.excel-import-strategy.md",
+      "sha256": "c7104e3cd367b2e23bbe217c2b35bac65d1132dc6c0a655cdf9c6640afd04c6a",
+      "title": "# ADR-DES.UI.excel-import-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.import-export-safety-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.import-export-safety-strategy.md",
+      "sha256": "579930e0c998d30e3d26d37bc259e10efff20f75a77a67fe449853c6da1a3fad",
+      "title": "# ADR-DES.UI.import-export-safety-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.incident-communication-sla-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.incident-communication-sla-strategy.md",
+      "sha256": "d8c33f379231c527df5547fd636c6f7325d7271df52eecbbc4f6a297285a9a3d",
+      "title": "# ADR-DES.UI.incident-communication-sla-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.navigation-state-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.navigation-state-strategy.md",
+      "sha256": "fc521df55c3f1e10f07c981ce8494e46567cdddaa98b46ed93367d4881e55923",
+      "title": "# ADR-DES.UI.navigation-state-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.ontology-mental-model-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.ontology-mental-model-strategy.md",
+      "sha256": "3e41a93f4363c5e6ef1e974c9653edc12ca70f8186e4edbe25f9b5a9febf985e",
+      "title": "# ADR-DES.UI.ontology-mental-model-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.public-landing-architecture",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.public-landing-architecture.md",
+      "sha256": "5e218eeaff7a769623f97e8819b4bdf8a7348e1a119e8a19336f1b19d99e25d2",
+      "title": "# ADR-DES.UI.public-landing-architecture",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.usability-release-gates-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.usability-release-gates-strategy.md",
+      "sha256": "e23df6bd6793d753ab92f3ffce2d43fd30f5a17ef89b852536c8ddb29592fd4d",
+      "title": "# ADR-DES.UI.usability-release-gates-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.ux-delight-implementation-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.ux-delight-implementation-strategy.md",
+      "sha256": "70446721fe8e7438c18d95301f57469528d1c4491de23b1649616ec5fccaff6e",
+      "title": "# ADR-DES.UI.ux-delight-implementation-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.version-context-visibility-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.version-context-visibility-strategy.md",
+      "sha256": "05241f1a00a3b7bc12e3e253789d22b776b38ca118a44e399669cab907304bc9",
+      "title": "# ADR-DES.UI.version-context-visibility-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-DES.UI.wcag-accessibility-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.wcag-accessibility-strategy.md",
+      "sha256": "75bea5d5d14a9a94c2688e2fc6f0cf2ba13799f229acfb7c8b2f91880c4e5da3",
+      "title": "# ADR-DES.UI.wcag-accessibility-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.DATA.support-db-sync-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.DATA.support-db-sync-strategy.md",
+      "sha256": "b5388feec89ab72a9e55ed31b2e23559ec5f5bfe4c91a0a0d83a5a2f785b3cc7",
+      "title": "# ADR-IMPL.DATA.support-db-sync-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.INFRA.support-metadata-isolation-strategy"
+      ]
+    },
+    {
+      "id": "ADR-IMPL.INFRA.docker-adoption",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.INFRA.docker-adoption.md",
+      "sha256": "0d6d455f0e8ded2db211e38c95b7972e8e6dfeab47fa7a344c1a8bc077671d30",
+      "title": "# ADR-IMPL.INFRA.docker-adoption",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.INTEGRATION.commenting-service-architecture",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.INTEGRATION.commenting-service-architecture.md",
+      "sha256": "ec823cef02ffa8cd96d3222fba37c7b9dee1f805cb2c63efc09c703e47247faa",
+      "title": "# ADR-IMPL.INTEGRATION.commenting-service-architecture",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.OPS.ticket-management-system-architecture",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.OPS.ticket-management-system-architecture.md",
+      "sha256": "935eaf2dafe51a5ff28f6b1c51608c70ce3bc9df543a761db533cccbd2832c54",
+      "title": "# ADR-IMPL.OPS.ticket-management-system-architecture",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.PROCESS.c4-notation-adoption",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.PROCESS.c4-notation-adoption.md",
+      "sha256": "e7b64f7c666b7e4574482c8effabf764df593724867987d6f5e9dea3dd4535d6",
+      "title": "# ADR-IMPL.PROCESS.c4-notation-adoption",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.PROCESS.deployment-checklist-mandate",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.PROCESS.deployment-checklist-mandate.md",
+      "sha256": "c3ecf2fb7f475dc2d63c5994d96e0146c195696e7752ca62fc1078c1e385c910",
+      "title": "# ADR-IMPL.PROCESS.deployment-checklist-mandate",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.PROCESS.deployment-integrity-strategy",
+        "ADR-DES.PROCESS.deployment-strategy-policy",
+        "ADR-DES.PROCESS.gitlab-ci-cd-strategy",
+        "ADR-DES.PROCESS.major-version-migration-strategy"
+      ]
+    },
+    {
+      "id": "ADR-IMPL.PROCESS.repository-layout-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.PROCESS.repository-layout-strategy.md",
+      "sha256": "d67979c67b3992d5bead40545b0f1dbcb083b0813fc1f8f26c955c2b72ff185c",
+      "title": "# ADR-IMPL.PROCESS.repository-layout-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.PROCESS.ui-design-pencil-adoption",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.PROCESS.ui-design-pencil-adoption.md",
+      "sha256": "8b4376574800d9a2576e2ba7acc33c14b69f10163e021d640e8dfac0404c8a82",
+      "title": "# ADR-IMPL.PROCESS.ui-design-pencil-adoption",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.SECURITY.bola-bfla-negative-tests-mandate",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.SECURITY.bola-bfla-negative-tests-mandate.md",
+      "sha256": "ff515e86ee06a1a1c247d616f8f8f19e46f43ff323a539c33a17e78fe7b7cf6d",
+      "title": "# ADR-IMPL.SECURITY.bola-bfla-negative-tests-mandate",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.API.protocol-stack-strategy",
+        "ADR-DES.PROCESS.gitlab-ci-cd-strategy",
+        "ADR-DES.SECURITY.gitlab-like-organization-model"
+      ]
+    },
+    {
+      "id": "ADR-IMPL.SECURITY.parser-query-fuzz-gates-mandate",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.SECURITY.parser-query-fuzz-gates-mandate.md",
+      "sha256": "45774921456e31b57558aa22aeabfd3b956252b515bce49bd4e084ec6e5df252",
+      "title": "# ADR-IMPL.SECURITY.parser-query-fuzz-gates-mandate",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.API.graphql-sparql-split-strategy",
+        "ADR-DES.API.sparql-query-language-strategy",
+        "ADR-IMPL.STACK.ontology-rust-strategy",
+        "ADR-IMPL.STACK.version-control-rust-strategy"
+      ]
+    },
+    {
+      "id": "ADR-IMPL.SECURITY.vedo-cli-credentials-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.SECURITY.vedo-cli-credentials-strategy.md",
+      "sha256": "61dd104fd385967cffbfbffaacf0b91e51331bf00f353198857b201b4c65e2e8",
+      "title": "# ADR-IMPL.SECURITY.vedo-cli-credentials-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.STACK.antora-docs-adoption",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.STACK.antora-docs-adoption.md",
+      "sha256": "fbae148932cbe3ae716b5493ccbba1783a0e830084b85cf5b382b4249c011e5e",
+      "title": "# ADR-IMPL.STACK.antora-docs-adoption",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.STACK.api-gateway-go-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.STACK.api-gateway-go-strategy.md",
+      "sha256": "bf2bdf5e3f4e9d4856284c9e455a45c39c84d885ffe04916e54fdda9833c2bf4",
+      "title": "# ADR-IMPL.STACK.api-gateway-go-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-IMPL.STACK.microservice-language-stack-strategy"
+      ]
+    },
+    {
+      "id": "ADR-IMPL.STACK.auth-service-go-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.STACK.auth-service-go-strategy.md",
+      "sha256": "92fce527ece3f7bc927a77ea482a02a664d6762723d21291cfa5ca3fff839fa4",
+      "title": "# ADR-IMPL.STACK.auth-service-go-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.STACK.frontend-vue-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.STACK.frontend-vue-strategy.md",
+      "sha256": "3b676f5cfddbd994f86802272b37041f3f6733b17bb12c4c9736ec48c18ed333",
+      "title": "# ADR-IMPL.STACK.frontend-vue-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.STACK.metrics-python-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.STACK.metrics-python-strategy.md",
+      "sha256": "07c12c148de09223dc62b92505f32a340d29c514282e2d676310bc32ca9f9764",
+      "title": "# ADR-IMPL.STACK.metrics-python-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.STACK.microservice-language-stack-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.STACK.microservice-language-stack-strategy.md",
+      "sha256": "e4e79679f6cd955e769bf20bc1d0d456e3341a9cfea869d0e14bbd20de0c251d",
+      "title": "# ADR-IMPL.STACK.microservice-language-stack-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.STACK.ontology-rust-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.STACK.ontology-rust-strategy.md",
+      "sha256": "b72f6b61590a8922df1bc41cfad0e3f29d396bd7d297770a610f9d8bb6620810",
+      "title": "# ADR-IMPL.STACK.ontology-rust-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.STACK.port-mapping-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.STACK.port-mapping-strategy.md",
+      "sha256": "550190145b30cb84784f6e1287658ce76542fa9dc1e957a648df7b4cbf900536",
+      "title": "# ADR-IMPL.STACK.port-mapping-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.STACK.public-browse-api-rust-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.STACK.public-browse-api-rust-strategy.md",
+      "sha256": "287b738a5456e0ea0695d280750562421a8c9529522d8670d77925a812816b7c",
+      "title": "# ADR-IMPL.STACK.public-browse-api-rust-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-IMPL.STACK.microservice-language-stack-strategy",
+        "ADR-IMPL.STACK.ontology-rust-strategy"
+      ]
+    },
+    {
+      "id": "ADR-IMPL.STACK.publisher-rust-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.STACK.publisher-rust-strategy.md",
+      "sha256": "fc5bac025506655b356489ca3b844bd2cc8f5f818e69fb8f7814b4938adac8dc",
+      "title": "# ADR-IMPL.STACK.publisher-rust-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.INFRA.ontology-publishing",
+        "ADR-IMPL.STACK.microservice-language-stack-strategy",
+        "ADR-IMPL.STACK.ontology-rust-strategy"
+      ]
+    },
+    {
+      "id": "ADR-IMPL.STACK.ticket-service-go-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.STACK.ticket-service-go-strategy.md",
+      "sha256": "bebcdf7b56417cad2df4bbe5b4b50f085ae9682aeae398e946d1c56c909befa2",
+      "title": "# ADR-IMPL.STACK.ticket-service-go-strategy",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-IMPL.OPS.ticket-management-system-architecture",
+        "ADR-IMPL.STACK.microservice-language-stack-strategy",
+        "ADR-IMPL.STACK.ticketing-language-strategy"
+      ]
+    },
+    {
+      "id": "ADR-IMPL.STACK.ticketing-language-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.STACK.ticketing-language-strategy.md",
+      "sha256": "6041955166762f00c9bc9d3585fe212505a18783f20cbc82404a4470308ca9a3",
+      "title": "# ADR-IMPL.STACK.ticketing-language-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.STACK.vedo-cli-framework-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.STACK.vedo-cli-framework-strategy.md",
+      "sha256": "40ef2137e5201a23143931e0fbc37064ea435d536287a28e2fd525d3956e49e6",
+      "title": "# ADR-IMPL.STACK.vedo-cli-framework-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-IMPL.STACK.vedo-cli-language-strategy"
+      ]
+    },
+    {
+      "id": "ADR-IMPL.STACK.vedo-cli-language-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.STACK.vedo-cli-language-strategy.md",
+      "sha256": "5734edaff3ce799b2aa763173c91e8b409ccf0763516fdee064702c16e871ae2",
+      "title": "# ADR-IMPL.STACK.vedo-cli-language-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.STACK.version-control-rust-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.STACK.version-control-rust-strategy.md",
+      "sha256": "877998d68dd0532da36faf363484fd8e8dec42ef070043974a8862ef601b7d46",
+      "title": "# ADR-IMPL.STACK.version-control-rust-strategy",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "ADR-IMPL.SUP.ticket-operations-channels",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.SUP.ticket-operations-channels.md",
+      "sha256": "6501d961beffec2858ac07618c2f49edf51627d6d8f634708ea9bc1b52edda89",
+      "title": "# ADR-IMPL.SUP.ticket-operations-channels",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-IMPL.UI.volt-vs-primevue-vs-vuetify"
+      ]
+    },
+    {
+      "id": "ADR-IMPL.UI.volt-vs-primevue-vs-vuetify",
+      "type": "ADR",
+      "path": "specs/adr/ADR-IMPL.UI.volt-vs-primevue-vs-vuetify.md",
+      "sha256": "34aeb0357cc2dfcec48748862c1c83aae4ee7a4490a0a89a4bd5b8e9a31e102d",
+      "title": "# ADR-IMPL.UI.volt-vs-primevue-vs-vuetify",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.UI.design-system-customization-strategy",
+        "ADR-DES.UI.wcag-accessibility-strategy",
+        "ADR-IMPL.STACK.frontend-vue-strategy"
+      ]
+    },
     {
       "id": "BR-action.merge-request-workflow",
       "type": "BR",
@@ -200,6 +1677,69 @@
       "status": "open"
     },
     {
+      "id": "TBD-adr1",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Для ADR о принятии MCP-сервера не указан источник-требование: определить, какое требование он реализует.",
+      "status": "open"
+    },
+    {
+      "id": "TBD-adr2",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Для ADR о шаблонах через форки не указан источник-требование.",
+      "status": "open"
+    },
+    {
+      "id": "TBD-adr3",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Для ADR об opt-in NL-запросов не указан источник-требование.",
+      "status": "open"
+    },
+    {
+      "id": "TBD-adr4",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Для ADR о структуре репозитория не указан источник-требование.",
+      "status": "open"
+    },
+    {
+      "id": "TBD-adr5",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Для ADR о языковом стеке микросервисов не указан источник-требование.",
+      "status": "open"
+    },
+    {
+      "id": "TBD-adr6",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Для ADR о стратегии портов не указан источник-требование и уточнена дата.",
+      "status": "open"
+    },
+    {
+      "id": "TBD-adr7",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "ADR ссылается на отсутствующий ADR о Go-стратегии collaboration-сервиса: восстановить решение или снять ссылку.",
+      "status": "open"
+    },
+    {
+      "id": "TBD-adr8",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "ADR ссылается на отсутствующий ADR о branch-based collaboration: восстановить решение или снять ссылку.",
+      "status": "open"
+    },
+    {
+      "id": "TBD-adr9",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "ADR ссылается на отсутствующий ADR о stub-репозитории: восстановить решение или снять ссылку.",
+      "status": "open"
+    },
+    {
       "id": "TBD-api1",
       "type": "TBD",
       "path": "specs/open-questions.md",
@@ -211,6 +1751,13 @@
       "type": "TBD",
       "path": "specs/open-questions.md",
       "title": "Перейти в GraphQL с `ontology_id` на `project_id` + `branch`, добавить cursor-пагинацию и DataLoader?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-api7",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "ADR ссылаются на отсутствующие требования `REQ-FUN.API.templates-import` и `REQ-FUN.API.templates-versioning`: восстановить требования или снять ссылки.",
       "status": "open"
     },
     {

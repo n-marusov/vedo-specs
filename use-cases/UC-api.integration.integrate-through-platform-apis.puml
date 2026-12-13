@@ -1,0 +1,49 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-api.integration.integrate-through-platform-apis: Интегрироваться через API
+' Актор: Разработчик
+' Приоритет: P1
+' Домен: api
+' Поддомен: integration
+' Ключевая функция: VF6.1
+' Канал: GUI
+' Класс: as is
+' Источник: US-api.classes.create-rest; VF6.1
+' Постусловия: Внешняя система успешно интегрирована
+' Краткий сценарий:
+'   1. Разработчик получает JWT-токен через Keycloak
+'   2. Формирует HTTP-запрос к API Gateway
+'   3. Указывает Bearer-токен в заголовке Authorization
+' Ключевые факты: Программный доступ к функциям VEDO Core. Внешняя система успешно интегрирована
+
+title UC-api.integration.integrate-through-platform-apis: Интегрироваться через API
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Разработчик получает JWT-токен через Keycloak
+A -> S: Формирует HTTP-запрос к API Gateway
+A -> S: Указывает Bearer-токен в заголовке Authorization
+A -> S: API Gateway валидирует токен
+A -> S: Маршрутизирует запрос к соответствующему сервису
+A -> S: Сервис обрабатывает запрос (CRUD, SPARQL, коммиты)
+A -> S: Возвращает ответ в JSON
+
+
+== Альтернативные потоки ==
+alt Альтернатива
+  A -> S: А1: Разработчик настраивает webhook-подписку
+  A -> S: А2: При наступлении события (create/update/delete) система отправляет POST
+  A -> S: А3: Внешняя система обрабатывает уведомление
+end
+
+note over S
+    Класс UC: as is
+    Канал: GUI
+    Источник: US-api.classes.create-rest
+end note
+
+@enduml

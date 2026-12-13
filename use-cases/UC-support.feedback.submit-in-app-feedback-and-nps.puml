@@ -1,0 +1,39 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-support.feedback.submit-in-app-feedback-and-nps: Отправлять in-app feedback и NPS
+' Актор: Пользователь
+' Приоритет: P1
+' Домен: support
+' Поддомен: feedback
+' Ключевая функция: VF12.3
+' Канал: GUI/Portal
+' Класс: as is
+' Источник: US-support.feedback.in-app-nps; VF12.3
+' Постусловия: Обратная связь зарегистрирована и доступна для обработки.
+' Краткий сценарий:
+'   1. Пользователь открывает виджет обратной связи или NPS.
+'   2. Заполняет форму и отправляет сообщение.
+'   3. Система прикладывает метаданные контекста.
+' Ключевые факты: Отправка in-app отзывов и NPS с метаданными контекста (URL, действие, trace_id). Обратная связь зарегистрирована и доступна для обработки.
+
+title UC-support.feedback.submit-in-app-feedback-and-nps: Отправлять in-app feedback и NPS
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Пользователь открывает виджет обратной связи или NPS.
+A -> S: Заполняет форму и отправляет сообщение.
+A -> S: Система прикладывает метаданные контекста.
+A -> S: Система сохраняет обращение и при необходимости создает тикет.
+
+
+note over S
+    Класс UC: as is
+    Канал: GUI/Portal
+    Источник: US-support.feedback.in-app-nps
+end note
+
+@enduml

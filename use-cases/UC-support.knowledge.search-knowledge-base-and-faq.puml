@@ -1,0 +1,39 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-support.knowledge.search-knowledge-base-and-faq: Искать ответы в базе знаний и FAQ
+' Актор: Пользователь, Инженер поддержки
+' Приоритет: P1
+' Домен: support
+' Поддомен: knowledge
+' Ключевая функция: VF12.2
+' Канал: Portal
+' Класс: as is
+' Источник: US-support.knowledge.search; VF12.2
+' Постусловия: Пользователь получает self-service решение по документации.
+' Краткий сценарий:
+'   1. Пользователь открывает базу знаний.
+'   2. Выполняет поиск по ключевым терминам.
+'   3. Открывает релевантную инструкцию/FAQ.
+' Ключевые факты: Поиск и использование статей базы знаний и FAQ для решения типовых задач без обращения в поддержку. Пользователь получает self-service решение по документации.
+
+title UC-support.knowledge.search-knowledge-base-and-faq: Искать ответы в базе знаний и FAQ
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Пользователь открывает базу знаний.
+A -> S: Выполняет поиск по ключевым терминам.
+A -> S: Открывает релевантную инструкцию/FAQ.
+A -> S: Выполняет шаги из документации.
+
+
+note over S
+    Класс UC: as is
+    Канал: Portal
+    Источник: US-support.knowledge.search
+end note
+
+@enduml

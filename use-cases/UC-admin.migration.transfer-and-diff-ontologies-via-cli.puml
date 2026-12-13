@@ -1,0 +1,46 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-admin.migration.transfer-and-diff-ontologies-via-cli: Переносить и сравнивать онтологии через `vedo-cli`
+' Актор: Администратор онтологий, ИТ-архитектор
+' Приоритет: P1
+' Домен: admin
+' Поддомен: migration
+' Ключевая функция: VF9.4
+' Канал: GUI
+' Класс: as is
+' Источник: US-admin.migration.diff; VF9.4
+' Постусловия: Онтология перенесена в целевое окружение или различия явно показаны администратору.
+' Краткий сценарий:
+'   1. Администратор выполняет `vedo-cli ontology export --env production --format turtle --canonical`.
+'   2. `vedo-cli` экспортирует TBox в canonical Turtle.
+'   3. Администратор загружает файл в staging через `vedo-cli ontology import`.
+' Ключевые факты: Экспорт, импорт и сравнение онтологий между окружениями без воздействия на production. Онтология перенесена в целевое окружение или различия явно показаны администратору.
+
+title UC-admin.migration.transfer-and-diff-ontologies-via-cli: Переносить и сравнивать онтологии через `vedo-cli`
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Администратор выполняет `vedo-cli ontology export --env production --format turtle --canonical`.
+A -> S: `vedo-cli` экспортирует TBox в canonical Turtle.
+A -> S: Администратор загружает файл в staging через `vedo-cli ontology import`.
+A -> S: Выполняет `vedo-cli ontology diff` для сравнения production/staging или двух версий ontology artifact.
+A -> S: Результат diff используется для проверки корректности миграции или подготовки изменений.
+
+
+== Альтернативные потоки ==
+alt Альтернатива
+  A -> S: А1: Проверка импорта завершилась ошибкой — `vedo-cli` показывает ошибки SHACL/OWL/domain-range validation.
+  A -> S: А2: Diff содержит неожиданные удаления — изменение блокируется до явного подтверждения.
+end
+
+note over S
+    Класс UC: as is
+    Канал: GUI
+    Источник: US-admin.migration.diff
+end note
+
+@enduml

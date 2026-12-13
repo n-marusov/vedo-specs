@@ -1,0 +1,38 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-metrics.analytics.view-ontology-metrics: Анализировать метрики
+' Актор: Инженер знаний
+' Приоритет: P2
+' Домен: metrics
+' Поддомен: analytics
+' Ключевая функция: VF7.1
+' Канал: GUI
+' Класс: as is
+' Источник: US-metrics.analytics.complexity; VF7.1
+' Постусловия: Пользователь получил количественную оценку онтологии
+' Краткий сценарий:
+'   1. Пользователь открывает пункт меню "Метрика"
+'   2. Система отображает:
+'   3. Система обновляет метрики при изменении онтологии
+' Ключевые факты: Просмотр статистики по онтологии. Пользователь получил количественную оценку онтологии
+
+title UC-metrics.analytics.view-ontology-metrics: Анализировать метрики
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Пользователь открывает пункт меню "Метрика"
+A -> S: Система отображает:
+A -> S: Система обновляет метрики при изменении онтологии
+
+
+note over S
+    Класс UC: as is
+    Канал: GUI
+    Источник: US-metrics.analytics.complexity
+end note
+
+@enduml

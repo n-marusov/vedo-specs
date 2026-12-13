@@ -1,0 +1,55 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-org.projects.manage-project-lifecycle: Управление жизненным циклом проектов
+' Актор: Аутентифицированный пользователь с ролью Owner или Maintainer в родительской группе
+' Приоритет: P0
+' Домен: org
+' Поддомен: projects
+' Ключевая функция: VF17
+' Канал: GUI
+' Класс: as is
+' Источник: US-org.projects.create; VF17
+' Постусловия: Не зафиксированы.
+' Краткий сценарий:
+'   1. Пользователь открывает страницу Projects (`/dashboard/projects`).
+'   2. Система отображает список проектов с человеко-читаемыми именами, видимостью, описанием.
+'   3. Пользователь нажимает «New project».
+' Ключевые факты: Не зафиксированы.
+
+title UC-org.projects.manage-project-lifecycle: Управление жизненным циклом проектов
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== создание проекта в группе ==
+A -> S: Пользователь открывает страницу Projects (`/dashboard/projects`).
+A -> S: Система отображает список проектов с человеко-читаемыми именами, видимостью, описанием.
+A -> S: Пользователь нажимает «New project».
+A -> S: Система перенаправляет на страницу создания проекта `/dashboard/projects/new`.
+A -> S: Система отображает страницу «New project» с полями:
+A -> S: Пользователь выбирает группу, вводит name, description, выбирает visibility.
+A -> S: Пользователь нажимает «Create project».
+A -> S: Система валидирует ввод:
+A -> S: Система отправляет `POST /api/v1/projects` с телом: `{ name, description?, group_id, visibility? }`.
+A -> S: API Gateway принимает запрос, маппит `name` (с fallback на `label` для обратной совместимости), передаёт gRPC вызов в auth-service.
+A -> S: auth-service проверяет права пользователя в родительской группе (требуется Maintainer или Owner).
+A -> S: auth-service валидирует видимость проекта относительно родительской группы (проект не может быть более публичным, чем группа).
+A -> S: auth-service создаёт ScopeNode типа `project`:
+A -> S: auth-service генерирует UUID v4 для paired Ontology (`ontology_id`) и создаёт запись в таблице `ontologies`.
+A -> S: auth-service назначает пользователя Owner созданного проекта (запись OrgMembership).
+A -> S: auth-service фиксирует аудиторское событие `project.created`.
+A -> S: API Gateway возвращает `201 Created` с объектом проекта: `{ id, name, type, parent_id, visibility, ontology_id }`.
+A -> S: Фронтенд отображает Toast-уведомление об успехе: «Project created successfully».
+A -> S: Фронтенд перенаправляет в workspace проекта: `/project/:id/workspace`.
+A -> S: Пользователь видит workspace созданного проекта.
+
+
+note over S
+    Класс UC: as is
+    Канал: GUI
+    Источник: US-org.projects.create
+end note
+
+@enduml

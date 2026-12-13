@@ -1,0 +1,46 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-admin.airgap.prepare-air-gapped-package-via-cli: Готовить air-gapped package через `vedo-cli`
+' Актор: DevOps
+' Приоритет: P1
+' Домен: admin
+' Поддомен: airgap
+' Ключевая функция: VF9.3
+' Канал: GUI
+' Класс: as is
+' Источник: US-admin.airgap.prepare; VF9.3
+' Постусловия: Air-gapped package готов к установке или список недостающих артефактов явно выдан DevOps.
+' Краткий сценарий:
+'   1. DevOps выполняет `vedo-cli airgap prepare` в connected environment.
+'   2. `vedo-cli` собирает container images, Helm charts, documentation, default configuration и checksums.
+'   3. DevOps переносит package в isolated environment.
+' Ключевые факты: Подготовка и проверка offline installation package для изолированной среды. Air-gapped package готов к установке или список недостающих артефактов явно выдан DevOps.
+
+title UC-admin.airgap.prepare-air-gapped-package-via-cli: Готовить air-gapped package через `vedo-cli`
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: DevOps выполняет `vedo-cli airgap prepare` в connected environment.
+A -> S: `vedo-cli` собирает container images, Helm charts, documentation, default configuration и checksums.
+A -> S: DevOps переносит package в isolated environment.
+A -> S: Выполняет `vedo-cli airgap verify` для проверки полноты пакета и отсутствия runtime internet dependencies.
+A -> S: Установка выполняется из local registry / local chart mirror.
+
+
+== Альтернативные потоки ==
+alt Альтернатива
+  A -> S: А1: Отсутствует image или chart — verify завершается ошибкой и показывает недостающий artifact.
+  A -> S: А2: Найдена outbound dependency — package считается неготовым к air-gap.
+end
+
+note over S
+    Класс UC: as is
+    Канал: GUI
+    Источник: US-admin.airgap.prepare
+end note
+
+@enduml

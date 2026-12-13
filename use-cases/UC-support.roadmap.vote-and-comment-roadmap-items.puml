@@ -1,0 +1,39 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-support.roadmap.vote-and-comment-roadmap-items: Голосовать и комментировать roadmap
+' Актор: Пользователь
+' Приоритет: P2
+' Домен: support
+' Поддомен: roadmap
+' Ключевая функция: VF12.5
+' Канал: Portal
+' Класс: to be
+' Источник: US-support.roadmap.vote-comment; VF12.5
+' Постусловия: Запрос пользователя отражен в приоритетах roadmap.
+' Краткий сценарий:
+'   1. Пользователь открывает публичный roadmap.
+'   2. Выбирает feature и отдает голос.
+'   3. При необходимости добавляет комментарий.
+' Ключевые факты: Пользователь голосует за элементы roadmap и оставляет комментарии по приоритетам развития. Запрос пользователя отражен в приоритетах roadmap.
+
+title UC-support.roadmap.vote-and-comment-roadmap-items: Голосовать и комментировать roadmap
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Пользователь открывает публичный roadmap.
+A -> S: Выбирает feature и отдает голос.
+A -> S: При необходимости добавляет комментарий.
+A -> S: Система учитывает голос в приоритезации.
+
+
+note over S
+    Класс UC: to be
+    Канал: Portal
+    Источник: US-support.roadmap.vote-comment
+end note
+
+@enduml

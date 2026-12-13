@@ -1,0 +1,39 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-api.auth.issue-and-validate-jwt-tokens: Выдавать и валидировать JWT через Keycloak
+' Актор: Разработчик, API Gateway
+' Приоритет: P0
+' Домен: api
+' Поддомен: auth
+' Ключевая функция: VF6.2
+' Канал: API
+' Класс: to be
+' Источник: US-api.auth.jwt; VF6.2
+' Постусловия: Доступ к API осуществляется через валидный JWT.
+' Краткий сценарий:
+'   1. Клиент получает JWT-токен у провайдера аутентификации.
+'   2. Клиент отправляет API-запрос с Bearer-токеном.
+'   3. API Gateway валидирует токен.
+' Ключевые факты: Получение и валидация JWT-токенов через Keycloak для доступа к API. Доступ к API осуществляется через валидный JWT.
+
+title UC-api.auth.issue-and-validate-jwt-tokens: Выдавать и валидировать JWT через Keycloak
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Клиент получает JWT-токен у провайдера аутентификации.
+A -> S: Клиент отправляет API-запрос с Bearer-токеном.
+A -> S: API Gateway валидирует токен.
+A -> S: Gateway маршрутизирует запрос только после успешной проверки.
+
+
+note over S
+    Класс UC: to be
+    Канал: API
+    Источник: US-api.auth.jwt
+end note
+
+@enduml

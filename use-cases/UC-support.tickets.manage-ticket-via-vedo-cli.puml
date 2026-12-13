@@ -1,0 +1,39 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-support.tickets.manage-ticket-via-vedo-cli: Управлять тикетами поддержки через vedo-cli
+' Актор: Инженер поддержки, DevOps/SRE
+' Приоритет: P1
+' Домен: support
+' Поддомен: tickets
+' Ключевая функция: VF12.1
+' Канал: CLI
+' Класс: as is
+' Источник: US-support.tickets.create-track; VF12.1
+' Постусловия: Тикет обновлён в едином бэкенде, изменение отражено в аудите и пользовательской проекции статуса.
+' Краткий сценарий:
+'   1. Инженер поддержки получает список тикетов через `vedo-cli ticket list`.
+'   2. Просматривает детали через `vedo-cli ticket get`.
+'   3. Добавляет комментарий или меняет статус через `vedo-cli ticket comment|close|reopen|update`.
+' Ключевые факты: Оператор выполняет lifecycle-операции по тикетам через `vedo-cli` без использования админского GUI в VEDO. Тикет обновлён в едином бэкенде, изменение отражено в аудите и пользовательской проекции статуса.
+
+title UC-support.tickets.manage-ticket-via-vedo-cli: Управлять тикетами поддержки через vedo-cli
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Инженер поддержки получает список тикетов через `vedo-cli ticket list`.
+A -> S: Просматривает детали через `vedo-cli ticket get`.
+A -> S: Добавляет комментарий или меняет статус через `vedo-cli ticket comment|close|reopen|update`.
+A -> S: Действия пишутся в единый аудит.
+
+
+note over S
+    Класс UC: as is
+    Канал: CLI
+    Источник: US-support.tickets.create-track
+end note
+
+@enduml

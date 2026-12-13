@@ -1,0 +1,1 @@
+{"fragment":"UC-admin.migration.apply-migrations-with-rollback-via-cli#header","id":"UC-admin.migration.apply-migrations-with-rollback-via-cli","lines":[1,22],"path":"specs/use-cases/UC-admin.migration.apply-migrations-with-rollback-via-cli.puml","role":"use-case","slice":"UC-admin.migration.apply-migrations-with-rollback-via-cli","tokens":250}

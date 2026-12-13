@@ -1,0 +1,46 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-git.branches.manage-branch-workflow: Управлять ветками
+' Актор: Инженер знаний
+' Приоритет: P2
+' Домен: git
+' Поддомен: branches
+' Ключевая функция: VF3.2
+' Канал: GUI
+' Класс: as is
+' Источник: US-git.branches.create-merge; VF3.2
+' Постусловия: Ветка создана/слита
+' Краткий сценарий:
+'   1. Пользователь нажимает "Создать ветку"
+'   2. Вводит имя ветки
+'   3. Выбирает базовую ветку (main, dev)
+' Ключевые факты: Создание и слияние веток для параллельной разработки. Ветка создана/слита
+
+title UC-git.branches.manage-branch-workflow: Управлять ветками
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Пользователь нажимает "Создать ветку"
+A -> S: Вводит имя ветки
+A -> S: Выбирает базовую ветку (main, dev)
+A -> S: Система создаёт ветку в PostgreSQL
+A -> S: Пользователь переключается между ветками
+
+
+== Альтернативные потоки ==
+alt Альтернатива
+  A -> S: А1: Пользователь выбирает коммит из ветки A
+  A -> S: А2: Система переносит коммит в текущую ветку
+end
+
+note over S
+    Класс UC: as is
+    Канал: GUI
+    Источник: US-git.branches.create-merge
+end note
+
+@enduml

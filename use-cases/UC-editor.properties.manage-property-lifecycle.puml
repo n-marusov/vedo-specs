@@ -1,0 +1,49 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-editor.properties.manage-property-lifecycle: Управлять свойствами
+' Актор: Инженер знаний
+' Приоритет: P0
+' Домен: editor
+' Поддомен: properties
+' Ключевая функция: VF2.2
+' Канал: GUI
+' Класс: as is
+' Источник: US-editor.properties.create-datatype; VF2.2
+' Постусловия: Свойство создано/изменено, наследуется подклассами
+' Краткий сценарий:
+'   1. Пользователь выбирает класс (domain) для свойства
+'   2. Выбирает тип: DatatypeProperty или ObjectProperty
+'   3. Заполняет:
+' Ключевые факты: Создание и редактирование DatatypeProperty и ObjectProperty. Свойство создано/изменено, наследуется подклассами
+
+title UC-editor.properties.manage-property-lifecycle: Управлять свойствами
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Пользователь выбирает класс (domain) для свойства
+A -> S: Выбирает тип: DatatypeProperty или ObjectProperty
+A -> S: Заполняет:
+A -> S: Для ObjectProperty:
+A -> S: Устанавливает кардинальность (minCardinality, maxCardinality)
+A -> S: Система валидирует (существование domain/range, совместимость типов)
+A -> S: Система сохраняет свойство, связывая с domain
+A -> S: Свойство наследуется всеми подклассами domain
+
+
+== Альтернативные потоки ==
+alt Альтернатива
+  A -> S: А1: Domain из нескольких классов — через объединение (unionOf)
+  A -> S: А2: Range из нескольких классов — через объединение или пересечение
+end
+
+note over S
+    Класс UC: as is
+    Канал: GUI
+    Источник: US-editor.properties.create-datatype
+end note
+
+@enduml

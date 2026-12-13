@@ -1,0 +1,39 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-api.webhooks.manage-subscriptions-and-delivery: Управлять webhook-подписками и доставкой событий
+' Актор: Разработчик
+' Приоритет: P1
+' Домен: api
+' Поддомен: webhooks
+' Ключевая функция: VF6.3
+' Канал: API/Webhook
+' Класс: as is
+' Источник: US-api.webhooks.manage; VF6.3
+' Постусловия: Подписка активна, события доставляются по контракту.
+' Краткий сценарий:
+'   1. Разработчик создает или обновляет webhook-подписку.
+'   2. Система регистрирует endpoint и параметры доставки.
+'   3. При наступлении события система отправляет POST-уведомление.
+' Ключевые факты: Настройка webhook-подписок и отправка HTTP-уведомлений при событиях create/update/delete и коммитах. Подписка активна, события доставляются по контракту.
+
+title UC-api.webhooks.manage-subscriptions-and-delivery: Управлять webhook-подписками и доставкой событий
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Разработчик создает или обновляет webhook-подписку.
+A -> S: Система регистрирует endpoint и параметры доставки.
+A -> S: При наступлении события система отправляет POST-уведомление.
+A -> S: Система фиксирует результат доставки.
+
+
+note over S
+    Класс UC: as is
+    Канал: API/Webhook
+    Источник: US-api.webhooks.manage
+end note
+
+@enduml

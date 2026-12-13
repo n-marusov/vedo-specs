@@ -1,0 +1,51 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-editor.properties.manage-ontology-annotations: Управлять аннотациями
+' Актор: Инженер знаний
+' Приоритет: P1
+' Домен: editor
+' Поддомен: properties
+' Ключевая функция: VF2.4
+' Канал: GUI
+' Класс: as is
+' Источник: US-editor.annotations.add-label; VF2.4
+' Постусловия: Аннотации сохранены, доступны в интерфейсе и API
+' Краткий сценарий:
+'   1. Пользователь выбирает элемент онтологии
+'   2. Заполняет rdfs:label (наименование)
+'   3. Заполняет rdfs:comment (описание)
+' Ключевые факты: Добавление метаданных к классам, свойствам и индивидам. Аннотации сохранены, доступны в интерфейсе и API
+
+title UC-editor.properties.manage-ontology-annotations: Управлять аннотациями
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== стандартные аннотации ==
+A -> S: Пользователь выбирает элемент онтологии
+A -> S: Заполняет rdfs:label (наименование)
+A -> S: Заполняет rdfs:comment (описание)
+A -> S: При необходимости указывает rdfs:seeAlso (внешние ссылки)
+
+== пользовательские аннотации ==
+A -> S: Пользователь создаёт AnnotationProperty (через UC-editor.properties.manage-property-lifecycle)
+A -> S: Свойство автоматически появляется в формах редактирования
+A -> S: Пользователь заполняет значение
+
+
+== Альтернативные потоки ==
+alt Альтернатива
+  A -> S: А1: Пользователь переключает язык контента
+  A -> S: А2: Вводит значения label/comment на выбранном языке
+  A -> S: А3: Система сохраняет с языковым тегом
+end
+
+note over S
+    Класс UC: as is
+    Канал: GUI
+    Источник: US-editor.annotations.add-label
+end note
+
+@enduml

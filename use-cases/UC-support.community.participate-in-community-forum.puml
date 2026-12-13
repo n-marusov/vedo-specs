@@ -1,0 +1,39 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-support.community.participate-in-community-forum: Участвовать в community-форуме
+' Актор: Пользователь сообщества, Инженер поддержки
+' Приоритет: P2
+' Домен: support
+' Поддомен: community
+' Ключевая функция: VF12.6
+' Канал: Portal
+' Класс: to be
+' Источник: US-support.community.forum; VF12.6
+' Постусловия: Знания по продукту накапливаются в community-канале.
+' Краткий сценарий:
+'   1. Пользователь открывает форум сообщества.
+'   2. Создает вопрос или отвечает в существующей теме.
+'   3. Модерация применяет правила сообщества.
+' Ключевые факты: Обсуждение вопросов и обмен решениями между пользователями с модерацией сообщества и команды VEDO. Знания по продукту накапливаются в community-канале.
+
+title UC-support.community.participate-in-community-forum: Участвовать в community-форуме
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Пользователь открывает форум сообщества.
+A -> S: Создает вопрос или отвечает в существующей теме.
+A -> S: Модерация применяет правила сообщества.
+A -> S: Решение становится доступным другим пользователям.
+
+
+note over S
+    Класс UC: to be
+    Канал: Portal
+    Источник: US-support.community.forum
+end note
+
+@enduml

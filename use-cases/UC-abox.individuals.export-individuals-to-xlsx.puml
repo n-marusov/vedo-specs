@@ -1,0 +1,39 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-abox.individuals.export-individuals-to-xlsx: Экспортировать индивидов в XLSX
+' Актор: Инженер знаний
+' Приоритет: P1
+' Домен: abox
+' Поддомен: individuals
+' Ключевая функция: VF4.10
+' Канал: Mixed
+' Класс: to be
+' Источник: US-abox.individuals.export-xlsx; VF4.10
+' Постусловия: Экспорт с выбранными полями выполнен.
+' Краткий сценарий:
+'   1. Пользователь открывает список индивидов класса.
+'   2. Выбирает набор индивидов и колонки для выгрузки.
+'   3. Система формирует экспортный файл.
+' Ключевые факты: Экспорт выбранных индивидов с настраиваемыми колонками (какие свойства включить). Экспорт с выбранными полями выполнен.
+
+title UC-abox.individuals.export-individuals-to-xlsx: Экспортировать индивидов в XLSX
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Пользователь открывает список индивидов класса.
+A -> S: Выбирает набор индивидов и колонки для выгрузки.
+A -> S: Система формирует экспортный файл.
+A -> S: Пользователь скачивает файл.
+
+
+note over S
+    Класс UC: to be
+    Канал: Mixed
+    Источник: US-abox.individuals.export-xlsx
+end note
+
+@enduml

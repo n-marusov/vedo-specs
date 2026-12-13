@@ -1,0 +1,39 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-support.feedback.review-feedback-analytics: Анализировать дашборд обратной связи
+' Актор: Product Manager, Support Lead
+' Приоритет: P2
+' Домен: support
+' Поддомен: feedback
+' Ключевая функция: VF12.8
+' Канал: Mixed
+' Класс: as is
+' Источник: US-metrics.analytics.feedback; VF12.8
+' Постусловия: Решения по roadmap и поддержке принимаются на основе аналитики обратной связи.
+' Краткий сценарий:
+'   1. Система агрегирует обратную связь и тикеты по категориям.
+'   2. Система формирует аналитические метрики и тренды.
+'   3. Product Manager/Support Lead открывает дашборд.
+' Ключевые факты: Классификация обратной связи (баг/улучшение/UX/вопрос/похвала) и анализ трендов удовлетворенности. Решения по roadmap и поддержке принимаются на основе аналитики обратной связи.
+
+title UC-support.feedback.review-feedback-analytics: Анализировать дашборд обратной связи
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Система агрегирует обратную связь и тикеты по категориям.
+A -> S: Система формирует аналитические метрики и тренды.
+A -> S: Product Manager/Support Lead открывает дашборд.
+A -> S: Команда использует результаты для приоритезации изменений.
+
+
+note over S
+    Класс UC: as is
+    Канал: Mixed
+    Источник: US-metrics.analytics.feedback
+end note
+
+@enduml

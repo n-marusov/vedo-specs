@@ -1,0 +1,44 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-projects.lifecycle.fork: Fork demo project into user workspace
+' Актор: Аутентифицированный пользователь (любая роль, включая Guest)
+' Приоритет: P0
+' Домен: projects
+' Поддомен: lifecycle
+' Ключевая функция: VF17
+' Канал: GUI
+' Класс: as is
+' Источник: UC-projects.lifecycle.fork; VF17
+' Постусловия: Не зафиксированы.
+' Краткий сценарий:
+'   1. Пользователь открывает страницу source Project.
+'   2. Пользователь нажимает «Fork».
+'   3. Система проверяет read-доступ к source Project (membership resolver).
+' Ключевые факты: Не зафиксированы.
+
+title UC-projects.lifecycle.fork: Fork demo project into user workspace
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Пользователь открывает страницу source Project.
+A -> S: Пользователь нажимает «Fork».
+A -> S: Система проверяет read-доступ к source Project (membership resolver).
+A -> S: Система создаёт новый Project:
+A -> S: Система создаёт парную запись в `ontologies` (1:1).
+A -> S: Система назначает пользователю роль Owner нового Project.
+A -> S: Система вызывает Versioning Service gRPC `CopyBranch(source_ontology_id, "main", new_ontology_id)`.
+A -> S: Система возвращает `201 Created` с `{project_id, ontology_id, upstream_project_id}`.
+A -> S: Пользователь перенаправляется на страницу нового Project.
+
+
+note over S
+    Класс UC: as is
+    Канал: GUI
+    Источник: UC-projects.lifecycle.fork
+end note
+
+@enduml

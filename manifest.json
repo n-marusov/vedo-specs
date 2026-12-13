@@ -2,7 +2,7 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 226,
+    "artifacts": 281,
     "contracts": 3,
     "registrations": 189,
     "ADR": 126,
@@ -10,6 +10,7 @@
     "C4": 1,
     "DOMAIN": 5,
     "GATES": 1,
+    "UC": 55,
     "US": 92
   },
   "artifacts": [
@@ -1511,6 +1512,886 @@
         "TBD-process3",
         "VF17",
         "VF3"
+      ]
+    },
+    {
+      "id": "UC-abox.individuals.export-individuals-to-xlsx",
+      "type": "UC",
+      "path": "specs/use-cases/UC-abox.individuals.export-individuals-to-xlsx.puml",
+      "sha256": "4dc9293cea82b04d7a091ef77dcbfe8fc700d79adc65ac5caef56ee9c162fd38",
+      "title": "UC-abox.individuals.export-individuals-to-xlsx: Экспортировать индивидов в XLSX",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.export-individuals-to-xlsx",
+        "US-abox.individuals.export-xlsx",
+        "VF4.10"
+      ]
+    },
+    {
+      "id": "UC-abox.individuals.manage-individual-lifecycle",
+      "type": "UC",
+      "path": "specs/use-cases/UC-abox.individuals.manage-individual-lifecycle.puml",
+      "sha256": "9b0438acc6d52022eb4391026b3a3debdd7123cabf27745cbc30e5b8d55ca5ac",
+      "title": "UC-abox.individuals.manage-individual-lifecycle: Управлять индивидами (ABox)",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.manage-individual-lifecycle",
+        "US-abox.individuals.create",
+        "VF4.1"
+      ]
+    },
+    {
+      "id": "UC-abox.individuals.navigate-linked-individuals",
+      "type": "UC",
+      "path": "specs/use-cases/UC-abox.individuals.navigate-linked-individuals.puml",
+      "sha256": "ca53c7992dd9f574d957a30f9f1e9e7aa082192dae316271c801c11b7db7d764",
+      "title": "UC-abox.individuals.navigate-linked-individuals: Переходить к связанным индивидам",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.navigate-linked-individuals",
+        "US-abox.individuals.navigate-link",
+        "VF4.11"
+      ]
+    },
+    {
+      "id": "UC-admin.access.manage-membership-and-permissions",
+      "type": "UC",
+      "path": "specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml",
+      "sha256": "147df664119d1433d74687ab3ed16d9422e87b95a2e7028cdad85b74ea6e308f",
+      "title": "UC-admin.access.manage-membership-and-permissions: Настраивать доступ",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-admin.access.manage-membership-and-permissions",
+        "US-admin.access.assign-role",
+        "VF6.2"
+      ]
+    },
+    {
+      "id": "UC-admin.airgap.prepare-air-gapped-package-via-cli",
+      "type": "UC",
+      "path": "specs/use-cases/UC-admin.airgap.prepare-air-gapped-package-via-cli.puml",
+      "sha256": "0dcd92934766af80c839430db4134f98e1b2144db87ef1ecceb6b44efc98f2e2",
+      "title": "UC-admin.airgap.prepare-air-gapped-package-via-cli: Готовить air-gapped package через `vedo-cli`",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-admin.airgap.prepare-air-gapped-package-via-cli",
+        "US-admin.airgap.prepare",
+        "VF9.3"
+      ]
+    },
+    {
+      "id": "UC-admin.backup.manage-backup-and-restore-via-cli",
+      "type": "UC",
+      "path": "specs/use-cases/UC-admin.backup.manage-backup-and-restore-via-cli.puml",
+      "sha256": "080e5355ad62ea5ba6ffa6e35cc42f2dd0cf77688d588a6d0fb258e80b68d956",
+      "title": "UC-admin.backup.manage-backup-and-restore-via-cli: Управлять backup/restore через `vedo-cli`",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-admin.backup.manage-backup-and-restore-via-cli",
+        "US-admin.backup.daily",
+        "VF9.1"
+      ]
+    },
+    {
+      "id": "UC-admin.migration.apply-migrations-with-rollback-via-cli",
+      "type": "UC",
+      "path": "specs/use-cases/UC-admin.migration.apply-migrations-with-rollback-via-cli.puml",
+      "sha256": "2324ce5a16b0e03a1cdc08fd13b94c0989aeb824589d8e5440978ec915fcdfe8",
+      "title": "UC-admin.migration.apply-migrations-with-rollback-via-cli: Выполнять миграции с rollback через `vedo-cli`",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-admin.migration.apply-migrations-with-rollback-via-cli",
+        "US-admin.migration.schema-rollback",
+        "VF9.2"
+      ]
+    },
+    {
+      "id": "UC-admin.migration.transfer-and-diff-ontologies-via-cli",
+      "type": "UC",
+      "path": "specs/use-cases/UC-admin.migration.transfer-and-diff-ontologies-via-cli.puml",
+      "sha256": "403e41da00a41760ec32938227f3a5fbec5de1682b0d31d85020cadc592a137d",
+      "title": "UC-admin.migration.transfer-and-diff-ontologies-via-cli: Переносить и сравнивать онтологии через `vedo-cli`",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-admin.migration.transfer-and-diff-ontologies-via-cli",
+        "US-admin.migration.diff",
+        "VF9.4"
+      ]
+    },
+    {
+      "id": "UC-admin.system.manage-platform-configuration",
+      "type": "UC",
+      "path": "specs/use-cases/UC-admin.system.manage-platform-configuration.puml",
+      "sha256": "2f7719df2068b0366b8c74a38198f92f5d87cb8ca44c02a19ad4d7781d6f09e7",
+      "title": "UC-admin.system.manage-platform-configuration: Управлять системой",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-admin.system.manage-platform-configuration",
+        "US-admin.endpoints.create-bind",
+        "VF9.1"
+      ]
+    },
+    {
+      "id": "UC-api.auth.issue-and-validate-jwt-tokens",
+      "type": "UC",
+      "path": "specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml",
+      "sha256": "a80ff0c3dfa495a79030af0994557d6c14a0c75277edc64db275b48577f64f98",
+      "title": "UC-api.auth.issue-and-validate-jwt-tokens: Выдавать и валидировать JWT через Keycloak",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-api.auth.issue-and-validate-jwt-tokens",
+        "US-api.auth.jwt",
+        "VF6.2"
+      ]
+    },
+    {
+      "id": "UC-api.docs.view-openapi-specification",
+      "type": "UC",
+      "path": "specs/use-cases/UC-api.docs.view-openapi-specification.puml",
+      "sha256": "a6d851e392aa3a35d4cd9cd89da5e53d0c2a045b85594c2eaf11db16da394db6",
+      "title": "UC-api.docs.view-openapi-specification: Просматривать OpenAPI/Swagger спецификацию",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-api.docs.view-openapi-specification",
+        "US-api.docs.openapi",
+        "VF6.4"
+      ]
+    },
+    {
+      "id": "UC-api.integration.integrate-through-platform-apis",
+      "type": "UC",
+      "path": "specs/use-cases/UC-api.integration.integrate-through-platform-apis.puml",
+      "sha256": "09f034b738688551f31432a70e8ad291fabe0cf1c091631d76f3f59094031039",
+      "title": "UC-api.integration.integrate-through-platform-apis: Интегрироваться через API",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-api.integration.integrate-through-platform-apis",
+        "US-api.classes.create-rest",
+        "VF6.1"
+      ]
+    },
+    {
+      "id": "UC-api.webhooks.manage-subscriptions-and-delivery",
+      "type": "UC",
+      "path": "specs/use-cases/UC-api.webhooks.manage-subscriptions-and-delivery.puml",
+      "sha256": "c44c09eac6452742c676ee8bd7d0df1136323d8eca966984c5dcabbde5131218",
+      "title": "UC-api.webhooks.manage-subscriptions-and-delivery: Управлять webhook-подписками и доставкой событий",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-api.webhooks.manage-subscriptions-and-delivery",
+        "US-api.webhooks.manage",
+        "VF6.3"
+      ]
+    },
+    {
+      "id": "UC-browse.graph.view-ontology-graph-with-pagination",
+      "type": "UC",
+      "path": "specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml",
+      "sha256": "f6512d1583484f66a66e59b8c3f0552416ddee18e9951a4a5300682be3c79cff",
+      "title": "UC-browse.graph.view-ontology-graph-with-pagination: Просматривать граф онтологии с пагинацией",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-browse.graph.view-ontology-graph-with-pagination",
+        "US-browse.graph.paginated",
+        "VF1.2"
+      ]
+    },
+    {
+      "id": "UC-browse.public.view-published-ontology",
+      "type": "UC",
+      "path": "specs/use-cases/UC-browse.public.view-published-ontology.puml",
+      "sha256": "4f11c46a240b4af45cb946cd29a84cf67ac8b8e6e11451e57573a37a363e0588",
+      "title": "UC-browse.public.view-published-ontology: Просматривать опубликованную онтологию без авторизации",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-browse.public.view-published-ontology",
+        "US-browse.public.view",
+        "VF11.1"
+      ]
+    },
+    {
+      "id": "UC-browse.search.execute-sparql-query-through-gui",
+      "type": "UC",
+      "path": "specs/use-cases/UC-browse.search.execute-sparql-query-through-gui.puml",
+      "sha256": "3804d8ca6de76dceef676135203db61f5c15128ee98302634273e0fc012909ce",
+      "title": "UC-browse.search.execute-sparql-query-through-gui: Выполнить SPARQL-запрос через GUI",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-browse.search.execute-sparql-query-through-gui",
+        "US-api.cypher.execute",
+        "VF10.1"
+      ]
+    },
+    {
+      "id": "UC-browse.search.search-ontology-elements",
+      "type": "UC",
+      "path": "specs/use-cases/UC-browse.search.search-ontology-elements.puml",
+      "sha256": "854c9593e4c5780a88de36b5a25fa7d47d71b3fd3f23c83fc3cc6348cc876b89",
+      "title": "UC-browse.search.search-ontology-elements: Искать элементы",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-browse.search.search-ontology-elements",
+        "US-browse.search.fulltext",
+        "VF1.4"
+      ]
+    },
+    {
+      "id": "UC-browse.tree.view-ontology-tree-and-graph",
+      "type": "UC",
+      "path": "specs/use-cases/UC-browse.tree.view-ontology-tree-and-graph.puml",
+      "sha256": "c368e27a0a2843d669aeca9bd2d9848b7d1c771668a0b7f9ce5dcc16d3dbf18b",
+      "title": "UC-browse.tree.view-ontology-tree-and-graph: Просматривать онтологию",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-browse.tree.view-ontology-tree-and-graph",
+        "US-browse.tree.graph-view",
+        "VF1.1"
+      ]
+    },
+    {
+      "id": "UC-diagnostics.trace.diagnose-incident-by-trace-id",
+      "type": "UC",
+      "path": "specs/use-cases/UC-diagnostics.trace.diagnose-incident-by-trace-id.puml",
+      "sha256": "481881aeb20560b1902704ca3c2365767d3daa7a302a6eafc971276435e10b80",
+      "title": "UC-diagnostics.trace.diagnose-incident-by-trace-id: Диагностировать инцидент по `trace_id`",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "P1",
+        "UC-diagnostics.trace.diagnose-incident-by-trace-id",
+        "US-diagnostics.trace.diagnose",
+        "VF9.5"
+      ]
+    },
+    {
+      "id": "UC-editor.classes.manage-class-lifecycle",
+      "type": "UC",
+      "path": "specs/use-cases/UC-editor.classes.manage-class-lifecycle.puml",
+      "sha256": "f86dfcaaab3d87bf892b7056d037bb526aa97b6602ef56aa09860d38a2cc8171",
+      "title": "UC-editor.classes.manage-class-lifecycle: Управлять классами",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-editor.classes.manage-class-lifecycle",
+        "US-editor.classes.create-parents",
+        "VF2.1"
+      ]
+    },
+    {
+      "id": "UC-editor.classes.manage-data-quality-rules",
+      "type": "UC",
+      "path": "specs/use-cases/UC-editor.classes.manage-data-quality-rules.puml",
+      "sha256": "d557f619f6dcfea47734ff109504193d1d4e4d39a9a3cd6e03a87c9e3cd054eb",
+      "title": "UC-editor.classes.manage-data-quality-rules: Контролировать качество данных",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-editor.classes.manage-data-quality-rules",
+        "US-editor.rules.create-visual",
+        "VF2"
+      ]
+    },
+    {
+      "id": "UC-editor.classes.validate-ontology-with-shacl",
+      "type": "UC",
+      "path": "specs/use-cases/UC-editor.classes.validate-ontology-with-shacl.puml",
+      "sha256": "99bd1ae42a0ea29372ab1fd754105e7180fc1ad04c458c2c95b8dbbb62fb9368",
+      "title": "UC-editor.classes.validate-ontology-with-shacl: Валидировать онтологию",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-editor.classes.validate-ontology-with-shacl",
+        "US-editor.classes.validate-shacl",
+        "VF2"
+      ]
+    },
+    {
+      "id": "UC-editor.properties.manage-ontology-annotations",
+      "type": "UC",
+      "path": "specs/use-cases/UC-editor.properties.manage-ontology-annotations.puml",
+      "sha256": "d93ba79cfd4cb18c6e143d6eb50e41b1d153e8f008b956eace2fd701b8d21369",
+      "title": "UC-editor.properties.manage-ontology-annotations: Управлять аннотациями",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-editor.properties.manage-ontology-annotations",
+        "US-editor.annotations.add-label",
+        "VF2.4"
+      ]
+    },
+    {
+      "id": "UC-editor.properties.manage-property-lifecycle",
+      "type": "UC",
+      "path": "specs/use-cases/UC-editor.properties.manage-property-lifecycle.puml",
+      "sha256": "53249ba0f8b237db3e3448e9ea0c66bc1e601f6b1795c38b181b4e0c2b7cfe96",
+      "title": "UC-editor.properties.manage-property-lifecycle: Управлять свойствами",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-editor.properties.manage-property-lifecycle",
+        "US-editor.properties.create-datatype",
+        "VF2.2"
+      ]
+    },
+    {
+      "id": "UC-git.branches.manage-branch-workflow",
+      "type": "UC",
+      "path": "specs/use-cases/UC-git.branches.manage-branch-workflow.puml",
+      "sha256": "2801ab2f31e77a328f54c989f50cfeb1d7edb9f81af8e350250ddd959505e96a",
+      "title": "UC-git.branches.manage-branch-workflow: Управлять ветками",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-git.branches.manage-branch-workflow",
+        "US-git.branches.create-merge",
+        "VF3.2"
+      ]
+    },
+    {
+      "id": "UC-git.commits.compare-ontology-versions",
+      "type": "UC",
+      "path": "specs/use-cases/UC-git.commits.compare-ontology-versions.puml",
+      "sha256": "f83f8c09b44cab6980e6f6ae0f43aa1c8b3b9cfbb0f37c120cad473175b36f0f",
+      "title": "UC-git.commits.compare-ontology-versions: Сравнивать версии",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-git.commits.compare-ontology-versions",
+        "US-git.commits.compare",
+        "VF3.5"
+      ]
+    },
+    {
+      "id": "UC-git.commits.manage-commit-history",
+      "type": "UC",
+      "path": "specs/use-cases/UC-git.commits.manage-commit-history.puml",
+      "sha256": "e7f804bb1a65c79e1935794572d8d42873ae30ad2f507b1dbbfb377f9f772975",
+      "title": "UC-git.commits.manage-commit-history: Управлять версиями",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-git.commits.manage-commit-history",
+        "US-git.commits.create",
+        "VF3.1"
+      ]
+    },
+    {
+      "id": "UC-io.export.export-ontology-to-docx",
+      "type": "UC",
+      "path": "specs/use-cases/UC-io.export.export-ontology-to-docx.puml",
+      "sha256": "cc4a574fa733c980b359626b9a4c07dffcb19263d7dbf9a0895071e9869f6265",
+      "title": "UC-io.export.export-ontology-to-docx: Экспортировать онтологию в DOCX",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-io.export.export-ontology-to-docx",
+        "US-io.export.docx",
+        "VF8.2"
+      ]
+    },
+    {
+      "id": "UC-io.forms.configure-import-form-templates",
+      "type": "UC",
+      "path": "specs/use-cases/UC-io.forms.configure-import-form-templates.puml",
+      "sha256": "c52564a903503b1bb999956e0848140bf0bd57a69a9ea3d5a7e6f895db3b920a",
+      "title": "UC-io.forms.configure-import-form-templates: Настраивать шаблоны форм импорта",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-io.forms.configure-import-form-templates",
+        "US-io.forms.configure-templates",
+        "VF8.5"
+      ]
+    },
+    {
+      "id": "UC-io.import.batch-extract-ontology",
+      "type": "UC",
+      "path": "specs/use-cases/UC-io.import.batch-extract-ontology.puml",
+      "sha256": "dd3f763a2ecac858976f0d713a0e3c3380d636eab0f82a75cb8818a580f8b4ba",
+      "title": "UC-io.import.batch-extract-ontology: Пакетное извлечение онтологии из нескольких документов",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-io.import.batch-extract-ontology",
+        "US-io.document.batch-extract",
+        "VF14.7"
+      ]
+    },
+    {
+      "id": "UC-io.import.extract-ontology-from-document",
+      "type": "UC",
+      "path": "specs/use-cases/UC-io.import.extract-ontology-from-document.puml",
+      "sha256": "96e8786a0ae30a92b878886c993f8df72d6899db474144fa7c5021ee6ca1ed56",
+      "title": "UC-io.import.extract-ontology-from-document: Извлечь онтологию из загружаемого документа",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-io.import.extract-ontology-from-document",
+        "US-io.document.extract-md-txt",
+        "VF14.6"
+      ]
+    },
+    {
+      "id": "UC-io.import.import-and-export-ontology-data",
+      "type": "UC",
+      "path": "specs/use-cases/UC-io.import.import-and-export-ontology-data.puml",
+      "sha256": "ee5d072036022542413af656cc877f3440d4c470e01726b28ca7b651157d86d7",
+      "title": "UC-io.import.import-and-export-ontology-data: Обмениваться данными",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-io.import.import-and-export-ontology-data",
+        "US-io.export.canonical-turtle",
+        "VF8.1"
+      ]
+    },
+    {
+      "id": "UC-io.import.import-and-export-ontology-xlsx",
+      "type": "UC",
+      "path": "specs/use-cases/UC-io.import.import-and-export-ontology-xlsx.puml",
+      "sha256": "497d4caeb8a0c183a23df615bb1d622f1e1b839a581282e5e0e3a8a7600d2a7f",
+      "title": "UC-io.import.import-and-export-ontology-xlsx: Импортировать и экспортировать онтологию в XLSX",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-io.import.import-and-export-ontology-xlsx",
+        "US-io.xlsx.import-export",
+        "VF8.1"
+      ]
+    },
+    {
+      "id": "UC-io.import.import-structured-data",
+      "type": "UC",
+      "path": "specs/use-cases/UC-io.import.import-structured-data.puml",
+      "sha256": "dc769a8eb980f724b9bceba5f673474a91927ff712b78a8f5fbabc08ce67b22a",
+      "title": "UC-io.import.import-structured-data: Импортировать структурированные данные как онтологию",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-io.import.import-structured-data",
+        "US-io.document.extract-structured",
+        "VF14.4"
+      ]
+    },
+    {
+      "id": "UC-io.publish.publish-ontology-snapshot",
+      "type": "UC",
+      "path": "specs/use-cases/UC-io.publish.publish-ontology-snapshot.puml",
+      "sha256": "b057a3424175d55e118cae13674f1b0d64e5ad59f047adee87a09dbae6e320ce",
+      "title": "UC-io.publish.publish-ontology-snapshot: Публиковать снэпшот онтологии",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-io.publish.publish-ontology-snapshot",
+        "US-io.publish.snapshot",
+        "VF11.1"
+      ]
+    },
+    {
+      "id": "UC-io.reports.generate-ontology-reports",
+      "type": "UC",
+      "path": "specs/use-cases/UC-io.reports.generate-ontology-reports.puml",
+      "sha256": "12a0049c2106e79597a029c6a23241ab0860eee9169a5d96edbb8ff6e11492db",
+      "title": "UC-io.reports.generate-ontology-reports: Формировать отчеты по онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-io.reports.generate-ontology-reports",
+        "US-io.reports.generate",
+        "VF8.6"
+      ]
+    },
+    {
+      "id": "UC-metrics.analytics.view-ontology-complexity-trends",
+      "type": "UC",
+      "path": "specs/use-cases/UC-metrics.analytics.view-ontology-complexity-trends.puml",
+      "sha256": "496fde944280cb852170111caa59092ccda6c56e3ca44532b6966524d65cde9a",
+      "title": "UC-metrics.analytics.view-ontology-complexity-trends: Просматривать графики сложности онтологии",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-metrics.analytics.view-ontology-complexity-trends",
+        "US-metrics.analytics.complexity",
+        "VF7.2"
+      ]
+    },
+    {
+      "id": "UC-metrics.analytics.view-ontology-metrics",
+      "type": "UC",
+      "path": "specs/use-cases/UC-metrics.analytics.view-ontology-metrics.puml",
+      "sha256": "d1833aaa22c7e946e1448ceb7454b132f45facb82c9944ddc456a946df5193e0",
+      "title": "UC-metrics.analytics.view-ontology-metrics: Анализировать метрики",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-metrics.analytics.view-ontology-metrics",
+        "US-metrics.analytics.complexity",
+        "VF7.1"
+      ]
+    },
+    {
+      "id": "UC-org.groups.manage-group-lifecycle",
+      "type": "UC",
+      "path": "specs/use-cases/UC-org.groups.manage-group-lifecycle.puml",
+      "sha256": "64ced084d60e6df95144f2cdf90ab0cdda317c8fb39b4638b32d2f08a14ee885",
+      "title": "UC-org.groups.manage-group-lifecycle: Управление жизненным циклом групп",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-org.groups.manage-group-lifecycle",
+        "US-org.groups.create",
+        "VF17"
+      ]
+    },
+    {
+      "id": "UC-org.projects.manage-project-lifecycle",
+      "type": "UC",
+      "path": "specs/use-cases/UC-org.projects.manage-project-lifecycle.puml",
+      "sha256": "c4c3b910c7f9d9015b0f7953f6d8f0efde14952efa53d3b16c32026c11d435cd",
+      "title": "UC-org.projects.manage-project-lifecycle: Управление жизненным циклом проектов",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-org.projects.manage-project-lifecycle",
+        "US-org.projects.create",
+        "VF17"
+      ]
+    },
+    {
+      "id": "UC-platform.landing.first-visit-and-signup",
+      "type": "UC",
+      "path": "specs/use-cases/UC-platform.landing.first-visit-and-signup.puml",
+      "sha256": "b195da0fe1fda13da84cc9ff50517116312da03488883dc63956078dd39fd41a",
+      "title": "UC-platform.landing.first-visit-and-signup: Первое знакомство с платформой и регистрация через посадочную страницу",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-platform.landing.first-visit-and-signup",
+        "US-platform.landing.first-visit",
+        "VF0"
+      ]
+    },
+    {
+      "id": "UC-projects.lifecycle.fork",
+      "type": "UC",
+      "path": "specs/use-cases/UC-projects.lifecycle.fork.puml",
+      "sha256": "aa6b3fcf0e9e5dd3686328a60d959575564b56cf6e312e441893ba1e4f46dcfa",
+      "title": "UC-projects.lifecycle.fork: Fork demo project into user workspace",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-projects.lifecycle.fork",
+        "VF17"
+      ]
+    },
+    {
+      "id": "UC-support.community.participate-in-community-forum",
+      "type": "UC",
+      "path": "specs/use-cases/UC-support.community.participate-in-community-forum.puml",
+      "sha256": "662940a66efd628ab42d25eba740c5fd7a0dbf2a46f79ad7340139396f873a19",
+      "title": "UC-support.community.participate-in-community-forum: Участвовать в community-форуме",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-support.community.participate-in-community-forum",
+        "US-support.community.forum",
+        "VF12.6"
+      ]
+    },
+    {
+      "id": "UC-support.feedback.review-feedback-analytics",
+      "type": "UC",
+      "path": "specs/use-cases/UC-support.feedback.review-feedback-analytics.puml",
+      "sha256": "1586f3df06432b018c4ac6a17877937afd10d838ff4a403495faee85eeb99c15",
+      "title": "UC-support.feedback.review-feedback-analytics: Анализировать дашборд обратной связи",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-support.feedback.review-feedback-analytics",
+        "US-metrics.analytics.feedback",
+        "VF12.8"
+      ]
+    },
+    {
+      "id": "UC-support.feedback.submit-in-app-feedback-and-nps",
+      "type": "UC",
+      "path": "specs/use-cases/UC-support.feedback.submit-in-app-feedback-and-nps.puml",
+      "sha256": "558d291d1295f5ed2dd5d85282bd53552b32412b61f8196d4250171cb110f622",
+      "title": "UC-support.feedback.submit-in-app-feedback-and-nps: Отправлять in-app feedback и NPS",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-support.feedback.submit-in-app-feedback-and-nps",
+        "US-support.feedback.in-app-nps",
+        "VF12.3"
+      ]
+    },
+    {
+      "id": "UC-support.knowledge.search-knowledge-base-and-faq",
+      "type": "UC",
+      "path": "specs/use-cases/UC-support.knowledge.search-knowledge-base-and-faq.puml",
+      "sha256": "c244d58ee8daff3de3ed779399b40bb1453cee786a2e2903ef9689998683689a",
+      "title": "UC-support.knowledge.search-knowledge-base-and-faq: Искать ответы в базе знаний и FAQ",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-support.knowledge.search-knowledge-base-and-faq",
+        "US-support.knowledge.search",
+        "VF12.2"
+      ]
+    },
+    {
+      "id": "UC-support.roadmap.vote-and-comment-roadmap-items",
+      "type": "UC",
+      "path": "specs/use-cases/UC-support.roadmap.vote-and-comment-roadmap-items.puml",
+      "sha256": "744bb20a867720b65db99b820f2a4cb52a043f84ac0c6ac5c47343f05d9522d6",
+      "title": "UC-support.roadmap.vote-and-comment-roadmap-items: Голосовать и комментировать roadmap",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-support.roadmap.vote-and-comment-roadmap-items",
+        "US-support.roadmap.vote-comment",
+        "VF12.5"
+      ]
+    },
+    {
+      "id": "UC-support.status.view-public-status-page",
+      "type": "UC",
+      "path": "specs/use-cases/UC-support.status.view-public-status-page.puml",
+      "sha256": "d5aa516309b121d80c0ee28887f30eccd9f62146c17464510f0d50f9cd0b75b4",
+      "title": "UC-support.status.view-public-status-page: Просматривать публичную статус-страницу",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-support.status.view-public-status-page",
+        "US-support.status.incident",
+        "VF12.7"
+      ]
+    },
+    {
+      "id": "UC-support.telemetry.manage-usage-telemetry-opt-in",
+      "type": "UC",
+      "path": "specs/use-cases/UC-support.telemetry.manage-usage-telemetry-opt-in.puml",
+      "sha256": "b43334714a289657a00bea6526c646a1f7a50fd4428761558355735b396eaac9",
+      "title": "UC-support.telemetry.manage-usage-telemetry-opt-in: Управлять opt-in телеметрии использования",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-support.telemetry.manage-usage-telemetry-opt-in",
+        "US-support.telemetry.opt-in",
+        "VF12.4"
+      ]
+    },
+    {
+      "id": "UC-support.tickets.create-and-track-support-ticket",
+      "type": "UC",
+      "path": "specs/use-cases/UC-support.tickets.create-and-track-support-ticket.puml",
+      "sha256": "c0fa9d4722c7c8cb48003be8b6b497f6ff24f11fe0675083dedd346b0e401447",
+      "title": "UC-support.tickets.create-and-track-support-ticket: Создавать и отслеживать тикеты поддержки",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-support.tickets.create-and-track-support-ticket",
+        "US-support.tickets.create-track",
+        "VF12.1"
+      ]
+    },
+    {
+      "id": "UC-support.tickets.manage-ticket-via-vedo-cli",
+      "type": "UC",
+      "path": "specs/use-cases/UC-support.tickets.manage-ticket-via-vedo-cli.puml",
+      "sha256": "2e31f56fb09259fbd8fe261806df3357d0cd3692532d97db531314ede096c51d",
+      "title": "UC-support.tickets.manage-ticket-via-vedo-cli: Управлять тикетами поддержки через vedo-cli",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-support.tickets.manage-ticket-via-vedo-cli",
+        "US-support.tickets.create-track",
+        "VF12.1"
+      ]
+    },
+    {
+      "id": "UC-team.comments.discuss-merge-request-changes",
+      "type": "UC",
+      "path": "specs/use-cases/UC-team.comments.discuss-merge-request-changes.puml",
+      "sha256": "48eab2d171ef37e3104f88682883a10acbc1da5e1006a4c6709b93a1108aff73",
+      "title": "UC-team.comments.discuss-merge-request-changes: Обсуждать изменения",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-team.comments.discuss-merge-request-changes",
+        "US-team.comments.mention",
+        "VF5.1"
+      ]
+    },
+    {
+      "id": "UC-team.comments.enforce-comment-visibility-by-access",
+      "type": "UC",
+      "path": "specs/use-cases/UC-team.comments.enforce-comment-visibility-by-access.puml",
+      "sha256": "4829faa6f052382fb0fbf9b1c8f6f1509ba286b819a7637ea86ea7bf0396ea6b",
+      "title": "UC-team.comments.enforce-comment-visibility-by-access: Применять доступ к комментариям по правам на сущность",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-team.comments.enforce-comment-visibility-by-access",
+        "US-team.comments.visibility",
+        "VF5.4"
+      ]
+    },
+    {
+      "id": "UC-team.comments.view-project-comment-feed",
+      "type": "UC",
+      "path": "specs/use-cases/UC-team.comments.view-project-comment-feed.puml",
+      "sha256": "ea6b1287de427638c9a079537df947821a86e70b3c599fc9e33e496d2a0d1347",
+      "title": "UC-team.comments.view-project-comment-feed: Просматривать общую ленту комментариев проекта",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-team.comments.view-project-comment-feed",
+        "US-team.comments.feed",
+        "VF5.2"
+      ]
+    },
+    {
+      "id": "UC-team.reviews.review-merge-request",
+      "type": "UC",
+      "path": "specs/use-cases/UC-team.reviews.review-merge-request.puml",
+      "sha256": "9c52b02ecab43cb8e2e61f5a11eb073dc7d97d1bf4c446f9ae58148839af3ed2",
+      "title": "UC-team.reviews.review-merge-request: Проводить ревью Merge Request",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-team.reviews.review-merge-request",
+        "US-team.reviews.approve",
+        "VF3.3"
       ]
     },
     {

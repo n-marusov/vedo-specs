@@ -1,0 +1,39 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-support.telemetry.manage-usage-telemetry-opt-in: Управлять opt-in телеметрии использования
+' Актор: Пользователь, Администратор tenant
+' Приоритет: P2
+' Домен: support
+' Поддомен: telemetry
+' Ключевая функция: VF12.4
+' Канал: Mixed
+' Класс: as is
+' Источник: US-support.telemetry.opt-in; VF12.4
+' Постусловия: Режим телеметрии соответствует выбору пользователя/tenant.
+' Краткий сценарий:
+'   1. Пользователь или администратор открывает настройки телеметрии.
+'   2. Включает или отключает opt-in режим.
+'   3. Система применяет режим сбора метрик использования.
+' Ключевые факты: Управление согласием на сбор анонимной телеметрии использования; для Enterprise доступно полное отключение. Режим телеметрии соответствует выбору пользователя/tenant.
+
+title UC-support.telemetry.manage-usage-telemetry-opt-in: Управлять opt-in телеметрии использования
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Пользователь или администратор открывает настройки телеметрии.
+A -> S: Включает или отключает opt-in режим.
+A -> S: Система применяет режим сбора метрик использования.
+A -> S: Изменение фиксируется в настройках tenant.
+
+
+note over S
+    Класс UC: as is
+    Канал: Mixed
+    Источник: US-support.telemetry.opt-in
+end note
+
+@enduml

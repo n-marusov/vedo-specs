@@ -1,0 +1,39 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-api.docs.view-openapi-specification: Просматривать OpenAPI/Swagger спецификацию
+' Актор: Разработчик, Интегратор
+' Приоритет: P0
+' Домен: api
+' Поддомен: docs
+' Ключевая функция: VF6.4
+' Канал: API/Portal
+' Класс: to be
+' Источник: US-api.docs.openapi; VF6.4
+' Постусловия: API-контракт доступен и применим для интеграции.
+' Краткий сценарий:
+'   1. Пользователь открывает API-документацию.
+'   2. Система показывает актуальную OpenAPI-спецификацию.
+'   3. Пользователь проверяет контракты endpoint и примеры запросов.
+' Ключевые факты: Использование автогенерируемой OpenAPI/Swagger-документации для тестирования и интеграции API. API-контракт доступен и применим для интеграции.
+
+title UC-api.docs.view-openapi-specification: Просматривать OpenAPI/Swagger спецификацию
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: Пользователь открывает API-документацию.
+A -> S: Система показывает актуальную OpenAPI-спецификацию.
+A -> S: Пользователь проверяет контракты endpoint и примеры запросов.
+A -> S: Пользователь запускает тестовый вызов.
+
+
+note over S
+    Класс UC: to be
+    Канал: API/Portal
+    Источник: US-api.docs.openapi
+end note
+
+@enduml

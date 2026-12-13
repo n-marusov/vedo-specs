@@ -1,0 +1,48 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-admin.migration.apply-migrations-with-rollback-via-cli: Выполнять миграции с rollback через `vedo-cli`
+' Актор: DevOps
+' Приоритет: P0
+' Домен: admin
+' Поддомен: migration
+' Ключевая функция: VF9.2
+' Канал: GUI
+' Класс: as is
+' Источник: US-admin.migration.schema-rollback; VF9.2
+' Постусловия: Миграция применена и проверена либо выполнен rollback к предыдущему состоянию.
+' Краткий сценарий:
+'   1. DevOps запускает `vedo-cli migrate plan` для просмотра migration map.
+'   2. `vedo-cli` проверяет наличие verified pre-migration backup.
+'   3. DevOps запускает `vedo-cli migrate apply`.
+' Ключевые факты: Безопасное применение Neo4j/PostgreSQL миграций с обязательной возможностью отката. Миграция применена и проверена либо выполнен rollback к предыдущему состоянию.
+
+title UC-admin.migration.apply-migrations-with-rollback-via-cli: Выполнять миграции с rollback через `vedo-cli`
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== Основной поток ==
+A -> S: DevOps запускает `vedo-cli migrate plan` для просмотра migration map.
+A -> S: `vedo-cli` проверяет наличие verified pre-migration backup.
+A -> S: DevOps запускает `vedo-cli migrate apply`.
+A -> S: `vedo-cli` применяет идемпотентные Neo4j и PostgreSQL scripts.
+A -> S: `vedo-cli` выполняет integrity checks: counts, commit history, SPARQL spot checks, hash checks.
+A -> S: Результат миграции и версии фиксируются в audit log.
+
+
+== Альтернативные потоки ==
+alt Альтернатива
+  A -> S: А1: При ошибке DevOps запускает `vedo-cli migrate rollback`.
+  A -> S: А2: `vedo-cli` останавливает сервисы или переводит их в read-only.
+  A -> S: А3: `vedo-cli` восстанавливает pre-migration backup и выполняет post-restore verification.
+end
+
+note over S
+    Класс UC: as is
+    Канал: GUI
+    Источник: US-admin.migration.schema-rollback
+end note
+
+@enduml

@@ -1,0 +1,51 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-admin.backup.manage-backup-and-restore-via-cli: Управлять backup/restore через `vedo-cli`
+' Актор: DevOps, Администратор
+' Приоритет: P0
+' Домен: admin
+' Поддомен: backup
+' Ключевая функция: VF9.1
+' Канал: GUI
+' Класс: as is
+' Источник: US-admin.backup.daily; VF9.1
+' Постусловия: Backup проверен и доступен для восстановления либо restore завершён с audit trail.
+' Краткий сценарий:
+'   1. DevOps настраивает schedule/job через `vedo-cli backup schedule` или эквивалентный manifest.
+'   2. `vedo-cli` создаёт full backup: TBox в canonical Turtle, ABox как Neo4j binary dump, Version Store через `pg_dump -Fc`, WAL/incremental logs и LFS-объекты.
+'   3. Backup сохраняется в S3/MinIO-compatible storage с учётом deployment model.
+' Ключевые факты: Единый CLI-сценарий резервного копирования, проверки и восстановления VEDO Core. Backup проверен и доступен для восстановления либо restore завершён с audit trail.
+
+title UC-admin.backup.manage-backup-and-restore-via-cli: Управлять backup/restore через `vedo-cli`
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== ежедневный полный backup ==
+A -> S: DevOps настраивает schedule/job через `vedo-cli backup schedule` или эквивалентный manifest.
+A -> S: `vedo-cli` создаёт full backup: TBox в canonical Turtle, ABox как Neo4j binary dump, Version Store через `pg_dump -Fc`, WAL/incremental logs и LFS-объекты.
+A -> S: Backup сохраняется в S3/MinIO-compatible storage с учётом deployment model.
+A -> S: `vedo-cli backup verify` проверяет целостность backup.
+A -> S: Команда возвращает backup ID и пишет audit log.
+
+== restore ==
+A -> S: DevOps выбирает backup ID.
+A -> S: Выполняет `vedo-cli restore --id <backup_id>` по RTO-протоколу.
+A -> S: Система восстанавливает компоненты в корректном порядке и выполняет post-restore checks.
+
+
+== Альтернативные потоки ==
+alt Альтернатива
+  A -> S: А1: Проверка backup завершилась ошибкой — backup помечается invalid, alert отправляется DevOps.
+  A -> S: А2: Air-gapped environment — используется локальный MinIO/S3-compatible storage без public cloud.
+end
+
+note over S
+    Класс UC: as is
+    Канал: GUI
+    Источник: US-admin.backup.daily
+end note
+
+@enduml

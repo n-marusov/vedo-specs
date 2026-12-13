@@ -1,0 +1,38 @@
+# Шаблон простого бизнес-правила (EKAS: бизнес-правила → structured YAML).
+# Контракт каталога: specs/business-rules/_contract.yaml; README: specs/business-rules/README.md;
+# протокол выборки: specs/AGENTS.md.
+# Имя файла: BR-<тип>.<семантический-тег>.yaml
+# Сложные таблицы решений — в DMN (_template.dmn), не дублируйте здесь таблицу.
+
+id: BR-<тип>.<семантический-тег>
+type: integrity            # fact | action | integrity | auth | derivation
+domain: <domain>
+priority: High             # High | Medium | Low
+
+# Ответная поверхность: краткое правило и параметры/исключения.
+summary: >
+  1–2 предложения: что правило требует и на что распространяется.
+topics: [<topic>]
+parameters:                 # только если правило задаёт значения
+  - id: PR1
+    name: <имя параметра>
+    value: "<значение>"
+    source: "<ID источника значения: BR-…, REQ-FR-…, TBD-…>"
+tbd: []
+
+statement: >
+  Декларативная формулировка правила в терминах предметной области, без деталей
+  реализации.
+
+functions: [VF*.*]
+goals: [G*]
+
+boundaries: >
+  Где правило действует: платформы, режимы, состояния; где не действует.
+
+source: "<политика / регуляторика / интервью / реверс-инжиниринг>"
+status: proposed           # proposed | approved | implemented | verified | deleted
+
+related:
+  - REQ-FR-<domain>.<qualifier>.<action>
+  - REQ-NFR-<area>.<qualifier>.<attribute>

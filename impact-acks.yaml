@@ -1,0 +1,12 @@
+# Ack-файл гейта полноты `scripts/ci/validate_impact.py`.
+#
+# Запись подтверждает, что зависимость из change set (`must`/`review`)
+# сознательно не меняется в этом MR. Обязательные поля: id, reason, by, date
+# (YYYY-MM-DD). Ack без изменения → WARN impact.ack_unused.
+#
+# Пример:
+# - id: BR-integrity.order-total
+#   reason: "Правило не затрагивается: меняется только текст критерия приёмки."
+#   by: "team-orders"
+#   date: 2026-11-26
+[]

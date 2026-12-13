@@ -1,0 +1,45 @@
+# Контракт каталога прецедентов использования. Схема: scripts/ci/schemas/contract.schema.json.
+
+schema: 1
+type: UC
+title: "Прецеденты использования (UML Sequence)"
+dir: specs/use-cases
+file_pattern: "UC-<domain>.<subdomain>.<action>.puml"
+id_pattern: "^UC-[a-z0-9-]+\\.[a-z0-9-]+\\.[a-z0-9-]+$"
+template: _template.puml
+
+required_fields: []
+enums:
+  priority: [P0, P1, P2]
+  class: ["as is", "to be"]
+
+fields:
+  domain:
+    required: true
+    source: "' Домен:"
+  subdomain:
+    required: true
+    source: "' Поддомен:"
+
+fragments:
+  strategy: block
+  units:
+    - kind: header
+    - kind: section
+    - kind: relationship
+
+query:
+  owner: specs/use-cases/README.md
+  read_first:
+    - specs/AGENTS.md
+    - specs/index/README.md
+    - specs/use-cases/README.md
+  budget: 5
+
+links:
+  readme: README.md
+  protocol: ../AGENTS.md
+  index: ../index/README.md
+  generator: ../../scripts/ci/build_index.py
+  manifest: ../manifest.json
+  traceability: ../traceability.yaml

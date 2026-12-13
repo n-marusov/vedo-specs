@@ -1,0 +1,58 @@
+# Шаблон модели угроз (EKAS: Security → STRIDE + structured YAML + diagrams).
+# Контракт каталога: specs/qa/_contract.yaml; README: specs/qa/security/README.md;
+# протокол: specs/AGENTS.md.
+# Имя файла: <scope>.threat-model.yaml
+# Связывайте угрозы с требованиями, компонентами C4 и проверками безопасности.
+
+version: 1
+
+scope:
+  name: "<Название системы/контура>"
+  description: >
+    Что анализируется: границы доверия, интерфейсы, активы. Внешние системы —
+    только через контракты.
+  c4:
+    context: specs/c4/workspace.dsl
+    container: specs/c4/workspace.dsl
+
+assets:
+  - id: A-001
+    name: "<Актив>"
+    description: "<Что защищаем и почему>"
+    owner: "<роль>"
+
+trustBoundaries:
+  - id: TB-001
+    name: "<Граница доверия>"
+    between: ["<компонент A>", "<компонент B>"]
+    controls: ["<аутентификация>", "<шифрование>", "<rate limit>"]
+
+threats:
+  - id: T-001
+    category: spoofing          # spoofing | tampering | repudiation | information-disclosure | denial-of-service | elevation-of-privilege
+    asset: A-001
+    component: "<компонент/интерфейс из C4>"
+    description: "<Сценарий угрозы и предусловия>"
+    likelihood: medium          # low | medium | high
+    impact: high                # low | medium | high
+    mitigations:
+      - "<мера защиты>"
+    requirements: [REQ-NFR-<area>.<qualifier>.<attribute>]
+    tests: [TC-<domain>.<subdomain>.<action>]
+    status: open                # open | mitigated | accepted | transferred
+
+  - id: T-002
+    category: information-disclosure
+    asset: A-001
+    component: "<компонент>"
+    description: "<Сценарий утечки данных>"
+    likelihood: low
+    impact: high
+    mitigations:
+      - "<маскирование/шифрование/минимизация>"
+    requirements: [REQ-NFR-<area>.<qualifier>.<attribute>]
+    tests: []
+    status: open
+
+# Пересматривайте модель при изменении границ доверия, интерфейсов и потоков
+# данных. Критичные угрозы — гейт релиза; evidence — отчёты CI (SARIF/JSON).

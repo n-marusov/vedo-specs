@@ -1,0 +1,53 @@
+# Контракт каталога QA. Схема: scripts/ci/schemas/contract.schema.json.
+
+schema: 1
+type: TC
+title: "Контроль качества (тест-кейсы и гейты)"
+dir: specs/qa
+file_pattern: "TC-<domain>.<subdomain>.<action>.feature"
+id_pattern: "^TC-[a-z0-9-]+\\.[a-z0-9-]+\\.[a-z0-9-]+$"
+template: _template.feature
+targets:
+  - gates.yaml
+  - security/_template.threat-model.yaml
+
+required_fields: []
+enums:
+  class: ["as is", "to be"]
+  priority: [P0, P1, P2]
+
+fragments:
+  strategy: gherkin
+  units:
+    - kind: header
+    - kind: background
+    - kind: scenario
+    - kind: rule
+    - kind: gate
+    - kind: threat
+
+index:
+  artifacts:
+    - pattern: "gates.yaml"
+      strategy: block
+      type: GATES
+    - pattern: "security/*.threat-model.yaml"
+      strategy: block
+      type: THREAT
+      optional: true
+
+query:
+  owner: specs/qa/README.md
+  read_first:
+    - specs/AGENTS.md
+    - specs/index/README.md
+    - specs/qa/README.md
+  budget: 5
+
+links:
+  readme: README.md
+  protocol: ../AGENTS.md
+  index: ../index/README.md
+  generator: ../../scripts/ci/build_index.py
+  manifest: ../manifest.json
+  traceability: ../traceability.yaml

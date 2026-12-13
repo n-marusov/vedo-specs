@@ -1,0 +1,75 @@
+# Гейты качества (EKAS: quality attributes → structured YAML; CI-проверки).
+# Контракт: specs/qa/_contract.yaml; README: specs/qa/README.md;
+# протокол: specs/AGENTS.md.
+# Пороги измеримы; непокрытое требование — риск, фиксируется в open-questions.md.
+
+version: 1
+
+gates:
+  - id: GATE-LINT
+    stage: mr
+    blocking: true
+    checks:
+      - name: lint
+        command: "<команда линтера>"
+        target: "0 ошибок"
+
+  - id: GATE-UNIT
+    stage: mr
+    blocking: true
+    checks:
+      - name: unit-tests
+        command: "<команда тестов>"
+        target: "100% pass"
+      - name: coverage
+        command: "<команда покрытия>"
+        target: ">= 80%"
+        scope: "критичные пакеты"
+
+  - id: GATE-CONTRACTS
+    stage: mr
+    blocking: true
+    checks:
+      - name: openapi-validation
+        command: "<валидатор OpenAPI>"
+        target: "0 ошибок"
+      - name: asyncapi-validation
+        command: "<валидатор AsyncAPI>"
+        target: "0 ошибок"
+      - name: proto-compat
+        command: "<buf breaking>"
+        target: "0 breaking changes"
+
+  - id: GATE-SECURITY
+    stage: mr
+    blocking: true
+    checks:
+      - name: sast
+        command: "<SAST>"
+        target: "0 critical/high"
+      - name: sca
+        command: "<SCA>"
+        target: "0 critical/high"
+      - name: secrets
+        command: "<secret scan>"
+        target: "0 находок"
+      - name: threat-model
+        source: specs/qa/security/<scope>.threat-model.yaml
+        target: "нет open critical/high без accepted-решения"
+
+  - id: GATE-E2E
+    stage: release
+    blocking: true
+    checks:
+      - name: e2e
+        command: "<команда E2E>"
+        target: "100% pass"
+        scope: "P0 сценарии"
+
+  - id: GATE-NFR
+    stage: release
+    blocking: true
+    checks:
+      - name: nfr
+        source: specs/nonfun-req/
+        target: "каждый P0/P1 NFR имеет измеримую проверку"

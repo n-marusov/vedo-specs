@@ -1,0 +1,66 @@
+# Контракт каталога функциональных требований. Схема: scripts/ci/schemas/contract.schema.json.
+
+schema: 1
+type: FR
+title: "Функциональные требования"
+dir: specs/fun-req
+file_pattern: "REQ-FR-<domain>.<qualifier>.<action>.yaml"
+id_pattern: "^REQ-FR-[a-z0-9-]+\\.[a-z0-9-]+\\.[a-z0-9-]+$"
+template: _template.yaml
+
+required_fields:
+  - id
+  - title
+  - status
+  - class
+  - priority
+
+enums:
+  status: [proposed, approved, implemented, verified, deleted]
+  class: ["as is", "to be"]
+  priority: [P0, P1, P2]
+  channel: [GUI, API, CLI, Schedule, Mixed]
+
+fields:
+  domain:
+    required: false
+    source: "сегмент ID <domain>"
+  subdomain:
+    required: false
+    source: "сегмент ID <qualifier>"
+  keyFacts.source:
+    required: false
+    source: "ссылка на источник факта внутри keyFacts[]: BR-…, UC-…, REQ-FR-…, TBD-…"
+
+fragments:
+  strategy: yaml
+  units:
+    - kind: header
+    - kind: document
+      pointer: /summary
+    - kind: criterion
+      pointer: /keyFacts/*
+      key_field: id
+    - kind: description
+      pointer: /description
+    - kind: criterion
+      pointer: /acceptanceCriteria/*
+      key_field: id
+    - kind: refs
+      pointers: [/tbd, /source, /events, /related, /function, /topics]
+
+query:
+  owner: specs/fun-req/README.md
+  read_first:
+    - specs/AGENTS.md
+    - specs/index/README.md
+    - specs/fun-req/README.md
+  budget: 3
+
+links:
+  readme: README.md
+  protocol: ../AGENTS.md
+  index: ../index/README.md
+  generator: ../../scripts/ci/build_index.py
+  manifest: ../manifest.json
+  traceability: ../traceability.yaml

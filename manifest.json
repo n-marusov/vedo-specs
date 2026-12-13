@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "generator": "scripts/ci/build_manifest.py",
+  "counts": {
+    "artifacts": 7,
+    "contracts": 3,
+    "registrations": 11,
+    "C4": 1,
+    "DOMAIN": 5,
+    "GATES": 1
+  },
+  "artifacts": [
+    {
+      "id": "behavior",
+      "type": "DOMAIN",
+      "path": "specs/domain/behavior.puml",
+      "sha256": "887762440cfe72751f98c9754360806107eaea451dd6a2a0b87ce12a3a1d246c",
+      "title": "<Название проекта> — поведение <ключевой процесс>",
+      "status": null,
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "domain-events",
+      "type": "DOMAIN",
+      "path": "specs/domain/domain-events.yaml",
+      "sha256": "498cd3bacaf3f497abcaa76cd0882c275f10ddc7ac318c77c35538b881660ba6",
+      "title": null,
+      "status": null,
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "domain-model",
+      "type": "DOMAIN",
+      "path": "specs/domain/domain-model.puml",
+      "sha256": "58dab2f084ee1b38c021eae966bf789a41b3a380f50d17ccdf2a2891e6a0bff9",
+      "title": "<Название проекта> — доменная модель",
+      "status": null,
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "gates",
+      "type": "GATES",
+      "path": "specs/qa/gates.yaml",
+      "sha256": "74ea743eb59cb3024e8f8603c310b7260d4d2cbf9455b1244595b89139c402c1",
+      "title": null,
+      "status": null,
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "P0",
+        "P1"
+      ]
+    },
+    {
+      "id": "ontology",
+      "type": "DOMAIN",
+      "path": "specs/domain/ontology.ttl",
+      "sha256": "83bfcacd254377b253f6110b309b2d542f489b8033873dfb04918d80f119c597",
+      "title": null,
+      "status": null,
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "schema",
+      "type": "DOMAIN",
+      "path": "specs/domain/schema.dbml",
+      "sha256": "d314f7ab8504aa3544165e59b15c028676bd9a1ea7ee7801d168a6b941318d3d",
+      "title": null,
+      "status": null,
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    },
+    {
+      "id": "workspace",
+      "type": "C4",
+      "path": "specs/c4/workspace.dsl",
+      "sha256": "ff21164f3e2f5cdb5fca7f59e99f9d802e97f94370dcafb97557eadac813cc5c",
+      "title": "<Название проекта>",
+      "status": null,
+      "maturity": null,
+      "priority": null,
+      "sources": []
+    }
+  ],
+  "contracts": [
+    {
+      "id": "contract-<events-slug>",
+      "type": "CONTRACT",
+      "path": null,
+      "sha256": null,
+      "title": "<событийный контракт>",
+      "status": "planned"
+    },
+    {
+      "id": "contract-<slug>",
+      "type": "CONTRACT",
+      "path": null,
+      "sha256": null,
+      "title": "<название контракта>",
+      "status": "implemented"
+    },
+    {
+      "id": "contract-<target-slug>",
+      "type": "CONTRACT",
+      "path": null,
+      "sha256": null,
+      "title": "<целевой контракт>",
+      "status": "planned"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "<DomainEventName>",
+      "type": "EVENT",
+      "path": "specs/domain/domain-events.yaml",
+      "title": "<что произошло>",
+      "status": null
+    },
+    {
+      "id": "KI-001",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "<краткое название>",
+      "status": "open"
+    },
+    {
+      "id": "TBD-VM1",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "<формулировка: какая лакуна, какое решение требуется>",
+      "status": "open"
+    },
+    {
+      "id": "A1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "D1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "G1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "P0",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "P1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "VF1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "VF1.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "VF1.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "contract_schema": 1,
+  "corpus_sha256": "9517c488ae4610af955682a4f5d30fe6a5d8e19154df10e4f2a7c23262973538",
+  "counts": {
+    "aliases": 2,
+    "artifacts": 7,
+    "contract_operations": 0,
+    "contracts": 3,
+    "fragments": 99,
+    "gaps": 2,
+    "graph": 5,
+    "records": 14,
+    "root_docs": 4,
+    "slices": 0
+  },
+  "coverage": {
+    "by_kind": {
+      "element": 6,
+      "event": 2,
+      "gate": 6,
+      "header": 9,
+      "heading": 44,
+      "relationship": 7,
+      "section": 14,
+      "table": 2,
+      "table-row": 7,
+      "view": 2
+    },
+    "by_topic": {},
+    "by_type": {
+      "C4": 1,
+      "CONTRACT": 3,
+      "DOMAIN": 5,
+      "GATES": 1,
+      "GLOSSARY": 1,
+      "KI": 1,
+      "TBD": 1,
+      "VISION": 1
+    },
+    "fallback_files": 0
+  },
+  "format_version": 1,
+  "generator": "scripts/ci/build_index.py",
+  "min_reader": 1,
+  "protocol": "specs/AGENTS.md",
+  "schema": 1,
+  "tokens": {
+    "max_fragment": 457,
+    "total": 5372
+  }
+}

@@ -1,0 +1,60 @@
+# Шаблон нефункционального требования (EKAS: ISO/IEC 25010 + YAML).
+# Контракт каталога: specs/nonfun-req/_contract.yaml; README: specs/nonfun-req/README.md;
+# протокол выборки: specs/AGENTS.md.
+# Имя файла: REQ-NFR-<area>.<qualifier>.<attribute>.yaml
+# Источник истины — этот YAML.
+
+id: REQ-NFR-<area>.<qualifier>.<attribute>
+title: "<Название ограничения>"
+status: proposed            # proposed | approved | implemented | verified | deleted
+class: "as is"              # "as is" | "to be"
+priority: P0                # P0 | P1 | P2
+area: api                   # api | security | data | infra | ui | ops | integration | process | doc
+function: VF*.*             # если применимо
+domain: <domain>            # домен UC L1, если применимо
+
+# Ответная поверхность: нормативные значения и фаза, а не только prose.
+summary: >
+  1–2 предложения: какое свойство ограничено и какое целевое/текущее значение.
+topics: [<topic>, <topic>]
+normativeValues:
+  - id: NV1
+    metric: <metric>
+    target: "<целевое значение>"
+    phase: "<фаза/статус: as is | Фаза N | TBD>"
+    current: "<текущее значение или TBD>"
+    source: "<ID источника значения: BR-…, REQ-FR-…, TBD-…>"
+tbd: []                     # ID TBD, если значение не задано
+
+quality:
+  characteristic: performance   # характеристика ISO/IEC 25010
+  subcharacteristic: time-behaviour
+  metric: p95-latency
+  target: "<= 200 ms"
+  measurement: "<способ замера: инструмент, профиль нагрузки, окно>"
+  conditions: "<окружение, платформа, режим, объём данных>"
+
+source:
+  goals: [G*]
+  problems: [P*]
+  constraints: ["vision.md §2.7"]
+  assumptions: ["vision.md §2.8"]
+  businessRules: [BR-<тип>.<тег>]
+
+related:
+  - REQ-FR-<domain>.<qualifier>.<action>
+  - REQ-NFR-<area>.<qualifier>.<attribute>
+
+description: >
+  Что ограничивается, на чём действует и какая граница задаётся. Формулировка —
+  в терминах наблюдаемых свойств, а не механизмов.
+
+acceptanceCriteria:
+  - id: AC-1
+    metric: p95-latency
+    target: "<= 200 ms"
+    verification: "<тест/замер/аудит и порог>"
+  - id: AC-2
+    metric: error-rate
+    target: "< 0.1 %"
+    verification: "<тест/замер/аудит и порог>"

@@ -1,0 +1,139 @@
+# Контракт корпуса specs/ (корневой).
+#
+# Описывает общие соглашения и точку входа для ИИ-агента: протокол выборки,
+# индекс фрагментов, манифест и реестр трассируемости. Контракты каталогов —
+# specs/<dir>/_contract.yaml. Схема: scripts/ci/schemas/contract.schema.json.
+
+schema: 1
+type: ROOT
+title: "Корпус спецификаций SDD"
+dir: specs
+file_pattern: "specs/*.md"
+id_pattern: "^(?:G|P|D|A|VF)[0-9]+(?:\\.[0-9]+)?$|^KI-[0-9]{3}$|^TBD-[A-Za-z0-9-]+$|^[a-z][a-z0-9-]*$"
+
+required_fields:
+  - id
+
+enums:
+  status: [proposed, approved, implemented, verified, deleted]
+
+fields:
+  id:
+    required: true
+    source: "заголовок таблицы, заголовок H1 или имя файла"
+
+fragments:
+  strategy: markdown
+  units:
+    - kind: header
+    - kind: heading
+      level: 2
+    - kind: heading
+      level: 3
+    - kind: table-row
+      id_field: 0
+
+query:
+  owner: specs/README.md
+  read_first:
+    - specs/AGENTS.md
+    - specs/index/README.md
+    - specs/index/meta.json
+  budget: 5
+
+# Бюджеты eval-запросов: единственный источник для scripts/ci/eval_index.py.
+# navigate — быстрый ответ по 1 фрагменту на артефакт; answer — до 2 фрагментов.
+eval_budgets:
+  id: 3
+  term: 5
+  slice: 12
+  gaps: 10
+  codegen: 5
+  navigate: 5
+  answer: 8
+  index: 20
+  impact: 20
+
+# Стоп-слова исключаются из запроса одинаково в baseline и index.
+eval_stopwords: [и, в, во, на, для, по, с, со, не, что, как, при, из, к, от, до, же, ли, или, а, о, об, у, за, над, под, без, через, это, все, его, ее, их, есть, был, была, были, быть]
+
+# Интенты answer-режима: правило добавляет фрагменты целевого типа, когда в
+# вопросе есть один из `terms`. `kinds` — приоритетные виды фрагментов (пусто —
+# любой), `require_overlap` требует лексического пересечения с целевым
+# артефактом, `max_fragments` — предел добора на артефакт (1..2, общий потолок
+# answer — 2). Пустой `eval_intents: []` отключает маршрутизацию.
+eval_intents:
+  - name: goal
+    terms: [зачем, почему, назначение, цель, цели, миссия, предназначение]
+    artifact_types: [VISION]
+    kinds: [heading]
+    require_overlap: false
+    max_fragments: 2
+  - name: definition
+    terms: [термин, определение, означает, понятие, глоссарий, такое]
+    artifact_types: [GLOSSARY]
+    kinds: [heading]
+    require_overlap: true
+    max_fragments: 1
+
+# Веса фрагментов при term-скоринге: criterion/statement/header > description.
+eval_weights:
+  header: 2
+  criterion: 3
+  statement: 3
+  document: 2
+  description: 1
+  refs: 0.5
+  element: 3
+  relationship: 3
+  view: 2
+  section: 1.5
+  table: 3
+  decision: 3
+  event: 3
+  gate: 3
+  threat: 3
+
+# Словарь тем для topic/slice-маршрутизации вопросов.
+topics: [orders, payment, screen, files, clipboard, input, auth]
+
+# Политика change set: изменённый тип артефакта → обязательные (must) и
+# обзорные (review) связи. direction: out — ребро от изменённого узла,
+# in — ребро к нему. Потребители: specs_graph(nodes=true) и validate_impact.py.
+# Пустая или отсутствующая политика — raw-режим (сырое замыкание графа).
+impact_policy:
+  UC:
+    must:
+      - {direction: out, edge: derives}
+    review:
+      - {direction: out, edge: constrained-by}
+      - {direction: in, edge: references}
+  FR:
+    must:
+      - {direction: out, edge: decided-by}
+      - {direction: out, edge: verified-by}
+  NFR:
+    must:
+      - {direction: out, edge: decided-by}
+      - {direction: out, edge: verified-by}
+  BR:
+    review:
+      - {direction: in, edge: constrained-by}
+
+# Максимум узлов change set в одном ответе specs_graph(nodes=true).
+impact_nodes: 50
+
+# Опциональный rerank (P2). По умолчанию выключен; модель должна быть локальной.
+rerank:
+  enabled: false
+  provider: none
+  model: null
+
+links:
+  readme: README.md
+  protocol: AGENTS.md
+  index: index/README.md
+  generator: ../scripts/ci/build_index.py
+  manifest: manifest.json
+  traceability: traceability.yaml
+  schema: ../scripts/ci/schemas/contract.schema.json

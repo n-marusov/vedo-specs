@@ -1,0 +1,65 @@
+# Контракт каталога бизнес-правил. Схема: scripts/ci/schemas/contract.schema.json.
+
+schema: 1
+type: BR
+title: "Бизнес-правила"
+dir: specs/business-rules
+file_pattern: "BR-<type>.<semantic-tag>.yaml"
+id_pattern: "^BR-[a-z0-9-]+\\.[a-z0-9-]+$"
+template: _template.yaml
+targets:
+  - _template.dmn
+
+required_fields:
+  - id
+  - type
+  - status
+  - priority
+
+fields:
+  parameters.source:
+    required: false
+    source: "ссылка на источник значения внутри parameters[]: BR-…, REQ-FR-…, TBD-…"
+
+enums:
+  status: [proposed, approved, implemented, verified, deleted]
+  priority: [High, Medium, Low]
+  type: [fact, action, integrity, auth, derivation]
+
+fragments:
+  strategy: yaml
+  units:
+    - kind: header
+    - kind: document
+      pointer: /summary
+    - kind: criterion
+      pointer: /parameters/*
+      key_field: id
+    - kind: statement
+      pointer: /statement
+    - kind: refs
+      pointers: [/tbd, /functions, /goals, /related, /topics]
+    - kind: decision
+
+index:
+  artifacts:
+    - pattern: "BR-*.dmn"
+      strategy: dmn
+      type: BR
+      optional: true
+
+query:
+  owner: specs/business-rules/README.md
+  read_first:
+    - specs/AGENTS.md
+    - specs/index/README.md
+    - specs/business-rules/README.md
+  budget: 3
+
+links:
+  readme: README.md
+  protocol: ../AGENTS.md
+  index: ../index/README.md
+  generator: ../../scripts/ci/build_index.py
+  manifest: ../manifest.json
+  traceability: ../traceability.yaml

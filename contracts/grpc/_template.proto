@@ -1,0 +1,46 @@
+// Шаблон gRPC-контракта (EKAS: RPC → Protocol Buffers, proto3).
+// Контракт каталога: specs/contracts/_contract.yaml; README: specs/contracts/README.md;
+// протокол: specs/AGENTS.md.
+// Имя файла: <name>.proto
+// Источник истины gRPC-контракта — внешний репозиторий proto-контрактов;
+// этот файл задаёт форму и правила эволюции, а не дублирует рабочий контракт.
+// Зарегистрируйте контракт в specs/contracts/INDEX.yaml.
+
+syntax = "proto3";
+
+package example.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "example/gen/example/v1;examplev1";
+
+// Сообщение соответствует доменной сущности/агрегату.
+message Example {
+  string id = 1;
+  string status = 2; // draft | active | archived
+  google.protobuf.Timestamp created_at = 3;
+}
+
+message GetExampleRequest {
+  string id = 1;
+}
+
+message ListExamplesRequest {
+  int32 limit = 1;
+  string cursor = 2;
+}
+
+message ListExamplesResponse {
+  repeated Example items = 1;
+  string next_cursor = 2;
+}
+
+service ExampleService {
+  rpc GetExample(GetExampleRequest) returns (Example);
+  rpc ListExamples(ListExamplesRequest) returns (ListExamplesResponse);
+}
+
+// Правила эволюции:
+// - номера полей не переиспользуются; удалённые номера резервируются;
+// - новые поля — опциональные, с новыми номерами;
+// - breaking changes — только в новой major-версии пакета (example.v2).

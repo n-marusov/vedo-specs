@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Шаблон бизнес-решения в DMN 1.3 (EKAS: бизнес-правила → DMN).
+  Контракт каталога: specs/business-rules/_contract.yaml;
+  README: specs/business-rules/README.md; протокол: specs/AGENTS.md.
+  Имя файла: BR-<тип>.<семантический-тег>.dmn
+  Замените Amount/Approve и правила примера на термины предметной области.
+  Простые правила без таблицы решений ведутся в YAML (_template.yaml).
+-->
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+             xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
+             xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
+             xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/"
+             id="definitions_template"
+             name="BusinessRuleTemplate"
+             namespace="http://example.org/dmn">
+
+  <inputData id="InputData_1" name="Amount">
+    <variable id="Variable_1" name="Amount" typeRef="number"/>
+  </inputData>
+
+  <decision id="Decision_1" name="Approve">
+    <variable id="Variable_2" name="Approve" typeRef="string"/>
+    <decisionTable id="DecisionTable_1" hitPolicy="UNIQUE">
+      <input id="Input_1" label="Amount">
+        <inputExpression id="InputExpression_1" typeRef="number">
+          <text>Amount</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Approve" name="Approve" typeRef="string"/>
+      <rule id="Rule_1">
+        <inputEntry id="InputEntry_1"><text>&gt;= 1000</text></inputEntry>
+        <outputEntry id="OutputEntry_1"><text>"manual"</text></outputEntry>
+      </rule>
+      <rule id="Rule_2">
+        <inputEntry id="InputEntry_2"><text>&lt; 1000</text></inputEntry>
+        <outputEntry id="OutputEntry_2"><text>"auto"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+
+</definitions>

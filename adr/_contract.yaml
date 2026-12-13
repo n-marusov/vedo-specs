@@ -1,0 +1,54 @@
+# Контракт каталога ADR. Схема: scripts/ci/schemas/contract.schema.json.
+
+schema: 1
+type: ADR
+title: "Архитектурные решения"
+dir: specs/adr
+file_pattern: "ADR-<LEVEL>.<AREA>.<semantic-tag>.md"
+id_pattern: "^ADR-[A-Za-z0-9]+(?:\\.[A-Za-z0-9-]+)+$"
+template: _template.md
+
+required_fields:
+  - status
+  - date
+  - domain
+  - subdomain
+  - requirements
+
+enums:
+  status: [ЧЕРНОВИК, ПРЕДЛОЖЕНО, ПРИНЯТО, УСТАРЕЛО, ЗАМЕНЕНО]
+
+fields:
+  domain:
+    required: true
+    source: "**Домен:**"
+  subdomain:
+    required: true
+    source: "**Поддомен:**"
+  requirements:
+    required: true
+    id_prefix: "REQ-"
+    source: "**Требования-источники:**"
+
+fragments:
+  strategy: markdown
+  units:
+    - kind: header
+    - kind: heading
+      level: 2
+
+query:
+  owner: specs/adr/README.md
+  read_first:
+    - specs/AGENTS.md
+    - specs/index/README.md
+    - specs/adr/README.md
+  budget: 3
+
+links:
+  readme: README.md
+  protocol: ../AGENTS.md
+  index: ../index/README.md
+  generator: ../../scripts/ci/build_index.py
+  manifest: ../manifest.json
+  traceability: ../traceability.yaml

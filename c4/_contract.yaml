@@ -1,0 +1,42 @@
+# Контракт каталога C4. Схема: scripts/ci/schemas/contract.schema.json.
+
+schema: 1
+type: C4
+title: "C4-модель (Structurizr DSL)"
+dir: specs/c4
+file_pattern: "workspace.dsl"
+id_pattern: "^workspace$"
+targets:
+  - workspace.dsl
+
+required_fields: []
+enums: {}
+
+fragments:
+  strategy: dsl
+  units:
+    - kind: header
+    - kind: element
+    - kind: relationship
+    - kind: view
+    - kind: section
+
+index:
+  artifacts:
+    - workspace.dsl
+
+query:
+  owner: specs/c4/README.md
+  read_first:
+    - specs/AGENTS.md
+    - specs/index/README.md
+    - specs/c4/README.md
+  budget: 5
+
+links:
+  readme: README.md
+  protocol: ../AGENTS.md
+  index: ../index/README.md
+  generator: ../../scripts/ci/build_index.py
+  manifest: ../manifest.json
+  traceability: ../traceability.yaml

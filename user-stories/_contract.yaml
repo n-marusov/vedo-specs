@@ -1,0 +1,46 @@
+# Контракт каталога пользовательских историй. Схема: scripts/ci/schemas/contract.schema.json.
+
+schema: 1
+type: US
+title: "Пользовательские истории (Gherkin)"
+dir: specs/user-stories
+file_pattern: "US-<domain>.<subdomain>.<action>.feature"
+id_pattern: "^US-[a-z0-9-]+\\.[a-z0-9-]+\\.[a-z0-9-]+$"
+template: _template.feature
+
+required_fields: []
+enums:
+  class: ["as is", "to be"]
+  priority: [P0, P1, P2]
+
+fields:
+  domain:
+    required: true
+    source: "тег @<domain> / сегмент ID"
+  subdomain:
+    required: true
+    source: "тег @<subdomain> / сегмент ID"
+
+fragments:
+  strategy: gherkin
+  units:
+    - kind: header
+    - kind: background
+    - kind: scenario
+    - kind: rule
+
+query:
+  owner: specs/user-stories/README.md
+  read_first:
+    - specs/AGENTS.md
+    - specs/index/README.md
+    - specs/user-stories/README.md
+  budget: 5
+
+links:
+  readme: README.md
+  protocol: ../AGENTS.md
+  index: ../index/README.md
+  generator: ../../scripts/ci/build_index.py
+  manifest: ../manifest.json
+  traceability: ../traceability.yaml

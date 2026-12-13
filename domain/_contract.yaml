@@ -1,0 +1,48 @@
+# Контракт каталога доменной модели. Схема: scripts/ci/schemas/contract.schema.json.
+
+schema: 1
+type: DOMAIN
+title: "Доменная модель (DDD)"
+dir: specs/domain
+file_pattern: "*.puml | *.ttl | *.dbml | domain-events.yaml"
+id_pattern: "^[A-Za-z][A-Za-z0-9]*$"
+targets:
+  - domain-events.yaml
+  - "*.puml"
+  - "*.ttl"
+  - "*.dbml"
+
+required_fields: []
+enums: {}
+
+fragments:
+  strategy: block
+  units:
+    - kind: header
+    - kind: section
+    - kind: table
+    - kind: event
+    - kind: relationship
+
+index:
+  artifacts:
+    - "*.puml"
+    - "*.ttl"
+    - "*.dbml"
+    - "domain-events.yaml"
+
+query:
+  owner: specs/domain/README.md
+  read_first:
+    - specs/AGENTS.md
+    - specs/index/README.md
+    - specs/domain/README.md
+  budget: 5
+
+links:
+  readme: README.md
+  protocol: ../AGENTS.md
+  index: ../index/README.md
+  generator: ../../scripts/ci/build_index.py
+  manifest: ../manifest.json
+  traceability: ../traceability.yaml

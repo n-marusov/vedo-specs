@@ -1,0 +1,66 @@
+# Контракт каталога контрактов. Схема: scripts/ci/schemas/contract.schema.json.
+
+schema: 1
+type: CONTRACT
+title: "Контракты интерфейсов"
+dir: specs/contracts
+# spec_path в INDEX.yaml: repo — от корня репозитория, catalog — от specs/contracts.
+path_root: repo
+file_pattern: "<name>.openapi.yaml | <name>.asyncapi.yaml | <name>.proto | <name>.schema.json"
+id_pattern: "^contract-[a-z0-9-]+$"
+# Минимальный набор, гарантированный контрактом каталога. Формат-специфичные
+# файлы (rest/, events/, grpc/, schemas/) проверяет validate_contracts по
+# INDEX.yaml; требовать их наличия от каждого потребителя нельзя.
+targets:
+  - INDEX.yaml
+
+required_fields:
+  - id
+  - name
+  - type
+  - format
+  - version
+  - from
+  - to
+  - status
+  - traceability
+
+enums:
+  status: [implemented, planned]
+  format: [proto, openapi-3.1, asyncapi-3.0, json-schema-2020-12, custom-yaml]
+
+fields:
+  requirements:
+    required: true
+    id_prefix: "REQ-"
+    source: "INDEX.yaml requirements / x-requirements"
+  operations:
+    required: false
+    source: "operationId, method, path"
+  messages:
+    required: false
+    source: "AsyncAPI message name, channel"
+
+fragments:
+  strategy: contract
+  units:
+    - kind: contract
+    - kind: operation
+    - kind: message
+
+query:
+  owner: specs/contracts/README.md
+  read_first:
+    - specs/AGENTS.md
+    - specs/index/README.md
+    - specs/contracts/README.md
+    - specs/contracts/INDEX.yaml
+  budget: 5
+
+links:
+  readme: README.md
+  protocol: ../AGENTS.md
+  index: ../index/README.md
+  generator: ../../scripts/ci/build_index.py
+  manifest: ../manifest.json
+  traceability: ../traceability.yaml

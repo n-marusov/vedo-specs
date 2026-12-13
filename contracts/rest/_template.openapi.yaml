@@ -1,0 +1,150 @@
+# Шаблон REST-контракта (EKAS: REST API → OpenAPI 3.1).
+# Контракт каталога: specs/contracts/_contract.yaml; README: specs/contracts/README.md;
+# протокол: specs/AGENTS.md.
+# Имя файла: <name>.openapi.yaml
+# Источник истины для генерации кода/клиентов; зарегистрируйте контракт в
+# specs/contracts/INDEX.yaml.
+
+openapi: 3.1.0
+
+info:
+  title: "<Название контракта>"
+  version: 0.1.0
+  description: >
+    Назначение контракта, стороны и границы. Бизнес-семантика — в требованиях
+    и доменной модели; контракт фиксирует интерфейс.
+  contact:
+    name: "<Владелец контракта>"
+  license:
+    name: "Proprietary"
+    identifier: "LicenseRef-Proprietary"
+
+servers:
+  - url: https://api.example.org/v1
+    description: "<Среда>"
+
+paths:
+  /examples:
+    get:
+      operationId: listExamples
+      summary: "<Список сущностей>"
+      tags: [examples]
+      x-requirements:
+        - REQ-FR-<domain>.<qualifier>.<action>
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: "<Успешный ответ>"
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Example"
+                  nextCursor:
+                    type: [string, "null"]
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+    post:
+      operationId: createExample
+      summary: "<Создание сущности>"
+      tags: [examples]
+      x-requirements:
+        - REQ-FR-<domain>.<qualifier>.<action>
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExampleCreate"
+      responses:
+        "201":
+          description: "<Создано>"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Example"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          description: "<Конфликт>"
+
+components:
+  schemas:
+    Example:
+      type: object
+      required: [id, status, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [draft, active, archived]
+        createdAt:
+          type: string
+          format: date-time
+      additionalProperties: false
+
+    ExampleCreate:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+      additionalProperties: false
+
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+      additionalProperties: false
+
+  responses:
+    BadRequest:
+      description: "<Некорректный запрос>"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Unauthorized:
+      description: "<Не аутентифицирован>"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - bearerAuth: []

@@ -1,0 +1,91 @@
+# Шаблон событийного контракта (EKAS: Event API → AsyncAPI 3.0).
+# Контракт каталога: specs/contracts/_contract.yaml; README: specs/contracts/README.md;
+# протокол: specs/AGENTS.md.
+# Имя файла: <name>.asyncapi.yaml
+# Внешнее представление доменных событий из specs/domain/domain-events.yaml;
+# зарегистрируйте контракт в specs/contracts/INDEX.yaml.
+
+asyncapi: 3.0.0
+
+info:
+  title: "<Название событийного контракта>"
+  version: 0.1.0
+  description: >
+    Каналы, сообщения и операции публикации/подписки. Бизнес-семантика события —
+    в domain-events.yaml; контракт фиксирует транспорт и payload.
+
+servers:
+  production:
+    host: "<broker-host>:9092"
+    protocol: kafka
+    description: "<Среда>"
+    security:
+      - $ref: "#/components/securitySchemes/saslScram"
+
+defaultContentType: application/json
+
+channels:
+  exampleEvents:
+    address: example.events
+    messages:
+      ExampleEvent:
+        $ref: "#/components/messages/ExampleEvent"
+
+operations:
+  publishExampleEvent:
+    action: send
+    channel:
+      $ref: "#/channels/exampleEvents"
+    messages:
+      - $ref: "#/channels/exampleEvents/messages/ExampleEvent"
+    x-requirements:
+      - REQ-FR-<domain>.<qualifier>.<action>
+
+  receiveExampleEvent:
+    action: receive
+    channel:
+      $ref: "#/channels/exampleEvents"
+    messages:
+      - $ref: "#/channels/exampleEvents/messages/ExampleEvent"
+    x-requirements:
+      - REQ-FR-<domain>.<qualifier>.<action>
+
+components:
+  messages:
+    ExampleEvent:
+      name: ExampleEvent
+      title: "<Название события>"
+      summary: "<Что произошло и что меняет>"
+      contentType: application/json
+      x-requirements:
+        - REQ-FR-<domain>.<qualifier>.<action>
+      headers:
+        type: object
+        properties:
+          idempotencyKey:
+            type: string
+            description: "<Ключ идемпотентности>"
+      payload:
+        $ref: "#/components/schemas/ExampleEventPayload"
+
+  schemas:
+    ExampleEventPayload:
+      type: object
+      required: [eventId, occurredAt, aggregateId]
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        occurredAt:
+          type: string
+          format: date-time
+        aggregateId:
+          type: string
+        state:
+          type: string
+          enum: [draft, active, archived]
+      additionalProperties: false
+
+  securitySchemes:
+    saslScram:
+      type: scramSha256

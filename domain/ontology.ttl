@@ -1,0 +1,60 @@
+# Шаблон OWL 2-онтологии предметной области (Turtle).
+# Контракт: specs/domain/_contract.yaml; README: specs/domain/README.md;
+# протокол: specs/AGENTS.md.
+#
+# Назначение: формализовать классы контекстов и сущностей, object/data
+# properties и метки доменной модели (domain-model.puml), не заменяя
+# структурную и поведенческую модели.
+#
+# Правила:
+# - замените IRI <https://example.org/ontology#> на IRI проекта;
+# - IRI свойств — English lowerCamelCase;
+# - rdfs:label / rdfs:comment — русские, предметные;
+# - rdfs:domain / rdfs:range задаются на конкретных leaf-properties;
+# - корень агрегата помечается datatype-свойством isAggregateRoot true.
+
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <https://example.org/ontology#> .
+
+ex:Ontology
+    a owl:Ontology ;
+    rdfs:label "<Название проекта>"@ru ;
+    rdfs:comment "Онтология предметной области проекта."@ru .
+
+# --- Классы контекстов и сущностей -----------------------------------------
+#
+# ex:<Context> a owl:Class ;
+#     rdfs:label "<название контекста>"@ru ;
+#     rdfs:comment "<назначение контекста>"@ru .
+#
+# ex:<AggregateRoot> a owl:Class ;
+#     rdfs:label "<название агрегата>"@ru .
+
+# --- Отношения (object properties) -----------------------------------------
+#
+# ex:<relationName> a owl:ObjectProperty ;
+#     rdfs:subPropertyOf ex:structuralRelation ;
+#     rdfs:domain ex:<SourceClass> ;
+#     rdfs:range  ex:<TargetClass> ;
+#     rdfs:label "<предметный смысл связи>"@ru .
+
+ex:structuralRelation a owl:ObjectProperty ;
+    rdfs:label "структурная связь внутри агрегата"@ru .
+
+ex:interAggregateRelation a owl:ObjectProperty ;
+    rdfs:label "связь между агрегатами"@ru .
+
+ex:contextRelation a owl:ObjectProperty ;
+    rdfs:label "связь между ограниченными контекстами"@ru .
+
+ex:eventRelation a owl:ObjectProperty ;
+    rdfs:label "связь события с участниками"@ru .
+
+# --- Признаки и атрибуты (data properties) ---------------------------------
+#
+# ex:isAggregateRoot a owl:DatatypeProperty ;
+#     rdfs:domain ex:<AggregateRoot> ;
+#     rdfs:range  xsd:boolean ;
+#     rdfs:label "корень агрегата"@ru .

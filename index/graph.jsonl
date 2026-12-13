@@ -1,0 +1,5 @@
+{"derived":false,"from":"REQ-FR-<domain>.<qualifier>.<action>","status":"proposed","to":"TC-<domain>.<subdomain>.<action>","type":"verified-by"}
+{"derived":false,"from":"REQ-NFR-<area>.<qualifier>.<attribute>","status":"proposed","to":"ADR-<LEVEL>.<AREA>.<semantic-tag>","type":"decided-by"}
+{"derived":false,"from":"UC-<domain>.<subdomain>.<action>","status":"proposed","to":"REQ-FR-<domain>.<qualifier>.<action>","type":"derives"}
+{"derived":false,"from":"US-<domain>.<subdomain>.<action>","status":"proposed","to":"UC-<domain>.<subdomain>.<action>","type":"derives"}
+{"derived":false,"from":"VF1","status":"proposed","to":"US-<domain>.<subdomain>.<action>","type":"derives"}

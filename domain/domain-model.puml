@@ -1,0 +1,47 @@
+@startuml domain-model
+' Контракт: specs/domain/_contract.yaml; README: specs/domain/README.md;
+' протокол: specs/AGENTS.md.
+' Шаблон UML-модели домена (EKAS: UML + PlantUML).
+' Замените примерные имена контекстов, агрегатов и сущностей значениями проекта.
+' Источник истины структуры — этот файл; README объясняет границы и правила.
+
+title <Название проекта> — доменная модель
+
+skinparam classAttributeIconSize 0
+hide empty members
+
+package "<Context A>" as context_a {
+    class "<AggregateRoot>" as AggregateRoot <<Aggregate Root>> {
+        + id : UUID
+        + status : <Status>
+        + <operation>() : void
+    }
+
+    class "<Entity>" as Entity <<Entity>> {
+        + id : UUID
+        + <attribute> : <Type>
+    }
+
+    class "<ValueObject>" as ValueObject <<Value Object>> {
+        + <attribute> : <Type>
+    }
+}
+
+package "<Context B>" as context_b {
+    class "<OtherAggregate>" as OtherAggregate <<Aggregate Root>> {
+        + id : UUID
+    }
+}
+
+' Внутри агрегата — композиция; между агрегатами — ссылка по ID.
+AggregateRoot *-- Entity
+AggregateRoot *-- ValueObject
+AggregateRoot --> OtherAggregate : <relation> (by id)
+
+note right of AggregateRoot
+    Инварианты:
+    - <инвариант 1>
+    - <инвариант 2>
+end note
+
+@enduml

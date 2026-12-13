@@ -1,0 +1,53 @@
+# Шаблон функционального требования (EKAS: ISO/IEC/IEEE 29148 + YAML).
+# Контракт каталога: specs/fun-req/_contract.yaml; README: specs/fun-req/README.md;
+# протокол выборки: specs/AGENTS.md.
+# Имя файла: REQ-FR-<domain>.<qualifier>.<action>.yaml
+# Источник истины — этот YAML.
+
+id: REQ-FR-<domain>.<qualifier>.<action>
+title: "<Название требования>"
+status: proposed            # proposed | approved | implemented | verified | deleted
+class: "as is"              # "as is" | "to be"
+priority: P0                # P0 | P1 | P2
+function: VF*.*             # функция/подфункция из vision.md §2.2
+channel: GUI                # GUI | API | CLI | Schedule | Mixed
+
+# Ответная поверхность: краткие факты, по которым отвечают на естественные вопросы.
+# Эти поля входят в header-фрагмент и индексируются как отдельные units.
+summary: >
+  1–2 предложения: что делает система и какое нормативное значение/граница
+  действует. Без пересказа всего description.
+topics: [<topic>, <topic>]  # темы для маршрутизации вопросов (screen, files, auth…)
+keyFacts:
+  - id: F1
+    fact: "<наблюдаемый факт с числом/значением/состоянием>"
+    source: "<ID источника факта: BR-…, UC-…, REQ-FR-…, TBD-…>"
+  - id: F2
+    fact: "<второй факт, если нужен для ответа>"
+    source: "<ID источника второго факта>"
+tbd: []                     # ID открытых вопросов, если факт не зафиксирован
+
+source:
+  useCase: UC-<domain>.<subdomain>.<action>
+  userStory: US-<domain>.<subdomain>.<action>
+  problems: [P*]
+  businessRules: [BR-<тип>.<тег>]
+
+events: [<DomainEventName>]
+related:
+  - REQ-FR-<domain>.<qualifier>.<action>
+  - REQ-NFR-<area>.<qualifier>.<attribute>
+
+description: >
+  Наблюдаемое поведение системы и результат для пользователя. Без деталей
+  реализации: механизмы фиксируются в UC и ADR.
+
+acceptanceCriteria:
+  - id: AC-1
+    given: "<исходное состояние>"
+    when: "<действие или событие>"
+    then: "<проверяемый результат>"
+  - id: AC-2
+    given: "<исходное состояние>"
+    when: "<действие или событие>"
+    then: "<проверяемый результат>"

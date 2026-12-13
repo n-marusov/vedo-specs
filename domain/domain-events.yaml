@@ -1,0 +1,37 @@
+# Каталог доменных событий (EKAS: домен → типизированные связи/YAML).
+# Контракт: specs/domain/_contract.yaml; README: specs/domain/README.md;
+# протокол: specs/AGENTS.md.
+# Имя файла: domain-events.yaml
+# События — PascalCase; внешние webhook-представления — dotted kebab-case.
+# Каталог расширяет vision.md §2.4, не дублируя его.
+
+version: 1
+
+events:
+  - name: <DomainEventName>
+    trigger: "<что произошло>"
+    producer: "<context-id / component>"
+    consumers:
+      - "<context-id / component>"
+    payload:
+      id: uuid
+      state: string
+      occurredAt: date-time
+    webhook:
+      name: "<domain>.<event>"
+      idempotencyKey: "eventId"
+    traceability:
+      - VF*
+      - UC-<domain>.<subdomain>.<action>
+
+cascades:
+  - from: <DomainEventA>
+    to:
+      - <DomainEventB>
+      - <DomainEventC>
+
+# Правила:
+# - одно событие — одна запись; имя устойчиво;
+# - payload — эскиз, не замена AsyncAPI-контракту (specs/contracts/events/);
+# - webhook идемпотентен, ключ идемпотентности входит в payload;
+# - события не пересекают границы контекстов без явного контракта.

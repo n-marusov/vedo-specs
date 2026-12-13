@@ -1,0 +1,69 @@
+# Сквозная трассируемость (EKAS: типизированные отношения; YAML для связей,
+# которым нет места в первичных форматах).
+#
+# Схема описана в README.md §«Реестр traceability.yaml».
+# Реестр хранит только недостающие связи и evidence; первичные ссылки остаются
+# в самих артефактах. Пути — от корня репозитория.
+#
+# Допустимые type:
+#   derives        — источник порождает целевой артефакт (VF → US → UC → FR)
+#   refines        — целевой артефакт детализирует источник
+#   constrained-by — артефакт ограничен правилом/требованием (BR, NFR)
+#   decided-by     — требование/архитектура обоснованы ADR
+#   implemented-by — требование реализовано компонентом/контрактом
+#   verified-by    — требование проверено тестом/приёмочным сценарием
+#
+# Допустимые status: proposed | approved | verified | stale
+
+version: 1
+
+relations:
+  - type: derives
+    from:
+      id: VF1
+      path: specs/vision.md
+    to:
+      id: US-<domain>.<subdomain>.<action>
+      path: specs/user-stories/US-<domain>.<subdomain>.<action>.feature
+    status: proposed
+    evidence: null
+
+  - type: derives
+    from:
+      id: US-<domain>.<subdomain>.<action>
+      path: specs/user-stories/US-<domain>.<subdomain>.<action>.feature
+    to:
+      id: UC-<domain>.<subdomain>.<action>
+      path: specs/use-cases/UC-<domain>.<subdomain>.<action>.md
+    status: proposed
+    evidence: null
+
+  - type: derives
+    from:
+      id: UC-<domain>.<subdomain>.<action>
+      path: specs/use-cases/UC-<domain>.<subdomain>.<action>.md
+    to:
+      id: REQ-FR-<domain>.<qualifier>.<action>
+      path: specs/fun-req/REQ-FR-<domain>.<qualifier>.<action>.yaml
+    status: proposed
+    evidence: null
+
+  - type: decided-by
+    from:
+      id: REQ-NFR-<area>.<qualifier>.<attribute>
+      path: specs/nonfun-req/REQ-NFR-<area>.<qualifier>.<attribute>.yaml
+    to:
+      id: ADR-<LEVEL>.<AREA>.<semantic-tag>
+      path: specs/adr/ADR-<LEVEL>.<AREA>.<semantic-tag>.md
+    status: proposed
+    evidence: null
+
+  - type: verified-by
+    from:
+      id: REQ-FR-<domain>.<qualifier>.<action>
+      path: specs/fun-req/REQ-FR-<domain>.<qualifier>.<action>.yaml
+    to:
+      id: TC-<domain>.<subdomain>.<action>
+      path: specs/qa/TC-<domain>.<subdomain>.<action>.feature
+    status: proposed
+    evidence: null

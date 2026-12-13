@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/example.schema.json",
+  "$comment": "Контракт каталога: specs/contracts/_contract.yaml; README: specs/contracts/README.md; протокол: specs/AGENTS.md.",
+  "title": "<Название JSON-контракта>",
+  "description": "Шаблон самостоятельного JSON Schema 2020-12. Замените example-поля и $id.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Стабильный идентификатор сущности."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "active", "archived"]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "default": {}
+    }
+  },
+  "required": ["id", "status", "createdAt"],
+  "additionalProperties": false,
+  "$defs": {
+    "semVer": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    }
+  }
+}

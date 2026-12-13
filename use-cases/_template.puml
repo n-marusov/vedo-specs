@@ -1,0 +1,49 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md;
+' протокол: specs/AGENTS.md.
+' UC-<domain>.<subdomain>.<action>: <Название прецедента>
+' Актор: <роль из vision.md §3.1>
+' Приоритет: P0
+' Домен: <domain L1>
+' Поддомен: <subdomain L2>
+' Ключевая функция: VF*.* (vision.md §2.2)
+' Канал: GUI | API | CLI | Schedule | Mixed
+' Класс: as is | to be (фаза roadmap — vision.md §2.6)
+' Источник: US-<domain>.<subdomain>.<action>; BR-*; VF*.*
+' Постусловия: <состояние после успешного выполнения>
+' Краткий сценарий:
+'   1. <инициация>
+'   2. <ключевое взаимодействие>
+'   3. <результат/состояние>
+' Ключевые факты: <состояния, контракты, ограничения, по которым отвечают на вопросы>
+'
+' EKAS: поведение → UML Sequence + PlantUML.
+' Сообщения соответствуют шагам основного потока 1:1.
+
+title UC-<domain>.<subdomain>.<action>: <Название прецедента>
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+participant "E" as E
+
+== 1. Основной поток ==
+A -> S: <запрос (шаг 1)>
+S -> E: <взаимодействие по контракту>
+E --> S: <ответ>
+S --> A: <результат>
+
+== Альтернативный поток A1 ==
+alt A1: <условие отклонения>
+    S --> A: <реакция на отклонение>
+else A1: <альтернативная ветка>
+    S --> A: <результат ветки>
+end
+
+note over S
+    Класс UC: as is | to be
+    Фаза roadmap: vision.md §2.6
+end note
+
+@enduml

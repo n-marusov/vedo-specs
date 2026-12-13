@@ -1,12 +1,48 @@
-# Прецеденты использования — VEDO Core
+# Прецеденты использования — <Название проекта>
 
-В этой директории находятся отдельные файлы прецедентов использования (Use Cases) проекта VEDO Core. Каждый файл соответствует одному UC и назван по шаблону `<UC-ID>.md`.
+## Контракты каталога
+
+- Машинный контракт: [`_contract.yaml`](_contract.yaml) — `UC-<domain>.<subdomain>.<action>`, `Домен`/`Поддомен`, фрагментация `block` (`header`/`section`/`relationship`).
+- Протокол выборки: [`../AGENTS.md`](../AGENTS.md); машинный индекс: [`../index/README.md`](../index/README.md).
+- Шаблон: [`_template.puml`](_template.puml); перед созданием артефакта прочитайте контракт, README и шаблон.
+
+В этой директории находятся отдельные файлы прецедентов использования
+(Use Cases) проекта **<Название проекта>**. Каждый файл соответствует одному UC
+и назван по шаблону `<UC-ID>.puml`.
+
+**Место UC в модели требований:** US ([user-stories/](../user-stories/README.md))
+— язык бизнеса (первичный пользовательский артефакт, Gherkin); UC — артефакт
+анализа: каждый UC выводится из одной или нескольких пользовательских историй и
+трассируется на них (поле `**Источник требований:**`), детализируя поведение до
+акторов, каналов, потоков и постусловий. FR детализируют UC. Внешние системы —
+вне контура: UC описывают поведение системы в фокусе, а не internals зависимостей.
+
+## Для человека
+
+UC ведётся одним PlantUML-файлом `UC-<L1>.<L2>.<L3>.puml` по шаблону
+[`_template.puml`](_template.puml): метаданные в комментариях, сообщения —
+шаги основного потока, `alt`/`else` — альтернативы.
+
+## Для AI-агента
+
+- **Читать до записи:** [`vision.md`](../vision.md) §2.2, §3.1, §2.6, исходную
+  US, этот README, [`_template.puml`](_template.puml), связанные
+  [бизнес-правила](../business-rules/README.md) и [DDD-модель](../domain/README.md).
+- **Куда писать:** `UC-<L1>.<L2>.<L3>.puml` — PlantUML-артефакт UC. Один UC на
+  файл; L1/L2 — только из таблицы доменов ниже; L3 — семантический kebab-case.
+- **Инварианты:** каждый UC выводится из US и содержит поле «Источник
+  требований»; основной поток и PlantUML-диаграмма согласованы 1:1; канал указан;
+  класс `as is` / `to be` и фаза roadmap указаны явно.
+- **Не создавать** новый домен/поддомен в UC: сначала расширьте таблицу доменов
+  здесь — это единый источник для US, UC и FR.
+- **После изменения** обновите таблицы доменов, маппинг `VF* → UC` и обратные
+  ссылки в US/FR. Пробелы — `TBD` + [`open-questions.md`](../open-questions.md).
 
 ---
 
 ## Формат идентификатора UC
 
-```
+```text
 UC-<L1>.<L2>.<L3>
 ```
 
@@ -14,117 +50,95 @@ UC-<L1>.<L2>.<L3>
 
 | Часть | Описание | Допустимые значения |
 |-------|----------|---------------------|
-| **L1** | Домен | `browse` · `editor` · `abox` · `git` · `team` · `api` · `metrics` · `io` · `admin` · `diagnostics` · `ops` · `support` · `platform` |
-| **L2** | Поддомен | `classes` · `properties` · `individuals` · `tree` · `graph` · `search` · `public` · `commits` · `branches` · `merges` · `reviews` · `comments` · `integration` · `analytics` · `import` · `export` · `publish` · `system` · `access` · `backup` · `restore` · `migration` · `airgap` · `diagnose` · `trace` · `auth` · `webhooks` · `docs` · `tickets` · `knowledge` · `feedback` · `telemetry` · `roadmap` · `community` · `status` · `reports` · `forms` |
+| **L1** | Домен (соответствует функциям `VF*` из `vision.md`) | <список доменов проекта> |
+| **L2** | Поддомен | <список поддоменов проекта> |
 | **L3** | Семантический англоязычный тег в kebab-case, отражающий суть UC | Свободная семантическая метка (не ограничена глаголами) |
 
 ### Правила именования
 
 1. Только **kebab-case**, без цифр и индексов.
-2. **L1** — строго из списка доменов.
+2. **L1** — строго из списка доменов; список — единый источник для UC, US и FR.
 3. **L3** — свободная семантическая метка, отражающая конкретный сценарий.
-4. UC моделируют не только GUI-сценарии: допустимы GUI, API, CLI, Webhook/Event, Schedule/Job, Support Portal.
-5. Для каждого UC рекомендуется указывать метаданные `**Канал:** GUI | API | CLI | Webhook | Schedule | Portal | Mixed`.
+4. UC моделируют не только GUI-сценарии: допустимы GUI, API, CLI, Schedule/Job.
+5. Для каждого UC указываются метаданные `**Канал:** GUI | API | CLI | Schedule | Mixed`.
 
 ### Примеры
 
 | ✅ Корректно | ❌ Некорректно |
 |---|---|
-| `UC-editor.classes.create-new-class` | `UC-1.editor.classes` |
-| `UC-git.commits.commit-changes-with-message` | `UC-editor.classes.create` (слишком коротко) |
-| `UC-team.reviews.review-merge-request` | `UC-editor.classes.createClass` (camelCase) |
-| `UC-support.tickets.create-and-track-support-ticket` | `UC-editor.classes.creating` (не kebab-case) |
-| `UC-io.export.export-ontology-to-turtle-format` | `UC-editor.classes.1` (содержит цифру) |
+| `UC-<domain>.<subdomain>.<action>` | `UC-<domain>.<subdomain>.1` (содержит цифру) |
+| `UC-<domain>.<subdomain>.confirm-order` | `UC-<domain>.<subdomain>.confirmOrder` (camelCase, слитно) |
+| `UC-<domain>.<subdomain>.send-notification` | `UC-<domain>.<subdomain>.send` (L3 слишком короткий) |
 
 ---
 
 ## Формат описания UC
 
-Каждый файл UC содержит следующие секции:
+Артефакт UC — PlantUML `sequence` [`UC-<L1>.<L2>.<L3>.puml`](_template.puml).
+Markdown-карточки нет: метаданные и потоки фиксируются в самом `.puml`.
 
-| Секция | Обязательность | Описание |
-|--------|---------------|----------|
-| `### <UC-ID>: <Название>` | Обязательно | Заголовок с идентификатором и кратким названием на русском |
-| `**Актор:**` / `**Акторы:**` | Обязательно | Роль(и) пользователя, инициирующего прецедент |
-| `**Приоритет:**` | Обязательно | `P0` (критичный), `P1` (высокий), `P2` (средний) |
-| `**Ключевая функция:**` | Обязательно | Ссылка на функции из `vision.md` |
-| `**Канал:**` | Рекомендуется | `GUI` / `API` / `CLI` / `Webhook` / `Schedule` / `Portal` / `Mixed` |
-| `**Описание:**` | Обязательно | Краткое описание прецедента |
-| `**Основной поток:**` | Обязательно | Нумерованный список шагов основного сценария |
-| `**Альтернативные потоки:**` | Рекомендуется | Варианты (A1, A2, ...) с описанием отклонений |
-| `**Постусловия:**` | Обязательно | Состояние системы после успешного выполнения UC |
-| `**Источник требований:**` | Рекомендуется | Ссылка на файл(ы) требований |
+| Элемент PlantUML | Содержание |
+|---|---|
+| Комментарии в начале файла | `UC-ID`, название, актор, приоритет, ключевая функция, канал, класс `as is`/`to be`, источник (US, VF, BR) |
+| `participant` | Актор, система в фокусе, внешние системы |
+| `== N. Заголовок ==` | Раздел основного потока |
+| `->` / `-->` | Запрос/ответ; сообщения = шагам основного потока 1:1 |
+| `alt` / `else` / `opt` | Альтернативные потоки A1, A2, … |
+| `note over X` | Постусловия, инварианты, класс UC и фаза roadmap |
+
+Правила:
+
+1. Один UC — один `.puml`; имя файла равно ID.
+2. Участники: `participant "<Русское название>" as ID`; ID — короткий латинский.
+3. Сообщения соответствуют шагам основного потока 1:1; внутренние действия —
+   `note over`.
+4. `to be`-UC помечается в `note`; целевая модель не выдаётся за текущую.
+5. Внешние системы — только через контракты; их внутренние детали не моделируются.
+
+---
+
+## Домены UC
+
+| Домен (L1) | Функция (vision.md) | Описание | Пример UC-ID |
+|------------|--------------------|----------|--------------|
+| `<domain>` | VF* | <описание домена> | `UC-<domain>.<subdomain>.<action>` |
+
+### Маппинг функций vision.md (VF*) → домены UC (для трассируемости)
+
+> Цепочка трассируемости: `Vision (VF) → US → UC → FR → ADR → COMP → TEST`.
+
+| Функция (vision.md §2.2) | L1/L2 | Пример UC-ID |
+|---|---|---|
+| VF*. <название подфункции> | `<domain>.<subdomain>` | `UC-<domain>.<subdomain>.<action>` |
 
 ---
 
-## Состав директории
+## Классификация UC: `as is` vs целевое состояние (`to be`)
 
-Директория содержит **48 файлов UC** (27 базовых + 21 запланированный).
+Каждый UC относится к одному из двух классов по фактическому наличию функции:
 
-### Базовые UC
+- **`as is` (фича реализована полностью или частично)** — UC описывает фактическое поведение: реальные каналы, компоненты и статусы. Если реализация беднее целевой модели, UC фиксирует текущее поведение, а расширения выносятся в явные target-примечания (не в основной поток).
+- **Целевое состояние (`to be`, фича не реализована)** — UC описывает целевую capability, явно помеченную `to be`/target, со ссылкой на `vision.md` и корректную фазу roadmap. Такой UC не подгоняется под отсутствующую реализацию.
 
-| # | UC-ID |
-|---|-------|
-| 1 | `UC-editor.classes.manage-class-lifecycle` |
-| 2 | `UC-editor.properties.manage-property-lifecycle` |
-| 3 | `UC-editor.properties.manage-ontology-annotations` |
-| 4 | `UC-abox.individuals.manage-individual-lifecycle` |
-| 5 | `UC-browse.tree.view-ontology-tree-and-graph` |
-| 6 | `UC-browse.graph.view-ontology-graph-with-pagination` |
-| 7 | `UC-browse.search.search-ontology-elements` |
-| 8 | `UC-browse.search.execute-sparql-query-through-gui` |
-| 9 | `UC-metrics.analytics.view-ontology-metrics` |
-| 10 | `UC-git.commits.manage-commit-history` |
-| 11 | `UC-git.branches.manage-branch-workflow` |
-| 12 | `UC-git.commits.compare-ontology-versions` |
-| 13 | `UC-team.reviews.review-merge-request` |
-| 14 | `UC-team.comments.discuss-merge-request-changes` |
-| 15 | `UC-editor.classes.validate-ontology-with-shacl` |
-| 16 | `UC-editor.classes.manage-data-quality-rules` |
-| 17 | `UC-io.import.import-and-export-ontology-data` |
-| 18 | `UC-projects.fork` |
-| 19 | `UC-api.integration.integrate-through-platform-apis` |
-| 19 | `UC-admin.system.manage-platform-configuration` |
-| 20 | `UC-admin.access.manage-membership-and-permissions` |
-| 21 | `UC-admin.backup.manage-backup-and-restore-via-cli` |
-| 22 | `UC-admin.migration.apply-migrations-with-rollback-via-cli` |
-| 23 | `UC-admin.airgap.prepare-air-gapped-package-via-cli` |
-| 24 | `UC-diagnostics.trace.diagnose-incident-by-trace-id` |
-| 25 | `UC-admin.migration.transfer-and-diff-ontologies-via-cli` |
-| 26 | `UC-io.publish.publish-ontology-snapshot` |
-| 27 | `UC-browse.public.view-published-ontology` |
+Правила:
 
-### Запланированные UC
-
-| # | UC-ID |
-|---|-------|
-| 28 | `UC-abox.individuals.export-individuals-to-xlsx` |
-| 29 | `UC-abox.individuals.navigate-linked-individuals` |
-| 30 | `UC-team.comments.view-project-comment-feed` |
-| 31 | `UC-team.comments.enforce-comment-visibility-by-access` |
-| 32 | `UC-api.auth.issue-and-validate-jwt-tokens` |
-| 33 | `UC-api.webhooks.manage-subscriptions-and-delivery` |
-| 34 | `UC-api.docs.view-openapi-specification` |
-| 35 | `UC-metrics.analytics.view-ontology-complexity-trends` |
-| 36 | `UC-io.import.import-and-export-ontology-xlsx` |
-| 37 | `UC-io.export.export-ontology-to-docx` |
-| 38 | `UC-io.forms.configure-import-form-templates` |
-| 39 | `UC-io.reports.generate-ontology-reports` |
-| 40 | `UC-support.tickets.create-and-track-support-ticket` |
-| 41 | `UC-support.tickets.manage-ticket-via-vedo-cli` |
-| 42 | `UC-support.knowledge.search-knowledge-base-and-faq` |
-| 43 | `UC-support.feedback.submit-in-app-feedback-and-nps` |
-| 44 | `UC-support.telemetry.manage-usage-telemetry-opt-in` |
-| 45 | `UC-support.roadmap.vote-and-comment-roadmap-items` |
-| 46 | `UC-support.community.participate-in-community-forum` |
-| 47 | `UC-support.status.view-public-status-page` |
-| 48 | `UC-support.feedback.review-feedback-analytics` |
-| 49 | `UC-platform.landing.first-visit-and-signup` |
+1. Для `as is`-UC диаграмма последовательности и основной поток соответствуют фактическим компонентам и каналам; в `**Источник требований:**` указываются породившая US и файлы требований.
+2. Для `to be`-UC обязательна пометка целевого состояния и фазы roadmap; формулировки не выдают целевую модель за текущую реализацию.
+3. Неподтверждённые фактическим поведением гарантии не указываются как основной поток `as is`-UC — при необходимости они выносятся в target-примечания.
 
 ---
+
+## Референсы
+
+- [PlantUML](../../.ai-factory/references/plantuml.md) — sequence-диаграммы и `-checkonly`.
 
 ## Связанные артефакты
 
-- [Видение продукта](../vision.md)
-- [Требования](../requirements/)
-- [Глоссарий](../glossary.md)
+- [Видение продукта](../vision.md) — функции VF* (§2.1–2.2), события предметной области (§2.4), роли (§3.1), roadmap (§2.6)
+- [Глоссарий](../glossary.md) — термины предметной области
+- [Доменная модель](../domain/domain-model.puml) — контексты, агрегаты и их трассировка к UC
+- [Поведение домена](../domain/behavior.puml) — состояния и взаимодействия
+- [Доменные события](../domain/domain-events.yaml) — каталог событий и каскады
+- [Модель хранения](../domain/schema.dbml) — таблицы и связи
+- [C4-диаграммы](../c4/README.md) — контекст, контейнеры, компоненты
+- [Открытые вопросы](../open-questions.md) — лакуны и `TBD` по UC

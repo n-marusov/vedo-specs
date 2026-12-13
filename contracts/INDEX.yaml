@@ -1,0 +1,76 @@
+# Реестр контрактов <Название проекта> (INDEX.yaml)
+#
+# Машинно-читаемый реестр контрактов каталога specs/contracts/.
+# Схема записи описана в README.md §«Реестр INDEX.yaml»; общие определения
+# (типы/форматы/статусы/SemVer) — в schemas/common.json.
+#
+# Поля записи:
+#   id, name, type (grpc|rest|<protocol>), format (proto|openapi-3.1|custom-yaml),
+#   version (SemVer), from, to, status (implemented|planned),
+#   spec_path (путь от корня репозитория; отсутствует у planned),
+#   source_paths (пути от корня репозитория), traceability.
+
+- id: contract-<slug>
+  name: <название контракта>
+  type: grpc
+  format: proto
+  version: 1.0.0
+  from: <инициатор>
+  to: <получатель>
+  status: implemented
+  spec_path: specs/contracts/<путь/к/спецификации>
+  source_paths:
+    - <путь/к/реализации>
+  requirements:
+    - REQ-FR-<domain>.<qualifier>.<action>
+  operations:
+    - name: <ServiceName>.<Method>
+      requirements:
+        - REQ-FR-<domain>.<qualifier>.<action>
+  traceability:
+    - VF*
+    - UC-<domain>.<subdomain>.*
+    - domain/<AggregateRoot>
+
+- id: contract-<events-slug>
+  name: <событийный контракт>
+  type: events
+  format: asyncapi-3.0
+  version: 1.0.0
+  from: <producer>
+  to: <consumer>
+  status: planned
+  spec_path: specs/contracts/events/<name>.asyncapi.yaml
+  source_paths: []
+  requirements:
+    - REQ-FR-<domain>.<qualifier>.<action>
+  messages:
+    - name: <DomainEventName>
+      channel: <channel-address>
+      requirements:
+        - REQ-FR-<domain>.<qualifier>.<action>
+  traceability:
+    - VF*
+    - DomainEventName
+    - domain/<AggregateRoot>
+
+- id: contract-<target-slug>
+  name: <целевой контракт>
+  type: rest
+  format: openapi-3.1
+  version: null                # целевой контракт; версия не назначена
+  from: <инициатор>
+  to: <получатель>
+  status: planned
+  spec_path: null
+  source_paths: []
+  requirements:
+    - REQ-FR-<domain>.<qualifier>.<action>
+  operations:
+    - operationId: <operationId>
+      method: <GET|POST|PUT|PATCH|DELETE>
+      path: /<resource>
+      requirements:
+        - REQ-FR-<domain>.<qualifier>.<action>
+  traceability:
+    - BR-<тип>.<тег>

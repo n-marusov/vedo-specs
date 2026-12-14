@@ -27,7 +27,10 @@ REQ-FR-api.contract.iterative-refinement-context
 REQ-FR-api.contract.max-refinement-iterations
 REQ-FR-api.contract.suggestion-types
 REQ-FR-api.contract.suggestion-confidence-threshold
-TBD-api7
+TBD-cb252b54
+TBD-316973b9
+TBD-acd028d8
+TBD-8a55cd23
 ADR-DES.INFRA.doc-extractor-service-strategy
 ADR-DES.API.llm-policy-router-strategy
 ADR-DES.SECURITY.prompt-injection-defense
@@ -114,10 +117,10 @@ AI-хендлеры не являются «маршрутизацией» — �
 - `REQ-FR-api.contract.suggestion-confidence-threshold` — порог уверенности подсказок
 
 **Шаблоны и документы:**
-- `TBD-api7` — каталог из 5 шаблонов MVP
-- `TBD-api7` — структура шаблона онтологии
-- `TBD-api7` — импорт шаблонов
-- `TBD-api7` — версионирование шаблонов
+- `TBD-cb252b54` — каталог из 5 шаблонов MVP
+- `TBD-316973b9` — структура шаблона онтологии
+- `TBD-acd028d8` — импорт шаблонов
+- `TBD-8a55cd23` — версионирование шаблонов
 - `ADR-DES.INFRA.doc-extractor-service-strategy` — document-extractor (Python, использует LLM)
 
 **Связанные ADR (требуют обновления — см. «Воздействие»):**

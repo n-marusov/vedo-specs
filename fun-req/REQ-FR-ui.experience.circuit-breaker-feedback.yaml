@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: 'При состоянии OPEN пользователь видит сообщение: «SPARQL сервис временно перегружен. Пожалуйста, подождите несколько минут и повторите запрос. Если проблема повторяется, обратитесь в поддержку.»'
   source: REQ-USR.UI.circuit-breaker-feedback
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

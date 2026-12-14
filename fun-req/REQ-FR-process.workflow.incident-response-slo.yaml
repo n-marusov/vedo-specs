@@ -1,45 +1,42 @@
 id: REQ-FR-process.workflow.incident-response-slo
-title: REQ-FR-process.workflow.incident-response-slo
+title: Фиксирует измеримые SLO/SLA для скорости реакции и восстановления при P0/P1 инцидентах, а также лимиты качества алертов.
 status: approved
 class: as is
 priority: P0
 function:
 - VF1
 channel: GUI
-summary: '# SLO инцидент-реакции: MTTA, MTTR и качество алертов'
+summary: 'SLO инцидент-реакции: MTTA, MTTR и качество алертов'
 topics:
 - process
 keyFacts:
 - id: F1
-  fact: '|MTTA(цель)|<=5минут|<=15минут|rolling30d|'
+  fact: '| MTTA (цель) | <= 5 минут | <= 15 минут | rolling 30d |'
   source: REQ-FUN.PROCESS.incident-response-slo
 - id: F2
-  fact: '|MTTA(жесткийпредел)|<=10минут|<=30минут|perincident|'
+  fact: '| MTTA (жесткий предел) | <= 10 минут | <= 30 минут | per incident |'
   source: REQ-FUN.PROCESS.incident-response-slo
 - id: F3
-  fact: '|MTTR(цель)|<=60минут|<=240минут|rolling30d|'
+  fact: '| MTTR (цель) | <= 60 минут | <= 240 минут | rolling 30d |'
   source: REQ-FUN.PROCESS.incident-response-slo
 - id: F4
-  fact: '|MTTR(жесткийпредел)|<=120минут|<=480минут|perincident|'
+  fact: '| MTTR (жесткий предел) | <= 120 минут | <= 480 минут | per incident |'
   source: REQ-FUN.PROCESS.incident-response-slo
 tbd:
 - TBD-process3
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-git.branches.manage-branch-workflow
-  userStory:
-  - US-git.branches.create-merge
+  useCase: []
+  userStory: []
   problems: []
-  businessRules:
-  - BR-action.merge-request-workflow
+  businessRules: []
 events:
 - CommitCreated
-related:
-- BR-action.merge-request-workflow
-description: '# SLO инцидент-реакции: MTTA, MTTR и качество алертов | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.PROCESS.incident-response-slo | | **Уровень** | FUN | | **Атрибут качества** | Supportability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Что описывает Фиксирует измеримые SLO/SLA для скорости реакции и восстановления при P0/P1 инцидентах, а также лимиты качества алертов. ## Термины и формулы MTTA** = среднее время от detected_at до acknowledged_at. MTTR** = среднее время от detected_at до restored_at. False-positive rate** = ложные алерты / все алерты соответствующего приоритета за окно. Все timestamps обязательны: detected_at, acknowledged_at, escalated_at, diagnosed_at, workaround_at, restored_at, closed_at. ## Целевые пороги | Метрика | P0 | P1 | Окно | |---|---:|---:|---| | MTTA (цель) | <= 5 минут | <= 15 минут | rolling 30d | | MTTA (жесткий предел) | <= 10 минут | <= 30 минут | per incident
-  | | MTTR (цель) | <= 60 минут | <= 240 минут | rolling 30d | | MTTR (жесткий предел) | <= 120 минут | <= 480 минут | per incident | | False-positive rate | < 1% | < 5% | rolling 30d | ## Release и operational gates Если MTTA P0 (rolling 30d) > 5 минут, требуется corrective action plan до следующего production major release. Если MTTR P0 (rolling 30d) > 60 минут 2 месяца подряд, release sign-off блокируется до закрытия remediation tasks. Если false-positive P0 > 1% или P1 > 5%, обязателен alert tuning в следующем sprint. ## Роль и владение Incident Commander владеет качеством MTTA/MTTR по инциденту. SRE Lead владеет false-positive ratio и качеством alert routing. Security Lead дополнительно подтверждает метрики для security incidents. ## Отчётность Еженедельный operational report обязателен (P0/P1 counts, MTTA, MTTR, false-positive). Ежемесячный management report обязателен с трендами и отклонениями от целей. Формат машинного отчета: incident-slo-report.json (append-only хранение >= 3 лет).
-  ## С'
+related: []
+description: 'SLO инцидент-реакции: MTTA, MTTR и качество алертов | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.PROCESS.incident-response-slo | | **Уровень** | FUN | | **Атрибут качества** | Supportability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Что описывает Фиксирует измеримые SLO/SLA для скорости реакции и восстановления при P0/P1 инцидентах, а также лимиты качества алертов. Термины и формулы MTTA** = среднее время от detected_at до acknowledged_at. MTTR** = среднее время от detected_at до restored_at. False-positive rate** = ложные алерты / все алерты соответствующего приоритета за окно. Все timestamps обязательны: detected_at, acknowledged_at, escalated_at, diagnosed_at, workaround_at, restored_at, closed_at. Целевые пороги | Метрика | P0 | P1 | Окно | |---|---:|---:|---| | MTTA (цель) | <= 5 минут | <= 15 минут | rolling 30d | | MTTA (жесткий предел) | <= 10 минут | <= 30 минут | per incident | | MTTR
+  (цель) | <= 60 минут | <= 240 минут | rolling 30d | | MTTR (жесткий предел) | <= 120 минут | <= 480 минут | per incident | | False-positive rate | < 1% | < 5% | rolling 30d | Release и operational gates Если MTTA P0 (rolling 30d) > 5 минут, требуется corrective action plan до следующего production major release. Если MTTR P0 (rolling 30d) > 60 минут 2 месяца подряд, release sign-off блокируется до закрытия remediation tasks. Если false-positive P0 > 1% или P1 > 5%, обязателен alert tuning в следующем sprint. Роль и владение Incident Commander владеет качеством MTTA/MTTR по инциденту. SRE Lead владеет false-positive ratio и качеством alert routing. Security Lead дополнительно подтверждает метрики для security incidents. Отчётность Еженедельный operational report обязателен (P0/P1 counts, MTTA, MTTR, false-positive). Ежемесячный management report обязателен с трендами и отклонениями от целей. Формат машинного отчета: incident-slo-report.json (append-only хранение >= 3 лет). Связанные артефакты
+  crit'
 acceptanceCriteria:
 - id: AC-1
   given: система доступна и настроена согласно vision.md §2.7

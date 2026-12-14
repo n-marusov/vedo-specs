@@ -11,17 +11,16 @@ topics:
 - ui
 keyFacts:
 - id: F1
-  fact: '|Корректностьиерархии|✅PASS/⚠️WARN/❌FAIL|«[X]%классовимеюткорректнуюиерархию(порог:≥80%)»|'
+  fact: '| Корректность иерархии | ✅ PASS / ⚠️ WARN / ❌ FAIL | «[X]% классов имеют корректную иерархию (порог: ≥ 80%)» |'
   source: REQ-USR.UI.quality-report
 - id: F2
-  fact: '|Корректностьсвойств|✅PASS/⚠️WARN/❌FAIL|«[Y]%свойствимеюткорректныйdomain/range(порог:≥75%)»|'
+  fact: '| Корректность свойств | ✅ PASS / ⚠️ WARN / ❌ FAIL | «[Y]% свойств имеют корректный domain/range (порог: ≥ 75%)» |'
   source: REQ-USR.UI.quality-report
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

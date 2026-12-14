@@ -11,14 +11,13 @@ topics:
 - ui
 keyFacts:
 - id: F1
-  fact: Восстановлениепроисходитбезперезагрузкистраницы(pollingстатусакаждые30секундиличерезWebSocket).
+  fact: Восстановление происходит без перезагрузки страницы (polling статуса каждые 30 секунд или через WebSocket).
   source: REQ-USR.UI.graceful-degradation
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

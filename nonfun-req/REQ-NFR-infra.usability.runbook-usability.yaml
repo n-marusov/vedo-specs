@@ -1,5 +1,5 @@
 id: REQ-NFR-infra.usability.runbook-usability
-title: REQ-NFR-infra.usability.runbook-usability
+title: Сценарий:** потеря connectivity Neo4j primary в staging в рабочее время.
 status: approved
 class: as is
 priority: P1
@@ -7,7 +7,7 @@ area: infra
 function:
 - VF1
 domain: infra
-summary: '# Требования к удобству runbook'
+summary: Требования к удобству runbook
 topics:
 - infra
 normativeValues:
@@ -17,7 +17,8 @@ normativeValues:
   phase: as is
   current: TBD
   source: REQ-NFR.INFRA.runbook-usability
-tbd: []
+tbd:
+- TBD-process3
 quality:
   characteristic: usability
   subcharacteristic: usability
@@ -34,9 +35,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '# Требования к удобству runbook | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.INFRA.runbook-usability | | **Уровень** | NFR | | **Атрибут качества** | Usability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Целевые характеристики | Характеристика | Требование | Способ проверки | |---|---|---| | **Целевой оператор** | Operator с базовой подготовкой (не разработчик сервиса) | Staging drill с новым инженером поддержки | | **Целевое время исполнения P0 runbook** | ≤ 30 минут без escalation к разработчикам | Замер времени в drill-сценарии | | **Самостоятельность** | Runbook НЕ требует: чтения кода сервисов, знания внутренней топологии БД, ручного поиска в Grafana/Loki/Tempo дашбордах | Drill observer checklist | | **Единая точка входа в диагностику** | vedo-cli diagnose trace --id <trace_id> | Выполняется первой командой runbook | | **Единая точка входа в восстановление** | vedo-cli restore, vedo-cli
-  migrate rollback, vedo-cli ontology restore — в зависимости от сценария | Покрытие P0 recovery-путей | | **Формат runbook** | .md файл в репозитории, доступный offline (Antora build) | Проверяется link checker и air-gap package verify | ## Drill-сценарий (пример) Сценарий:** потеря connectivity Neo4j primary в staging в рабочее время. 1. Alert → ticket создан автоматически, escalation timer запущен. 2. Оператор открывает runbook p0-neo4j-connectivity-loss.md. 3. Выполняет vedo-cli diagnose trace --id <trace_id> → видит neo4j-cluster, leader-unavailable, рекомендацию проверить neo4j-core-primary. 4. Выполняет описанные команды проверки neo4j-admin, видит состояние пода, принимает решение: vedo-cli restore или рестарт пода по инструкции. 5. Восстановление подтверждено smoke-тестом runbook. 6. **Время от alert до restore verified ≤ 30 минут, без эскалации на L2/L3.** ## Соответствие ADR и артефактам | Артефакт | Как отражено | |---|---| | ADR-DES.INFRA.vedo-cli-diagnostics-entrypoint | vedo-cli
-  diagn'
+description: 'Требования к удобству runbook | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.INFRA.runbook-usability | | **Уровень** | NFR | | **Атрибут качества** | Usability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Целевые характеристики | Характеристика | Требование | Способ проверки | |---|---|---| | **Целевой оператор** | Operator с базовой подготовкой (не разработчик сервиса) | Staging drill с новым инженером поддержки | | **Целевое время исполнения P0 runbook** | ≤ 30 минут без escalation к разработчикам | Замер времени в drill-сценарии | | **Самостоятельность** | Runbook НЕ требует: чтения кода сервисов, знания внутренней топологии БД, ручного поиска в Grafana/Loki/Tempo дашбордах | Drill observer checklist | | **Единая точка входа в диагностику** | vedo-cli diagnose trace --id <trace_id> | Выполняется первой командой runbook | | **Единая точка входа в восстановление** | vedo-cli restore, vedo-cli migrate
+  rollback, vedo-cli ontology restore — в зависимости от сценария | Покрытие P0 recovery-путей | | **Формат runbook** | .md файл в репозитории, доступный offline (Antora build) | Проверяется link checker и air-gap package verify | Drill-сценарий (пример) Сценарий:** потеря connectivity Neo4j primary в staging в рабочее время. 1. Alert → ticket создан автоматически, escalation timer запущен. 2. Оператор открывает runbook p0-neo4j-connectivity-loss.md. 3. Выполняет vedo-cli diagnose trace --id <trace_id> → видит neo4j-cluster, leader-unavailable, рекомендацию проверить neo4j-core-primary. 4. Выполняет описанные команды проверки neo4j-admin, видит состояние пода, принимает решение: vedo-cli restore или рестарт пода по инструкции. 5. Восстановление подтверждено smoke-тестом runbook. 6. **Время от alert до restore verified ≤ 30 минут, без эскалации на L2/L3.** Соответствие ADR и артефактам | Артефакт | Как отражено | |---|---| | ADR-DES.INFRA.vedo-cli-diagnostics-entrypoint | vedo-cli diagnose
+  как еди'
 acceptanceCriteria:
 - id: AC-1
   metric: Покрытие

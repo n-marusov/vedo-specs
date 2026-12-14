@@ -11,15 +11,14 @@ topics:
 - data
 keyFacts:
 - id: F1
-  fact: 30-дневныйсрокэкспорта=30-дневныйпериодохлажденияизREQ-NFR.DATA.account-closure-retention
+  fact: 30-дневный срок экспорта = 30-дневный период охлаждения из REQ-NFR.DATA.account-closure-retention
   source: REQ-FUN.DATA.gdpr-export-mandate
 tbd:
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-abox.individuals.export-individuals-to-xlsx
-  userStory:
-  - US-abox.individuals.create
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

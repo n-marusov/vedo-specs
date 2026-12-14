@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: 'Процесс отзыва:** 1. Настройки аккаунта → «Конфиденциальность и данные» → «Отозвать согласие на передачу данных LLM». 2. Диалог подтверждения: «AI-функции (NL→OWL, NL-запросы, AI-подсказки) будут заблокированы. Продолжит'
   source: REQ-USR.UI.consent-withdrawal
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

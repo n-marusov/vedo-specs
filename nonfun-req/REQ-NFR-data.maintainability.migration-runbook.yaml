@@ -1,5 +1,5 @@
 id: REQ-NFR-data.maintainability.migration-runbook
-title: REQ-NFR-data.maintainability.migration-runbook
+title: 'Поддерживаются два подхода:'
 status: approved
 class: as is
 priority: P1
@@ -7,7 +7,7 @@ area: data
 function:
 - VF1
 domain: data
-summary: '# Операционный регламент миграции мажорной версии'
+summary: Операционный регламент миграции мажорной версии
 topics:
 - data
 normativeValues:
@@ -17,7 +17,8 @@ normativeValues:
   phase: as is
   current: TBD
   source: REQ-NFR.DATA.migration-runbook
-tbd: []
+tbd:
+- TBD-process3
 quality:
   characteristic: maintainability
   subcharacteristic: maintainability
@@ -34,9 +35,8 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '# Операционный регламент миграции мажорной версии | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.DATA.migration-runbook | | **Уровень** | NFR | | **Атрибут качества** | Supportability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Подходы к миграции Поддерживаются два подхода: Blue-green: рекомендуется для критичных систем. In-place: fallback, если нет места для второго окружения. Blue-green предполагает наличие Production v1, параллельного Production v2 без трафика, миграцию данных и последующее переключение нового трафика на v2. In-place включает: Остановку сервисов. Миграцию БД несколькими скриптами, транзакционно. Запуск v2. ## Production Runbook Для Миграции Runbook миграции включает: 1. Остановку сервисов. 2. Дамп схемы БД. 3. Выполнение SQL-миграций PostgreSQL. 4. Выполнение Cypher-миграций Neo4j. 5. Обновление версии в метаданных. 6. Запуск сервисов v2. 7. Проверку health endpoint. Целевой
-  способ запуска production runbook — vedo-cli migrate. Нативные команды kubectl, psql, cypher-shell и shell loops являются внутренней реализацией или emergency fallback; штатный операторский интерфейс должен быть vedo-cli migrate plan, vedo-cli migrate apply, vedo-cli migrate verify и vedo-cli migrate rollback. Пример упрощённого runbook: bash set -e LOG_FILE="/var/log/vedo/migration-$(date +%Y%m%d-%H%M%S).log" kubectl scale deployment --replicas=0 -l app=vedo-core pg_dump --schema-only vedo_version > /backup/schema_v1.sql for script in /migrations/sql/*.sql; do psql -f "$script" vedo_version >> $LOG_FILE 2>&1 done for script in /migrations/cypher/*.cyp; do cat "$script" | cypher-shell -u neo4j -p "$NEO4J_PASSWORD" >> $LOG_FILE 2>&1 done psql -c "INSERT INTO system_version (version, migrated_at) VALUES (''2.0.0'', now())" kubectl set image deployment/vedo-core vedo-core=vedo/core:2.0.0 kubectl scale deployment --replicas=3 -l app=vedo-core ## Staging Environment Requirements для миграции
-  (дополнение)'
+description: 'Операционный регламент миграции мажорной версии | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.DATA.migration-runbook | | **Уровень** | NFR | | **Атрибут качества** | Supportability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Подходы к миграции Поддерживаются два подхода: Blue-green: рекомендуется для критичных систем. In-place: fallback, если нет места для второго окружения. Blue-green предполагает наличие Production v1, параллельного Production v2 без трафика, миграцию данных и последующее переключение нового трафика на v2. In-place включает: Остановку сервисов. Миграцию БД несколькими скриптами, транзакционно. Запуск v2. Production Runbook Для Миграции Runbook миграции включает: 1. Остановку сервисов. 2. Дамп схемы БД. 3. Выполнение SQL-миграций PostgreSQL. 4. Выполнение Cypher-миграций Neo4j. 5. Обновление версии в метаданных. 6. Запуск сервисов v2. 7. Проверку health endpoint. Целевой способ запуска
+  production runbook — vedo-cli migrate. Нативные команды kubectl, psql, cypher-shell и shell loops являются внутренней реализацией или emergency fallback; штатный операторский интерфейс должен быть vedo-cli migrate plan, vedo-cli migrate apply, vedo-cli migrate verify и vedo-cli migrate rollback. Пример упрощённого runbook: bash set -e LOG_FILE="/var/log/vedo/migration-$(date +%Y%m%d-%H%M%S).log" kubectl scale deployment --replicas=0 -l app=vedo-core pg_dump --schema-only vedo_version > /backup/schema_v1.sql for script in /migrations/sql/*.sql; do psql -f "$script" vedo_version >> $LOG_FILE 2>&1 done for script in /migrations/cypher/*.cyp; do cat "$script" | cypher-shell -u neo4j -p "$NEO4J_PASSWORD" >> $LOG_FILE 2>&1 done psql -c "INSERT INTO system_version (version, migrated_at) VALUES (''2.0.0'', now())" kubectl set image deployment/vedo-core vedo-core=vedo/core:2.0.0 kubectl scale deployment --replicas=3 -l app=vedo-core Staging Environment Requirements для миграции (дополнение) Обязательн'
 acceptanceCriteria:
 - id: AC-1
   metric: p95

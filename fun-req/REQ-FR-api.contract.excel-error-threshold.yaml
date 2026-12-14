@@ -11,18 +11,17 @@ topics:
 - api
 keyFacts:
 - id: F1
-  fact: Метрика:**(количествостроксошибками)/(общееколичествострок)*100%
+  fact: Метрика:** (количество строк с ошибками) / (общее количество строк) * 100%
   source: REQ-FUN.API.excel-error-threshold
 - id: F2
-  fact: Пороговоезначение:****≤5%**строксошибками(Salesforcedataimportbestpractice:>5%ошибокуказываетнасистемнуюпроблемусданными).
+  fact: 'Пороговое значение:** **≤ 5%** строк с ошибками (Salesforce data import best practice: >5% ошибок указывает на системную проблему с данными).'
   source: REQ-FUN.API.excel-error-threshold
 tbd:
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

@@ -11,17 +11,16 @@ topics:
 - ui
 keyFacts:
 - id: F1
-  fact: '|**Настройкиаккаунта**|Кнопка«Экспортироватьзапросы»|≤50запросов—синхронно;>50—асинхронносemail|'
+  fact: '| **Настройки аккаунта** | Кнопка «Экспортировать запросы» | ≤ 50 запросов — синхронно; > 50 — асинхронно с email |'
   source: REQ-USR.UI.query-export-availability
 - id: F2
-  fact: ≤50запросов:немедленнаязагрузка(≤5сек)
+  fact: '≤ 50 запросов: немедленная загрузка (≤ 5 сек)'
   source: REQ-USR.UI.query-export-availability
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

@@ -11,15 +11,14 @@ topics:
 - ui
 keyFacts:
 - id: F1
-  fact: Статусобновляетсячерезpollingкаждые30секунд(GET/api/v1/llm/providers/status).
+  fact: Статус обновляется через polling каждые 30 секунд (GET /api/v1/llm/providers/status).
   source: REQ-USR.UI.provider-status-indicator
 tbd:
 - TBD-process3
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

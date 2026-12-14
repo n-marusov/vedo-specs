@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: 1. manifest.json содержит SHA-256 hash каждого файла. 2. Структура архива проверяется при создании (все обязательные директории присутствуют). 3. .sparql/.cypher файлы опционально проверяются на синтаксическую корректнос
   source: REQ-FUN.DATA.query-export-validation
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-abox.individuals.export-individuals-to-xlsx
-  userStory:
-  - US-abox.individuals.create
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

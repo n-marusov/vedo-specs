@@ -13,6 +13,8 @@ REQ-NFR-stack.functional-suitability.ontology-publishing
 ADR-DES.INFRA.ontology-publishing
 ```
 
+**Revision of:** [ADR-DES.INFRA.ontology-publishing.md](ADR-DES.INFRA.ontology-publishing.md)
+
 **Решение (кратко):** Расширить модель публикации: CQRS, бинарный access model, maintainer gate.
 **Ключевые ограничения:** Чёткое разделение read-heavy serving от editing workspace.; Бинарный access model покрывает реальные сценарии (public share + restricted partner access).; Visibility декорреляция даёт гибкость публикации.
 

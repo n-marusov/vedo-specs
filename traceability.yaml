@@ -22,6 +22,14 @@ relations:
   to:
     id: US-a11y.account.close-confirm
     path: specs/user-stories/US-a11y.account.close-confirm.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.account.close-confirm
+    path: specs/user-stories/US-a11y.account.close-confirm.feature
+  to:
+    id: UC-admin.access.manage-membership-and-permissions
+    path: specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml
 - type: derives
   status: approved
   from:
@@ -30,6 +38,14 @@ relations:
   to:
     id: US-a11y.auth.authentication
     path: specs/user-stories/US-a11y.auth.authentication.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.auth.authentication
+    path: specs/user-stories/US-a11y.auth.authentication.feature
+  to:
+    id: UC-api.auth.issue-and-validate-jwt-tokens
+    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
 - type: derives
   status: approved
   from:
@@ -38,6 +54,14 @@ relations:
   to:
     id: US-a11y.classes.create-reader
     path: specs/user-stories/US-a11y.classes.create-reader.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.classes.create-reader
+    path: specs/user-stories/US-a11y.classes.create-reader.feature
+  to:
+    id: UC-editor.classes.manage-class-lifecycle
+    path: specs/use-cases/UC-editor.classes.manage-class-lifecycle.puml
 - type: derives
   status: approved
   from:
@@ -46,6 +70,14 @@ relations:
   to:
     id: US-a11y.classes.edit-validated
     path: specs/user-stories/US-a11y.classes.edit-validated.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.classes.edit-validated
+    path: specs/user-stories/US-a11y.classes.edit-validated.feature
+  to:
+    id: UC-editor.classes.manage-class-lifecycle
+    path: specs/use-cases/UC-editor.classes.manage-class-lifecycle.puml
 - type: derives
   status: approved
   from:
@@ -54,6 +86,14 @@ relations:
   to:
     id: US-a11y.classes.property-panel
     path: specs/user-stories/US-a11y.classes.property-panel.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.classes.property-panel
+    path: specs/user-stories/US-a11y.classes.property-panel.feature
+  to:
+    id: UC-editor.classes.manage-class-lifecycle
+    path: specs/use-cases/UC-editor.classes.manage-class-lifecycle.puml
 - type: derives
   status: approved
   from:
@@ -62,6 +102,14 @@ relations:
   to:
     id: US-a11y.comments.add-keyboard
     path: specs/user-stories/US-a11y.comments.add-keyboard.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.comments.add-keyboard
+    path: specs/user-stories/US-a11y.comments.add-keyboard.feature
+  to:
+    id: UC-team.comments.discuss-merge-request-changes
+    path: specs/use-cases/UC-team.comments.discuss-merge-request-changes.puml
 - type: derives
   status: approved
   from:
@@ -70,6 +118,14 @@ relations:
   to:
     id: US-a11y.comments.view-add
     path: specs/user-stories/US-a11y.comments.view-add.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.comments.view-add
+    path: specs/user-stories/US-a11y.comments.view-add.feature
+  to:
+    id: UC-team.comments.discuss-merge-request-changes
+    path: specs/use-cases/UC-team.comments.discuss-merge-request-changes.puml
 - type: derives
   status: approved
   from:
@@ -78,6 +134,14 @@ relations:
   to:
     id: US-a11y.editing.cancel
     path: specs/user-stories/US-a11y.editing.cancel.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.editing.cancel
+    path: specs/user-stories/US-a11y.editing.cancel.feature
+  to:
+    id: UC-editor.classes.manage-class-lifecycle
+    path: specs/use-cases/UC-editor.classes.manage-class-lifecycle.puml
 - type: derives
   status: approved
   from:
@@ -86,6 +150,14 @@ relations:
   to:
     id: US-a11y.i18n.switch-language
     path: specs/user-stories/US-a11y.i18n.switch-language.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.i18n.switch-language
+    path: specs/user-stories/US-a11y.i18n.switch-language.feature
+  to:
+    id: UC-admin.system.manage-platform-configuration
+    path: specs/use-cases/UC-admin.system.manage-platform-configuration.puml
 - type: derives
   status: approved
   from:
@@ -94,6 +166,14 @@ relations:
   to:
     id: US-a11y.individuals.edit-dynamic
     path: specs/user-stories/US-a11y.individuals.edit-dynamic.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.individuals.edit-dynamic
+    path: specs/user-stories/US-a11y.individuals.edit-dynamic.feature
+  to:
+    id: UC-abox.individuals.manage-individual-lifecycle
+    path: specs/use-cases/UC-abox.individuals.manage-individual-lifecycle.puml
 - type: derives
   status: approved
   from:
@@ -102,6 +182,14 @@ relations:
   to:
     id: US-a11y.navigation.graph-fallback
     path: specs/user-stories/US-a11y.navigation.graph-fallback.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.navigation.graph-fallback
+    path: specs/user-stories/US-a11y.navigation.graph-fallback.feature
+  to:
+    id: UC-browse.tree.view-ontology-tree-and-graph
+    path: specs/use-cases/UC-browse.tree.view-ontology-tree-and-graph.puml
 - type: derives
   status: approved
   from:
@@ -110,6 +198,14 @@ relations:
   to:
     id: US-a11y.navigation.tree-reader
     path: specs/user-stories/US-a11y.navigation.tree-reader.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.navigation.tree-reader
+    path: specs/user-stories/US-a11y.navigation.tree-reader.feature
+  to:
+    id: UC-browse.tree.view-ontology-tree-and-graph
+    path: specs/use-cases/UC-browse.tree.view-ontology-tree-and-graph.puml
 - type: derives
   status: approved
   from:
@@ -118,6 +214,14 @@ relations:
   to:
     id: US-a11y.properties.create-object
     path: specs/user-stories/US-a11y.properties.create-object.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.properties.create-object
+    path: specs/user-stories/US-a11y.properties.create-object.feature
+  to:
+    id: UC-editor.properties.manage-property-lifecycle
+    path: specs/use-cases/UC-editor.properties.manage-property-lifecycle.puml
 - type: derives
   status: approved
   from:
@@ -126,6 +230,14 @@ relations:
   to:
     id: US-a11y.publish.view-public
     path: specs/user-stories/US-a11y.publish.view-public.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.publish.view-public
+    path: specs/user-stories/US-a11y.publish.view-public.feature
+  to:
+    id: UC-browse.public.view-published-ontology
+    path: specs/use-cases/UC-browse.public.view-published-ontology.puml
 - type: derives
   status: approved
   from:
@@ -134,6 +246,14 @@ relations:
   to:
     id: US-a11y.search.fulltext-keyboard
     path: specs/user-stories/US-a11y.search.fulltext-keyboard.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.search.fulltext-keyboard
+    path: specs/user-stories/US-a11y.search.fulltext-keyboard.feature
+  to:
+    id: UC-browse.search.search-ontology-elements
+    path: specs/use-cases/UC-browse.search.search-ontology-elements.puml
 - type: derives
   status: approved
   from:
@@ -142,6 +262,14 @@ relations:
   to:
     id: US-a11y.versioning.commit-history
     path: specs/user-stories/US-a11y.versioning.commit-history.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.versioning.commit-history
+    path: specs/user-stories/US-a11y.versioning.commit-history.feature
+  to:
+    id: UC-git.commits.manage-commit-history
+    path: specs/use-cases/UC-git.commits.manage-commit-history.puml
 - type: derives
   status: approved
   from:
@@ -150,6 +278,14 @@ relations:
   to:
     id: US-a11y.versioning.create-commit
     path: specs/user-stories/US-a11y.versioning.create-commit.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.versioning.create-commit
+    path: specs/user-stories/US-a11y.versioning.create-commit.feature
+  to:
+    id: UC-git.commits.manage-commit-history
+    path: specs/use-cases/UC-git.commits.manage-commit-history.puml
 - type: derives
   status: approved
   from:
@@ -158,6 +294,14 @@ relations:
   to:
     id: US-a11y.versioning.switch-branch
     path: specs/user-stories/US-a11y.versioning.switch-branch.feature
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.versioning.switch-branch
+    path: specs/user-stories/US-a11y.versioning.switch-branch.feature
+  to:
+    id: UC-git.commits.manage-commit-history
+    path: specs/use-cases/UC-git.commits.manage-commit-history.puml
 - type: derives
   status: approved
   from:
@@ -166,598 +310,6 @@ relations:
   to:
     id: US-abox.individuals.create
     path: specs/user-stories/US-abox.individuals.create.feature
-- type: derives
-  status: approved
-  from:
-    id: VF4
-    path: specs/vision.md
-  to:
-    id: US-abox.individuals.edit-property-values
-    path: specs/user-stories/US-abox.individuals.edit-property-values.feature
-- type: derives
-  status: approved
-  from:
-    id: VF4
-    path: specs/vision.md
-  to:
-    id: US-abox.individuals.export-xlsx
-    path: specs/user-stories/US-abox.individuals.export-xlsx.feature
-- type: derives
-  status: approved
-  from:
-    id: VF4
-    path: specs/vision.md
-  to:
-    id: US-abox.individuals.navigate-link
-    path: specs/user-stories/US-abox.individuals.navigate-link.feature
-- type: derives
-  status: approved
-  from:
-    id: VF9
-    path: specs/vision.md
-  to:
-    id: US-admin.access.assign-role
-    path: specs/user-stories/US-admin.access.assign-role.feature
-- type: derives
-  status: approved
-  from:
-    id: VF9
-    path: specs/vision.md
-  to:
-    id: US-admin.airgap.prepare
-    path: specs/user-stories/US-admin.airgap.prepare.feature
-- type: derives
-  status: approved
-  from:
-    id: VF9
-    path: specs/vision.md
-  to:
-    id: US-admin.backup.daily
-    path: specs/user-stories/US-admin.backup.daily.feature
-- type: derives
-  status: approved
-  from:
-    id: VF9
-    path: specs/vision.md
-  to:
-    id: US-admin.endpoints.create-bind
-    path: specs/user-stories/US-admin.endpoints.create-bind.feature
-- type: derives
-  status: approved
-  from:
-    id: VF9
-    path: specs/vision.md
-  to:
-    id: US-admin.migration.diff
-    path: specs/user-stories/US-admin.migration.diff.feature
-- type: derives
-  status: approved
-  from:
-    id: VF9
-    path: specs/vision.md
-  to:
-    id: US-admin.migration.schema-rollback
-    path: specs/user-stories/US-admin.migration.schema-rollback.feature
-- type: derives
-  status: approved
-  from:
-    id: VF9
-    path: specs/vision.md
-  to:
-    id: US-admin.migration.transfer-staging
-    path: specs/user-stories/US-admin.migration.transfer-staging.feature
-- type: derives
-  status: approved
-  from:
-    id: VF16
-    path: specs/vision.md
-  to:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-- type: derives
-  status: approved
-  from:
-    id: VF16
-    path: specs/vision.md
-  to:
-    id: US-api.classes.create-rest
-    path: specs/user-stories/US-api.classes.create-rest.feature
-- type: derives
-  status: approved
-  from:
-    id: VF16
-    path: specs/vision.md
-  to:
-    id: US-api.cypher.execute
-    path: specs/user-stories/US-api.cypher.execute.feature
-- type: derives
-  status: approved
-  from:
-    id: VF16
-    path: specs/vision.md
-  to:
-    id: US-api.docs.openapi
-    path: specs/user-stories/US-api.docs.openapi.feature
-- type: derives
-  status: approved
-  from:
-    id: VF16
-    path: specs/vision.md
-  to:
-    id: US-api.ontologies.read-rest
-    path: specs/user-stories/US-api.ontologies.read-rest.feature
-- type: derives
-  status: approved
-  from:
-    id: VF16
-    path: specs/vision.md
-  to:
-    id: US-api.sparql.execute
-    path: specs/user-stories/US-api.sparql.execute.feature
-- type: derives
-  status: approved
-  from:
-    id: VF16
-    path: specs/vision.md
-  to:
-    id: US-api.webhooks.manage
-    path: specs/user-stories/US-api.webhooks.manage.feature
-- type: derives
-  status: approved
-  from:
-    id: VF17
-    path: specs/vision.md
-  to:
-    id: US-auth.login.keycloak-login
-    path: specs/user-stories/US-auth.login.keycloak-login.feature
-- type: derives
-  status: approved
-  from:
-    id: VF1
-    path: specs/vision.md
-  to:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-- type: derives
-  status: approved
-  from:
-    id: VF1
-    path: specs/vision.md
-  to:
-    id: US-browse.individuals.filter-by-property
-    path: specs/user-stories/US-browse.individuals.filter-by-property.feature
-- type: derives
-  status: approved
-  from:
-    id: VF1
-    path: specs/vision.md
-  to:
-    id: US-browse.individuals.list-by-class
-    path: specs/user-stories/US-browse.individuals.list-by-class.feature
-- type: derives
-  status: approved
-  from:
-    id: VF1
-    path: specs/vision.md
-  to:
-    id: US-browse.public.view-accessible
-    path: specs/user-stories/US-browse.public.view-accessible.feature
-- type: derives
-  status: approved
-  from:
-    id: VF1
-    path: specs/vision.md
-  to:
-    id: US-browse.public.view
-    path: specs/user-stories/US-browse.public.view.feature
-- type: derives
-  status: approved
-  from:
-    id: VF1
-    path: specs/vision.md
-  to:
-    id: US-browse.search.fulltext
-    path: specs/user-stories/US-browse.search.fulltext.feature
-- type: derives
-  status: approved
-  from:
-    id: VF1
-    path: specs/vision.md
-  to:
-    id: US-browse.search.parametric
-    path: specs/user-stories/US-browse.search.parametric.feature
-- type: derives
-  status: approved
-  from:
-    id: VF1
-    path: specs/vision.md
-  to:
-    id: US-browse.tree.graph-view
-    path: specs/user-stories/US-browse.tree.graph-view.feature
-- type: derives
-  status: approved
-  from:
-    id: VF9
-    path: specs/vision.md
-  to:
-    id: US-diagnostics.trace.diagnose
-    path: specs/user-stories/US-diagnostics.trace.diagnose.feature
-- type: derives
-  status: approved
-  from:
-    id: VF9
-    path: specs/vision.md
-  to:
-    id: US-diagnostics.trace.llm-recommend
-    path: specs/user-stories/US-diagnostics.trace.llm-recommend.feature
-- type: derives
-  status: approved
-  from:
-    id: VF2
-    path: specs/vision.md
-  to:
-    id: US-editor.annotations.add-label
-    path: specs/user-stories/US-editor.annotations.add-label.feature
-- type: derives
-  status: approved
-  from:
-    id: VF2
-    path: specs/vision.md
-  to:
-    id: US-editor.classes.create-parents
-    path: specs/user-stories/US-editor.classes.create-parents.feature
-- type: derives
-  status: approved
-  from:
-    id: VF2
-    path: specs/vision.md
-  to:
-    id: US-editor.classes.delete
-    path: specs/user-stories/US-editor.classes.delete.feature
-- type: derives
-  status: approved
-  from:
-    id: VF2
-    path: specs/vision.md
-  to:
-    id: US-editor.classes.edit
-    path: specs/user-stories/US-editor.classes.edit.feature
-- type: derives
-  status: approved
-  from:
-    id: VF2
-    path: specs/vision.md
-  to:
-    id: US-editor.classes.hierarchy-drag-drop
-    path: specs/user-stories/US-editor.classes.hierarchy-drag-drop.feature
-- type: derives
-  status: approved
-  from:
-    id: VF2
-    path: specs/vision.md
-  to:
-    id: US-editor.classes.validate-shacl
-    path: specs/user-stories/US-editor.classes.validate-shacl.feature
-- type: derives
-  status: approved
-  from:
-    id: VF2
-    path: specs/vision.md
-  to:
-    id: US-editor.properties.create-datatype
-    path: specs/user-stories/US-editor.properties.create-datatype.feature
-- type: derives
-  status: approved
-  from:
-    id: VF2
-    path: specs/vision.md
-  to:
-    id: US-editor.properties.create-object
-    path: specs/user-stories/US-editor.properties.create-object.feature
-- type: derives
-  status: approved
-  from:
-    id: VF2
-    path: specs/vision.md
-  to:
-    id: US-editor.properties.edit-delete
-    path: specs/user-stories/US-editor.properties.edit-delete.feature
-- type: derives
-  status: approved
-  from:
-    id: VF2
-    path: specs/vision.md
-  to:
-    id: US-editor.rules.create-visual
-    path: specs/user-stories/US-editor.rules.create-visual.feature
-- type: derives
-  status: approved
-  from:
-    id: VF2
-    path: specs/vision.md
-  to:
-    id: US-editor.rules.deduplicate
-    path: specs/user-stories/US-editor.rules.deduplicate.feature
-- type: derives
-  status: approved
-  from:
-    id: VF3
-    path: specs/vision.md
-  to:
-    id: US-git.branches.create-merge
-    path: specs/user-stories/US-git.branches.create-merge.feature
-- type: derives
-  status: approved
-  from:
-    id: VF3
-    path: specs/vision.md
-  to:
-    id: US-git.branches.create-switch
-    path: specs/user-stories/US-git.branches.create-switch.feature
-- type: derives
-  status: approved
-  from:
-    id: VF3
-    path: specs/vision.md
-  to:
-    id: US-git.commits.compare
-    path: specs/user-stories/US-git.commits.compare.feature
-- type: derives
-  status: approved
-  from:
-    id: VF3
-    path: specs/vision.md
-  to:
-    id: US-git.commits.create
-    path: specs/user-stories/US-git.commits.create.feature
-- type: derives
-  status: approved
-  from:
-    id: VF3
-    path: specs/vision.md
-  to:
-    id: US-git.commits.rollback
-    path: specs/user-stories/US-git.commits.rollback.feature
-- type: derives
-  status: approved
-  from:
-    id: VF8
-    path: specs/vision.md
-  to:
-    id: US-io.document.batch-extract
-    path: specs/user-stories/US-io.document.batch-extract.feature
-- type: derives
-  status: approved
-  from:
-    id: VF8
-    path: specs/vision.md
-  to:
-    id: US-io.document.extract-md-txt
-    path: specs/user-stories/US-io.document.extract-md-txt.feature
-- type: derives
-  status: approved
-  from:
-    id: VF8
-    path: specs/vision.md
-  to:
-    id: US-io.document.extract-pdf-docx
-    path: specs/user-stories/US-io.document.extract-pdf-docx.feature
-- type: derives
-  status: approved
-  from:
-    id: VF8
-    path: specs/vision.md
-  to:
-    id: US-io.document.extract-structured
-    path: specs/user-stories/US-io.document.extract-structured.feature
-- type: derives
-  status: approved
-  from:
-    id: VF8
-    path: specs/vision.md
-  to:
-    id: US-io.document.preview-sequence
-    path: specs/user-stories/US-io.document.preview-sequence.feature
-- type: derives
-  status: approved
-  from:
-    id: VF8
-    path: specs/vision.md
-  to:
-    id: US-io.export.canonical-turtle
-    path: specs/user-stories/US-io.export.canonical-turtle.feature
-- type: derives
-  status: approved
-  from:
-    id: VF8
-    path: specs/vision.md
-  to:
-    id: US-io.export.docx
-    path: specs/user-stories/US-io.export.docx.feature
-- type: derives
-  status: approved
-  from:
-    id: VF8
-    path: specs/vision.md
-  to:
-    id: US-io.forms.configure-templates
-    path: specs/user-stories/US-io.forms.configure-templates.feature
-- type: derives
-  status: approved
-  from:
-    id: VF8
-    path: specs/vision.md
-  to:
-    id: US-io.import.turtle
-    path: specs/user-stories/US-io.import.turtle.feature
-- type: derives
-  status: approved
-  from:
-    id: VF8
-    path: specs/vision.md
-  to:
-    id: US-io.publish.snapshot
-    path: specs/user-stories/US-io.publish.snapshot.feature
-- type: derives
-  status: approved
-  from:
-    id: VF8
-    path: specs/vision.md
-  to:
-    id: US-io.reports.generate
-    path: specs/user-stories/US-io.reports.generate.feature
-- type: derives
-  status: approved
-  from:
-    id: VF8
-    path: specs/vision.md
-  to:
-    id: US-io.xlsx.import-export
-    path: specs/user-stories/US-io.xlsx.import-export.feature
-- type: derives
-  status: approved
-  from:
-    id: VF7
-    path: specs/vision.md
-  to:
-    id: US-metrics.analytics.complexity
-    path: specs/user-stories/US-metrics.analytics.complexity.feature
-- type: derives
-  status: approved
-  from:
-    id: VF7
-    path: specs/vision.md
-  to:
-    id: US-metrics.analytics.feedback
-    path: specs/user-stories/US-metrics.analytics.feedback.feature
-- type: derives
-  status: approved
-  from:
-    id: VF17
-    path: specs/vision.md
-  to:
-    id: US-org.groups.create
-    path: specs/user-stories/US-org.groups.create.feature
-- type: derives
-  status: approved
-  from:
-    id: VF17
-    path: specs/vision.md
-  to:
-    id: US-org.projects.create
-    path: specs/user-stories/US-org.projects.create.feature
-- type: derives
-  status: approved
-  from:
-    id: VF13
-    path: specs/vision.md
-  to:
-    id: US-platform.landing.first-visit
-    path: specs/user-stories/US-platform.landing.first-visit.feature
-- type: derives
-  status: approved
-  from:
-    id: VF17
-    path: specs/vision.md
-  to:
-    id: US-projects.lifecycle.fork
-    path: specs/user-stories/US-projects.lifecycle.fork.feature
-- type: derives
-  status: approved
-  from:
-    id: VF12
-    path: specs/vision.md
-  to:
-    id: US-support.community.forum
-    path: specs/user-stories/US-support.community.forum.feature
-- type: derives
-  status: approved
-  from:
-    id: VF12
-    path: specs/vision.md
-  to:
-    id: US-support.feedback.in-app-nps
-    path: specs/user-stories/US-support.feedback.in-app-nps.feature
-- type: derives
-  status: approved
-  from:
-    id: VF12
-    path: specs/vision.md
-  to:
-    id: US-support.knowledge.search
-    path: specs/user-stories/US-support.knowledge.search.feature
-- type: derives
-  status: approved
-  from:
-    id: VF12
-    path: specs/vision.md
-  to:
-    id: US-support.roadmap.vote-comment
-    path: specs/user-stories/US-support.roadmap.vote-comment.feature
-- type: derives
-  status: approved
-  from:
-    id: VF12
-    path: specs/vision.md
-  to:
-    id: US-support.status.incident
-    path: specs/user-stories/US-support.status.incident.feature
-- type: derives
-  status: approved
-  from:
-    id: VF12
-    path: specs/vision.md
-  to:
-    id: US-support.telemetry.opt-in
-    path: specs/user-stories/US-support.telemetry.opt-in.feature
-- type: derives
-  status: approved
-  from:
-    id: VF12
-    path: specs/vision.md
-  to:
-    id: US-support.tickets.create-track
-    path: specs/user-stories/US-support.tickets.create-track.feature
-- type: derives
-  status: approved
-  from:
-    id: VF5
-    path: specs/vision.md
-  to:
-    id: US-team.comments.feed
-    path: specs/user-stories/US-team.comments.feed.feature
-- type: derives
-  status: approved
-  from:
-    id: VF5
-    path: specs/vision.md
-  to:
-    id: US-team.comments.mention
-    path: specs/user-stories/US-team.comments.mention.feature
-- type: derives
-  status: approved
-  from:
-    id: VF5
-    path: specs/vision.md
-  to:
-    id: US-team.comments.visibility
-    path: specs/user-stories/US-team.comments.visibility.feature
-- type: derives
-  status: approved
-  from:
-    id: VF5
-    path: specs/vision.md
-  to:
-    id: US-team.reviews.approve
-    path: specs/user-stories/US-team.reviews.approve.feature
-- type: refines
-  status: approved
-  from:
-    id: US-abox.individuals.export-xlsx
-    path: specs/user-stories/US-abox.individuals.export-xlsx.feature
-  to:
-    id: UC-abox.individuals.export-individuals-to-xlsx
-    path: specs/use-cases/UC-abox.individuals.export-individuals-to-xlsx.puml
 - type: refines
   status: approved
   from:
@@ -766,6 +318,46 @@ relations:
   to:
     id: UC-abox.individuals.manage-individual-lifecycle
     path: specs/use-cases/UC-abox.individuals.manage-individual-lifecycle.puml
+- type: derives
+  status: approved
+  from:
+    id: VF4
+    path: specs/vision.md
+  to:
+    id: US-abox.individuals.edit-property-values
+    path: specs/user-stories/US-abox.individuals.edit-property-values.feature
+- type: refines
+  status: approved
+  from:
+    id: US-abox.individuals.edit-property-values
+    path: specs/user-stories/US-abox.individuals.edit-property-values.feature
+  to:
+    id: UC-abox.individuals.manage-individual-lifecycle
+    path: specs/use-cases/UC-abox.individuals.manage-individual-lifecycle.puml
+- type: derives
+  status: approved
+  from:
+    id: VF4
+    path: specs/vision.md
+  to:
+    id: US-abox.individuals.export-xlsx
+    path: specs/user-stories/US-abox.individuals.export-xlsx.feature
+- type: refines
+  status: approved
+  from:
+    id: US-abox.individuals.export-xlsx
+    path: specs/user-stories/US-abox.individuals.export-xlsx.feature
+  to:
+    id: UC-abox.individuals.export-individuals-to-xlsx
+    path: specs/use-cases/UC-abox.individuals.export-individuals-to-xlsx.puml
+- type: derives
+  status: approved
+  from:
+    id: VF4
+    path: specs/vision.md
+  to:
+    id: US-abox.individuals.navigate-link
+    path: specs/user-stories/US-abox.individuals.navigate-link.feature
 - type: refines
   status: approved
   from:
@@ -774,6 +366,14 @@ relations:
   to:
     id: UC-abox.individuals.navigate-linked-individuals
     path: specs/use-cases/UC-abox.individuals.navigate-linked-individuals.puml
+- type: derives
+  status: approved
+  from:
+    id: VF9
+    path: specs/vision.md
+  to:
+    id: US-admin.access.assign-role
+    path: specs/user-stories/US-admin.access.assign-role.feature
 - type: refines
   status: approved
   from:
@@ -782,6 +382,14 @@ relations:
   to:
     id: UC-admin.access.manage-membership-and-permissions
     path: specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml
+- type: derives
+  status: approved
+  from:
+    id: VF9
+    path: specs/vision.md
+  to:
+    id: US-admin.airgap.prepare
+    path: specs/user-stories/US-admin.airgap.prepare.feature
 - type: refines
   status: approved
   from:
@@ -790,6 +398,14 @@ relations:
   to:
     id: UC-admin.airgap.prepare-air-gapped-package-via-cli
     path: specs/use-cases/UC-admin.airgap.prepare-air-gapped-package-via-cli.puml
+- type: derives
+  status: approved
+  from:
+    id: VF9
+    path: specs/vision.md
+  to:
+    id: US-admin.backup.daily
+    path: specs/user-stories/US-admin.backup.daily.feature
 - type: refines
   status: approved
   from:
@@ -798,22 +414,14 @@ relations:
   to:
     id: UC-admin.backup.manage-backup-and-restore-via-cli
     path: specs/use-cases/UC-admin.backup.manage-backup-and-restore-via-cli.puml
-- type: refines
+- type: derives
   status: approved
   from:
-    id: US-admin.migration.schema-rollback
-    path: specs/user-stories/US-admin.migration.schema-rollback.feature
+    id: VF9
+    path: specs/vision.md
   to:
-    id: UC-admin.migration.apply-migrations-with-rollback-via-cli
-    path: specs/use-cases/UC-admin.migration.apply-migrations-with-rollback-via-cli.puml
-- type: refines
-  status: approved
-  from:
-    id: US-admin.migration.diff
-    path: specs/user-stories/US-admin.migration.diff.feature
-  to:
-    id: UC-admin.migration.transfer-and-diff-ontologies-via-cli
-    path: specs/use-cases/UC-admin.migration.transfer-and-diff-ontologies-via-cli.puml
+    id: US-admin.endpoints.create-bind
+    path: specs/user-stories/US-admin.endpoints.create-bind.feature
 - type: refines
   status: approved
   from:
@@ -822,6 +430,62 @@ relations:
   to:
     id: UC-admin.system.manage-platform-configuration
     path: specs/use-cases/UC-admin.system.manage-platform-configuration.puml
+- type: derives
+  status: approved
+  from:
+    id: VF9
+    path: specs/vision.md
+  to:
+    id: US-admin.migration.diff
+    path: specs/user-stories/US-admin.migration.diff.feature
+- type: refines
+  status: approved
+  from:
+    id: US-admin.migration.diff
+    path: specs/user-stories/US-admin.migration.diff.feature
+  to:
+    id: UC-admin.migration.transfer-and-diff-ontologies-via-cli
+    path: specs/use-cases/UC-admin.migration.transfer-and-diff-ontologies-via-cli.puml
+- type: derives
+  status: approved
+  from:
+    id: VF9
+    path: specs/vision.md
+  to:
+    id: US-admin.migration.schema-rollback
+    path: specs/user-stories/US-admin.migration.schema-rollback.feature
+- type: refines
+  status: approved
+  from:
+    id: US-admin.migration.schema-rollback
+    path: specs/user-stories/US-admin.migration.schema-rollback.feature
+  to:
+    id: UC-admin.migration.apply-migrations-with-rollback-via-cli
+    path: specs/use-cases/UC-admin.migration.apply-migrations-with-rollback-via-cli.puml
+- type: derives
+  status: approved
+  from:
+    id: VF9
+    path: specs/vision.md
+  to:
+    id: US-admin.migration.transfer-staging
+    path: specs/user-stories/US-admin.migration.transfer-staging.feature
+- type: refines
+  status: approved
+  from:
+    id: US-admin.migration.transfer-staging
+    path: specs/user-stories/US-admin.migration.transfer-staging.feature
+  to:
+    id: UC-admin.migration.transfer-and-diff-ontologies-via-cli
+    path: specs/use-cases/UC-admin.migration.transfer-and-diff-ontologies-via-cli.puml
+- type: derives
+  status: approved
+  from:
+    id: VF16
+    path: specs/vision.md
+  to:
+    id: US-api.auth.jwt
+    path: specs/user-stories/US-api.auth.jwt.feature
 - type: refines
   status: approved
   from:
@@ -830,14 +494,14 @@ relations:
   to:
     id: UC-api.auth.issue-and-validate-jwt-tokens
     path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-- type: refines
+- type: derives
   status: approved
   from:
-    id: US-api.docs.openapi
-    path: specs/user-stories/US-api.docs.openapi.feature
+    id: VF16
+    path: specs/vision.md
   to:
-    id: UC-api.docs.view-openapi-specification
-    path: specs/use-cases/UC-api.docs.view-openapi-specification.puml
+    id: US-api.classes.create-rest
+    path: specs/user-stories/US-api.classes.create-rest.feature
 - type: refines
   status: approved
   from:
@@ -846,30 +510,14 @@ relations:
   to:
     id: UC-api.integration.integrate-through-platform-apis
     path: specs/use-cases/UC-api.integration.integrate-through-platform-apis.puml
-- type: refines
+- type: derives
   status: approved
   from:
-    id: US-api.webhooks.manage
-    path: specs/user-stories/US-api.webhooks.manage.feature
+    id: VF16
+    path: specs/vision.md
   to:
-    id: UC-api.webhooks.manage-subscriptions-and-delivery
-    path: specs/use-cases/UC-api.webhooks.manage-subscriptions-and-delivery.puml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.public.view
-    path: specs/user-stories/US-browse.public.view.feature
-  to:
-    id: UC-browse.public.view-published-ontology
-    path: specs/use-cases/UC-browse.public.view-published-ontology.puml
+    id: US-api.cypher.execute
+    path: specs/user-stories/US-api.cypher.execute.feature
 - type: refines
   status: approved
   from:
@@ -878,6 +526,174 @@ relations:
   to:
     id: UC-browse.search.execute-sparql-query-through-gui
     path: specs/use-cases/UC-browse.search.execute-sparql-query-through-gui.puml
+- type: derives
+  status: approved
+  from:
+    id: VF16
+    path: specs/vision.md
+  to:
+    id: US-api.docs.openapi
+    path: specs/user-stories/US-api.docs.openapi.feature
+- type: refines
+  status: approved
+  from:
+    id: US-api.docs.openapi
+    path: specs/user-stories/US-api.docs.openapi.feature
+  to:
+    id: UC-api.docs.view-openapi-specification
+    path: specs/use-cases/UC-api.docs.view-openapi-specification.puml
+- type: derives
+  status: approved
+  from:
+    id: VF16
+    path: specs/vision.md
+  to:
+    id: US-api.ontologies.read-rest
+    path: specs/user-stories/US-api.ontologies.read-rest.feature
+- type: refines
+  status: approved
+  from:
+    id: US-api.ontologies.read-rest
+    path: specs/user-stories/US-api.ontologies.read-rest.feature
+  to:
+    id: UC-api.integration.integrate-through-platform-apis
+    path: specs/use-cases/UC-api.integration.integrate-through-platform-apis.puml
+- type: derives
+  status: approved
+  from:
+    id: VF16
+    path: specs/vision.md
+  to:
+    id: US-api.sparql.execute
+    path: specs/user-stories/US-api.sparql.execute.feature
+- type: refines
+  status: approved
+  from:
+    id: US-api.sparql.execute
+    path: specs/user-stories/US-api.sparql.execute.feature
+  to:
+    id: UC-browse.search.execute-sparql-query-through-gui
+    path: specs/use-cases/UC-browse.search.execute-sparql-query-through-gui.puml
+- type: derives
+  status: approved
+  from:
+    id: VF16
+    path: specs/vision.md
+  to:
+    id: US-api.webhooks.manage
+    path: specs/user-stories/US-api.webhooks.manage.feature
+- type: refines
+  status: approved
+  from:
+    id: US-api.webhooks.manage
+    path: specs/user-stories/US-api.webhooks.manage.feature
+  to:
+    id: UC-api.webhooks.manage-subscriptions-and-delivery
+    path: specs/use-cases/UC-api.webhooks.manage-subscriptions-and-delivery.puml
+- type: derives
+  status: approved
+  from:
+    id: VF17
+    path: specs/vision.md
+  to:
+    id: US-auth.login.keycloak-login
+    path: specs/user-stories/US-auth.login.keycloak-login.feature
+- type: refines
+  status: approved
+  from:
+    id: US-auth.login.keycloak-login
+    path: specs/user-stories/US-auth.login.keycloak-login.feature
+  to:
+    id: UC-api.auth.issue-and-validate-jwt-tokens
+    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
+- type: derives
+  status: approved
+  from:
+    id: VF1
+    path: specs/vision.md
+  to:
+    id: US-browse.graph.paginated
+    path: specs/user-stories/US-browse.graph.paginated.feature
+- type: refines
+  status: approved
+  from:
+    id: US-browse.graph.paginated
+    path: specs/user-stories/US-browse.graph.paginated.feature
+  to:
+    id: UC-browse.graph.view-ontology-graph-with-pagination
+    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
+- type: derives
+  status: approved
+  from:
+    id: VF1
+    path: specs/vision.md
+  to:
+    id: US-browse.individuals.filter-by-property
+    path: specs/user-stories/US-browse.individuals.filter-by-property.feature
+- type: refines
+  status: approved
+  from:
+    id: US-browse.individuals.filter-by-property
+    path: specs/user-stories/US-browse.individuals.filter-by-property.feature
+  to:
+    id: UC-abox.individuals.manage-individual-lifecycle
+    path: specs/use-cases/UC-abox.individuals.manage-individual-lifecycle.puml
+- type: derives
+  status: approved
+  from:
+    id: VF1
+    path: specs/vision.md
+  to:
+    id: US-browse.individuals.list-by-class
+    path: specs/user-stories/US-browse.individuals.list-by-class.feature
+- type: refines
+  status: approved
+  from:
+    id: US-browse.individuals.list-by-class
+    path: specs/user-stories/US-browse.individuals.list-by-class.feature
+  to:
+    id: UC-abox.individuals.manage-individual-lifecycle
+    path: specs/use-cases/UC-abox.individuals.manage-individual-lifecycle.puml
+- type: derives
+  status: approved
+  from:
+    id: VF1
+    path: specs/vision.md
+  to:
+    id: US-browse.public.view-accessible
+    path: specs/user-stories/US-browse.public.view-accessible.feature
+- type: refines
+  status: approved
+  from:
+    id: US-browse.public.view-accessible
+    path: specs/user-stories/US-browse.public.view-accessible.feature
+  to:
+    id: UC-browse.public.view-published-ontology
+    path: specs/use-cases/UC-browse.public.view-published-ontology.puml
+- type: derives
+  status: approved
+  from:
+    id: VF1
+    path: specs/vision.md
+  to:
+    id: US-browse.public.view
+    path: specs/user-stories/US-browse.public.view.feature
+- type: refines
+  status: approved
+  from:
+    id: US-browse.public.view
+    path: specs/user-stories/US-browse.public.view.feature
+  to:
+    id: UC-browse.public.view-published-ontology
+    path: specs/use-cases/UC-browse.public.view-published-ontology.puml
+- type: derives
+  status: approved
+  from:
+    id: VF1
+    path: specs/vision.md
+  to:
+    id: US-browse.search.fulltext
+    path: specs/user-stories/US-browse.search.fulltext.feature
 - type: refines
   status: approved
   from:
@@ -886,6 +702,30 @@ relations:
   to:
     id: UC-browse.search.search-ontology-elements
     path: specs/use-cases/UC-browse.search.search-ontology-elements.puml
+- type: derives
+  status: approved
+  from:
+    id: VF1
+    path: specs/vision.md
+  to:
+    id: US-browse.search.parametric
+    path: specs/user-stories/US-browse.search.parametric.feature
+- type: refines
+  status: approved
+  from:
+    id: US-browse.search.parametric
+    path: specs/user-stories/US-browse.search.parametric.feature
+  to:
+    id: UC-browse.search.search-ontology-elements
+    path: specs/use-cases/UC-browse.search.search-ontology-elements.puml
+- type: derives
+  status: approved
+  from:
+    id: VF1
+    path: specs/vision.md
+  to:
+    id: US-browse.tree.graph-view
+    path: specs/user-stories/US-browse.tree.graph-view.feature
 - type: refines
   status: approved
   from:
@@ -894,6 +734,14 @@ relations:
   to:
     id: UC-browse.tree.view-ontology-tree-and-graph
     path: specs/use-cases/UC-browse.tree.view-ontology-tree-and-graph.puml
+- type: derives
+  status: approved
+  from:
+    id: VF9
+    path: specs/vision.md
+  to:
+    id: US-diagnostics.trace.diagnose
+    path: specs/user-stories/US-diagnostics.trace.diagnose.feature
 - type: refines
   status: approved
   from:
@@ -902,30 +750,30 @@ relations:
   to:
     id: UC-diagnostics.trace.diagnose-incident-by-trace-id
     path: specs/use-cases/UC-diagnostics.trace.diagnose-incident-by-trace-id.puml
+- type: derives
+  status: approved
+  from:
+    id: VF9
+    path: specs/vision.md
+  to:
+    id: US-diagnostics.trace.llm-recommend
+    path: specs/user-stories/US-diagnostics.trace.llm-recommend.feature
 - type: refines
   status: approved
   from:
-    id: US-editor.classes.create-parents
-    path: specs/user-stories/US-editor.classes.create-parents.feature
+    id: US-diagnostics.trace.llm-recommend
+    path: specs/user-stories/US-diagnostics.trace.llm-recommend.feature
   to:
-    id: UC-editor.classes.manage-class-lifecycle
-    path: specs/use-cases/UC-editor.classes.manage-class-lifecycle.puml
-- type: refines
+    id: UC-diagnostics.trace.diagnose-incident-by-trace-id
+    path: specs/use-cases/UC-diagnostics.trace.diagnose-incident-by-trace-id.puml
+- type: derives
   status: approved
   from:
-    id: US-editor.rules.create-visual
-    path: specs/user-stories/US-editor.rules.create-visual.feature
+    id: VF2
+    path: specs/vision.md
   to:
-    id: UC-editor.classes.manage-data-quality-rules
-    path: specs/use-cases/UC-editor.classes.manage-data-quality-rules.puml
-- type: refines
-  status: approved
-  from:
-    id: US-editor.classes.validate-shacl
-    path: specs/user-stories/US-editor.classes.validate-shacl.feature
-  to:
-    id: UC-editor.classes.validate-ontology-with-shacl
-    path: specs/use-cases/UC-editor.classes.validate-ontology-with-shacl.puml
+    id: US-editor.annotations.add-label
+    path: specs/user-stories/US-editor.annotations.add-label.feature
 - type: refines
   status: approved
   from:
@@ -934,6 +782,94 @@ relations:
   to:
     id: UC-editor.properties.manage-ontology-annotations
     path: specs/use-cases/UC-editor.properties.manage-ontology-annotations.puml
+- type: derives
+  status: approved
+  from:
+    id: VF2
+    path: specs/vision.md
+  to:
+    id: US-editor.classes.create-parents
+    path: specs/user-stories/US-editor.classes.create-parents.feature
+- type: refines
+  status: approved
+  from:
+    id: US-editor.classes.create-parents
+    path: specs/user-stories/US-editor.classes.create-parents.feature
+  to:
+    id: UC-editor.classes.manage-class-lifecycle
+    path: specs/use-cases/UC-editor.classes.manage-class-lifecycle.puml
+- type: derives
+  status: approved
+  from:
+    id: VF2
+    path: specs/vision.md
+  to:
+    id: US-editor.classes.delete
+    path: specs/user-stories/US-editor.classes.delete.feature
+- type: refines
+  status: approved
+  from:
+    id: US-editor.classes.delete
+    path: specs/user-stories/US-editor.classes.delete.feature
+  to:
+    id: UC-editor.classes.manage-class-lifecycle
+    path: specs/use-cases/UC-editor.classes.manage-class-lifecycle.puml
+- type: derives
+  status: approved
+  from:
+    id: VF2
+    path: specs/vision.md
+  to:
+    id: US-editor.classes.edit
+    path: specs/user-stories/US-editor.classes.edit.feature
+- type: refines
+  status: approved
+  from:
+    id: US-editor.classes.edit
+    path: specs/user-stories/US-editor.classes.edit.feature
+  to:
+    id: UC-editor.classes.manage-class-lifecycle
+    path: specs/use-cases/UC-editor.classes.manage-class-lifecycle.puml
+- type: derives
+  status: approved
+  from:
+    id: VF2
+    path: specs/vision.md
+  to:
+    id: US-editor.classes.hierarchy-drag-drop
+    path: specs/user-stories/US-editor.classes.hierarchy-drag-drop.feature
+- type: refines
+  status: approved
+  from:
+    id: US-editor.classes.hierarchy-drag-drop
+    path: specs/user-stories/US-editor.classes.hierarchy-drag-drop.feature
+  to:
+    id: UC-editor.classes.manage-class-lifecycle
+    path: specs/use-cases/UC-editor.classes.manage-class-lifecycle.puml
+- type: derives
+  status: approved
+  from:
+    id: VF2
+    path: specs/vision.md
+  to:
+    id: US-editor.classes.validate-shacl
+    path: specs/user-stories/US-editor.classes.validate-shacl.feature
+- type: refines
+  status: approved
+  from:
+    id: US-editor.classes.validate-shacl
+    path: specs/user-stories/US-editor.classes.validate-shacl.feature
+  to:
+    id: UC-editor.classes.validate-ontology-with-shacl
+    path: specs/use-cases/UC-editor.classes.validate-ontology-with-shacl.puml
+- type: derives
+  status: approved
+  from:
+    id: VF2
+    path: specs/vision.md
+  to:
+    id: US-editor.properties.create-datatype
+    path: specs/user-stories/US-editor.properties.create-datatype.feature
 - type: refines
   status: approved
   from:
@@ -942,6 +878,78 @@ relations:
   to:
     id: UC-editor.properties.manage-property-lifecycle
     path: specs/use-cases/UC-editor.properties.manage-property-lifecycle.puml
+- type: derives
+  status: approved
+  from:
+    id: VF2
+    path: specs/vision.md
+  to:
+    id: US-editor.properties.create-object
+    path: specs/user-stories/US-editor.properties.create-object.feature
+- type: refines
+  status: approved
+  from:
+    id: US-editor.properties.create-object
+    path: specs/user-stories/US-editor.properties.create-object.feature
+  to:
+    id: UC-editor.properties.manage-property-lifecycle
+    path: specs/use-cases/UC-editor.properties.manage-property-lifecycle.puml
+- type: derives
+  status: approved
+  from:
+    id: VF2
+    path: specs/vision.md
+  to:
+    id: US-editor.properties.edit-delete
+    path: specs/user-stories/US-editor.properties.edit-delete.feature
+- type: refines
+  status: approved
+  from:
+    id: US-editor.properties.edit-delete
+    path: specs/user-stories/US-editor.properties.edit-delete.feature
+  to:
+    id: UC-editor.properties.manage-property-lifecycle
+    path: specs/use-cases/UC-editor.properties.manage-property-lifecycle.puml
+- type: derives
+  status: approved
+  from:
+    id: VF2
+    path: specs/vision.md
+  to:
+    id: US-editor.rules.create-visual
+    path: specs/user-stories/US-editor.rules.create-visual.feature
+- type: refines
+  status: approved
+  from:
+    id: US-editor.rules.create-visual
+    path: specs/user-stories/US-editor.rules.create-visual.feature
+  to:
+    id: UC-editor.classes.manage-data-quality-rules
+    path: specs/use-cases/UC-editor.classes.manage-data-quality-rules.puml
+- type: derives
+  status: approved
+  from:
+    id: VF2
+    path: specs/vision.md
+  to:
+    id: US-editor.rules.deduplicate
+    path: specs/user-stories/US-editor.rules.deduplicate.feature
+- type: refines
+  status: approved
+  from:
+    id: US-editor.rules.deduplicate
+    path: specs/user-stories/US-editor.rules.deduplicate.feature
+  to:
+    id: UC-editor.classes.manage-data-quality-rules
+    path: specs/use-cases/UC-editor.classes.manage-data-quality-rules.puml
+- type: derives
+  status: approved
+  from:
+    id: VF3
+    path: specs/vision.md
+  to:
+    id: US-git.branches.create-merge
+    path: specs/user-stories/US-git.branches.create-merge.feature
 - type: refines
   status: approved
   from:
@@ -950,6 +958,30 @@ relations:
   to:
     id: UC-git.branches.manage-branch-workflow
     path: specs/use-cases/UC-git.branches.manage-branch-workflow.puml
+- type: derives
+  status: approved
+  from:
+    id: VF3
+    path: specs/vision.md
+  to:
+    id: US-git.branches.create-switch
+    path: specs/user-stories/US-git.branches.create-switch.feature
+- type: refines
+  status: approved
+  from:
+    id: US-git.branches.create-switch
+    path: specs/user-stories/US-git.branches.create-switch.feature
+  to:
+    id: UC-git.branches.manage-branch-workflow
+    path: specs/use-cases/UC-git.branches.manage-branch-workflow.puml
+- type: derives
+  status: approved
+  from:
+    id: VF3
+    path: specs/vision.md
+  to:
+    id: US-git.commits.compare
+    path: specs/user-stories/US-git.commits.compare.feature
 - type: refines
   status: approved
   from:
@@ -958,6 +990,14 @@ relations:
   to:
     id: UC-git.commits.compare-ontology-versions
     path: specs/use-cases/UC-git.commits.compare-ontology-versions.puml
+- type: derives
+  status: approved
+  from:
+    id: VF3
+    path: specs/vision.md
+  to:
+    id: US-git.commits.create
+    path: specs/user-stories/US-git.commits.create.feature
 - type: refines
   status: approved
   from:
@@ -966,22 +1006,30 @@ relations:
   to:
     id: UC-git.commits.manage-commit-history
     path: specs/use-cases/UC-git.commits.manage-commit-history.puml
+- type: derives
+  status: approved
+  from:
+    id: VF3
+    path: specs/vision.md
+  to:
+    id: US-git.commits.rollback
+    path: specs/user-stories/US-git.commits.rollback.feature
 - type: refines
   status: approved
   from:
-    id: US-io.export.docx
-    path: specs/user-stories/US-io.export.docx.feature
+    id: US-git.commits.rollback
+    path: specs/user-stories/US-git.commits.rollback.feature
   to:
-    id: UC-io.export.export-ontology-to-docx
-    path: specs/use-cases/UC-io.export.export-ontology-to-docx.puml
-- type: refines
+    id: UC-git.commits.manage-commit-history
+    path: specs/use-cases/UC-git.commits.manage-commit-history.puml
+- type: derives
   status: approved
   from:
-    id: US-io.forms.configure-templates
-    path: specs/user-stories/US-io.forms.configure-templates.feature
+    id: VF8
+    path: specs/vision.md
   to:
-    id: UC-io.forms.configure-import-form-templates
-    path: specs/use-cases/UC-io.forms.configure-import-form-templates.puml
+    id: US-io.document.batch-extract
+    path: specs/user-stories/US-io.document.batch-extract.feature
 - type: refines
   status: approved
   from:
@@ -990,6 +1038,14 @@ relations:
   to:
     id: UC-io.import.batch-extract-ontology
     path: specs/use-cases/UC-io.import.batch-extract-ontology.puml
+- type: derives
+  status: approved
+  from:
+    id: VF8
+    path: specs/vision.md
+  to:
+    id: US-io.document.extract-md-txt
+    path: specs/user-stories/US-io.document.extract-md-txt.feature
 - type: refines
   status: approved
   from:
@@ -998,22 +1054,30 @@ relations:
   to:
     id: UC-io.import.extract-ontology-from-document
     path: specs/use-cases/UC-io.import.extract-ontology-from-document.puml
+- type: derives
+  status: approved
+  from:
+    id: VF8
+    path: specs/vision.md
+  to:
+    id: US-io.document.extract-pdf-docx
+    path: specs/user-stories/US-io.document.extract-pdf-docx.feature
 - type: refines
   status: approved
   from:
-    id: US-io.export.canonical-turtle
-    path: specs/user-stories/US-io.export.canonical-turtle.feature
+    id: US-io.document.extract-pdf-docx
+    path: specs/user-stories/US-io.document.extract-pdf-docx.feature
   to:
-    id: UC-io.import.import-and-export-ontology-data
-    path: specs/use-cases/UC-io.import.import-and-export-ontology-data.puml
-- type: refines
+    id: UC-io.import.extract-ontology-from-document
+    path: specs/use-cases/UC-io.import.extract-ontology-from-document.puml
+- type: derives
   status: approved
   from:
-    id: US-io.xlsx.import-export
-    path: specs/user-stories/US-io.xlsx.import-export.feature
+    id: VF8
+    path: specs/vision.md
   to:
-    id: UC-io.import.import-and-export-ontology-xlsx
-    path: specs/use-cases/UC-io.import.import-and-export-ontology-xlsx.puml
+    id: US-io.document.extract-structured
+    path: specs/user-stories/US-io.document.extract-structured.feature
 - type: refines
   status: approved
   from:
@@ -1022,6 +1086,94 @@ relations:
   to:
     id: UC-io.import.import-structured-data
     path: specs/use-cases/UC-io.import.import-structured-data.puml
+- type: derives
+  status: approved
+  from:
+    id: VF8
+    path: specs/vision.md
+  to:
+    id: US-io.document.preview-sequence
+    path: specs/user-stories/US-io.document.preview-sequence.feature
+- type: refines
+  status: approved
+  from:
+    id: US-io.document.preview-sequence
+    path: specs/user-stories/US-io.document.preview-sequence.feature
+  to:
+    id: UC-io.import.extract-ontology-from-document
+    path: specs/use-cases/UC-io.import.extract-ontology-from-document.puml
+- type: derives
+  status: approved
+  from:
+    id: VF8
+    path: specs/vision.md
+  to:
+    id: US-io.export.canonical-turtle
+    path: specs/user-stories/US-io.export.canonical-turtle.feature
+- type: refines
+  status: approved
+  from:
+    id: US-io.export.canonical-turtle
+    path: specs/user-stories/US-io.export.canonical-turtle.feature
+  to:
+    id: UC-io.import.import-and-export-ontology-data
+    path: specs/use-cases/UC-io.import.import-and-export-ontology-data.puml
+- type: derives
+  status: approved
+  from:
+    id: VF8
+    path: specs/vision.md
+  to:
+    id: US-io.export.docx
+    path: specs/user-stories/US-io.export.docx.feature
+- type: refines
+  status: approved
+  from:
+    id: US-io.export.docx
+    path: specs/user-stories/US-io.export.docx.feature
+  to:
+    id: UC-io.export.export-ontology-to-docx
+    path: specs/use-cases/UC-io.export.export-ontology-to-docx.puml
+- type: derives
+  status: approved
+  from:
+    id: VF8
+    path: specs/vision.md
+  to:
+    id: US-io.forms.configure-templates
+    path: specs/user-stories/US-io.forms.configure-templates.feature
+- type: refines
+  status: approved
+  from:
+    id: US-io.forms.configure-templates
+    path: specs/user-stories/US-io.forms.configure-templates.feature
+  to:
+    id: UC-io.forms.configure-import-form-templates
+    path: specs/use-cases/UC-io.forms.configure-import-form-templates.puml
+- type: derives
+  status: approved
+  from:
+    id: VF8
+    path: specs/vision.md
+  to:
+    id: US-io.import.turtle
+    path: specs/user-stories/US-io.import.turtle.feature
+- type: refines
+  status: approved
+  from:
+    id: US-io.import.turtle
+    path: specs/user-stories/US-io.import.turtle.feature
+  to:
+    id: UC-io.import.import-and-export-ontology-data
+    path: specs/use-cases/UC-io.import.import-and-export-ontology-data.puml
+- type: derives
+  status: approved
+  from:
+    id: VF8
+    path: specs/vision.md
+  to:
+    id: US-io.publish.snapshot
+    path: specs/user-stories/US-io.publish.snapshot.feature
 - type: refines
   status: approved
   from:
@@ -1030,6 +1182,14 @@ relations:
   to:
     id: UC-io.publish.publish-ontology-snapshot
     path: specs/use-cases/UC-io.publish.publish-ontology-snapshot.puml
+- type: derives
+  status: approved
+  from:
+    id: VF8
+    path: specs/vision.md
+  to:
+    id: US-io.reports.generate
+    path: specs/user-stories/US-io.reports.generate.feature
 - type: refines
   status: approved
   from:
@@ -1038,6 +1198,30 @@ relations:
   to:
     id: UC-io.reports.generate-ontology-reports
     path: specs/use-cases/UC-io.reports.generate-ontology-reports.puml
+- type: derives
+  status: approved
+  from:
+    id: VF8
+    path: specs/vision.md
+  to:
+    id: US-io.xlsx.import-export
+    path: specs/user-stories/US-io.xlsx.import-export.feature
+- type: refines
+  status: approved
+  from:
+    id: US-io.xlsx.import-export
+    path: specs/user-stories/US-io.xlsx.import-export.feature
+  to:
+    id: UC-io.import.import-and-export-ontology-xlsx
+    path: specs/use-cases/UC-io.import.import-and-export-ontology-xlsx.puml
+- type: derives
+  status: approved
+  from:
+    id: VF7
+    path: specs/vision.md
+  to:
+    id: US-metrics.analytics.complexity
+    path: specs/user-stories/US-metrics.analytics.complexity.feature
 - type: refines
   status: approved
   from:
@@ -1046,46 +1230,14 @@ relations:
   to:
     id: UC-metrics.analytics.view-ontology-complexity-trends
     path: specs/use-cases/UC-metrics.analytics.view-ontology-complexity-trends.puml
-- type: refines
+- type: derives
   status: approved
   from:
-    id: US-metrics.analytics.complexity
-    path: specs/user-stories/US-metrics.analytics.complexity.feature
+    id: VF7
+    path: specs/vision.md
   to:
-    id: UC-metrics.analytics.view-ontology-metrics
-    path: specs/use-cases/UC-metrics.analytics.view-ontology-metrics.puml
-- type: refines
-  status: approved
-  from:
-    id: US-org.groups.create
-    path: specs/user-stories/US-org.groups.create.feature
-  to:
-    id: UC-org.groups.manage-group-lifecycle
-    path: specs/use-cases/UC-org.groups.manage-group-lifecycle.puml
-- type: refines
-  status: approved
-  from:
-    id: US-org.projects.create
-    path: specs/user-stories/US-org.projects.create.feature
-  to:
-    id: UC-org.projects.manage-project-lifecycle
-    path: specs/use-cases/UC-org.projects.manage-project-lifecycle.puml
-- type: refines
-  status: approved
-  from:
-    id: US-platform.landing.first-visit
-    path: specs/user-stories/US-platform.landing.first-visit.feature
-  to:
-    id: UC-platform.landing.first-visit-and-signup
-    path: specs/use-cases/UC-platform.landing.first-visit-and-signup.puml
-- type: refines
-  status: approved
-  from:
-    id: US-support.community.forum
-    path: specs/user-stories/US-support.community.forum.feature
-  to:
-    id: UC-support.community.participate-in-community-forum
-    path: specs/use-cases/UC-support.community.participate-in-community-forum.puml
+    id: US-metrics.analytics.feedback
+    path: specs/user-stories/US-metrics.analytics.feedback.feature
 - type: refines
   status: approved
   from:
@@ -1094,6 +1246,94 @@ relations:
   to:
     id: UC-support.feedback.review-feedback-analytics
     path: specs/use-cases/UC-support.feedback.review-feedback-analytics.puml
+- type: derives
+  status: approved
+  from:
+    id: VF17
+    path: specs/vision.md
+  to:
+    id: US-org.groups.create
+    path: specs/user-stories/US-org.groups.create.feature
+- type: refines
+  status: approved
+  from:
+    id: US-org.groups.create
+    path: specs/user-stories/US-org.groups.create.feature
+  to:
+    id: UC-org.groups.manage-group-lifecycle
+    path: specs/use-cases/UC-org.groups.manage-group-lifecycle.puml
+- type: derives
+  status: approved
+  from:
+    id: VF17
+    path: specs/vision.md
+  to:
+    id: US-org.projects.create
+    path: specs/user-stories/US-org.projects.create.feature
+- type: refines
+  status: approved
+  from:
+    id: US-org.projects.create
+    path: specs/user-stories/US-org.projects.create.feature
+  to:
+    id: UC-org.projects.manage-project-lifecycle
+    path: specs/use-cases/UC-org.projects.manage-project-lifecycle.puml
+- type: derives
+  status: approved
+  from:
+    id: VF13
+    path: specs/vision.md
+  to:
+    id: US-platform.landing.first-visit
+    path: specs/user-stories/US-platform.landing.first-visit.feature
+- type: refines
+  status: approved
+  from:
+    id: US-platform.landing.first-visit
+    path: specs/user-stories/US-platform.landing.first-visit.feature
+  to:
+    id: UC-platform.landing.first-visit-and-signup
+    path: specs/use-cases/UC-platform.landing.first-visit-and-signup.puml
+- type: derives
+  status: approved
+  from:
+    id: VF17
+    path: specs/vision.md
+  to:
+    id: US-projects.lifecycle.fork
+    path: specs/user-stories/US-projects.lifecycle.fork.feature
+- type: refines
+  status: approved
+  from:
+    id: US-projects.lifecycle.fork
+    path: specs/user-stories/US-projects.lifecycle.fork.feature
+  to:
+    id: UC-projects.lifecycle.fork
+    path: specs/use-cases/UC-projects.lifecycle.fork.puml
+- type: derives
+  status: approved
+  from:
+    id: VF12
+    path: specs/vision.md
+  to:
+    id: US-support.community.forum
+    path: specs/user-stories/US-support.community.forum.feature
+- type: refines
+  status: approved
+  from:
+    id: US-support.community.forum
+    path: specs/user-stories/US-support.community.forum.feature
+  to:
+    id: UC-support.community.participate-in-community-forum
+    path: specs/use-cases/UC-support.community.participate-in-community-forum.puml
+- type: derives
+  status: approved
+  from:
+    id: VF12
+    path: specs/vision.md
+  to:
+    id: US-support.feedback.in-app-nps
+    path: specs/user-stories/US-support.feedback.in-app-nps.feature
 - type: refines
   status: approved
   from:
@@ -1102,6 +1342,14 @@ relations:
   to:
     id: UC-support.feedback.submit-in-app-feedback-and-nps
     path: specs/use-cases/UC-support.feedback.submit-in-app-feedback-and-nps.puml
+- type: derives
+  status: approved
+  from:
+    id: VF12
+    path: specs/vision.md
+  to:
+    id: US-support.knowledge.search
+    path: specs/user-stories/US-support.knowledge.search.feature
 - type: refines
   status: approved
   from:
@@ -1110,6 +1358,14 @@ relations:
   to:
     id: UC-support.knowledge.search-knowledge-base-and-faq
     path: specs/use-cases/UC-support.knowledge.search-knowledge-base-and-faq.puml
+- type: derives
+  status: approved
+  from:
+    id: VF12
+    path: specs/vision.md
+  to:
+    id: US-support.roadmap.vote-comment
+    path: specs/user-stories/US-support.roadmap.vote-comment.feature
 - type: refines
   status: approved
   from:
@@ -1118,6 +1374,14 @@ relations:
   to:
     id: UC-support.roadmap.vote-and-comment-roadmap-items
     path: specs/use-cases/UC-support.roadmap.vote-and-comment-roadmap-items.puml
+- type: derives
+  status: approved
+  from:
+    id: VF12
+    path: specs/vision.md
+  to:
+    id: US-support.status.incident
+    path: specs/user-stories/US-support.status.incident.feature
 - type: refines
   status: approved
   from:
@@ -1126,6 +1390,14 @@ relations:
   to:
     id: UC-support.status.view-public-status-page
     path: specs/use-cases/UC-support.status.view-public-status-page.puml
+- type: derives
+  status: approved
+  from:
+    id: VF12
+    path: specs/vision.md
+  to:
+    id: US-support.telemetry.opt-in
+    path: specs/user-stories/US-support.telemetry.opt-in.feature
 - type: refines
   status: approved
   from:
@@ -1134,6 +1406,14 @@ relations:
   to:
     id: UC-support.telemetry.manage-usage-telemetry-opt-in
     path: specs/use-cases/UC-support.telemetry.manage-usage-telemetry-opt-in.puml
+- type: derives
+  status: approved
+  from:
+    id: VF12
+    path: specs/vision.md
+  to:
+    id: US-support.tickets.create-track
+    path: specs/user-stories/US-support.tickets.create-track.feature
 - type: refines
   status: approved
   from:
@@ -1142,30 +1422,14 @@ relations:
   to:
     id: UC-support.tickets.create-and-track-support-ticket
     path: specs/use-cases/UC-support.tickets.create-and-track-support-ticket.puml
-- type: refines
+- type: derives
   status: approved
   from:
-    id: US-support.tickets.create-track
-    path: specs/user-stories/US-support.tickets.create-track.feature
+    id: VF5
+    path: specs/vision.md
   to:
-    id: UC-support.tickets.manage-ticket-via-vedo-cli
-    path: specs/use-cases/UC-support.tickets.manage-ticket-via-vedo-cli.puml
-- type: refines
-  status: approved
-  from:
-    id: US-team.comments.mention
-    path: specs/user-stories/US-team.comments.mention.feature
-  to:
-    id: UC-team.comments.discuss-merge-request-changes
-    path: specs/use-cases/UC-team.comments.discuss-merge-request-changes.puml
-- type: refines
-  status: approved
-  from:
-    id: US-team.comments.visibility
-    path: specs/user-stories/US-team.comments.visibility.feature
-  to:
-    id: UC-team.comments.enforce-comment-visibility-by-access
-    path: specs/use-cases/UC-team.comments.enforce-comment-visibility-by-access.puml
+    id: US-team.comments.feed
+    path: specs/user-stories/US-team.comments.feed.feature
 - type: refines
   status: approved
   from:
@@ -1174,6 +1438,46 @@ relations:
   to:
     id: UC-team.comments.view-project-comment-feed
     path: specs/use-cases/UC-team.comments.view-project-comment-feed.puml
+- type: derives
+  status: approved
+  from:
+    id: VF5
+    path: specs/vision.md
+  to:
+    id: US-team.comments.mention
+    path: specs/user-stories/US-team.comments.mention.feature
+- type: refines
+  status: approved
+  from:
+    id: US-team.comments.mention
+    path: specs/user-stories/US-team.comments.mention.feature
+  to:
+    id: UC-team.comments.discuss-merge-request-changes
+    path: specs/use-cases/UC-team.comments.discuss-merge-request-changes.puml
+- type: derives
+  status: approved
+  from:
+    id: VF5
+    path: specs/vision.md
+  to:
+    id: US-team.comments.visibility
+    path: specs/user-stories/US-team.comments.visibility.feature
+- type: refines
+  status: approved
+  from:
+    id: US-team.comments.visibility
+    path: specs/user-stories/US-team.comments.visibility.feature
+  to:
+    id: UC-team.comments.enforce-comment-visibility-by-access
+    path: specs/use-cases/UC-team.comments.enforce-comment-visibility-by-access.puml
+- type: derives
+  status: approved
+  from:
+    id: VF5
+    path: specs/vision.md
+  to:
+    id: US-team.reviews.approve
+    path: specs/user-stories/US-team.reviews.approve.feature
 - type: refines
   status: approved
   from:
@@ -1185,1395 +1489,19 @@ relations:
 - type: refines
   status: approved
   from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
+    id: US-metrics.analytics.complexity
+    path: specs/user-stories/US-metrics.analytics.complexity.feature
   to:
-    id: REQ-FR-api.contract.class-hierarchy-accuracy
-    path: specs/fun-req/REQ-FR-api.contract.class-hierarchy-accuracy.yaml
+    id: UC-metrics.analytics.view-ontology-metrics
+    path: specs/use-cases/UC-metrics.analytics.view-ontology-metrics.puml
 - type: refines
   status: approved
   from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
+    id: US-support.tickets.create-track
+    path: specs/user-stories/US-support.tickets.create-track.feature
   to:
-    id: REQ-FR-api.contract.class-hierarchy-accuracy
-    path: specs/fun-req/REQ-FR-api.contract.class-hierarchy-accuracy.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.cypher-query-language
-    path: specs/fun-req/REQ-FR-api.contract.cypher-query-language.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.cypher-query-language
-    path: specs/fun-req/REQ-FR-api.contract.cypher-query-language.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.deprecation-notification
-    path: specs/fun-req/REQ-FR-api.contract.deprecation-notification.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.deprecation-notification
-    path: specs/fun-req/REQ-FR-api.contract.deprecation-notification.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.doc-extract-flow
-    path: specs/fun-req/REQ-FR-api.contract.doc-extract-flow.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.doc-extract-flow
-    path: specs/fun-req/REQ-FR-api.contract.doc-extract-flow.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.doc-extract-sequence-schema
-    path: specs/fun-req/REQ-FR-api.contract.doc-extract-sequence-schema.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.doc-extract-sequence-schema
-    path: specs/fun-req/REQ-FR-api.contract.doc-extract-sequence-schema.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.doc-extract-supported-formats
-    path: specs/fun-req/REQ-FR-api.contract.doc-extract-supported-formats.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.doc-extract-supported-formats
-    path: specs/fun-req/REQ-FR-api.contract.doc-extract-supported-formats.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.excel-duplicate-handling
-    path: specs/fun-req/REQ-FR-api.contract.excel-duplicate-handling.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.excel-duplicate-handling
-    path: specs/fun-req/REQ-FR-api.contract.excel-duplicate-handling.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.excel-error-threshold
-    path: specs/fun-req/REQ-FR-api.contract.excel-error-threshold.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.excel-error-threshold
-    path: specs/fun-req/REQ-FR-api.contract.excel-error-threshold.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.excel-import-block
-    path: specs/fun-req/REQ-FR-api.contract.excel-import-block.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.excel-import-block
-    path: specs/fun-req/REQ-FR-api.contract.excel-import-block.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.excel-supported-formats
-    path: specs/fun-req/REQ-FR-api.contract.excel-supported-formats.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.excel-supported-formats
-    path: specs/fun-req/REQ-FR-api.contract.excel-supported-formats.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.excel-validation
-    path: specs/fun-req/REQ-FR-api.contract.excel-validation.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.excel-validation
-    path: specs/fun-req/REQ-FR-api.contract.excel-validation.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.gradual-rollback
-    path: specs/fun-req/REQ-FR-api.contract.gradual-rollback.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.gradual-rollback
-    path: specs/fun-req/REQ-FR-api.contract.gradual-rollback.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.graphql-deprecation-policy
-    path: specs/fun-req/REQ-FR-api.contract.graphql-deprecation-policy.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.graphql-deprecation-policy
-    path: specs/fun-req/REQ-FR-api.contract.graphql-deprecation-policy.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.graphql-sparql
-    path: specs/fun-req/REQ-FR-api.contract.graphql-sparql.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.graphql-sparql
-    path: specs/fun-req/REQ-FR-api.contract.graphql-sparql.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.grpc-protobuf-compatibility
-    path: specs/fun-req/REQ-FR-api.contract.grpc-protobuf-compatibility.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.grpc-protobuf-compatibility
-    path: specs/fun-req/REQ-FR-api.contract.grpc-protobuf-compatibility.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.integration
-    path: specs/fun-req/REQ-FR-api.contract.integration.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.integration
-    path: specs/fun-req/REQ-FR-api.contract.integration.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.iterative-refinement-context
-    path: specs/fun-req/REQ-FR-api.contract.iterative-refinement-context.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.iterative-refinement-context
-    path: specs/fun-req/REQ-FR-api.contract.iterative-refinement-context.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.llm-policy
-    path: specs/fun-req/REQ-FR-api.contract.llm-policy.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.llm-policy
-    path: specs/fun-req/REQ-FR-api.contract.llm-policy.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.max-refinement-iterations
-    path: specs/fun-req/REQ-FR-api.contract.max-refinement-iterations.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.max-refinement-iterations
-    path: specs/fun-req/REQ-FR-api.contract.max-refinement-iterations.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.migration-guide
-    path: specs/fun-req/REQ-FR-api.contract.migration-guide.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.migration-guide
-    path: specs/fun-req/REQ-FR-api.contract.migration-guide.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.no-cyclic-hierarchy
-    path: specs/fun-req/REQ-FR-api.contract.no-cyclic-hierarchy.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.no-cyclic-hierarchy
-    path: specs/fun-req/REQ-FR-api.contract.no-cyclic-hierarchy.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.on-premise-lts
-    path: specs/fun-req/REQ-FR-api.contract.on-premise-lts.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.on-premise-lts
-    path: specs/fun-req/REQ-FR-api.contract.on-premise-lts.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.owl-datatype-validation
-    path: specs/fun-req/REQ-FR-api.contract.owl-datatype-validation.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.owl-datatype-validation
-    path: specs/fun-req/REQ-FR-api.contract.owl-datatype-validation.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.owl-domain-range
-    path: specs/fun-req/REQ-FR-api.contract.owl-domain-range.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.owl-domain-range
-    path: specs/fun-req/REQ-FR-api.contract.owl-domain-range.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.owl-labels
-    path: specs/fun-req/REQ-FR-api.contract.owl-labels.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.owl-labels
-    path: specs/fun-req/REQ-FR-api.contract.owl-labels.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.owl-no-cycles
-    path: specs/fun-req/REQ-FR-api.contract.owl-no-cycles.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.owl-no-cycles
-    path: specs/fun-req/REQ-FR-api.contract.owl-no-cycles.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.owl-reference-integrity
-    path: specs/fun-req/REQ-FR-api.contract.owl-reference-integrity.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.owl-reference-integrity
-    path: specs/fun-req/REQ-FR-api.contract.owl-reference-integrity.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.owl-supported-constructs
-    path: specs/fun-req/REQ-FR-api.contract.owl-supported-constructs.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.owl-supported-constructs
-    path: specs/fun-req/REQ-FR-api.contract.owl-supported-constructs.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.owl-syntax-validation
-    path: specs/fun-req/REQ-FR-api.contract.owl-syntax-validation.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.owl-syntax-validation
-    path: specs/fun-req/REQ-FR-api.contract.owl-syntax-validation.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.owl-syntax-validity
-    path: specs/fun-req/REQ-FR-api.contract.owl-syntax-validity.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.owl-syntax-validity
-    path: specs/fun-req/REQ-FR-api.contract.owl-syntax-validity.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.owl-unique-iri
-    path: specs/fun-req/REQ-FR-api.contract.owl-unique-iri.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.owl-unique-iri
-    path: specs/fun-req/REQ-FR-api.contract.owl-unique-iri.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.pre-save-validation
-    path: specs/fun-req/REQ-FR-api.contract.pre-save-validation.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.pre-save-validation
-    path: specs/fun-req/REQ-FR-api.contract.pre-save-validation.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.properties-accuracy
-    path: specs/fun-req/REQ-FR-api.contract.properties-accuracy.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.properties-accuracy
-    path: specs/fun-req/REQ-FR-api.contract.properties-accuracy.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.protocol-stack
-    path: specs/fun-req/REQ-FR-api.contract.protocol-stack.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.protocol-stack
-    path: specs/fun-req/REQ-FR-api.contract.protocol-stack.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.query-export-api
-    path: specs/fun-req/REQ-FR-api.contract.query-export-api.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.query-export-api
-    path: specs/fun-req/REQ-FR-api.contract.query-export-api.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.rest-gitlab-alignment
-    path: specs/fun-req/REQ-FR-api.contract.rest-gitlab-alignment.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.rest-gitlab-alignment
-    path: specs/fun-req/REQ-FR-api.contract.rest-gitlab-alignment.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.rest-versioning
-    path: specs/fun-req/REQ-FR-api.contract.rest-versioning.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.rest-versioning
-    path: specs/fun-req/REQ-FR-api.contract.rest-versioning.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.suggestion-confidence-threshold
-    path: specs/fun-req/REQ-FR-api.contract.suggestion-confidence-threshold.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.suggestion-confidence-threshold
-    path: specs/fun-req/REQ-FR-api.contract.suggestion-confidence-threshold.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.suggestion-recalculation
-    path: specs/fun-req/REQ-FR-api.contract.suggestion-recalculation.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.suggestion-recalculation
-    path: specs/fun-req/REQ-FR-api.contract.suggestion-recalculation.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.suggestion-types
-    path: specs/fun-req/REQ-FR-api.contract.suggestion-types.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.suggestion-types
-    path: specs/fun-req/REQ-FR-api.contract.suggestion-types.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.sunset-header
-    path: specs/fun-req/REQ-FR-api.contract.sunset-header.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.sunset-header
-    path: specs/fun-req/REQ-FR-api.contract.sunset-header.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.swagger-ui-dev-only
-    path: specs/fun-req/REQ-FR-api.contract.swagger-ui-dev-only.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.swagger-ui-dev-only
-    path: specs/fun-req/REQ-FR-api.contract.swagger-ui-dev-only.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.unified-root-endpoint
-    path: specs/fun-req/REQ-FR-api.contract.unified-root-endpoint.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.unified-root-endpoint
-    path: specs/fun-req/REQ-FR-api.contract.unified-root-endpoint.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.validation-import
-    path: specs/fun-req/REQ-FR-api.contract.validation-import.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.validation-import
-    path: specs/fun-req/REQ-FR-api.contract.validation-import.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.validation-pr
-    path: specs/fun-req/REQ-FR-api.contract.validation-pr.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.validation-pr
-    path: specs/fun-req/REQ-FR-api.contract.validation-pr.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-api.contract.write-idempotency
-    path: specs/fun-req/REQ-FR-api.contract.write-idempotency.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-api.contract.write-idempotency
-    path: specs/fun-req/REQ-FR-api.contract.write-idempotency.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-platform.landing.first-visit-and-signup
-    path: specs/use-cases/UC-platform.landing.first-visit-and-signup.puml
-  to:
-    id: REQ-FR-cross.cross-cutting.sequences
-    path: specs/fun-req/REQ-FR-cross.cross-cutting.sequences.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-platform.landing.first-visit
-    path: specs/user-stories/US-platform.landing.first-visit.feature
-  to:
-    id: REQ-FR-cross.cross-cutting.sequences
-    path: specs/fun-req/REQ-FR-cross.cross-cutting.sequences.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-abox.individuals.export-individuals-to-xlsx
-    path: specs/use-cases/UC-abox.individuals.export-individuals-to-xlsx.puml
-  to:
-    id: REQ-FR-data.model.gdpr-export-mandate
-    path: specs/fun-req/REQ-FR-data.model.gdpr-export-mandate.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-abox.individuals.create
-    path: specs/user-stories/US-abox.individuals.create.feature
-  to:
-    id: REQ-FR-data.model.gdpr-export-mandate
-    path: specs/fun-req/REQ-FR-data.model.gdpr-export-mandate.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-abox.individuals.export-individuals-to-xlsx
-    path: specs/use-cases/UC-abox.individuals.export-individuals-to-xlsx.puml
-  to:
-    id: REQ-FR-data.model.major-version-migration
-    path: specs/fun-req/REQ-FR-data.model.major-version-migration.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-abox.individuals.create
-    path: specs/user-stories/US-abox.individuals.create.feature
-  to:
-    id: REQ-FR-data.model.major-version-migration
-    path: specs/fun-req/REQ-FR-data.model.major-version-migration.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-abox.individuals.export-individuals-to-xlsx
-    path: specs/use-cases/UC-abox.individuals.export-individuals-to-xlsx.puml
-  to:
-    id: REQ-FR-data.model.major-version-policy
-    path: specs/fun-req/REQ-FR-data.model.major-version-policy.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-abox.individuals.create
-    path: specs/user-stories/US-abox.individuals.create.feature
-  to:
-    id: REQ-FR-data.model.major-version-policy
-    path: specs/fun-req/REQ-FR-data.model.major-version-policy.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-abox.individuals.export-individuals-to-xlsx
-    path: specs/use-cases/UC-abox.individuals.export-individuals-to-xlsx.puml
-  to:
-    id: REQ-FR-data.model.migration-rollback
-    path: specs/fun-req/REQ-FR-data.model.migration-rollback.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-abox.individuals.create
-    path: specs/user-stories/US-abox.individuals.create.feature
-  to:
-    id: REQ-FR-data.model.migration-rollback
-    path: specs/fun-req/REQ-FR-data.model.migration-rollback.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-abox.individuals.export-individuals-to-xlsx
-    path: specs/use-cases/UC-abox.individuals.export-individuals-to-xlsx.puml
-  to:
-    id: REQ-FR-data.model.ontology-identifier-standard
-    path: specs/fun-req/REQ-FR-data.model.ontology-identifier-standard.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-abox.individuals.create
-    path: specs/user-stories/US-abox.individuals.create.feature
-  to:
-    id: REQ-FR-data.model.ontology-identifier-standard
-    path: specs/fun-req/REQ-FR-data.model.ontology-identifier-standard.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-abox.individuals.export-individuals-to-xlsx
-    path: specs/use-cases/UC-abox.individuals.export-individuals-to-xlsx.puml
-  to:
-    id: REQ-FR-data.model.ontology-visibility-levels
-    path: specs/fun-req/REQ-FR-data.model.ontology-visibility-levels.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-abox.individuals.create
-    path: specs/user-stories/US-abox.individuals.create.feature
-  to:
-    id: REQ-FR-data.model.ontology-visibility-levels
-    path: specs/fun-req/REQ-FR-data.model.ontology-visibility-levels.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-abox.individuals.export-individuals-to-xlsx
-    path: specs/use-cases/UC-abox.individuals.export-individuals-to-xlsx.puml
-  to:
-    id: REQ-FR-data.model.query-export-content
-    path: specs/fun-req/REQ-FR-data.model.query-export-content.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-abox.individuals.create
-    path: specs/user-stories/US-abox.individuals.create.feature
-  to:
-    id: REQ-FR-data.model.query-export-content
-    path: specs/fun-req/REQ-FR-data.model.query-export-content.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-abox.individuals.export-individuals-to-xlsx
-    path: specs/use-cases/UC-abox.individuals.export-individuals-to-xlsx.puml
-  to:
-    id: REQ-FR-data.model.query-export-format
-    path: specs/fun-req/REQ-FR-data.model.query-export-format.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-abox.individuals.create
-    path: specs/user-stories/US-abox.individuals.create.feature
-  to:
-    id: REQ-FR-data.model.query-export-format
-    path: specs/fun-req/REQ-FR-data.model.query-export-format.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-abox.individuals.export-individuals-to-xlsx
-    path: specs/use-cases/UC-abox.individuals.export-individuals-to-xlsx.puml
-  to:
-    id: REQ-FR-data.model.query-export-validation
-    path: specs/fun-req/REQ-FR-data.model.query-export-validation.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-abox.individuals.create
-    path: specs/user-stories/US-abox.individuals.create.feature
-  to:
-    id: REQ-FR-data.model.query-export-validation
-    path: specs/fun-req/REQ-FR-data.model.query-export-validation.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-abox.individuals.export-individuals-to-xlsx
-    path: specs/use-cases/UC-abox.individuals.export-individuals-to-xlsx.puml
-  to:
-    id: REQ-FR-data.model.storage-stack
-    path: specs/fun-req/REQ-FR-data.model.storage-stack.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-abox.individuals.create
-    path: specs/user-stories/US-abox.individuals.create.feature
-  to:
-    id: REQ-FR-data.model.storage-stack
-    path: specs/fun-req/REQ-FR-data.model.storage-stack.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-abox.individuals.export-individuals-to-xlsx
-    path: specs/use-cases/UC-abox.individuals.export-individuals-to-xlsx.puml
-  to:
-    id: REQ-FR-data.model.suggestion-history
-    path: specs/fun-req/REQ-FR-data.model.suggestion-history.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-abox.individuals.create
-    path: specs/user-stories/US-abox.individuals.create.feature
-  to:
-    id: REQ-FR-data.model.suggestion-history
-    path: specs/fun-req/REQ-FR-data.model.suggestion-history.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-abox.individuals.export-individuals-to-xlsx
-    path: specs/use-cases/UC-abox.individuals.export-individuals-to-xlsx.puml
-  to:
-    id: REQ-FR-data.model.versioning
-    path: specs/fun-req/REQ-FR-data.model.versioning.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-abox.individuals.create
-    path: specs/user-stories/US-abox.individuals.create.feature
-  to:
-    id: REQ-FR-data.model.versioning
-    path: specs/fun-req/REQ-FR-data.model.versioning.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-support.community.participate-in-community-forum
-    path: specs/use-cases/UC-support.community.participate-in-community-forum.puml
-  to:
-    id: REQ-FR-docs.content.llm-privacy-policy
-    path: specs/fun-req/REQ-FR-docs.content.llm-privacy-policy.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-support.community.forum
-    path: specs/user-stories/US-support.community.forum.feature
-  to:
-    id: REQ-FR-docs.content.llm-privacy-policy
-    path: specs/fun-req/REQ-FR-docs.content.llm-privacy-policy.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-support.community.participate-in-community-forum
-    path: specs/use-cases/UC-support.community.participate-in-community-forum.puml
-  to:
-    id: REQ-FR-docs.content.user-guide-graphql-navigation
-    path: specs/fun-req/REQ-FR-docs.content.user-guide-graphql-navigation.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-support.community.forum
-    path: specs/user-stories/US-support.community.forum.feature
-  to:
-    id: REQ-FR-docs.content.user-guide-graphql-navigation
-    path: specs/fun-req/REQ-FR-docs.content.user-guide-graphql-navigation.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-support.community.participate-in-community-forum
-    path: specs/use-cases/UC-support.community.participate-in-community-forum.puml
-  to:
-    id: REQ-FR-docs.content.user-guide-sparql-gui
-    path: specs/fun-req/REQ-FR-docs.content.user-guide-sparql-gui.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-support.community.forum
-    path: specs/user-stories/US-support.community.forum.feature
-  to:
-    id: REQ-FR-docs.content.user-guide-sparql-gui
-    path: specs/fun-req/REQ-FR-docs.content.user-guide-sparql-gui.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-admin.access.manage-membership-and-permissions
-    path: specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml
-  to:
-    id: REQ-FR-infra.platform.cli-admin-tool
-    path: specs/fun-req/REQ-FR-infra.platform.cli-admin-tool.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-admin.access.assign-role
-    path: specs/user-stories/US-admin.access.assign-role.feature
-  to:
-    id: REQ-FR-infra.platform.cli-admin-tool
-    path: specs/fun-req/REQ-FR-infra.platform.cli-admin-tool.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-admin.access.manage-membership-and-permissions
-    path: specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml
-  to:
-    id: REQ-FR-infra.platform.cli-design-guidelines
-    path: specs/fun-req/REQ-FR-infra.platform.cli-design-guidelines.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-admin.access.assign-role
-    path: specs/user-stories/US-admin.access.assign-role.feature
-  to:
-    id: REQ-FR-infra.platform.cli-design-guidelines
-    path: specs/fun-req/REQ-FR-infra.platform.cli-design-guidelines.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-admin.access.manage-membership-and-permissions
-    path: specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml
-  to:
-    id: REQ-FR-infra.platform.deployment-integrity
-    path: specs/fun-req/REQ-FR-infra.platform.deployment-integrity.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-admin.access.assign-role
-    path: specs/user-stories/US-admin.access.assign-role.feature
-  to:
-    id: REQ-FR-infra.platform.deployment-integrity
-    path: specs/fun-req/REQ-FR-infra.platform.deployment-integrity.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-admin.access.manage-membership-and-permissions
-    path: specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml
-  to:
-    id: REQ-FR-infra.platform.provider-priority-config
-    path: specs/fun-req/REQ-FR-infra.platform.provider-priority-config.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-admin.access.assign-role
-    path: specs/user-stories/US-admin.access.assign-role.feature
-  to:
-    id: REQ-FR-infra.platform.provider-priority-config
-    path: specs/fun-req/REQ-FR-infra.platform.provider-priority-config.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-admin.access.manage-membership-and-permissions
-    path: specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml
-  to:
-    id: REQ-FR-infra.platform.runbook-procedures
-    path: specs/fun-req/REQ-FR-infra.platform.runbook-procedures.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-admin.access.assign-role
-    path: specs/user-stories/US-admin.access.assign-role.feature
-  to:
-    id: REQ-FR-infra.platform.runbook-procedures
-    path: specs/fun-req/REQ-FR-infra.platform.runbook-procedures.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-admin.access.manage-membership-and-permissions
-    path: specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml
-  to:
-    id: REQ-FR-infra.platform.vedo-cli-specification
-    path: specs/fun-req/REQ-FR-infra.platform.vedo-cli-specification.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-admin.access.assign-role
-    path: specs/user-stories/US-admin.access.assign-role.feature
-  to:
-    id: REQ-FR-infra.platform.vedo-cli-specification
-    path: specs/fun-req/REQ-FR-infra.platform.vedo-cli-specification.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-integration.boundary.audit-api
-    path: specs/fun-req/REQ-FR-integration.boundary.audit-api.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-integration.boundary.audit-api
-    path: specs/fun-req/REQ-FR-integration.boundary.audit-api.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-integration.boundary.audit-integration
-    path: specs/fun-req/REQ-FR-integration.boundary.audit-integration.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-integration.boundary.audit-integration
-    path: specs/fun-req/REQ-FR-integration.boundary.audit-integration.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-integration.boundary.audit-log-content
-    path: specs/fun-req/REQ-FR-integration.boundary.audit-log-content.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-integration.boundary.audit-log-content
-    path: specs/fun-req/REQ-FR-integration.boundary.audit-log-content.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-integration.boundary.collaboration-quality-metrics
-    path: specs/fun-req/REQ-FR-integration.boundary.collaboration-quality-metrics.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-integration.boundary.collaboration-quality-metrics
-    path: specs/fun-req/REQ-FR-integration.boundary.collaboration-quality-metrics.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-integration.boundary.collaboration
-    path: specs/fun-req/REQ-FR-integration.boundary.collaboration.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-integration.boundary.collaboration
-    path: specs/fun-req/REQ-FR-integration.boundary.collaboration.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-integration.boundary.cost-calculation
-    path: specs/fun-req/REQ-FR-integration.boundary.cost-calculation.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-integration.boundary.cost-calculation
-    path: specs/fun-req/REQ-FR-integration.boundary.cost-calculation.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-integration.boundary.credit-top-up
-    path: specs/fun-req/REQ-FR-integration.boundary.credit-top-up.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-integration.boundary.credit-top-up
-    path: specs/fun-req/REQ-FR-integration.boundary.credit-top-up.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-integration.boundary.full-response-storage
-    path: specs/fun-req/REQ-FR-integration.boundary.full-response-storage.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-integration.boundary.full-response-storage
-    path: specs/fun-req/REQ-FR-integration.boundary.full-response-storage.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-integration.boundary.provider-billing-integration
-    path: specs/fun-req/REQ-FR-integration.boundary.provider-billing-integration.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-integration.boundary.provider-billing-integration
-    path: specs/fun-req/REQ-FR-integration.boundary.provider-billing-integration.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-integration.boundary.provider-rate-sync
-    path: specs/fun-req/REQ-FR-integration.boundary.provider-rate-sync.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-integration.boundary.provider-rate-sync
-    path: specs/fun-req/REQ-FR-integration.boundary.provider-rate-sync.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-integration.boundary.saga-pattern
-    path: specs/fun-req/REQ-FR-integration.boundary.saga-pattern.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-integration.boundary.saga-pattern
-    path: specs/fun-req/REQ-FR-integration.boundary.saga-pattern.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-api.auth.issue-and-validate-jwt-tokens
-    path: specs/use-cases/UC-api.auth.issue-and-validate-jwt-tokens.puml
-  to:
-    id: REQ-FR-integration.boundary.ticket-management
-    path: specs/fun-req/REQ-FR-integration.boundary.ticket-management.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-api.auth.jwt
-    path: specs/user-stories/US-api.auth.jwt.feature
-  to:
-    id: REQ-FR-integration.boundary.ticket-management
-    path: specs/fun-req/REQ-FR-integration.boundary.ticket-management.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-admin.access.manage-membership-and-permissions
-    path: specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml
-  to:
-    id: REQ-FR-ops.operations.auto-top-up
-    path: specs/fun-req/REQ-FR-ops.operations.auto-top-up.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-admin.access.assign-role
-    path: specs/user-stories/US-admin.access.assign-role.feature
-  to:
-    id: REQ-FR-ops.operations.auto-top-up
-    path: specs/fun-req/REQ-FR-ops.operations.auto-top-up.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-admin.access.manage-membership-and-permissions
-    path: specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml
-  to:
-    id: REQ-FR-ops.operations.circuit-breaker-config
-    path: specs/fun-req/REQ-FR-ops.operations.circuit-breaker-config.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-admin.access.assign-role
-    path: specs/user-stories/US-admin.access.assign-role.feature
-  to:
-    id: REQ-FR-ops.operations.circuit-breaker-config
-    path: specs/fun-req/REQ-FR-ops.operations.circuit-breaker-config.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-admin.access.manage-membership-and-permissions
-    path: specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml
-  to:
-    id: REQ-FR-ops.operations.credit-zero-block
-    path: specs/fun-req/REQ-FR-ops.operations.credit-zero-block.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-admin.access.assign-role
-    path: specs/user-stories/US-admin.access.assign-role.feature
-  to:
-    id: REQ-FR-ops.operations.credit-zero-block
-    path: specs/fun-req/REQ-FR-ops.operations.credit-zero-block.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-admin.access.manage-membership-and-permissions
-    path: specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml
-  to:
-    id: REQ-FR-ops.operations.manual-circuit-breaker
-    path: specs/fun-req/REQ-FR-ops.operations.manual-circuit-breaker.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-admin.access.assign-role
-    path: specs/user-stories/US-admin.access.assign-role.feature
-  to:
-    id: REQ-FR-ops.operations.manual-circuit-breaker
-    path: specs/fun-req/REQ-FR-ops.operations.manual-circuit-breaker.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-admin.access.manage-membership-and-permissions
-    path: specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml
-  to:
-    id: REQ-FR-ops.operations.organization-pool
-    path: specs/fun-req/REQ-FR-ops.operations.organization-pool.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-admin.access.assign-role
-    path: specs/user-stories/US-admin.access.assign-role.feature
-  to:
-    id: REQ-FR-ops.operations.organization-pool
-    path: specs/fun-req/REQ-FR-ops.operations.organization-pool.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-admin.access.manage-membership-and-permissions
-    path: specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml
-  to:
-    id: REQ-FR-ops.operations.prompt-blacklist-config
-    path: specs/fun-req/REQ-FR-ops.operations.prompt-blacklist-config.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-admin.access.assign-role
-    path: specs/user-stories/US-admin.access.assign-role.feature
-  to:
-    id: REQ-FR-ops.operations.prompt-blacklist-config
-    path: specs/fun-req/REQ-FR-ops.operations.prompt-blacklist-config.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-admin.access.manage-membership-and-permissions
-    path: specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml
-  to:
-    id: REQ-FR-ops.operations.provider-rate-config
-    path: specs/fun-req/REQ-FR-ops.operations.provider-rate-config.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-admin.access.assign-role
-    path: specs/user-stories/US-admin.access.assign-role.feature
-  to:
-    id: REQ-FR-ops.operations.provider-rate-config
-    path: specs/fun-req/REQ-FR-ops.operations.provider-rate-config.yaml
+    id: UC-support.tickets.manage-ticket-via-vedo-cli
+    path: specs/use-cases/UC-support.tickets.manage-ticket-via-vedo-cli.puml
 - type: refines
   status: approved
   from:
@@ -2590,1158 +1518,6 @@ relations:
   to:
     id: REQ-FR-org.organization.group-crud
     path: specs/fun-req/REQ-FR-org.organization.group-crud.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-org.groups.manage-group-lifecycle
-    path: specs/use-cases/UC-org.groups.manage-group-lifecycle.puml
-  to:
-    id: REQ-FR-org.organization.project-creation
-    path: specs/fun-req/REQ-FR-org.organization.project-creation.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-org.groups.create
-    path: specs/user-stories/US-org.groups.create.feature
-  to:
-    id: REQ-FR-org.organization.project-creation
-    path: specs/fun-req/REQ-FR-org.organization.project-creation.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-git.branches.manage-branch-workflow
-    path: specs/use-cases/UC-git.branches.manage-branch-workflow.puml
-  to:
-    id: REQ-FR-process.workflow.architecture-decomposition
-    path: specs/fun-req/REQ-FR-process.workflow.architecture-decomposition.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-git.branches.create-merge
-    path: specs/user-stories/US-git.branches.create-merge.feature
-  to:
-    id: REQ-FR-process.workflow.architecture-decomposition
-    path: specs/fun-req/REQ-FR-process.workflow.architecture-decomposition.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-git.branches.manage-branch-workflow
-    path: specs/use-cases/UC-git.branches.manage-branch-workflow.puml
-  to:
-    id: REQ-FR-process.workflow.architecture-documentation
-    path: specs/fun-req/REQ-FR-process.workflow.architecture-documentation.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-git.branches.create-merge
-    path: specs/user-stories/US-git.branches.create-merge.feature
-  to:
-    id: REQ-FR-process.workflow.architecture-documentation
-    path: specs/fun-req/REQ-FR-process.workflow.architecture-documentation.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-git.branches.manage-branch-workflow
-    path: specs/use-cases/UC-git.branches.manage-branch-workflow.puml
-  to:
-    id: REQ-FR-process.workflow.ci-cd-procedures
-    path: specs/fun-req/REQ-FR-process.workflow.ci-cd-procedures.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-git.branches.create-merge
-    path: specs/user-stories/US-git.branches.create-merge.feature
-  to:
-    id: REQ-FR-process.workflow.ci-cd-procedures
-    path: specs/fun-req/REQ-FR-process.workflow.ci-cd-procedures.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-git.branches.manage-branch-workflow
-    path: specs/use-cases/UC-git.branches.manage-branch-workflow.puml
-  to:
-    id: REQ-FR-process.workflow.ci-cd-requirements
-    path: specs/fun-req/REQ-FR-process.workflow.ci-cd-requirements.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-git.branches.create-merge
-    path: specs/user-stories/US-git.branches.create-merge.feature
-  to:
-    id: REQ-FR-process.workflow.ci-cd-requirements
-    path: specs/fun-req/REQ-FR-process.workflow.ci-cd-requirements.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-git.branches.manage-branch-workflow
-    path: specs/use-cases/UC-git.branches.manage-branch-workflow.puml
-  to:
-    id: REQ-FR-process.workflow.deployment-checklist
-    path: specs/fun-req/REQ-FR-process.workflow.deployment-checklist.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-git.branches.create-merge
-    path: specs/user-stories/US-git.branches.create-merge.feature
-  to:
-    id: REQ-FR-process.workflow.deployment-checklist
-    path: specs/fun-req/REQ-FR-process.workflow.deployment-checklist.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-git.branches.manage-branch-workflow
-    path: specs/use-cases/UC-git.branches.manage-branch-workflow.puml
-  to:
-    id: REQ-FR-process.workflow.e2e-testing
-    path: specs/fun-req/REQ-FR-process.workflow.e2e-testing.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-git.branches.create-merge
-    path: specs/user-stories/US-git.branches.create-merge.feature
-  to:
-    id: REQ-FR-process.workflow.e2e-testing
-    path: specs/fun-req/REQ-FR-process.workflow.e2e-testing.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-git.branches.manage-branch-workflow
-    path: specs/use-cases/UC-git.branches.manage-branch-workflow.puml
-  to:
-    id: REQ-FR-process.workflow.escalation-matrix
-    path: specs/fun-req/REQ-FR-process.workflow.escalation-matrix.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-git.branches.create-merge
-    path: specs/user-stories/US-git.branches.create-merge.feature
-  to:
-    id: REQ-FR-process.workflow.escalation-matrix
-    path: specs/fun-req/REQ-FR-process.workflow.escalation-matrix.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-git.branches.manage-branch-workflow
-    path: specs/use-cases/UC-git.branches.manage-branch-workflow.puml
-  to:
-    id: REQ-FR-process.workflow.evaluation-suite
-    path: specs/fun-req/REQ-FR-process.workflow.evaluation-suite.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-git.branches.create-merge
-    path: specs/user-stories/US-git.branches.create-merge.feature
-  to:
-    id: REQ-FR-process.workflow.evaluation-suite
-    path: specs/fun-req/REQ-FR-process.workflow.evaluation-suite.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-git.branches.manage-branch-workflow
-    path: specs/use-cases/UC-git.branches.manage-branch-workflow.puml
-  to:
-    id: REQ-FR-process.workflow.incident-response-slo
-    path: specs/fun-req/REQ-FR-process.workflow.incident-response-slo.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-git.branches.create-merge
-    path: specs/user-stories/US-git.branches.create-merge.feature
-  to:
-    id: REQ-FR-process.workflow.incident-response-slo
-    path: specs/fun-req/REQ-FR-process.workflow.incident-response-slo.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-git.branches.manage-branch-workflow
-    path: specs/use-cases/UC-git.branches.manage-branch-workflow.puml
-  to:
-    id: REQ-FR-process.workflow.linting-static-analysis
-    path: specs/fun-req/REQ-FR-process.workflow.linting-static-analysis.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-git.branches.create-merge
-    path: specs/user-stories/US-git.branches.create-merge.feature
-  to:
-    id: REQ-FR-process.workflow.linting-static-analysis
-    path: specs/fun-req/REQ-FR-process.workflow.linting-static-analysis.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-git.branches.manage-branch-workflow
-    path: specs/use-cases/UC-git.branches.manage-branch-workflow.puml
-  to:
-    id: REQ-FR-process.workflow.preprod-release-gates
-    path: specs/fun-req/REQ-FR-process.workflow.preprod-release-gates.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-git.branches.create-merge
-    path: specs/user-stories/US-git.branches.create-merge.feature
-  to:
-    id: REQ-FR-process.workflow.preprod-release-gates
-    path: specs/fun-req/REQ-FR-process.workflow.preprod-release-gates.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-git.branches.manage-branch-workflow
-    path: specs/use-cases/UC-git.branches.manage-branch-workflow.puml
-  to:
-    id: REQ-FR-process.workflow.uat-specification
-    path: specs/fun-req/REQ-FR-process.workflow.uat-specification.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-git.branches.create-merge
-    path: specs/user-stories/US-git.branches.create-merge.feature
-  to:
-    id: REQ-FR-process.workflow.uat-specification
-    path: specs/fun-req/REQ-FR-process.workflow.uat-specification.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.abox-editor
-    path: specs/fun-req/REQ-FR-ui.experience.abox-editor.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.abox-editor
-    path: specs/fun-req/REQ-FR-ui.experience.abox-editor.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.audit-access
-    path: specs/fun-req/REQ-FR-ui.experience.audit-access.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.audit-access
-    path: specs/fun-req/REQ-FR-ui.experience.audit-access.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.audit-export-incident
-    path: specs/fun-req/REQ-FR-ui.experience.audit-export-incident.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.audit-export-incident
-    path: specs/fun-req/REQ-FR-ui.experience.audit-export-incident.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.audit-ui
-    path: specs/fun-req/REQ-FR-ui.experience.audit-ui.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.audit-ui
-    path: specs/fun-req/REQ-FR-ui.experience.audit-ui.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.circuit-breaker-feedback
-    path: specs/fun-req/REQ-FR-ui.experience.circuit-breaker-feedback.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.circuit-breaker-feedback
-    path: specs/fun-req/REQ-FR-ui.experience.circuit-breaker-feedback.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.confidence-indicator
-    path: specs/fun-req/REQ-FR-ui.experience.confidence-indicator.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.confidence-indicator
-    path: specs/fun-req/REQ-FR-ui.experience.confidence-indicator.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.consent-withdrawal
-    path: specs/fun-req/REQ-FR-ui.experience.consent-withdrawal.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.consent-withdrawal
-    path: specs/fun-req/REQ-FR-ui.experience.consent-withdrawal.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.cost-transparency
-    path: specs/fun-req/REQ-FR-ui.experience.cost-transparency.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.cost-transparency
-    path: specs/fun-req/REQ-FR-ui.experience.cost-transparency.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.credits-dashboard
-    path: specs/fun-req/REQ-FR-ui.experience.credits-dashboard.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.credits-dashboard
-    path: specs/fun-req/REQ-FR-ui.experience.credits-dashboard.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.credits-notifications
-    path: specs/fun-req/REQ-FR-ui.experience.credits-notifications.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.credits-notifications
-    path: specs/fun-req/REQ-FR-ui.experience.credits-notifications.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.critical-errors
-    path: specs/fun-req/REQ-FR-ui.experience.critical-errors.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.critical-errors
-    path: specs/fun-req/REQ-FR-ui.experience.critical-errors.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.customization
-    path: specs/fun-req/REQ-FR-ui.experience.customization.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.customization
-    path: specs/fun-req/REQ-FR-ui.experience.customization.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.dangerous-actions-recovery
-    path: specs/fun-req/REQ-FR-ui.experience.dangerous-actions-recovery.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.dangerous-actions-recovery
-    path: specs/fun-req/REQ-FR-ui.experience.dangerous-actions-recovery.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.decommission-usability
-    path: specs/fun-req/REQ-FR-ui.experience.decommission-usability.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.decommission-usability
-    path: specs/fun-req/REQ-FR-ui.experience.decommission-usability.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.degraded-mode-ux
-    path: specs/fun-req/REQ-FR-ui.experience.degraded-mode-ux.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.degraded-mode-ux
-    path: specs/fun-req/REQ-FR-ui.experience.degraded-mode-ux.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.delight-features
-    path: specs/fun-req/REQ-FR-ui.experience.delight-features.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.delight-features
-    path: specs/fun-req/REQ-FR-ui.experience.delight-features.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.doc-extract-upload
-    path: specs/fun-req/REQ-FR-ui.experience.doc-extract-upload.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.doc-extract-upload
-    path: specs/fun-req/REQ-FR-ui.experience.doc-extract-upload.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.excel-error-report
-    path: specs/fun-req/REQ-FR-ui.experience.excel-error-report.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.excel-error-report
-    path: specs/fun-req/REQ-FR-ui.experience.excel-error-report.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.excel-export-error-report
-    path: specs/fun-req/REQ-FR-ui.experience.excel-export-error-report.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.excel-export-error-report
-    path: specs/fun-req/REQ-FR-ui.experience.excel-export-error-report.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.excel-preview
-    path: specs/fun-req/REQ-FR-ui.experience.excel-preview.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.excel-preview
-    path: specs/fun-req/REQ-FR-ui.experience.excel-preview.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.excel-progress
-    path: specs/fun-req/REQ-FR-ui.experience.excel-progress.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.excel-progress
-    path: specs/fun-req/REQ-FR-ui.experience.excel-progress.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.excel-templates
-    path: specs/fun-req/REQ-FR-ui.experience.excel-templates.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.excel-templates
-    path: specs/fun-req/REQ-FR-ui.experience.excel-templates.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.external-llm-consent
-    path: specs/fun-req/REQ-FR-ui.experience.external-llm-consent.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.external-llm-consent
-    path: specs/fun-req/REQ-FR-ui.experience.external-llm-consent.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.external-llm-override
-    path: specs/fun-req/REQ-FR-ui.experience.external-llm-override.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.external-llm-override
-    path: specs/fun-req/REQ-FR-ui.experience.external-llm-override.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.generation-progress
-    path: specs/fun-req/REQ-FR-ui.experience.generation-progress.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.generation-progress
-    path: specs/fun-req/REQ-FR-ui.experience.generation-progress.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.graceful-degradation
-    path: specs/fun-req/REQ-FR-ui.experience.graceful-degradation.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.graceful-degradation
-    path: specs/fun-req/REQ-FR-ui.experience.graceful-degradation.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.graph-navigation
-    path: specs/fun-req/REQ-FR-ui.experience.graph-navigation.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.graph-navigation
-    path: specs/fun-req/REQ-FR-ui.experience.graph-navigation.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.gui-implementation
-    path: specs/fun-req/REQ-FR-ui.experience.gui-implementation.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.gui-implementation
-    path: specs/fun-req/REQ-FR-ui.experience.gui-implementation.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.import-export
-    path: specs/fun-req/REQ-FR-ui.experience.import-export.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.import-export
-    path: specs/fun-req/REQ-FR-ui.experience.import-export.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.llm-selector
-    path: specs/fun-req/REQ-FR-ui.experience.llm-selector.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.llm-selector
-    path: specs/fun-req/REQ-FR-ui.experience.llm-selector.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.max-suggestions
-    path: specs/fun-req/REQ-FR-ui.experience.max-suggestions.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.max-suggestions
-    path: specs/fun-req/REQ-FR-ui.experience.max-suggestions.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.model-cost-awareness
-    path: specs/fun-req/REQ-FR-ui.experience.model-cost-awareness.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.model-cost-awareness
-    path: specs/fun-req/REQ-FR-ui.experience.model-cost-awareness.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.nl-language-support
-    path: specs/fun-req/REQ-FR-ui.experience.nl-language-support.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.nl-language-support
-    path: specs/fun-req/REQ-FR-ui.experience.nl-language-support.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.ontology-mental-model
-    path: specs/fun-req/REQ-FR-ui.experience.ontology-mental-model.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.ontology-mental-model
-    path: specs/fun-req/REQ-FR-ui.experience.ontology-mental-model.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.prompt-block-feedback
-    path: specs/fun-req/REQ-FR-ui.experience.prompt-block-feedback.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.prompt-block-feedback
-    path: specs/fun-req/REQ-FR-ui.experience.prompt-block-feedback.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.provider-change-notification
-    path: specs/fun-req/REQ-FR-ui.experience.provider-change-notification.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.provider-change-notification
-    path: specs/fun-req/REQ-FR-ui.experience.provider-change-notification.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.provider-status-indicator
-    path: specs/fun-req/REQ-FR-ui.experience.provider-status-indicator.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.provider-status-indicator
-    path: specs/fun-req/REQ-FR-ui.experience.provider-status-indicator.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.public-landing-audience-sections
-    path: specs/fun-req/REQ-FR-ui.experience.public-landing-audience-sections.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.public-landing-audience-sections
-    path: specs/fun-req/REQ-FR-ui.experience.public-landing-audience-sections.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.public-landing-demo-showcase
-    path: specs/fun-req/REQ-FR-ui.experience.public-landing-demo-showcase.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.public-landing-demo-showcase
-    path: specs/fun-req/REQ-FR-ui.experience.public-landing-demo-showcase.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.public-landing-deployment
-    path: specs/fun-req/REQ-FR-ui.experience.public-landing-deployment.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.public-landing-deployment
-    path: specs/fun-req/REQ-FR-ui.experience.public-landing-deployment.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.public-landing-hero
-    path: specs/fun-req/REQ-FR-ui.experience.public-landing-hero.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.public-landing-hero
-    path: specs/fun-req/REQ-FR-ui.experience.public-landing-hero.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.public-landing-trust
-    path: specs/fun-req/REQ-FR-ui.experience.public-landing-trust.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.public-landing-trust
-    path: specs/fun-req/REQ-FR-ui.experience.public-landing-trust.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.public-landing-user-flow
-    path: specs/fun-req/REQ-FR-ui.experience.public-landing-user-flow.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.public-landing-user-flow
-    path: specs/fun-req/REQ-FR-ui.experience.public-landing-user-flow.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.public-landing
-    path: specs/fun-req/REQ-FR-ui.experience.public-landing.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.public-landing
-    path: specs/fun-req/REQ-FR-ui.experience.public-landing.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.quality-report
-    path: specs/fun-req/REQ-FR-ui.experience.quality-report.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.quality-report
-    path: specs/fun-req/REQ-FR-ui.experience.quality-report.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.query-export-availability
-    path: specs/fun-req/REQ-FR-ui.experience.query-export-availability.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.query-export-availability
-    path: specs/fun-req/REQ-FR-ui.experience.query-export-availability.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.query-export-localization
-    path: specs/fun-req/REQ-FR-ui.experience.query-export-localization.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.query-export-localization
-    path: specs/fun-req/REQ-FR-ui.experience.query-export-localization.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.query-export-notifications
-    path: specs/fun-req/REQ-FR-ui.experience.query-export-notifications.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.query-export-notifications
-    path: specs/fun-req/REQ-FR-ui.experience.query-export-notifications.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.sparql-gui-search
-    path: specs/fun-req/REQ-FR-ui.experience.sparql-gui-search.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.sparql-gui-search
-    path: specs/fun-req/REQ-FR-ui.experience.sparql-gui-search.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.status-page-deprecation
-    path: specs/fun-req/REQ-FR-ui.experience.status-page-deprecation.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.status-page-deprecation
-    path: specs/fun-req/REQ-FR-ui.experience.status-page-deprecation.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.suggestion-confirmation
-    path: specs/fun-req/REQ-FR-ui.experience.suggestion-confirmation.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.suggestion-confirmation
-    path: specs/fun-req/REQ-FR-ui.experience.suggestion-confirmation.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.suggestion-interaction
-    path: specs/fun-req/REQ-FR-ui.experience.suggestion-interaction.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.suggestion-interaction
-    path: specs/fun-req/REQ-FR-ui.experience.suggestion-interaction.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.suggestion-ranking
-    path: specs/fun-req/REQ-FR-ui.experience.suggestion-ranking.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.suggestion-ranking
-    path: specs/fun-req/REQ-FR-ui.experience.suggestion-ranking.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.tbox-editor
-    path: specs/fun-req/REQ-FR-ui.experience.tbox-editor.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.tbox-editor
-    path: specs/fun-req/REQ-FR-ui.experience.tbox-editor.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.usability-metrics
-    path: specs/fun-req/REQ-FR-ui.experience.usability-metrics.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.usability-metrics
-    path: specs/fun-req/REQ-FR-ui.experience.usability-metrics.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.ux-review-process
-    path: specs/fun-req/REQ-FR-ui.experience.ux-review-process.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.ux-review-process
-    path: specs/fun-req/REQ-FR-ui.experience.ux-review-process.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.validation-feedback
-    path: specs/fun-req/REQ-FR-ui.experience.validation-feedback.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.validation-feedback
-    path: specs/fun-req/REQ-FR-ui.experience.validation-feedback.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.validation-fix
-    path: specs/fun-req/REQ-FR-ui.experience.validation-fix.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.validation-fix
-    path: specs/fun-req/REQ-FR-ui.experience.validation-fix.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-browse.graph.view-ontology-graph-with-pagination
-    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
-  to:
-    id: REQ-FR-ui.experience.visibility-indicator
-    path: specs/fun-req/REQ-FR-ui.experience.visibility-indicator.yaml
-- type: refines
-  status: approved
-  from:
-    id: US-browse.graph.paginated
-    path: specs/user-stories/US-browse.graph.paginated.feature
-  to:
-    id: REQ-FR-ui.experience.visibility-indicator
-    path: specs/fun-req/REQ-FR-ui.experience.visibility-indicator.yaml
 - type: constrained-by
   status: approved
   from:
@@ -6306,6 +4082,100 @@ legacy:
     tracesTo: 4
     validates: 453
     verifiedBy: 117
-  verifiedBy: []
-  unresolvedValidates: 121
+  verifiedBy:
+  - requirement: REQ-FR-api.contract.class-hierarchy-accuracy
+    test_path: src/services/ontology-service/tests/class_integration_test.rs
+  - requirement: REQ-FR-api.contract.gradual-rollback
+    test_path: src/services/api-gateway/handlers/rollback_p0_test.go
+  - requirement: REQ-FR-api.contract.llm-policy
+    test_path: src/services/api-gateway/middleware/deprecation_test.go
+  - requirement: REQ-FR-api.contract.pre-save-validation
+    test_path: src/services/ontology-service/tests/validation_integration_test.rs
+  - requirement: REQ-FR-api.contract.suggestion-confidence-threshold
+    test_path: src/services/ai-orchestration-service/suggestion_p0_test.go
+  - requirement: REQ-FR-api.contract.validation-import
+    test_path: src/services/ontology-service/tests/validation_p0_test.rs
+  - requirement: REQ-FR-data.model.versioning
+    test_path: src/services/versioning-service/tests/delta_integration_test.rs
+  - requirement: REQ-FR-org.organization.group-crud
+    test_path: apps/services/frontend/src/__tests__/CreateGroupPage.spec.ts
+  - requirement: REQ-FR-org.organization.group-crud
+    test_path: apps/services/frontend/src/__tests__/GroupDetailPage.spec.ts
+  - requirement: REQ-FR-org.organization.group-crud
+    test_path: src/services/auth-service/org/org_grpc_test.go
+  - requirement: REQ-FR-org.organization.group-crud
+    test_path: src/services/auth-service/org/org_hierarchy_test.go
+  - requirement: REQ-FR-org.organization.group-crud
+    test_path: src/services/auth-service/org/org_roles_test.go
+  - requirement: REQ-FR-org.organization.group-crud
+    test_path: src/services/auth-service/org/org_test.go
+  - requirement: REQ-FR-org.organization.group-crud
+    test_path: tests/e2e/playwright/pages/groups.page.ts
+  - requirement: REQ-FR-org.organization.group-crud
+    test_path: tests/e2e/playwright/tests/graphql-fixtures.ts
+  - requirement: REQ-FR-ui.experience.abox-editor
+    test_path: src/services/ontology-service/tests/individual_integration_test.rs
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/useI18n.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: src/services/frontend/src/__tests__/AnnotationDialog.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: src/services/frontend/src/__tests__/CreateClassDialog.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: src/services/frontend/src/__tests__/CreateIndividualDialog.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: src/services/frontend/src/__tests__/CreatePropertyDialog.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: src/services/frontend/src/__tests__/DashboardPage.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: src/services/frontend/src/__tests__/DeploymentsPage.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: src/services/frontend/src/__tests__/MergeRequestsPage.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: src/services/frontend/src/__tests__/MetricsPage.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: src/services/frontend/src/__tests__/MfaChallengeDialog.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: src/services/frontend/src/__tests__/Navigation.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: src/services/frontend/src/__tests__/PublishSnapshotDialog.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: src/services/frontend/src/__tests__/ValidationPage.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/playwright/tests/api/rest/api-gateway-full.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/playwright/tests/gui/pages/dashboard-navigation.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/playwright/tests/gui/pages/dashboard-wiring.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/playwright/tests/gui/pages/deployments-page.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/playwright/tests/gui/pages/groups-page.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/playwright/tests/gui/pages/members-page.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/playwright/tests/gui/pages/merge-requests-page.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/playwright/tests/gui/pages/metrics-page.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/playwright/tests/gui/pages/projects-page.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/playwright/tests/gui/pages/sparql-gui.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/playwright/tests/gui/pages/validation-page.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/playwright/tests/gui/pages/versioning-tabs.spec.ts
+  - requirement: REQ-NFR-security.functional-suitability.incident-secret-rotation
+    test_path: src/cli/secret_rotation_test.go
+  - requirement: REQ-NFR-security.functional-suitability.organization-access-model
+    test_path: apps/services/auth-service/org/org_visibility_test.go
+  - requirement: REQ-NFR-security.reliability.emergency-policy-disable
+    test_path: src/cli/emergency_policy_disable_test.go
+  - requirement: REQ-NFR-security.security.audit-access-audit
+    test_path: src/cli/internal/audit/audit_log_test.go
+  - requirement: REQ-NFR-security.security.audit-encryption
+    test_path: tests/security/authorization/p0_security_placeholder_test.go
+  - requirement: REQ-NFR-security.security.doc-extract-security
+    test_path: src/services/document-extractor/security_p0_test.py
+  unresolvedValidates: 74
   reductionReason: TTL links code and test files that are not SDD artifacts; they are preserved in legacy.verifiedBy and not emitted as relations. SDD relations are generated from the corpus by build_traceability.py.

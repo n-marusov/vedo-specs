@@ -15,11 +15,10 @@ keyFacts:
   source: REQ-FUN.OPS.organization-pool
 tbd:
 - TBD-process3
+- TBD-trace
 source:
-  useCase:
-  - UC-admin.access.manage-membership-and-permissions
-  userStory:
-  - US-admin.access.assign-role
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

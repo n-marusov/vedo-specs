@@ -4,8 +4,8 @@ domain: support
 priority: High
 summary: Определить модульную модель биллинга VEDO Hub, разделяющую платформу и AI Assistant.
 topics:
-- billing
-- policy
+- biz
+- sup
 parameters: []
 tbd: []
 statement: 'VEDO Hub использует модульную модель биллинга по аналогии с GitHub:'
@@ -13,5 +13,5 @@ functions: []
 goals: []
 boundaries: Действует для всех клиентов соответствующего тарифа.
 source: legacy:REQ-BIZ.SUP.modular-billing
-status: approved
+status: proposed
 related: []

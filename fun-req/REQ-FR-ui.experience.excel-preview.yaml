@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: Перед импортом Excel-файла система показывает предпросмотр первых 3-5 строк с автоматическим маппингом колонок на поля онтологии. Пользователь может скорректировать маппинг.
   source: REQ-USR.UI.excel-preview
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

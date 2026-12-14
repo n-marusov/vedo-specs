@@ -1,5 +1,5 @@
 id: REQ-NFR-security.functional-suitability.fuzz-fz-gql-g3
-title: REQ-NFR-security.functional-suitability.fuzz-fz-gql-g3
+title: 'G3: Batch overlap'
 status: approved
 class: as is
 priority: P1
@@ -7,19 +7,24 @@ area: security
 function:
 - VF16
 domain: api
-summary: '#### G3: Batch overlap'
+summary: 'G3: Batch overlap'
 topics:
 - api
 - security
-normativeValues: []
-tbd:
-- TBD-process3
+normativeValues:
+- id: NV1
+  metric: '# DB queries'
+  target: ≤ 10
+  phase: as is
+  current: TBD
+  source: FZ-GQL-G3
+tbd: []
 quality:
   characteristic: functional-suitability
   subcharacteristic: functional-correctness
-  metric: TBD-process3
-  target: TBD-process3
-  measurement: TBD-process3
+  metric: '# DB queries'
+  target: ≤ 10
+  measurement: автоматизированный замер в CI
   conditions: production-подобный профиль нагрузки, см. vision.md §2.7
 source:
   goals: []
@@ -30,9 +35,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '#### G3: Batch overlap | Свойство | Значение | |----------|----------| | **ID** | FZ-GQL-G3 | | **Название** | Пересечение batch-запросов | | **Входные данные** | GraphQL batch из 100 запросов, каждый запрашивает перекрывающиеся подмножества данных | | **Назначение** | Проверка N+1 prevention и DataLoader кэширования | | **Ожидаемое поведение** | Количество SQL/Cypher запросов ≤ 10 (DataLoader батчит) | | **Механизм защиты** | DataLoader паттерн, batch deduplication | #### G4: Expensive computed fields | Свойство | Значение | |----------|----------| | **ID** |'
+description: 'G3: Batch overlap | Свойство | Значение | |----------|----------| | **ID** | FZ-GQL-G3 | | **Название** | Пересечение batch-запросов | | **Входные данные** | GraphQL batch из 100 запросов, каждый запрашивает перекрывающиеся подмножества данных | | **Назначение** | Проверка N+1 prevention и DataLoader кэширования | | **Ожидаемое поведение** | Количество SQL/Cypher запросов ≤ 10 (DataLoader батчит) | | **Механизм защиты** | DataLoader паттерн, batch deduplication |'
 acceptanceCriteria:
 - id: AC-1
-  metric: TBD-process3
-  target: TBD-process3
-  verification: TBD-process3
+  metric: '# DB queries'
+  target: ≤ 10
+  verification: проверка в CI с блокировкой при нарушении

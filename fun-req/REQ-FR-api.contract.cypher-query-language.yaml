@@ -15,11 +15,10 @@ keyFacts:
   source: REQ-FUN.API.cypher-query-language
 tbd:
 - TBD-process3
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

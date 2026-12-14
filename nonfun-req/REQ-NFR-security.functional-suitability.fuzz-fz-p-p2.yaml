@@ -1,5 +1,5 @@
 id: REQ-NFR-security.functional-suitability.fuzz-fz-p-p2
-title: REQ-NFR-security.functional-suitability.fuzz-fz-p-p2
+title: 'P2: Large literals'
 status: approved
 class: as is
 priority: P1
@@ -7,14 +7,14 @@ area: security
 function:
 - VF16
 domain: api
-summary: '#### P2: Large literals'
+summary: 'P2: Large literals'
 topics:
 - api
 - security
 normativeValues:
 - id: NV1
-  metric: quality-threshold
-  target: ≤ 10 сек
+  metric: Memory allocation
+  target: ≤ 55 MB
   phase: as is
   current: TBD
   source: FZ-P-P2
@@ -22,8 +22,8 @@ tbd: []
 quality:
   characteristic: functional-suitability
   subcharacteristic: functional-correctness
-  metric: quality-threshold
-  target: ≤ 10 сек
+  metric: Memory allocation
+  target: ≤ 55 MB
   measurement: автоматизированный замер в CI
   conditions: production-подобный профиль нагрузки, см. vision.md §2.7
 source:
@@ -35,9 +35,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '#### P2: Large literals | Свойство | Значение | |----------|----------| | **ID** | FZ-P-P2 | | **Название** | Крупные литералы | | **Входные данные** | Turtle-файл с одним литералом размером 50 MB (base64-encoded бинарный объект) | | **Размер** | ~50 MB | | **Назначение** | Проверка аллокаций при разборе больших строковых значений, memory fragmentation | | **Ожидаемое поведение** | Парсер аллоцирует ≤ 55 MB, не падает по OOM, завершает за ≤ 10 сек | | **Механизм защиты** | Memory limit per query = 500 MB (runtime), streaming parser для large objects (arch) | #### P3: Many namespaces | Свойство | Значение | |----------|----------| | **ID** |'
+description: 'P2: Large literals | Свойство | Значение | |----------|----------| | **ID** | FZ-P-P2 | | **Название** | Крупные литералы | | **Входные данные** | Turtle-файл с одним литералом размером 50 MB (base64-encoded бинарный объект) | | **Размер** | ~50 MB | | **Назначение** | Проверка аллокаций при разборе больших строковых значений, memory fragmentation | | **Ожидаемое поведение** | Парсер аллоцирует ≤ 55 MB, не падает по OOM, завершает за ≤ 10 сек | | **Механизм защиты** | Memory limit per query = 500 MB (runtime), streaming parser для large objects (arch) |'
 acceptanceCriteria:
 - id: AC-1
-  metric: quality-threshold
-  target: ≤ 10 сек
+  metric: Memory allocation
+  target: ≤ 55 MB
   verification: проверка в CI с блокировкой при нарушении

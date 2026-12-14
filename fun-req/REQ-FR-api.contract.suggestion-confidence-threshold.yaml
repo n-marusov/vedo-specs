@@ -11,17 +11,16 @@ topics:
 - api
 keyFacts:
 - id: F1
-  fact: Системапоказываеттолькоподсказкисconfidencescore≥70%.Подсказкисболеенизкойуверенностьюнеотображаютсяпользователю.
+  fact: Система показывает только подсказки с confidence score ≥ 70%. Подсказки с более низкой уверенностью не отображаются пользователю.
   source: REQ-FUN.API.suggestion-confidence-threshold
 - id: F2
-  fact: Метрика:**Confidencescore—оценкаLLMвдиапазоне0–100%.
+  fact: Метрика:** Confidence score — оценка LLM в диапазоне 0–100%.
   source: REQ-FUN.API.suggestion-confidence-threshold
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

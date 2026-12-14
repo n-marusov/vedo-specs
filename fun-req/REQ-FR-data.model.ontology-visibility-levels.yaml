@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: При создании Project (и его paired Ontology) пользователь обязан выбрать один из трёх уровней видимости (аналогично модели видимости проектов GitLab). Visibility хранится на Project; Ontology наследует её через 1:1-связь
   source: REQ-FUN.DATA.ontology-visibility-levels
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-abox.individuals.export-individuals-to-xlsx
-  userStory:
-  - US-abox.individuals.create
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

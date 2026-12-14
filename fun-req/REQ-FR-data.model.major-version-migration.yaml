@@ -1,43 +1,41 @@
 id: REQ-FR-data.model.major-version-migration
-title: REQ-FR-data.model.major-version-migration
+title: 'Этот артефакт закрывает вопрос M2.1: «Какой процесс миграции данных при обновлении мажорной версии?».'
 status: approved
 class: as is
 priority: P0
 function:
 - VF1
 channel: GUI
-summary: '# Процесс миграции данных при обновлении мажорной версии'
+summary: Процесс миграции данных при обновлении мажорной версии
 topics:
 - data
 keyFacts:
 - id: F1
-  fact: МаксимальныйдаунтаймдляEnterprise/SLAсценария:2часавсогласованномокнеобслуживания.
+  fact: 'Максимальный даунтайм для Enterprise/SLA сценария: 2 часа в согласованном окне обслуживания.'
   source: REQ-FUN.DATA.major-version-migration
 - id: F2
-  fact: «VEDOCoreподдерживаетмиграциюданныхмеждумажорнымиверсиями.Процессвключаетпредварительноетестированиевизолированнойсреде,полноерезервноекопированиевсехкомпонентов,согласованиеокнами
+  fact: «VEDO Core поддерживает миграцию данных между мажорными версиями. Процесс включает предварительное тестирование в изолированной среде, полное резервное копирование всех компонентов
   source: REQ-FUN.DATA.major-version-migration
 - id: F3
-  fact: '|**Анонимизированныеданные**|Объём≥10%production(или≥100Kтриплетов)|Выявлениепроблемпроизводительности|'
+  fact: '| **Анонимизированные данные** | Объём ≥ 10% production (или ≥ 100K триплетов) | Выявление проблем производительности |'
   source: REQ-FUN.DATA.major-version-migration
 - id: F4
-  fact: '|Migrationсданными<10Kтриплетов|TechLead|Малыйобъём,низкийриск|'
+  fact: '| Migration с данными < 10K триплетов | Tech Lead | Малый объём, низкий риск |'
   source: REQ-FUN.DATA.major-version-migration
 tbd:
 - TBD-process3
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-abox.individuals.export-individuals-to-xlsx
-  userStory:
-  - US-abox.individuals.create
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:
 - OntologyImported
 related: []
-description: '# Процесс миграции данных при обновлении мажорной версии | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.DATA.major-version-migration | | **Уровень** | FUN | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Что фиксирует артефакт Этот артефакт закрывает вопрос M2.1: «Какой процесс миграции данных при обновлении мажорной версии?». Для VEDO Core мажорные версии требуют формальной процедуры миграции данных. Процесс включает подготовку Migration Map, полный бэкап, тестовую миграцию в изолированной среде, проверку целостности, согласование окна, production migration, post-migration checks и rollback plan. ## Основная политика Мажорная версия означает обратно несовместимые изменения: схема БД, формат коммитов, API endpoints. Миграция данных для major update обязательна и может включать даунтайм. Предпочтительный подход к production migration: blue-green. In-place migration
-  допустима как fallback, если нет второго окружения. Максимальный даунтайм для Enterprise/SLA сценария: 2 часа в согласованном окне обслуживания. Миграция через несколько мажорных версий напрямую не поддерживается. Если заказчик пропустил одну мажорную версию, он должен выполнять последовательное обновление: n-2 -> n-1 -> n. ## Связанные артефакты major-version-policy.md: классификация major/minor/patch и условия обязательной миграции. migration-preparation.md: Migration Map, полный бэкап и тестовая миграция в песочнице. migration-integrity-checks.md: проверки целостности до и после миграции. migration-maintenance-window.md: уведомления заказчиков, SLA и окно миграции. migration-runbook.md: production runbook для выполнения миграции. migration-rollback.md: сценарии отката и RTO. version-support-policy.md: поддержка старых версий для on-premise. migration-automation.md: CI/CD автоматизация проверки миграции. ## Ответ заказчику «VEDO Core поддерживает миграцию данных между мажорными версиями.
-  Пр'
+description: 'Процесс миграции данных при обновлении мажорной версии | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.DATA.major-version-migration | | **Уровень** | FUN | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Что фиксирует артефакт Этот артефакт закрывает вопрос M2.1: «Какой процесс миграции данных при обновлении мажорной версии?». Для VEDO Core мажорные версии требуют формальной процедуры миграции данных. Процесс включает подготовку Migration Map, полный бэкап, тестовую миграцию в изолированной среде, проверку целостности, согласование окна, production migration, post-migration checks и rollback plan. Основная политика Мажорная версия означает обратно несовместимые изменения: схема БД, формат коммитов, API endpoints. Миграция данных для major update обязательна и может включать даунтайм. Предпочтительный подход к production migration: blue-green. In-place migration допустима
+  как fallback, если нет второго окружения. Максимальный даунтайм для Enterprise/SLA сценария: 2 часа в согласованном окне обслуживания. Миграция через несколько мажорных версий напрямую не поддерживается. Если заказчик пропустил одну мажорную версию, он должен выполнять последовательное обновление: n-2 -> n-1 -> n. Связанные артефакты major-version-policy.md: классификация major/minor/patch и условия обязательной миграции. migration-preparation.md: Migration Map, полный бэкап и тестовая миграция в песочнице. migration-integrity-checks.md: проверки целостности до и после миграции. migration-maintenance-window.md: уведомления заказчиков, SLA и окно миграции. migration-runbook.md: production runbook для выполнения миграции. migration-rollback.md: сценарии отката и RTO. version-support-policy.md: поддержка старых версий для on-premise. migration-automation.md: CI/CD автоматизация проверки миграции. Ответ заказчику «VEDO Core поддерживает миграцию данных между мажорными версиями. Процесс включает'
 acceptanceCriteria:
 - id: AC-1
   given: система доступна и настроена согласно vision.md §2.7

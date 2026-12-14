@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: 'Все deprecated endpoint''ы возвращают заголовки в каждом ответе:'
   source: REQ-FUN.API.sunset-header
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

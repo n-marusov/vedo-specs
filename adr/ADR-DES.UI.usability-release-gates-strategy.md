@@ -13,6 +13,8 @@ REQ-FR-ui.experience.critical-errors
 REQ-FR-process.workflow.uat-specification
 ```
 
+**Обновлено:** 2026-05-18 — добавлены конкретные пороги TTFT и TTL по результатам юзабилити-теста (7 пользователей)
+
 Зафиксировано изменение статуса (исходный статус: Изменено).
 
 **Решение (кратко):** Расширить конвейер релиза отдельным Usability Gate, агрегирующим автоматические UX smoke tests, ручной checklist и summary usability-study.

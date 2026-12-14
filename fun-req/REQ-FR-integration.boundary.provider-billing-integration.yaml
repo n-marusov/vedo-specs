@@ -11,15 +11,14 @@ topics:
 - integration
 keyFacts:
 - id: F1
-  fact: 1.**Периодическийопрос:**Каждые5-15минутсистемазапрашиваетusageAPIпровайдера.
+  fact: 1. **Периодический опрос:** Каждые 5-15 минут система запрашивает usage API провайдера.
   source: REQ-FUN.INTEGRATION.provider-billing-integration
 tbd:
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

@@ -14,12 +14,11 @@ keyFacts:
   fact: 'Руководство по миграции доступно в день объявления и содержит:'
   source: REQ-FUN.API.migration-guide
 tbd:
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

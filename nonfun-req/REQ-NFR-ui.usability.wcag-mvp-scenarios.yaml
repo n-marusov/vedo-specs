@@ -1,5 +1,5 @@
 id: REQ-NFR-ui.usability.wcag-mvp-scenarios
-title: REQ-NFR-ui.usability.wcag-mvp-scenarios
+title: Детальная матрица WCAG 2.1 AA сценариев для критических категорий MVP VEDO Core.
 status: approved
 class: as is
 priority: P0
@@ -7,7 +7,7 @@ area: ui
 function:
 - VF1
 domain: ui
-summary: '# WCAG 2.1 AA MVP Scenarios — Detailed Test Matrix v1.0'
+summary: WCAG 2.1 AA MVP Scenarios — Detailed Test Matrix v1.0
 topics:
 - ui
 normativeValues:
@@ -18,6 +18,7 @@ normativeValues:
   current: TBD
   source: REQ-NFR.UI.wcag-mvp-scenarios
 tbd:
+- TBD-process3
 - TBD-covui1
 quality:
   characteristic: usability
@@ -35,9 +36,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '# WCAG 2.1 AA MVP Scenarios — Detailed Test Matrix v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.UI.wcag-mvp-scenarios | | **Уровень** | NFR | | **Атрибут качества** | Usability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Детальная матрица WCAG 2.1 AA сценариев для критических категорий MVP VEDO Core. Каждый сценарий содержит WCAG критерии, ожидания для keyboard-only и screen reader, и измеримые PASS/FAIL критерии. ## Содержание 1. Категория A — Аутентификация 2. Категория B — Навигация по онтологии 3. Категория C — Редактирование 4. Категория D — Версионирование 5. Категория F — Публичный просмотр 6. WCAG Criteria Reference 7. Exceptions for MVP 8. Testing Tools 9. Automation in CI 10. Manual Testing Checklist ## Категория A — Аутентификация ### Сценарий A1: Вход в систему Описание:** Пользователь переходит на страницу логина, выбирает OAuth провайдера, вводит учетные данные и завершает OAuth
-  flow. WCAG критерии:** 2.1.1, 2.4.7, 3.3.1, 3.3.2, 1.1.1, 1.3.1 Keyboard-only ожидание:** Шаг 1: Tab до выбора OAuth провайдера (Яндекс, VK, Google, ЕСИА). Все провайдеры достижимы и визуально обозначены фокусом. Шаг 2: Enter для выбора провайдера. Открывается форма логина или redirect на внешний OAuth. Шаг 3: Tab по полям формы (email/логин, пароль). Логичный порядок: label → input → submit. Шаг 4: Ввод данных, Tab до кнопки "Войти", Enter. При ошибке фокус перемещается на первое поле с ошибкой. Шаг 5: После успешного входа фокус устанавливается на основной контент (Dashboard). Screen reader ожидание (NVDA/VoiceOver):** Страница логина: "Вход в систему. Heading level 1." Кнопки OAuth: "Войти через Яндекс", "Войти через VK", "Войти через Google", "Войти через ЕСИА" — с role="button". Поле email: "Электронная почта: поле ввода". Поле пароль: "Пароль: поле ввода, скрытый текст". Кнопка "Войти": "Войти, кнопка". Ошибка: "Неверный email или пароль", с указанием поля. Успех: "Dashboard, heading
-  level'
+description: 'WCAG 2.1 AA MVP Scenarios — Detailed Test Matrix v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.UI.wcag-mvp-scenarios | | **Уровень** | NFR | | **Атрибут качества** | Usability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Детальная матрица WCAG 2.1 AA сценариев для критических категорий MVP VEDO Core. Каждый сценарий содержит WCAG критерии, ожидания для keyboard-only и screen reader, и измеримые PASS/FAIL критерии. Содержание 1. Категория A — Аутентификация 2. Категория B — Навигация по онтологии 3. Категория C — Редактирование 4. Категория D — Версионирование 5. Категория F — Публичный просмотр 6. WCAG Criteria Reference 7. Exceptions for MVP 8. Testing Tools 9. Automation in CI 10. Manual Testing Checklist Категория A — Аутентификация Сценарий A1: Вход в систему Описание:** Пользователь переходит на страницу логина, выбирает OAuth провайдера, вводит учетные данные и завершает OAuth flow. WCAG
+  критерии:** 2.1.1, 2.4.7, 3.3.1, 3.3.2, 1.1.1, 1.3.1 Keyboard-only ожидание:** Шаг 1: Tab до выбора OAuth провайдера (Яндекс, VK, Google, ЕСИА). Все провайдеры достижимы и визуально обозначены фокусом. Шаг 2: Enter для выбора провайдера. Открывается форма логина или redirect на внешний OAuth. Шаг 3: Tab по полям формы (email/логин, пароль). Логичный порядок: label → input → submit. Шаг 4: Ввод данных, Tab до кнопки "Войти", Enter. При ошибке фокус перемещается на первое поле с ошибкой. Шаг 5: После успешного входа фокус устанавливается на основной контент (Dashboard). Screen reader ожидание (NVDA/VoiceOver):** Страница логина: "Вход в систему. Heading level 1." Кнопки OAuth: "Войти через Яндекс", "Войти через VK", "Войти через Google", "Войти через ЕСИА" — с role="button". Поле email: "Электронная почта: поле ввода". Поле пароль: "Пароль: поле ввода, скрытый текст". Кнопка "Войти": "Войти, кнопка". Ошибка: "Неверный email или пароль", с указанием поля. Успех: "Dashboard, heading level
+  1". PASS/FA'
 acceptanceCriteria:
 - id: AC-1
   metric: задержку

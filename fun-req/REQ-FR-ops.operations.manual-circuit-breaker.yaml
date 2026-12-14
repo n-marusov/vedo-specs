@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: Администратор может перевести circuit breaker в любое состояние для управления инцидентами.
   source: REQ-FUN.OPS.manual-circuit-breaker
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-admin.access.manage-membership-and-permissions
-  userStory:
-  - US-admin.access.assign-role
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

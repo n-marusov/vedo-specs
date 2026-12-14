@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: Система предлагает различные типы связей в зависимости от контекста редактируемой сущности.
   source: REQ-FUN.API.suggestion-types
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

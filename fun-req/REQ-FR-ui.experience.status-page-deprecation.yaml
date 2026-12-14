@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: 'Статус-страница содержит: название endpoint''а, даты (объявления/отключения), статус (active/deprecated/sunset/decommissioned), альтернативу, ссылку на руководство, контакты поддержки.'
   source: REQ-USR.UI.status-page-deprecation
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

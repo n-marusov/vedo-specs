@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: При создании Pull Request система выполняет полную валидацию изменений онтологии.
   source: REQ-FUN.API.validation-pr
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

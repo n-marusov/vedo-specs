@@ -15,12 +15,11 @@ keyFacts:
   source: REQ-FUN.INTEGRATION.saga-pattern
 tbd:
 - TBD-process3
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

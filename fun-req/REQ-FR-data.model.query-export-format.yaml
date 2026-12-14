@@ -14,12 +14,11 @@ keyFacts:
   fact: 'Архив имеет структуру:'
   source: REQ-FUN.DATA.query-export-format
 tbd:
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-abox.individuals.export-individuals-to-xlsx
-  userStory:
-  - US-abox.individuals.create
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

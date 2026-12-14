@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: Система предоставляет шаблоны Excel для импорта онтологий, чтобы пользователи знали правильную структуру данных.
   source: REQ-USR.UI.excel-templates
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

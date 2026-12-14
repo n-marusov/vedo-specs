@@ -16,11 +16,10 @@ keyFacts:
   source: REQ-USR.DOC.user-guide-graphql-navigation
 tbd:
 - TBD-process3
+- TBD-trace
 source:
-  useCase:
-  - UC-support.community.participate-in-community-forum
-  userStory:
-  - US-support.community.forum
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

@@ -1,5 +1,5 @@
 id: REQ-NFR-security.functional-suitability.fuzz-fz-rx-r2
-title: REQ-NFR-security.functional-suitability.fuzz-fz-rx-r2
+title: 'R2: Long input regex'
 status: approved
 class: as is
 priority: P1
@@ -7,14 +7,14 @@ area: security
 function:
 - VF16
 domain: api
-summary: '#### R2: Long input regex'
+summary: 'R2: Long input regex'
 topics:
 - api
 - security
 normativeValues:
 - id: NV1
-  metric: quality-threshold
-  target: ≤ 1 сек
+  metric: CPU time / regex
+  target: ≤ 0.5 сек
   phase: as is
   current: TBD
   source: FZ-RX-R2
@@ -22,8 +22,8 @@ tbd: []
 quality:
   characteristic: functional-suitability
   subcharacteristic: functional-correctness
-  metric: quality-threshold
-  target: ≤ 1 сек
+  metric: CPU time / regex
+  target: ≤ 0.5 сек
   measurement: автоматизированный замер в CI
   conditions: production-подобный профиль нагрузки, см. vision.md §2.7
 source:
@@ -35,9 +35,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '#### R2: Long input regex | Свойство | Значение | |----------|----------| | **ID** | FZ-RX-R2 | | **Название** | Regex на длинном входе | | **Входные данные** | Строка 1 MB, каждый regex из кодовой базы применяется к ней | | **Назначение** | Проверка аллокаций при разборе длинных строк через regex | | **Ожидаемое поведение** | Каждый regex завершает разбор за ≤ 1 сек, аллокация ≤ 2 MB | | **Механизм защиты** | Regex execution timeout = 1 сек, bounded regex engine (re2) | #### R3: Unicode normalization attack | Свойство | Значение | |----------|----------| | **ID** |'
+description: 'R2: Long input regex | Свойство | Значение | |----------|----------| | **ID** | FZ-RX-R2 | | **Название** | Regex на длинном входе | | **Входные данные** | Строка 1 MB, каждый regex из кодовой базы применяется к ней | | **Назначение** | Проверка аллокаций при разборе длинных строк через regex | | **Ожидаемое поведение** | Каждый regex завершает разбор за ≤ 1 сек, аллокация ≤ 2 MB | | **Механизм защиты** | Regex execution timeout = 1 сек, bounded regex engine (re2) |'
 acceptanceCriteria:
 - id: AC-1
-  metric: quality-threshold
-  target: ≤ 1 сек
+  metric: CPU time / regex
+  target: ≤ 0.5 сек
   verification: проверка в CI с блокировкой при нарушении

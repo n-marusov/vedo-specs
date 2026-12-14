@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: '| Событие | Канал | Содержание | |---------|-------|------------| | Экспорт готов | Email + In-app | «Экспорт запросов готов. Ссылка действительна 7 дней.» | | Истекает срок | Email (за 2 дня) | «Ссылка на экспорт будет '
   source: REQ-USR.UI.query-export-notifications
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

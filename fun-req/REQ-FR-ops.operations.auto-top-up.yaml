@@ -11,17 +11,16 @@ topics:
 - ops
 keyFacts:
 - id: F1
-  fact: 1.**Минимальныйбаланс:**Порог,прикоторомсрабатываетпополнение(например,20%отпоследнегопополнения).
+  fact: 1. **Минимальный баланс:** Порог, при котором срабатывает пополнение (например, 20% от последнего пополнения).
   source: REQ-FUN.OPS.auto-top-up
 - id: F2
-  fact: Прибалансе<20%($10)—автоматическипополнитьна$50.
+  fact: При балансе < 20% ($10) — автоматически пополнить на $50.
   source: REQ-FUN.OPS.auto-top-up
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-admin.access.manage-membership-and-permissions
-  userStory:
-  - US-admin.access.assign-role
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

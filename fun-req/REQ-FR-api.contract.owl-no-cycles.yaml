@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: 'Система проверяет, что граф rdfs:subClassOf не содержит циклов: построение графа отношений, обход в глубину (DFS), идентификация всех классов в цикле.'
   source: REQ-FUN.API.owl-no-cycles
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

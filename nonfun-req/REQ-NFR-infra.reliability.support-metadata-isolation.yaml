@@ -1,5 +1,5 @@
 id: REQ-NFR-infra.reliability.support-metadata-isolation
-title: REQ-NFR-infra.reliability.support-metadata-isolation
+title: Документ определяет требования к изолированному хранению support metadata — данных о tenant'ах, контактах, SLA, audit trail и emergency-доступе, которые не зави
 status: approved
 class: as is
 priority: P1
@@ -7,7 +7,7 @@ area: infra
 function:
 - VF1
 domain: infra
-summary: '# Support Metadata Isolation Specification — Technical Requirements v1.0'
+summary: Support Metadata Isolation Specification — Technical Requirements v1.0
 topics:
 - infra
 normativeValues:
@@ -17,7 +17,8 @@ normativeValues:
   phase: as is
   current: TBD
   source: REQ-NFR.INFRA.support-metadata-isolation
-tbd: []
+tbd:
+- TBD-process3
 quality:
   characteristic: reliability
   subcharacteristic: reliability
@@ -34,9 +35,8 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '# Support Metadata Isolation Specification — Technical Requirements v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.INFRA.support-metadata-isolation | | **Уровень** | NFR | | **Атрибут качества** | Reliability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Обзор Документ определяет требования к изолированному хранению support metadata — данных о tenant''ах, контактах, SLA, audit trail и emergency-доступе, которые не зависят от tenant DB (Neo4j, PostgreSQL Version Store). Изоляция гарантирует, что команда поддержки сохраняет возможность идентифицировать tenant, получить audit trail и выполнить break-glass процедуру при повреждении, удалении или недоступности основных tenant-хранилищ. Support metadata размещается в четырёх типах хранилищ: 1. **Support DB** — отдельный кластер PostgreSQL (не Version Store) 2. **WORM Storage** — S3/MinIO с Object Lock для неизменяемого audit trail 3. **Vault / KMS**
-  — HashiCorp Vault или cloud-аналог для emergency-ключей 4. **ITSM** — опционально Jira / Zendesk, fallback на Support DB ## 1. Перечень Support Metadata ### 1.1 Tenant Identity | Поле | Тип | Хранилище | Retention | RTO (цель/предел) | Ответственный | |------|-----|-----------|-----------|-------------------|---------------| | tenant_id | UUID v7 | Support DB | Бессрочно + 1 год после удаления | 5 / 10 мин | SRE | | tenant_name | VARCHAR(255) | Support DB | Бессрочно + 1 год | 5 / 10 мин | SRE | | tenant_status | ENUM(active, suspended, deleting, deleted, purged) | Support DB | Бессрочно + 1 год | 5 / 10 мин | SRE | | region | VARCHAR(63) | Support DB | Бессрочно + 1 год | 5 / 10 мин | SRE | | deployment_model | ENUM(saas, on-premise, air-gapped) | Support DB | Бессрочно + 1 год | 5 / 10 мин | SRE | | created_at | TIMESTAMP WITH TZ | Support DB | Бессрочно + 1 год | 5 / 10 мин | SRE | | purged_at | TIMESTAMP WITH TZ | Support DB | Бессрочно + 1 год | 5 / 10 мин | SRE | | data_residency
-  | VARCHAR('
+description: 'Support Metadata Isolation Specification — Technical Requirements v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.INFRA.support-metadata-isolation | | **Уровень** | NFR | | **Атрибут качества** | Reliability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Обзор Документ определяет требования к изолированному хранению support metadata — данных о tenant''ах, контактах, SLA, audit trail и emergency-доступе, которые не зависят от tenant DB (Neo4j, PostgreSQL Version Store). Изоляция гарантирует, что команда поддержки сохраняет возможность идентифицировать tenant, получить audit trail и выполнить break-glass процедуру при повреждении, удалении или недоступности основных tenant-хранилищ. Support metadata размещается в четырёх типах хранилищ: 1. **Support DB** — отдельный кластер PostgreSQL (не Version Store) 2. **WORM Storage** — S3/MinIO с Object Lock для неизменяемого audit trail 3. **Vault / KMS** — HashiCorp
+  Vault или cloud-аналог для emergency-ключей 4. **ITSM** — опционально Jira / Zendesk, fallback на Support DB 1. Перечень Support Metadata 1.1 Tenant Identity | Поле | Тип | Хранилище | Retention | RTO (цель/предел) | Ответственный | |------|-----|-----------|-----------|-------------------|---------------| | tenant_id | UUID v7 | Support DB | Бессрочно + 1 год после удаления | 5 / 10 мин | SRE | | tenant_name | VARCHAR(255) | Support DB | Бессрочно + 1 год | 5 / 10 мин | SRE | | tenant_status | ENUM(active, suspended, deleting, deleted, purged) | Support DB | Бессрочно + 1 год | 5 / 10 мин | SRE | | region | VARCHAR(63) | Support DB | Бессрочно + 1 год | 5 / 10 мин | SRE | | deployment_model | ENUM(saas, on-premise, air-gapped) | Support DB | Бессрочно + 1 год | 5 / 10 мин | SRE | | created_at | TIMESTAMP WITH TZ | Support DB | Бессрочно + 1 год | 5 / 10 мин | SRE | | purged_at | TIMESTAMP WITH TZ | Support DB | Бессрочно + 1 год | 5 / 10 мин | SRE | | data_residency | VARCHAR(7) | Support'
 acceptanceCriteria:
 - id: AC-1
   metric: SLA

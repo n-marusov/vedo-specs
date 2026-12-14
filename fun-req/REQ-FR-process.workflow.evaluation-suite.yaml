@@ -11,28 +11,25 @@ topics:
 - process
 keyFacts:
 - id: F1
-  fact: '|Простаяиерархия|10тестов|3-5классов,2-3свойства|'
+  fact: '| Простая иерархия | 10 тестов | 3-5 классов, 2-3 свойства |'
   source: REQ-FUN.PROCESS.evaluation-suite
 - id: F2
-  fact: '|Средняясложность|20тестов|8-12классов,5-8свойств|'
+  fact: '| Средняя сложность | 20 тестов | 8-12 классов, 5-8 свойств |'
   source: REQ-FUN.PROCESS.evaluation-suite
 - id: F3
-  fact: '|Сложнаяиерархия|15тестов|15-20классов,10-15свойств|'
+  fact: '| Сложная иерархия | 15 тестов | 15-20 классов, 10-15 свойств |'
   source: REQ-FUN.PROCESS.evaluation-suite
 tbd:
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-git.branches.manage-branch-workflow
-  userStory:
-  - US-git.branches.create-merge
+  useCase: []
+  userStory: []
   problems: []
-  businessRules:
-  - BR-action.merge-request-workflow
+  businessRules: []
 events:
 - CommitCreated
-related:
-- BR-action.merge-request-workflow
+related: []
 description: CI/CD включает автоматический evaluation suite для NL→OWL генерации. Suite содержит 50 тестовых пар (NL-описание ↔ эталонная OWL-онтология), созданных вручную экспертами-онтологами. Состав тестового набора:** | Категория | Количество | Описание | |-----------|------------|----------| | Простая иерархия | 10 тестов | 3-5 классов, 2-3 свойства | | Средняя сложность | 20 тестов | 8-12 классов, 5-8 свойств | | Сложная иерархия | 15 тестов | 15-20 классов, 10-15 свойств | | Edge cases | 5 тестов | Пустое описание, конфликтующие сущности, неоднозначные термины | Покрытие предметных областей:** Организационная структура Продукт/каталог Процесс/workflow Глоссарий/термины Биологические/медицинские (опционально, для тестирования domain-specific лексики)
 acceptanceCriteria:
 - id: AC-1

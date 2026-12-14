@@ -1,35 +1,34 @@
 id: REQ-FR-api.contract.graphql-deprecation-policy
-title: REQ-FR-api.contract.graphql-deprecation-policy
+title: GraphQL не требует версионного URL. Изменения в схеме сопровождаются директивами @deprecated.
 status: approved
 class: as is
 priority: P0
 function:
 - VF16
 channel: API
-summary: '# Политика устаревания GraphQL'
+summary: Политика устаревания GraphQL
 topics:
 - api
 keyFacts:
 - id: F1
-  fact: '# Политика устаревания GraphQL'
+  fact: Политика устаревания GraphQL
   source: REQ-FUN.API.graphql-deprecation-policy
 tbd:
 - TBD-process3
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:
 - CommitCreated
 related: []
-description: '# Политика устаревания GraphQL | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.API.graphql-deprecation-policy | | **Уровень** | FUN | | **Атрибут качества** | Interface | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Подход GraphQL не требует версионного URL. Изменения в схеме сопровождаются директивами @deprecated. ## Политика При переходе v1 -> v2 поля, которые планируется удалить, сначала помечаются @deprecated. Период устаревания: 1 год как общее правило из M2.2. Для frontend GraphQL SLA в ответе также указан срок 9 месяцев: удаление полей только через 9 месяцев после предупреждения. В новой major версии deprecated поля могут быть удалены после истечения срока предупреждения. ## Пример схемы graphql type Class { id: ID! name: String! label: String @deprecated(reason: "Use ''name'' instead") displayName: String! } ## Пример клиента Клиент v1 может продолжать использовать deprecated поле label, пока
-  оно доступно: graphql query GetClass { class(id: "Person") { id label } } Клиент v2 использует новое поле: graphql query GetClass { class(id: "Person") { id displayName } } ## Открытые вопросы Нет по M2.2.'
+description: 'Политика устаревания GraphQL | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.API.graphql-deprecation-policy | | **Уровень** | FUN | | **Атрибут качества** | Interface | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Подход GraphQL не требует версионного URL. Изменения в схеме сопровождаются директивами @deprecated. Политика При переходе v1 -> v2 поля, которые планируется удалить, сначала помечаются @deprecated. Период устаревания: 1 год как общее правило из M2.2. Для frontend GraphQL SLA в ответе также указан срок 9 месяцев: удаление полей только через 9 месяцев после предупреждения. В новой major версии deprecated поля могут быть удалены после истечения срока предупреждения. Пример схемы graphql type Class { id: ID! name: String! label: String @deprecated(reason: "Use ''name'' instead") displayName: String! } Пример клиента Клиент v1 может продолжать использовать deprecated поле label, пока оно доступно:
+  graphql query GetClass { class(id: "Person") { id label } } Клиент v2 использует новое поле: graphql query GetClass { class(id: "Person") { id displayName } } Открытые вопросы Нет по M2.2.'
 acceptanceCriteria:
 - id: AC-1
   given: система доступна и настроена согласно vision.md §2.7
-  when: '# Политика устаревания GraphQL'
+  when: Политика устаревания GraphQL
   then: критерий выполнен и подтверждён проверкой

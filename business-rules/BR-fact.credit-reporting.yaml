@@ -4,8 +4,8 @@ domain: support
 priority: Medium
 summary: Определить отчётность по использованию AI Credits для финансового учёта.
 topics:
-- billing
-- policy
+- biz
+- sup
 parameters: []
 tbd: []
 statement: Система предоставляет отчётность по использованию AI Credits для финансового учёта.
@@ -13,5 +13,5 @@ functions: []
 goals: []
 boundaries: Действует для всех клиентов соответствующего тарифа.
 source: legacy:REQ-BIZ.SUP.credit-reporting
-status: approved
+status: proposed
 related: []

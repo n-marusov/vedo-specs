@@ -14,12 +14,11 @@ keyFacts:
   fact: Настройка в UI администратора:**
   source: REQ-FUN.UI.external-llm-override
 tbd:
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

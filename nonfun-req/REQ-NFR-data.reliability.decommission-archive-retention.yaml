@@ -1,5 +1,5 @@
 id: REQ-NFR-data.reliability.decommission-archive-retention
-title: REQ-NFR-data.reliability.decommission-archive-retention
+title: Определяет обязательный состав архивируемых артефактов, сроки хранения и правила передачи знаний при decommission.
 status: approved
 class: as is
 priority: P1
@@ -7,7 +7,7 @@ area: data
 function:
 - VF1
 domain: data
-summary: '# Архивирование артефактов и retention при выводе из эксплуатации'
+summary: Архивирование артефактов и retention при выводе из эксплуатации
 topics:
 - data
 normativeValues:
@@ -17,7 +17,8 @@ normativeValues:
   phase: as is
   current: TBD
   source: REQ-NFR.DATA.decommission-archive-retention
-tbd: []
+tbd:
+- TBD-process3
 quality:
   characteristic: reliability
   subcharacteristic: reliability
@@ -34,8 +35,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '# Архивирование артефактов и retention при выводе из эксплуатации | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.DATA.decommission-archive-retention | | **Уровень** | NFR | | **Атрибут качества** | Reliability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Что описывает Определяет обязательный состав архивируемых артефактов, сроки хранения и правила передачи знаний при decommission. ## Обязательный состав архива | Категория | Содержимое | Формат | |---|---|---| | Data export | TBox/ABox export, version history, audit logs | .ttl, .jsonl, .git, .yaml | | Security evidence | access revocation logs, key rotation evidence, policy snapshots | .json, .yaml | | Operational evidence | runbooks, incident timeline, migration/decommission reports | .md, .pdf, .json | | Compliance evidence | approvals, customer confirmations, destruction certificates | .pdf, .json | ## Сроки хранения | Артефакт | Retention | |---|---|
-  | Export manifests + checksums | >= 3 года | | Audit/security evidence | >= 3 года | | Contractual/compliance evidence | >= 5 лет (или дольше по договору) | | Migration runbooks и handover docs | >= 3 года | ## Процедура отзыва доступов Все сервисные и пользовательские привилегированные доступы должны быть отозваны <= 24 часов после decommission cutover. Оставшиеся активные токены после 24 часов: 0. Подтверждение отзыва фиксируется в decommission-access-revocation-report.json. ## Передача знаний Обязателен handover-пакет: архитектурная схема, операционные инструкции, карта зависимостей, known issues. Минимум 1 handover session с записью и протоколом для заказчика/эксплуатации. Подписание customer acceptance по передаче знаний: <= 10 рабочих дней после передачи. ## Контроль полноты Decommission считается завершенным только при статусе archive_complete=true. Отсутствие любой обязательной категории артефактов блокирует закрытие деcommission задачи. ## Archive Storage Environment (дополнение)'
+description: 'Архивирование артефактов и retention при выводе из эксплуатации | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.DATA.decommission-archive-retention | | **Уровень** | NFR | | **Атрибут качества** | Reliability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Что описывает Определяет обязательный состав архивируемых артефактов, сроки хранения и правила передачи знаний при decommission. Обязательный состав архива | Категория | Содержимое | Формат | |---|---|---| | Data export | TBox/ABox export, version history, audit logs | .ttl, .jsonl, .git, .yaml | | Security evidence | access revocation logs, key rotation evidence, policy snapshots | .json, .yaml | | Operational evidence | runbooks, incident timeline, migration/decommission reports | .md, .pdf, .json | | Compliance evidence | approvals, customer confirmations, destruction certificates | .pdf, .json | Сроки хранения | Артефакт | Retention | |---|---| |
+  Export manifests + checksums | >= 3 года | | Audit/security evidence | >= 3 года | | Contractual/compliance evidence | >= 5 лет (или дольше по договору) | | Migration runbooks и handover docs | >= 3 года | Процедура отзыва доступов Все сервисные и пользовательские привилегированные доступы должны быть отозваны <= 24 часов после decommission cutover. Оставшиеся активные токены после 24 часов: 0. Подтверждение отзыва фиксируется в decommission-access-revocation-report.json. Передача знаний Обязателен handover-пакет: архитектурная схема, операционные инструкции, карта зависимостей, known issues. Минимум 1 handover session с записью и протоколом для заказчика/эксплуатации. Подписание customer acceptance по передаче знаний: <= 10 рабочих дней после передачи. Контроль полноты Decommission считается завершенным только при статусе archive_complete=true. Отсутствие любой обязательной категории артефактов блокирует закрытие деcommission задачи. Archive Storage Environment (дополнение) Региональная
+  и физичес'
 acceptanceCriteria:
 - id: AC-1
   metric: доступности

@@ -1,5 +1,5 @@
 id: REQ-NFR-security.functional-suitability.fuzz-fz-gql-g2
-title: REQ-NFR-security.functional-suitability.fuzz-fz-gql-g2
+title: 'G2: Alias flooding'
 status: approved
 class: as is
 priority: P1
@@ -7,19 +7,24 @@ area: security
 function:
 - VF16
 domain: api
-summary: '#### G2: Alias flooding'
+summary: 'G2: Alias flooding'
 topics:
 - api
 - security
-normativeValues: []
-tbd:
-- TBD-process3
+normativeValues:
+- id: NV1
+  metric: Error code
+  target: GRAPHQL_COMPLEXITY_EXCEEDED
+  phase: as is
+  current: TBD
+  source: FZ-GQL-G2
+tbd: []
 quality:
   characteristic: functional-suitability
   subcharacteristic: functional-correctness
-  metric: TBD-process3
-  target: TBD-process3
-  measurement: TBD-process3
+  metric: Error code
+  target: GRAPHQL_COMPLEXITY_EXCEEDED
+  measurement: автоматизированный замер в CI
   conditions: production-подобный профиль нагрузки, см. vision.md §2.7
 source:
   goals: []
@@ -30,9 +35,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '#### G2: Alias flooding | Свойство | Значение | |----------|----------| | **ID** | FZ-GQL-G2 | | **Название** | Alias flooding | | **Входные данные** | GraphQL query с 1000 алиасов на одно поле: { a1: classes, a2: classes, ..., a1000: classes } | | **Назначение** | Проверка complexity limit и alias deduplication | | **Ожидаемое поведение** | Запрос отклоняется с error code GRAPHQL_COMPLEXITY_EXCEEDED либо алисы дедуплицируются | | **Механизм защиты** | GraphQL complexity limit = 1000, alias normalization | #### G3: Batch overlap | Свойство | Значение | |----------|----------| | **ID** |'
+description: 'G2: Alias flooding | Свойство | Значение | |----------|----------| | **ID** | FZ-GQL-G2 | | **Название** | Alias flooding | | **Входные данные** | GraphQL query с 1000 алиасов на одно поле: { a1: classes, a2: classes, ..., a1000: classes } | | **Назначение** | Проверка complexity limit и alias deduplication | | **Ожидаемое поведение** | Запрос отклоняется с error code GRAPHQL_COMPLEXITY_EXCEEDED либо алисы дедуплицируются | | **Механизм защиты** | GraphQL complexity limit = 1000, alias normalization |'
 acceptanceCriteria:
 - id: AC-1
-  metric: TBD-process3
-  target: TBD-process3
-  verification: TBD-process3
+  metric: Error code
+  target: GRAPHQL_COMPLEXITY_EXCEEDED
+  verification: проверка в CI с блокировкой при нарушении

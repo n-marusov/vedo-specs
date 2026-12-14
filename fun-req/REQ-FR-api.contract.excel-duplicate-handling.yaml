@@ -14,12 +14,11 @@ keyFacts:
   fact: При обнаружении дубликатов (сущность с таким же IRI или name уже существует в онтологии) система применяет одну из трёх стратегий.
   source: REQ-FUN.API.excel-duplicate-handling
 tbd:
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

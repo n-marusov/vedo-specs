@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: Пользователь может экспортировать отчёт об ошибках в Excel/CSV для последующего исправления данных.
   source: REQ-USR.UI.excel-export-error-report
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

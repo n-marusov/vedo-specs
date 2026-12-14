@@ -11,16 +11,15 @@ topics:
 - integration
 keyFacts:
 - id: F1
-  fact: 5.**Автоматическоепополнение:**Опцияавтоматическогопополненияприбалансе<10%.
+  fact: 5. **Автоматическое пополнение:** Опция автоматического пополнения при балансе < 10%.
   source: REQ-FUN.INTEGRATION.credit-top-up
 tbd:
 - TBD-process3
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

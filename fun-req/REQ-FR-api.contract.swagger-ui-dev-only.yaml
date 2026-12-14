@@ -1,5 +1,5 @@
 id: REQ-FR-api.contract.swagger-ui-dev-only
-title: Предоставить разработчикам и интеграторам интерактивную документацию API через Swagger UI, доступную только в окружении разработчика (dev) через API Gateway, бе
+title: Swagger UI только для разработки
 status: approved
 class: as is
 priority: P2
@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: Предоставить разработчикам и интеграторам интерактивную документацию API через Swagger UI, доступную только в окружении разработчика (dev) через API Gateway, без добавления этой функциональности в staging и production.
   source: REQ-FUN.API.swagger-ui-dev-only
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

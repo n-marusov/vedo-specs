@@ -11,21 +11,20 @@ topics:
 - api
 keyFacts:
 - id: F1
-  fact: '|Последние30дней|50%|'
+  fact: '| Последние 30 дней | 50% |'
   source: REQ-FUN.API.gradual-rollback
 - id: F2
-  fact: '|Последние7дней|10%|'
+  fact: '| Последние 7 дней | 10% |'
   source: REQ-FUN.API.gradual-rollback
 - id: F3
-  fact: '|Последние24часа|1%|'
+  fact: '| Последние 24 часа | 1% |'
   source: REQ-FUN.API.gradual-rollback
 tbd:
 - TBD-process3
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

@@ -4,11 +4,11 @@
 # Приоритет: P0
 # Канал: GUI
 # Ключевая функция: VF17
-# Анализ-UC: UC-projects.fork
+# Анализ-UC: UC-projects.lifecycle.fork
 # Класс: to be
 # События: ProjectCreated
 
-@US-projects.lifecycle.fork @UC-projects.fork @P0 @projects @lifecycle
+@US-projects.lifecycle.fork @UC-projects.lifecycle.fork @P0 @projects @lifecycle
 
 Функция: US-projects.lifecycle.fork Fork demo project into user workspace
 

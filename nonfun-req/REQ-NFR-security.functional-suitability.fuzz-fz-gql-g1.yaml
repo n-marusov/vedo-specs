@@ -1,5 +1,5 @@
 id: REQ-NFR-security.functional-suitability.fuzz-fz-gql-g1
-title: REQ-NFR-security.functional-suitability.fuzz-fz-gql-g1
+title: 'G1: Deep nesting'
 status: approved
 class: as is
 priority: P1
@@ -7,14 +7,14 @@ area: security
 function:
 - VF16
 domain: api
-summary: '#### G1: Deep nesting'
+summary: 'G1: Deep nesting'
 topics:
 - api
 - security
 normativeValues:
 - id: NV1
-  metric: quality-threshold
-  target: 15 уровней
+  metric: Error code
+  target: GRAPHQL_DEPTH_EXCEEDED
   phase: as is
   current: TBD
   source: FZ-GQL-G1
@@ -22,8 +22,8 @@ tbd: []
 quality:
   characteristic: functional-suitability
   subcharacteristic: functional-correctness
-  metric: quality-threshold
-  target: 15 уровней
+  metric: Error code
+  target: GRAPHQL_DEPTH_EXCEEDED
   measurement: автоматизированный замер в CI
   conditions: production-подобный профиль нагрузки, см. vision.md §2.7
 source:
@@ -35,9 +35,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '#### G1: Deep nesting | Свойство | Значение | |----------|----------| | **ID** | FZ-GQL-G1 | | **Название** | Глубокая вложенность GraphQL | | **Входные данные** | GraphQL query с вложенностью 15 уровней: { class { children { children { ... } } } } | | **Назначение** | Проверка depth limit | | **Ожидаемое поведение** | Запрос отклоняется с error code GRAPHQL_DEPTH_EXCEEDED | | **Механизм защиты** | GraphQL depth limit = 10 | #### G2: Alias flooding | Свойство | Значение | |----------|----------| | **ID** |'
+description: 'G1: Deep nesting | Свойство | Значение | |----------|----------| | **ID** | FZ-GQL-G1 | | **Название** | Глубокая вложенность GraphQL | | **Входные данные** | GraphQL query с вложенностью 15 уровней: { class { children { children { ... } } } } | | **Назначение** | Проверка depth limit | | **Ожидаемое поведение** | Запрос отклоняется с error code GRAPHQL_DEPTH_EXCEEDED | | **Механизм защиты** | GraphQL depth limit = 10 |'
 acceptanceCriteria:
 - id: AC-1
-  metric: quality-threshold
-  target: 15 уровней
+  metric: Error code
+  target: GRAPHQL_DEPTH_EXCEEDED
   verification: проверка в CI с блокировкой при нарушении

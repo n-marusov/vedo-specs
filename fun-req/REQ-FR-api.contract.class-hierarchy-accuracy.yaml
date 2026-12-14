@@ -11,20 +11,19 @@ topics:
 - api
 keyFacts:
 - id: F1
-  fact: Пороговоезначение:****≥80%**классовдолжныиметькорректнуюиерархию.
+  fact: Пороговое значение:** **≥ 80%** классов должны иметь корректную иерархию.
   source: REQ-FUN.API.class-hierarchy-accuracy
 - id: F2
-  fact: 2.Автоматическийподсчёт:(количествоклассовскорректнымparent)/(общееколичествоклассов)*100%.
+  fact: '2. Автоматический подсчёт: (количество классов с корректным parent) / (общее количество классов) * 100%.'
   source: REQ-FUN.API.class-hierarchy-accuracy
 - id: F3
-  fact: 3.Тестсчитаетсяпройденным,еслизначение≥80%.
+  fact: 3. Тест считается пройденным, если значение ≥ 80%.
   source: REQ-FUN.API.class-hierarchy-accuracy
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

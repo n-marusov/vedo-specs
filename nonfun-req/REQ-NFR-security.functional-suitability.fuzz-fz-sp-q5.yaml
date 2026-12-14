@@ -1,5 +1,5 @@
 id: REQ-NFR-security.functional-suitability.fuzz-fz-sp-q5
-title: REQ-NFR-security.functional-suitability.fuzz-fz-sp-q5
+title: 'Q5: ReDoS regex in SPARQL FILTER'
 status: approved
 class: as is
 priority: P1
@@ -7,14 +7,14 @@ area: security
 function:
 - VF16
 domain: api
-summary: '#### Q5: ReDoS regex in SPARQL FILTER'
+summary: 'Q5: ReDoS regex in SPARQL FILTER'
 topics:
 - api
 - security
 normativeValues:
 - id: NV1
-  metric: quality-threshold
-  target: ≤ 1 сек
+  metric: ReDoS timeout
+  target: ≤ 0.5 сек
   phase: as is
   current: TBD
   source: FZ-SP-Q5
@@ -22,8 +22,8 @@ tbd: []
 quality:
   characteristic: functional-suitability
   subcharacteristic: functional-correctness
-  metric: quality-threshold
-  target: ≤ 1 сек
+  metric: ReDoS timeout
+  target: ≤ 0.5 сек
   measurement: автоматизированный замер в CI
   conditions: production-подобный профиль нагрузки, см. vision.md §2.7
 source:
@@ -35,9 +35,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '#### Q5: ReDoS regex in SPARQL FILTER | Свойство | Значение | |----------|----------| | **ID** | FZ-SP-Q5 | | **Название** | ReDoS через SPARQL regex filter | | **Входные данные** | SPARQL-запрос: SELECT * WHERE { ?s :label ?l . FILTER regex(?l, "(a|aa)+b") } на данных с длинной строкой "aaaaa...c" (100,000 символов) | | **Назначение** | Проверка, что SPARQL regex filter не подвержен ReDoS | | **Ожидаемое поведение** | Regex-движок завершает выполнение за ≤ 1 сек или прерывается таймаутом | | **Механизм защиты** | Regex execution timeout = 1 сек, использование regex_safe / re2-совместимого движка | #### Q6: ORDER BY + DISTINCT + LIMIT | Свойство | Значение | |----------|----------| | **ID** |'
+description: 'Q5: ReDoS regex in SPARQL FILTER | Свойство | Значение | |----------|----------| | **ID** | FZ-SP-Q5 | | **Название** | ReDoS через SPARQL regex filter | | **Входные данные** | SPARQL-запрос: SELECT * WHERE { ?s :label ?l . FILTER regex(?l, "(a|aa)+b") } на данных с длинной строкой "aaaaa...c" (100,000 символов) | | **Назначение** | Проверка, что SPARQL regex filter не подвержен ReDoS | | **Ожидаемое поведение** | Regex-движок завершает выполнение за ≤ 1 сек или прерывается таймаутом | | **Механизм защиты** | Regex execution timeout = 1 сек, использование regex_safe / re2-совместимого движка |'
 acceptanceCriteria:
 - id: AC-1
-  metric: quality-threshold
-  target: ≤ 1 сек
+  metric: ReDoS timeout
+  target: ≤ 0.5 сек
   verification: проверка в CI с блокировкой при нарушении

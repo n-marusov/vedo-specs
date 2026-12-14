@@ -1,5 +1,5 @@
 id: REQ-NFR-security.functional-suitability.fuzz-fz-p-p3
-title: REQ-NFR-security.functional-suitability.fuzz-fz-p-p3
+title: 'P3: Many namespaces'
 status: approved
 class: as is
 priority: P1
@@ -7,14 +7,14 @@ area: security
 function:
 - VF16
 domain: api
-summary: '#### P3: Many namespaces'
+summary: 'P3: Many namespaces'
 topics:
 - api
 - security
 normativeValues:
 - id: NV1
-  metric: quality-threshold
-  target: не более 15 сек
+  metric: CPU time
+  target: ≤ 5 сек
   phase: as is
   current: TBD
   source: FZ-P-P3
@@ -22,8 +22,8 @@ tbd: []
 quality:
   characteristic: functional-suitability
   subcharacteristic: functional-correctness
-  metric: quality-threshold
-  target: не более 15 сек
+  metric: CPU time
+  target: ≤ 5 сек
   measurement: автоматизированный замер в CI
   conditions: production-подобный профиль нагрузки, см. vision.md §2.7
 source:
@@ -35,9 +35,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '#### P3: Many namespaces | Свойство | Значение | |----------|----------| | **ID** | FZ-P-P3 | | **Название** | Множество namespace-префиксов | | **Входные данные** | Turtle-файл с 100,000 уникальных @prefix объявлений, каждое используется 1 раз | | **Размер** | ~10 MB | | **Назначение** | Проверка hashtable/resolution — O(n²) при неэффективном prefix resolve | | **Ожидаемое поведение** | Разбор всех prefix + триплетов за ≤ 3× от файла с 1 prefix (не более 15 сек) | | **Механизм защиты** | HashMap с O(1) lookup для namespace resolution | #### P4: Blank nodes cross-references | Свойство | Значение | |----------|----------| | **ID** |'
+description: 'P3: Many namespaces | Свойство | Значение | |----------|----------| | **ID** | FZ-P-P3 | | **Название** | Множество namespace-префиксов | | **Входные данные** | Turtle-файл с 100,000 уникальных @prefix объявлений, каждое используется 1 раз | | **Размер** | ~10 MB | | **Назначение** | Проверка hashtable/resolution — O(n²) при неэффективном prefix resolve | | **Ожидаемое поведение** | Разбор всех prefix + триплетов за ≤ 3× от файла с 1 prefix (не более 15 сек) | | **Механизм защиты** | HashMap с O(1) lookup для namespace resolution |'
 acceptanceCriteria:
 - id: AC-1
-  metric: quality-threshold
-  target: не более 15 сек
+  metric: CPU time
+  target: ≤ 5 сек
   verification: проверка в CI с блокировкой при нарушении

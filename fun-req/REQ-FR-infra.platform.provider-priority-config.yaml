@@ -11,15 +11,14 @@ topics:
 - infra
 keyFacts:
 - id: F1
-  fact: Измененияприменяютсябезперезапуска(hotreload)синтерваломпроверкифайлаконфигурациинеболее60секунд.
+  fact: Изменения применяются без перезапуска (hot reload) с интервалом проверки файла конфигурации не более 60 секунд.
   source: REQ-FUN.INFRA.provider-priority-config
 tbd:
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-admin.access.manage-membership-and-permissions
-  userStory:
-  - US-admin.access.assign-role
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

@@ -1,41 +1,40 @@
 id: REQ-FR-data.model.versioning
-title: REQ-FR-data.model.versioning
+title: 'Встроенная система контроля версий для онтологий. Поддерживает два режима работы:'
 status: approved
 class: as is
 priority: P0
 function:
 - VF1
 channel: GUI
-summary: '# F3: Git-подобный контроль версий (Versioning Service)'
+summary: 'F3: Git-подобный контроль версий (Versioning Service)'
 topics:
 - data
 keyFacts:
 - id: F1
-  fact: Query:?unified=3
+  fact: 'Query: ?unified=3'
   source: REQ-FUN.DATA.versioning
 - id: F2
-  fact: Query:?recursive=1
+  fact: 'Query: ?recursive=1'
   source: REQ-FUN.DATA.versioning
 - id: F3
-  fact: GET/git/trees/{sha}?recursive=1&filter=classes
+  fact: GET /git/trees/{sha}?recursive=1&filter=classes
   source: REQ-FUN.DATA.versioning
 - id: F4
-  fact: '|Созданиекоммита|<100ms|'
+  fact: '| Создание коммита | < 100ms |'
   source: REQ-FUN.DATA.versioning
 tbd:
 - TBD-process3
+- TBD-trace
 source:
-  useCase:
-  - UC-abox.individuals.export-individuals-to-xlsx
-  userStory:
-  - US-abox.individuals.create
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:
 - OntologyImported
 related: []
-description: '# F3: Git-подобный контроль версий (Versioning Service) | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.DATA.versioning | | **Уровень** | FUN | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Обзор Встроенная система контроля версий для онтологий. Поддерживает два режима работы: 1. **Нативный Versioning Service (Rust)** — основной режим 2. **Git Backend** — опциональный режим для совместимости с CI/CD Почему нативный сервис (основной):** 1. Нестабильная сериализация RDF/OWL в Git → ложные diff 2. Git не подходит для ABox с миллионами индивидов 3. Git не поддерживает семантическое слияние OWL-конструкций Когда использовать Git:** Интеграция с существующими Git workflow CI/CD пайплайны, которые анализируют изменения онтологии Совместимость с GitHub/GitLab (PR, ревью кода) Организации с уже устоявшимися Git-процессами ## Архитектура ┌─────────────────────────────────────────────────────────────────┐
-  │ Versioning Service (Rust) │ ├─────────────────────────────────────────────────────────────────┤ │ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ │ │ │ Commit │ │ Branch │ │ Diff │ │ │ │ Manager │ │ Manager │ │ Engine │ │ │ └─────────────┘ └─────────────┘ └─────────────┘ │ │ │ │ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ │ │ │ Turtle │ │ Merge │ │ Conflict │ │ │ │ Canonical │ │ Resolver │ │ Detector │ │ │ └─────────────┘ └─────────────┘ └─────────────┘ │ │ │ │ ┌─────────────────────────────────────────────────────────┐ │ │ │ Storage Backend (pluggable) │ │ │ │ ┌─────────────────┐ ┌─────────────────┐ │ │ │ │ │ Native Store │ │ Git Backend │ │ │ │ │ │ (PostgreSQL) │ │ (libgit2) │ │ │ │ │ └─────────────────┘ └─────────────────┘ │ │ │ └─────────────────────────────────────────────────────────┘ │ └─────────────────────────────────────────────────────────────────┘ ## Выбор backend yaml versioning: backend: native # or ''git'' # Для native backend: native: commit_'
+description: 'F3: Git-подобный контроль версий (Versioning Service) | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.DATA.versioning | | **Уровень** | FUN | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Обзор Встроенная система контроля версий для онтологий. Поддерживает два режима работы: 1. **Нативный Versioning Service (Rust)** — основной режим 2. **Git Backend** — опциональный режим для совместимости с CI/CD Почему нативный сервис (основной):** 1. Нестабильная сериализация RDF/OWL в Git → ложные diff 2. Git не подходит для ABox с миллионами индивидов 3. Git не поддерживает семантическое слияние OWL-конструкций Когда использовать Git:** Интеграция с существующими Git workflow CI/CD пайплайны, которые анализируют изменения онтологии Совместимость с GitHub/GitLab (PR, ревью кода) Организации с уже устоявшимися Git-процессами Архитектура ┌─────────────────────────────────────────────────────────────────┐
+  │ Versioning Service (Rust) │ ├─────────────────────────────────────────────────────────────────┤ │ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ │ │ │ Commit │ │ Branch │ │ Diff │ │ │ │ Manager │ │ Manager │ │ Engine │ │ │ └─────────────┘ └─────────────┘ └─────────────┘ │ │ │ │ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ │ │ │ Turtle │ │ Merge │ │ Conflict │ │ │ │ Canonical │ │ Resolver │ │ Detector │ │ │ └─────────────┘ └─────────────┘ └─────────────┘ │ │ │ │ ┌─────────────────────────────────────────────────────────┐ │ │ │ Storage Backend (pluggable) │ │ │ │ ┌─────────────────┐ ┌─────────────────┐ │ │ │ │ │ Native Store │ │ Git Backend │ │ │ │ │ │ (PostgreSQL) │ │ (libgit2) │ │ │ │ │ └─────────────────┘ └─────────────────┘ │ │ │ └─────────────────────────────────────────────────────────┘ │ └─────────────────────────────────────────────────────────────────┘ Выбор backend yaml versioning: backend: native # or ''git'' Для native backend: native: commit_store: postgr'
 acceptanceCriteria:
 - id: AC-1
   given: система доступна и настроена согласно vision.md §2.7

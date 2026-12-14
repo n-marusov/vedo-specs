@@ -11,18 +11,17 @@ topics:
 - ops
 keyFacts:
 - id: F1
-  fact: ПриисчерпанииAICredits(баланс≤0)доступкAI-функциямблокируетсядлявсехпользователейорганизациидопополнениябаланса.
+  fact: При исчерпании AI Credits (баланс ≤ 0) доступ к AI-функциям блокируется для всех пользователей организации до пополнения баланса.
   source: REQ-FUN.OPS.credit-zero-block
 - id: F2
-  fact: 2.**Прибалансе≤0**запросотклоняется.
+  fact: 2. **При балансе ≤ 0** запрос отклоняется.
   source: REQ-FUN.OPS.credit-zero-block
 tbd:
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-admin.access.manage-membership-and-permissions
-  userStory:
-  - US-admin.access.assign-role
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

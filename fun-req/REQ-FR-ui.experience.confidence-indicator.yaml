@@ -11,24 +11,23 @@ topics:
 - ui
 keyFacts:
 - id: F1
-  fact: '|**90–100%**|Зелёный|●●●●●|«Высокаяуверенность»|'
+  fact: '| **90–100%** | Зелёный | ●●●●● | «Высокая уверенность» |'
   source: REQ-USR.UI.confidence-indicator
 - id: F2
-  fact: '|**80–89%**|Светло-зелёный|●●●●○|«Средняяуверенность»|'
+  fact: '| **80–89%** | Светло-зелёный | ●●●●○ | «Средняя уверенность» |'
   source: REQ-USR.UI.confidence-indicator
 - id: F3
-  fact: '|**70–79%**|Жёлтый|●●●○○|«Базоваяуверенность»|'
+  fact: '| **70–79%** | Жёлтый | ●●●○○ | «Базовая уверенность» |'
   source: REQ-USR.UI.confidence-indicator
 - id: F4
-  fact: '|**<70%**|Неотображается|—|—|'
+  fact: '| **< 70%** | Не отображается | — | — |'
   source: REQ-USR.UI.confidence-indicator
 tbd:
 - TBD-process3
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

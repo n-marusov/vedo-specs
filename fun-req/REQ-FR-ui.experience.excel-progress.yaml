@@ -11,18 +11,17 @@ topics:
 - ui
 keyFacts:
 - id: F1
-  fact: │████████████████░░░░░░░░░░░░░░░░░░45%(450/1000строк)│
+  fact: │ ████████████████░░░░░░░░░░░░░░░░░░ 45% (450/1000 строк) │
   source: REQ-USR.UI.excel-progress
 - id: F2
-  fact: │Времявыполнения:~2мин30сек│
+  fact: '│ Время выполнения: ~2 мин 30 сек │'
   source: REQ-USR.UI.excel-progress
 tbd:
 - TBD-process3
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

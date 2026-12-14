@@ -11,14 +11,13 @@ topics:
 - api
 keyFacts:
 - id: F1
-  fact: Пороговоезначение:****≤3цикла**уточнения.
+  fact: Пороговое значение:** **≤ 3 цикла** уточнения.
   source: REQ-FUN.API.max-refinement-iterations
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

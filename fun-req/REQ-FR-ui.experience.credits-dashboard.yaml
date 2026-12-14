@@ -11,15 +11,14 @@ topics:
 - ui
 keyFacts:
 - id: F1
-  fact: '|**Расходпопользователям**|Топ-10пользователей|Таблица|'
+  fact: '| **Расход по пользователям** | Топ-10 пользователей | Таблица |'
   source: REQ-USR.UI.credits-dashboard
 tbd:
 - TBD-process3
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

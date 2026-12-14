@@ -1,5 +1,5 @@
 id: REQ-NFR-security.functional-suitability.fuzz-fz-sp-q3
-title: REQ-NFR-security.functional-suitability.fuzz-fz-sp-q3
+title: 'Q3: Cartesian product'
 status: approved
 class: as is
 priority: P1
@@ -7,19 +7,24 @@ area: security
 function:
 - VF16
 domain: api
-summary: '#### Q3: Cartesian product'
+summary: 'Q3: Cartesian product'
 topics:
 - api
 - security
-normativeValues: []
-tbd:
-- TBD-process3
+normativeValues:
+- id: NV1
+  metric: CPU time (detection)
+  target: ≤ 0.5 сек
+  phase: as is
+  current: TBD
+  source: FZ-SP-Q3
+tbd: []
 quality:
   characteristic: functional-suitability
   subcharacteristic: functional-correctness
-  metric: TBD-process3
-  target: TBD-process3
-  measurement: TBD-process3
+  metric: CPU time (detection)
+  target: ≤ 0.5 сек
+  measurement: автоматизированный замер в CI
   conditions: production-подобный профиль нагрузки, см. vision.md §2.7
 source:
   goals: []
@@ -30,9 +35,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '#### Q3: Cartesian product | Свойство | Значение | |----------|----------| | **ID** | FZ-SP-Q3 | | **Название** | Декартово произведение | | **Входные данные** | SPARQL-запрос: три независимых паттерна без общих переменных, каждый возвращает 10,000 записей: SELECT * WHERE { ?a :p1 ?b . ?c :p2 ?d . ?e :p3 ?f } | | **Назначение** | Проверка детекции cartesian product в query planner''е | | **Ожидаемое поведение** | Планировщик детектирует cartesian product и либо отклоняет запрос с error code CARTESIAN_PRODUCT, либо переписывает план | | **Механизм защиты** | SPARQL result limit = 10,000, детекция cartesian product на уровне планировщика | #### Q4: UNION of many patterns | Свойство | Значение | |----------|----------| | **ID** |'
+description: 'Q3: Cartesian product | Свойство | Значение | |----------|----------| | **ID** | FZ-SP-Q3 | | **Название** | Декартово произведение | | **Входные данные** | SPARQL-запрос: три независимых паттерна без общих переменных, каждый возвращает 10,000 записей: SELECT * WHERE { ?a :p1 ?b . ?c :p2 ?d . ?e :p3 ?f } | | **Назначение** | Проверка детекции cartesian product в query planner''е | | **Ожидаемое поведение** | Планировщик детектирует cartesian product и либо отклоняет запрос с error code CARTESIAN_PRODUCT, либо переписывает план | | **Механизм защиты** | SPARQL result limit = 10,000, детекция cartesian product на уровне планировщика |'
 acceptanceCriteria:
 - id: AC-1
-  metric: TBD-process3
-  target: TBD-process3
-  verification: TBD-process3
+  metric: CPU time (detection)
+  target: ≤ 0.5 сек
+  verification: проверка в CI с блокировкой при нарушении

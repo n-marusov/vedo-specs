@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: 'При изменении списка провайдеров все активные пользователи получают уведомление:'
   source: REQ-USR.UI.provider-change-notification
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

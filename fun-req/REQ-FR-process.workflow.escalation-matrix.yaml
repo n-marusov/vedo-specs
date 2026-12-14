@@ -15,18 +15,15 @@ keyFacts:
   source: REQ-FUN.PROCESS.escalation-matrix
 tbd:
 - TBD-process3
+- TBD-trace
 source:
-  useCase:
-  - UC-git.branches.manage-branch-workflow
-  userStory:
-  - US-git.branches.create-merge
+  useCase: []
+  userStory: []
   problems: []
-  businessRules:
-  - BR-action.merge-request-workflow
+  businessRules: []
 events:
 - CommitCreated
-related:
-- BR-action.merge-request-workflow
+related: []
 description: 'Фиксирует формальную матрицу эскалации для производственных инцидентов VEDO Core. Матрица определяет, кто принимает решение на каждом уровне эскалации, когда инцидент передаётся выше и какие каналы коммуникации используются. Без формальной матрицы эскалации SLA остаётся непроверяемым обещанием: время реакции, TTD и TTR должны иметь владельцев, таймеры, каналы и аудиторские доказательства.'
 acceptanceCriteria:
 - id: AC-1

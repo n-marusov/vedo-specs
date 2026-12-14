@@ -15,11 +15,10 @@ keyFacts:
   source: REQ-FUN.DATA.ontology-identifier-standard
 tbd:
 - TBD-process3
+- TBD-trace
 source:
-  useCase:
-  - UC-abox.individuals.export-individuals-to-xlsx
-  userStory:
-  - US-abox.individuals.create
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

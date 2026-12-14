@@ -11,18 +11,17 @@ topics:
 - api
 keyFacts:
 - id: F1
-  fact: Припревышениидопустимогопроцентаошибок(>5%)импортблокируетсяполностью.Ниоднастроканеимпортируется.
+  fact: При превышении допустимого процента ошибок (> 5%) импорт блокируется полностью. Ни одна строка не импортируется.
   source: REQ-FUN.API.excel-import-block
 - id: F2
-  fact: 3.**Решение:**Еслиошибок>5%—блокировка.
+  fact: 3. **Решение:** Если ошибок > 5% — блокировка.
   source: REQ-FUN.API.excel-import-block
 tbd:
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

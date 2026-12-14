@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: 'При импорте OWL-онтологии: 🔴 Блокирующие ошибки (синтаксис, циклы, дубликаты IRI) останавливают импорт. 🟡 Информационные предупреждения показываются в отчёте, но импорт продолжается.'
   source: REQ-FUN.API.validation-import
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

@@ -11,23 +11,22 @@ topics:
 - ui
 keyFacts:
 - id: F1
-  fact: '|**Осталось30%**|Предупреждение:«Осталось30%AICredits»|In-app,Email|'
+  fact: '| **Осталось 30%** | Предупреждение: «Осталось 30% AI Credits» | In-app, Email |'
   source: REQ-USR.UI.credits-notifications
 - id: F2
-  fact: '|**Осталось15%**|Срочноепредупреждение:«Осталось15%AICredits.Рекомендуетсяпополнение.»|In-app,Email,Slack|'
+  fact: '| **Осталось 15%** | Срочное предупреждение: «Осталось 15% AI Credits. Рекомендуется пополнение.» | In-app, Email, Slack |'
   source: REQ-USR.UI.credits-notifications
 - id: F3
-  fact: '|**Осталось5%**|Критическоепредупреждение:«Осталось5%AICredits.Придостижении0AI-функциибудутзаблокированы.»|In-app,Email,Slack,SMS(опционально)|'
+  fact: '| **Осталось 5%** | Критическое предупреждение: «Осталось 5% AI Credits. При достижении 0 AI-функции будут заблокированы.» | In-app, Email, Slack, SMS (опционально) |'
   source: REQ-USR.UI.credits-notifications
 - id: F4
-  fact: '|**Достигнут0%**|Блокировка:«AICreditsисчерпаны.AI-функциизаблокированы.»|In-app,Email,Slack|'
+  fact: '| **Достигнут 0%** | Блокировка: «AI Credits исчерпаны. AI-функции заблокированы.» | In-app, Email, Slack |'
   source: REQ-USR.UI.credits-notifications
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

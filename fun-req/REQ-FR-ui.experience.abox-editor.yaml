@@ -1,33 +1,32 @@
 id: REQ-FR-ui.experience.abox-editor
-title: REQ-FR-ui.experience.abox-editor
+title: 'ABox Editor обеспечивает работу с индивидами (экземплярами классов) в онтологии. Индивиды представляют конкретные сущности реального мира, описанные в терминах '
 status: approved
 class: as is
 priority: P0
 function:
 - VF1
 channel: GUI
-summary: '# Редактор ABox — управление индивидами (экземплярами классов)'
+summary: Редактор ABox — управление индивидами (экземплярами классов)
 topics:
 - ui
 keyFacts:
 - id: F1
-  fact: API:DELETEwithVerifyReference=1
+  fact: 'API: DELETE with VerifyReference=1'
   source: REQ-USR.UI.abox-editor
 tbd:
 - TBD-process3
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:
 - CommentAdded
 related: []
-description: '# Редактор ABox — управление индивидами (экземплярами классов) | Атрибут | Значение | |---------|----------| | **ID** | REQ-USR.UI.abox-editor | | **Уровень** | USR | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Обзор ABox Editor обеспечивает работу с индивидами (экземплярами классов) в онтологии. Индивиды представляют конкретные сущности реального мира, описанные в терминах TBox (классов и свойств). Этот модуль дополняет TBox Editor, позволяя наполнять онтологию фактами. ## Ключевые Возможности ### 1. Управление индивидами (CRUD) Форма создания индивида:** typescript interface IndividualCreation { id: string; // URI-совместимый ID label: string; // rdfs:label — обязательно comment?: string; // rdfs:comment types: string[]; // owl:type (классы, которым принадлежит индивид) properties?: { objectProperty?: { [propertyId]: string[] }; // ссылки на других индивидов datatypeProperty?:
-  { [propertyId]: value }; // литеральные значения }; deprecated?: boolean; // vedo:deprecated } Операции:** Внешние REST URL ниже публикуются только API Gateway; Ontology Service выполняет эти операции через внутренний gRPC/protobuf contract и не должен иметь функциональные REST-хендлеры для ABox CRUD. Create → POST /api/v1/ontologies/{id}/individuals Read → GET /api/v1/ontologies/{id}/individuals/{individualId} Update → PATCH /api/v1/ontologies/{id}/individuals/{individualId} Delete → DELETE /api/v1/ontologies/{id}/individuals/{individualId} ### 2. Назначение типа (owl:type) Семантика:** Индивид может принадлежать нескольким классам (owl:type = rdf:type) Поддержка множественного наследования типов Автоматический вывод типов через Reasoner (опционально) Возможности UI:** Выпадающий список классов из TBox Поиск по классам Отображение унаследованных свойств от всех типов ### 3. Назначение значений свойств Object Properties (ссылки на индивидов):** typescript interface ObjectPropertyValue
-  { prope'
+description: 'Редактор ABox — управление индивидами (экземплярами классов) | Атрибут | Значение | |---------|----------| | **ID** | REQ-USR.UI.abox-editor | | **Уровень** | USR | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Обзор ABox Editor обеспечивает работу с индивидами (экземплярами классов) в онтологии. Индивиды представляют конкретные сущности реального мира, описанные в терминах TBox (классов и свойств). Этот модуль дополняет TBox Editor, позволяя наполнять онтологию фактами. Ключевые Возможности 1. Управление индивидами (CRUD) Форма создания индивида:** typescript interface IndividualCreation { id: string; // URI-совместимый ID label: string; // rdfs:label — обязательно comment?: string; // rdfs:comment types: string[]; // owl:type (классы, которым принадлежит индивид) properties?: { objectProperty?: { [propertyId]: string[] }; // ссылки на других индивидов datatypeProperty?: { [propertyId]:
+  value }; // литеральные значения }; deprecated?: boolean; // vedo:deprecated } Операции:** Внешние REST URL ниже публикуются только API Gateway; Ontology Service выполняет эти операции через внутренний gRPC/protobuf contract и не должен иметь функциональные REST-хендлеры для ABox CRUD. Create → POST /api/v1/ontologies/{id}/individuals Read → GET /api/v1/ontologies/{id}/individuals/{individualId} Update → PATCH /api/v1/ontologies/{id}/individuals/{individualId} Delete → DELETE /api/v1/ontologies/{id}/individuals/{individualId} 2. Назначение типа (owl:type) Семантика:** Индивид может принадлежать нескольким классам (owl:type = rdf:type) Поддержка множественного наследования типов Автоматический вывод типов через Reasoner (опционально) Возможности UI:** Выпадающий список классов из TBox Поиск по классам Отображение унаследованных свойств от всех типов 3. Назначение значений свойств Object Properties (ссылки на индивидов):** typescript interface ObjectPropertyValue { propertyId: string; //
+  ID'
 acceptanceCriteria:
 - id: AC-1
   given: система доступна и настроена согласно vision.md §2.7

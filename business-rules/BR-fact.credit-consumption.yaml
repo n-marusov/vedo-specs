@@ -4,8 +4,8 @@ domain: support
 priority: High
 summary: Определить модель расхода AI Credits на основе фактического использования токенов LLM-провайдеров.
 topics:
-- billing
-- policy
+- biz
+- sup
 parameters: []
 tbd: []
 statement: AI Credits расходуются на основе фактического использования токенов с учётом выбранного провайдера и модели.
@@ -13,5 +13,5 @@ functions: []
 goals: []
 boundaries: Действует для всех клиентов соответствующего тарифа.
 source: legacy:REQ-BIZ.SUP.credit-consumption
-status: approved
+status: proposed
 related: []

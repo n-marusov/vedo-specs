@@ -1,33 +1,32 @@
 id: REQ-FR-ui.experience.tbox-editor
-title: REQ-FR-ui.experience.tbox-editor
+title: 'Редактор TBox позволяет управлять терминологией онтологии: классами, свойствами (ObjectProperty, DatatypeProperty) и аннотациями. Базируется на опыте АрхиГраф.М'
 status: approved
 class: as is
 priority: P0
 function:
 - VF1
 channel: GUI
-summary: '# Редактор TBox — редактор онтологий (Classes, Properties, Annotations)'
+summary: Редактор TBox — редактор онтологий (Classes, Properties, Annotations)
 topics:
 - ui
 keyFacts:
 - id: F1
-  fact: API:DELETEwithVerifyReference=1
+  fact: 'API: DELETE with VerifyReference=1'
   source: REQ-USR.UI.tbox-editor
 tbd:
 - TBD-process3
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:
 - CommentAdded
 related: []
-description: '# Редактор TBox — редактор онтологий (Classes, Properties, Annotations) | Атрибут | Значение | |---------|----------| | **ID** | REQ-USR.UI.tbox-editor | | **Уровень** | USR | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Обзор Редактор TBox позволяет управлять терминологией онтологии: классами, свойствами (ObjectProperty, DatatypeProperty) и аннотациями. Базируется на опыте АрхиГраф.Мир. ## Ключевые возможности ### 1. Управление Class (CRUD) Форма создания класса:** typescript interface ClassCreation { id: string; // URI-совместимый ID (автогенерация или ручной ввод) label: string; // rdfs:label — обязательно comment?: string; // rdfs:comment parents?: string[]; // rdfs:subClassOf — множественное наследование isAbstract?: boolean; // owl:Class (abstract flag via annotation) deprecated?: boolean; // owl:deprecated } Алгоритм генерации ID (как в АрхиГраф):** 1. Наименование разбивается
-  на слова 2. Начальная буква каждого слова → upper 3. Конкатенация без пробелов 4. Не-ASCII символы удаляются Примеры: "Тепловая электростанция" → ТепловаяЭлектростанция "Насос К70-80-100" → НасосК70-80-100 Операции:** Внешние REST URL ниже публикуются только API Gateway; Ontology Service выполняет эти операции через внутренний gRPC/protobuf contract и не должен иметь функциональные REST-хендлеры для TBox CRUD. Создание → POST /api/v1/ontologies/{id}/classes Чтение → GET /api/v1/ontologies/{id}/classes/{classId} Обновление → PATCH /api/v1/ontologies/{id}/classes/{classId} Удаление → DELETE /api/v1/ontologies/{id}/classes/{classId} ### 2. Управление ObjectProperty typescript interface ObjectPropertyCreation { id: string; label: string; comment?: string; domain: string[]; //owl:Class(es) where property applies range: string[]; //owl:Class(es) that can be values characteristics?: { transitive?: boolean; symmetric?: boolean; functional?: boolean; }; inverseOf?: string; // инверсное свойство
-  } '
+description: 'Редактор TBox — редактор онтологий (Classes, Properties, Annotations) | Атрибут | Значение | |---------|----------| | **ID** | REQ-USR.UI.tbox-editor | | **Уровень** | USR | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Обзор Редактор TBox позволяет управлять терминологией онтологии: классами, свойствами (ObjectProperty, DatatypeProperty) и аннотациями. Базируется на опыте АрхиГраф.Мир. Ключевые возможности 1. Управление Class (CRUD) Форма создания класса:** typescript interface ClassCreation { id: string; // URI-совместимый ID (автогенерация или ручной ввод) label: string; // rdfs:label — обязательно comment?: string; // rdfs:comment parents?: string[]; // rdfs:subClassOf — множественное наследование isAbstract?: boolean; // owl:Class (abstract flag via annotation) deprecated?: boolean; // owl:deprecated } Алгоритм генерации ID (как в АрхиГраф):** 1. Наименование разбивается на
+  слова 2. Начальная буква каждого слова → upper 3. Конкатенация без пробелов 4. Не-ASCII символы удаляются Примеры: "Тепловая электростанция" → ТепловаяЭлектростанция "Насос К70-80-100" → НасосК70-80-100 Операции:** Внешние REST URL ниже публикуются только API Gateway; Ontology Service выполняет эти операции через внутренний gRPC/protobuf contract и не должен иметь функциональные REST-хендлеры для TBox CRUD. Создание → POST /api/v1/ontologies/{id}/classes Чтение → GET /api/v1/ontologies/{id}/classes/{classId} Обновление → PATCH /api/v1/ontologies/{id}/classes/{classId} Удаление → DELETE /api/v1/ontologies/{id}/classes/{classId} 2. Управление ObjectProperty typescript interface ObjectPropertyCreation { id: string; label: string; comment?: string; domain: string[]; //owl:Class(es) where property applies range: string[]; //owl:Class(es) that can be values characteristics?: { transitive?: boolean; symmetric?: boolean; functional?: boolean; }; inverseOf?: string; // инверсное свойство } Ограничения:**
+  d'
 acceptanceCriteria:
 - id: AC-1
   given: система доступна и настроена согласно vision.md §2.7

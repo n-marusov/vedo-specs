@@ -4,8 +4,8 @@ domain: support
 priority: High
 summary: Объявить абсолютный запрет прямых записей в хранилище онтологии как первоклассное архитектурное ограничение. Инвариант гарантирует, что каждое изменение состояния онтологии проходит через конвейер версионирования (branch → commit → MR → review → merge) и фиксируется в аудируемом журнале коммитов.
 topics:
-- billing
-- policy
+- con
+- security
 parameters: []
 tbd: []
 statement: Никто не пишет напрямую в хранилище онтологии (Neo4j) — ни люди, ни AI-агенты, ни администраторы. Запрет распространяется на ABox и TBox.**
@@ -13,5 +13,5 @@ functions: []
 goals: []
 boundaries: Действует для всех клиентов соответствующего тарифа.
 source: legacy:REQ-CON.SECURITY.write-path-invariant
-status: approved
+status: proposed
 related: []

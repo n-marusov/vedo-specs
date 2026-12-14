@@ -14,12 +14,11 @@ keyFacts:
   fact: 'Полные результаты хранятся в S3/MinIO отдельно от основного audit-лога (PostgreSQL):'
   source: REQ-FUN.INTEGRATION.full-response-storage
 tbd:
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

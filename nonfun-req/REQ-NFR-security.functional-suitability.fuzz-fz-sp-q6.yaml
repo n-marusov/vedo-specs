@@ -1,5 +1,5 @@
 id: REQ-NFR-security.functional-suitability.fuzz-fz-sp-q6
-title: REQ-NFR-security.functional-suitability.fuzz-fz-sp-q6
+title: 'Q6: ORDER BY + DISTINCT + LIMIT'
 status: approved
 class: as is
 priority: P1
@@ -7,14 +7,14 @@ area: security
 function:
 - VF16
 domain: api
-summary: '#### Q6: ORDER BY + DISTINCT + LIMIT'
+summary: 'Q6: ORDER BY + DISTINCT + LIMIT'
 topics:
 - api
 - security
 normativeValues:
 - id: NV1
-  metric: quality-threshold
-  target: ≤ 5 сек
+  metric: CPU time
+  target: ≤ 3 сек
   phase: as is
   current: TBD
   source: FZ-SP-Q6
@@ -22,8 +22,8 @@ tbd: []
 quality:
   characteristic: functional-suitability
   subcharacteristic: functional-correctness
-  metric: quality-threshold
-  target: ≤ 5 сек
+  metric: CPU time
+  target: ≤ 3 сек
   measurement: автоматизированный замер в CI
   conditions: production-подобный профиль нагрузки, см. vision.md §2.7
 source:
@@ -35,9 +35,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '#### Q6: ORDER BY + DISTINCT + LIMIT | Свойство | Значение | |----------|----------| | **ID** | FZ-SP-Q6 | | **Название** | ORDER BY + DISTINCT + LIMIT | | **Входные данные** | SPARQL-запрос: SELECT DISTINCT ?s WHERE { ?s ?p ?o } ORDER BY ?s LIMIT 10 на онтологии с 1M триплетов | | **Назначение** | Проверка, что комбинация ORDER BY + DISTINCT + LIMIT не вызывает полную сортировку всех данных (top-K оптимизация) | | **Ожидаемое поведение** | Запрос использует top-K сортировку, не полную. Время ≤ 5 сек | | **Механизм защиты** | SPARQL query timeout = 30 сек, SPARQL result limit = 10,000, top-K оптимизация | ### 2.3 GraphQL profiles (G1–G4) #### G1: Deep nesting | Свойство | Значение | |----------|----------| | **ID** |'
+description: 'Q6: ORDER BY + DISTINCT + LIMIT | Свойство | Значение | |----------|----------| | **ID** | FZ-SP-Q6 | | **Название** | ORDER BY + DISTINCT + LIMIT | | **Входные данные** | SPARQL-запрос: SELECT DISTINCT ?s WHERE { ?s ?p ?o } ORDER BY ?s LIMIT 10 на онтологии с 1M триплетов | | **Назначение** | Проверка, что комбинация ORDER BY + DISTINCT + LIMIT не вызывает полную сортировку всех данных (top-K оптимизация) | | **Ожидаемое поведение** | Запрос использует top-K сортировку, не полную. Время ≤ 5 сек | | **Механизм защиты** | SPARQL query timeout = 30 сек, SPARQL result limit = 10,000, top-K оптимизация | 2.3 GraphQL profiles (G1–G4)'
 acceptanceCriteria:
 - id: AC-1
-  metric: quality-threshold
-  target: ≤ 5 сек
+  metric: CPU time
+  target: ≤ 3 сек
   verification: проверка в CI с блокировкой при нарушении

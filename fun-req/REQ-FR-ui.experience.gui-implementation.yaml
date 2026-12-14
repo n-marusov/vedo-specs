@@ -1,34 +1,34 @@
 id: REQ-FR-ui.experience.gui-implementation
-title: REQ-FR-ui.experience.gui-implementation
+title: Реализация GUI согласно дизайну в design/frontend.pen и вызов методов API на клиенте. На стороне бэкенда допускаются заглушки (stubs) для API-вызовов.
 status: approved
 class: as is
 priority: P0
 function:
 - VF1
 channel: GUI
-summary: '# GUI Implementation'
+summary: GUI Implementation
 topics:
 - ui
 keyFacts:
 - id: F1
-  fact: '# GUI Implementation'
+  fact: GUI Implementation
   source: REQ-USR.UI.gui-implementation
 tbd:
 - TBD-process3
+- TBD-trace
 source:
-  useCase:
-  - UC-browse.graph.view-ontology-graph-with-pagination
-  userStory:
-  - US-browse.graph.paginated
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:
 - CommentAdded
 related: []
-description: '# GUI Implementation | Атрибут | Значение | |---------|----------| | **ID** | REQ-USR.UI.gui-implementation | | **Уровень** | USR | | **Атрибут качества** | Usability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## What It Does Реализация GUI согласно дизайну в design/frontend.pen и вызов методов API на клиенте. На стороне бэкенда допускаются заглушки (stubs) для API-вызовов. ## Scope Milestone покрывает следующие экраны из design/frontend.pen: ### Auth 1. **Login Page** (loginP, 1920×1080) — страница входа через OAuth провайдеров: VK ID, Yandex ID, Mail.ru, Google, Corporate SSO (SAML/OIDC). Карточка с логотипом VEDO и 5 кнопками OAuth. ### Main Application (Header + Sidebar layout) 2. **Dashboard** (dashB, 1920×1080) — главная панель с приветствием (аватар, имя, роль, статус), коллаборационными виджетами (Merge Requests, Reviews, Work Items) с счётчиками и временем последней активности. 3. **Ontology Workspace** (ontoWs,
-  1920×1080) — 3-панельный редактор: Organism/ClassTree (слева, 400px), Organism/GraphVisualization (центр), Organism/PropertyPanel (справа, 400px). Верхняя панель: Organism/OntologyToolbar (хлебные крошки, Save/Undo/Redo/Validate). Боковая панель: Organism/GroupSidebar. Поддерживает переключение между GroupSidebar и SidebarCompact. 4. **SPARQL Query Builder** (spqBld, 1920×2260) — редактор SPARQL-запросов: Organism/SPARQLQueryEditor с синтаксической подсветкой, кнопками Run/Fmt, таблицей результатов. 5. **Metrics Dashboard** (metDas, 1920×2260, layout: none) — метрики и аналитика: Organism/MetricsDashboard с графиками онтологии (классы, свойства, индивиды, аксиомы, тренды). 6. **Public Ontology View** (pubOnt, 1920×1080) — публичный read-only просмотр онтологии. Custom publicHeader (без поиска, урезанный), Organism/ClassTree (без кнопки создания), Organism/GraphVisualization, Organism/PropertyPanel (все вкладки disabled). Бейдж "Read-only queries only". ### Members & Administration 7. **Memb'
+description: 'GUI Implementation | Атрибут | Значение | |---------|----------| | **ID** | REQ-USR.UI.gui-implementation | | **Уровень** | USR | | **Атрибут качества** | Usability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | What It Does Реализация GUI согласно дизайну в design/frontend.pen и вызов методов API на клиенте. На стороне бэкенда допускаются заглушки (stubs) для API-вызовов. Scope Milestone покрывает следующие экраны из design/frontend.pen: Auth 1. **Login Page** (loginP, 1920×1080) — страница входа через OAuth провайдеров: VK ID, Yandex ID, Mail.ru, Google, Corporate SSO (SAML/OIDC). Карточка с логотипом VEDO и 5 кнопками OAuth. Main Application (Header + Sidebar layout) 2. **Dashboard** (dashB, 1920×1080) — главная панель с приветствием (аватар, имя, роль, статус), коллаборационными виджетами (Merge Requests, Reviews, Work Items) с счётчиками и временем последней активности. 3. **Ontology Workspace** (ontoWs, 1920×1080)
+  — 3-панельный редактор: Organism/ClassTree (слева, 400px), Organism/GraphVisualization (центр), Organism/PropertyPanel (справа, 400px). Верхняя панель: Organism/OntologyToolbar (хлебные крошки, Save/Undo/Redo/Validate). Боковая панель: Organism/GroupSidebar. Поддерживает переключение между GroupSidebar и SidebarCompact. 4. **SPARQL Query Builder** (spqBld, 1920×2260) — редактор SPARQL-запросов: Organism/SPARQLQueryEditor с синтаксической подсветкой, кнопками Run/Fmt, таблицей результатов. 5. **Metrics Dashboard** (metDas, 1920×2260, layout: none) — метрики и аналитика: Organism/MetricsDashboard с графиками онтологии (классы, свойства, индивиды, аксиомы, тренды). 6. **Public Ontology View** (pubOnt, 1920×1080) — публичный read-only просмотр онтологии. Custom publicHeader (без поиска, урезанный), Organism/ClassTree (без кнопки создания), Organism/GraphVisualization, Organism/PropertyPanel (все вкладки disabled). Бейдж "Read-only queries only". Members & Administration 7. **Members Panel**
+  (memPan,'
 acceptanceCriteria:
 - id: AC-1
   given: система доступна и настроена согласно vision.md §2.7
-  when: '# GUI Implementation'
+  when: GUI Implementation
   then: критерий выполнен и подтверждён проверкой

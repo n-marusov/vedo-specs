@@ -11,14 +11,13 @@ topics:
 - data
 keyFacts:
 - id: F1
-  fact: confidence—уверенностьLLM(0–100%)
+  fact: confidence — уверенность LLM (0–100%)
   source: REQ-FUN.DATA.suggestion-history
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-abox.individuals.export-individuals-to-xlsx
-  userStory:
-  - US-abox.individuals.create
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

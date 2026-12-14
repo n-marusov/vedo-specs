@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: LLM должна возвращать sequence операций в строгом JSON-формате для последующего применения через gRPC ApplySequence.
   source: REQ-FUN.API.doc-extract-sequence-schema
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

@@ -1,5 +1,5 @@
 id: REQ-NFR-security.functional-suitability.fuzz-fz-sp-q4
-title: REQ-NFR-security.functional-suitability.fuzz-fz-sp-q4
+title: 'Q4: UNION of many patterns'
 status: approved
 class: as is
 priority: P1
@@ -7,14 +7,14 @@ area: security
 function:
 - VF16
 domain: api
-summary: '#### Q4: UNION of many patterns'
+summary: 'Q4: UNION of many patterns'
 topics:
 - api
 - security
 normativeValues:
 - id: NV1
-  metric: quality-threshold
-  target: ≤ 5 сек
+  metric: CPU time
+  target: ≤ 3 сек
   phase: as is
   current: TBD
   source: FZ-SP-Q4
@@ -22,8 +22,8 @@ tbd: []
 quality:
   characteristic: functional-suitability
   subcharacteristic: functional-correctness
-  metric: quality-threshold
-  target: ≤ 5 сек
+  metric: CPU time
+  target: ≤ 3 сек
   measurement: автоматизированный замер в CI
   conditions: production-подобный профиль нагрузки, см. vision.md §2.7
 source:
@@ -35,9 +35,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '#### Q4: UNION of many patterns | Свойство | Значение | |----------|----------| | **ID** | FZ-SP-Q4 | | **Название** | Множественные UNION | | **Входные данные** | SPARQL-запрос с 100+ UNION-блоками: SELECT * WHERE { { ?s :p1 ?o } UNION { ?s :p2 ?o } UNION ... } | | **Назначение** | Проверка O(n) vs O(n²) деградации при компиляции большого числа UNION | | **Ожидаемое поведение** | Компиляция UNION занимает O(n), ≤ 5 сек для 100 UNION | | **Механизм защиты** | SPARQL query timeout = 30 сек, оптимизация UNION compilation | #### Q5: ReDoS regex in SPARQL FILTER | Свойство | Значение | |----------|----------| | **ID** |'
+description: 'Q4: UNION of many patterns | Свойство | Значение | |----------|----------| | **ID** | FZ-SP-Q4 | | **Название** | Множественные UNION | | **Входные данные** | SPARQL-запрос с 100+ UNION-блоками: SELECT * WHERE { { ?s :p1 ?o } UNION { ?s :p2 ?o } UNION ... } | | **Назначение** | Проверка O(n) vs O(n²) деградации при компиляции большого числа UNION | | **Ожидаемое поведение** | Компиляция UNION занимает O(n), ≤ 5 сек для 100 UNION | | **Механизм защиты** | SPARQL query timeout = 30 сек, оптимизация UNION compilation |'
 acceptanceCriteria:
 - id: AC-1
-  metric: quality-threshold
-  target: ≤ 5 сек
+  metric: CPU time
+  target: ≤ 3 сек
   verification: проверка в CI с блокировкой при нарушении

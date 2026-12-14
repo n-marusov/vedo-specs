@@ -1,41 +1,40 @@
 id: REQ-FR-api.contract.grpc-protobuf-compatibility
-title: REQ-FR-api.contract.grpc-protobuf-compatibility
+title: gRPC API сохраняет совместимость по правилам Protocol Buffers.
 status: approved
 class: as is
 priority: P1
 function:
 - VF16
 channel: API
-summary: '# Совместимость gRPC Protocol Buffers'
+summary: Совместимость gRPC Protocol Buffers
 topics:
 - api
 keyFacts:
 - id: F1
-  fact: stringid=1;
+  fact: string id = 1;
   source: REQ-FUN.API.grpc-protobuf-compatibility
 - id: F2
-  fact: stringlabel=2;
+  fact: string label = 2;
   source: REQ-FUN.API.grpc-protobuf-compatibility
 - id: F3
-  fact: stringcomment=3;
+  fact: string comment = 3;
   source: REQ-FUN.API.grpc-protobuf-compatibility
 - id: F4
-  fact: stringid=1;
+  fact: string id = 1;
   source: REQ-FUN.API.grpc-protobuf-compatibility
 tbd:
 - TBD-process3
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:
 - CommitCreated
 related: []
-description: '# Совместимость gRPC Protocol Buffers | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.API.grpc-protobuf-compatibility | | **Уровень** | FUN | | **Атрибут качества** | Interface | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Подход gRPC API сохраняет совместимость по правилам Protocol Buffers. ## Правила изменения protobuf | Правило | Разрешено в минорной версии | Разрешено в мажорной версии | |---------|----------------------------|----------------------------| | Добавить новое поле с новым field number | Да | Да | | Удалить поле | Нет | Да, только если пометить reserved | | Изменить тип поля | Нет | Нет, даже в мажорной версии; нужно создавать новое поле | | Переименовать поле | Да, с сохранением field number | Да, с сохранением field number | ## Совместимое изменение protobuf message Class { string id = 1; string label = 2; string comment = 3; } ## Несовместимое изменение Удаление поля без резервирования
-  номера ломает клиентов v1: protobuf message Class { string id = 1; } ## Правильное удаление поля protobuf message Class { string id = 1; reserved 2; reserved "label"; string display_name = 3; } ## Открытые вопросы Нет по M2.2.'
+description: 'Совместимость gRPC Protocol Buffers | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.API.grpc-protobuf-compatibility | | **Уровень** | FUN | | **Атрибут качества** | Interface | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Подход gRPC API сохраняет совместимость по правилам Protocol Buffers. Правила изменения protobuf | Правило | Разрешено в минорной версии | Разрешено в мажорной версии | |---------|----------------------------|----------------------------| | Добавить новое поле с новым field number | Да | Да | | Удалить поле | Нет | Да, только если пометить reserved | | Изменить тип поля | Нет | Нет, даже в мажорной версии; нужно создавать новое поле | | Переименовать поле | Да, с сохранением field number | Да, с сохранением field number | Совместимое изменение protobuf message Class { string id = 1; string label = 2; string comment = 3; } Несовместимое изменение Удаление поля без резервирования номера
+  ломает клиентов v1: protobuf message Class { string id = 1; } Правильное удаление поля protobuf message Class { string id = 1; reserved 2; reserved "label"; string display_name = 3; } Открытые вопросы Нет по M2.2.'
 acceptanceCriteria:
 - id: AC-1
   given: система доступна и настроена согласно vision.md §2.7

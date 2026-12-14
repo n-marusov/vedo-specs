@@ -13,6 +13,9 @@ REQ-NFR-data.reliability.backup-retention
 REQ-NFR-security.functional-suitability.organization-access-model
 ```
 
+**Примечание:** ADR дополнен правилами service-account из `human/artifacts/requirements/REQ-FR-infra.platform.vedo-cli-specification.md`. Для CLI-аутентификации спецификация CLI является более специфичным источником и имеет приоритет при конфликте интерпретаций.
+**Примечание о согласованности:** Настоящий ADR является авторитетным документом для MFA-политики. Документ `human/artifacts/requirements/REQ-NFR-security.functional-suitability.privileged-access-control.md` детализирует эти правила для привилегированных ролей поддержки и не вводит дополнительных ограничений.
+
 **Решение (кратко):** MFA обязателен и не отключается для категорий A (необратимые destructive: backup delete, tenant purge, secure erase, decommission --purge-data) и B (критические state-changing: production restore, migration rollback); для категории C (ст…
 **Ключевые ограничения:** Компрометация одного credential не достаточна для уничтожения backup или purge tenant.; Операции A/B имеют архитектурно обязательный security barrier.; Экстренные операции могут требовать больше времени.
 

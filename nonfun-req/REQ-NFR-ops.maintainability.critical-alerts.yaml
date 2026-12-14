@@ -1,5 +1,5 @@
 id: REQ-NFR-ops.maintainability.critical-alerts
-title: REQ-NFR-ops.maintainability.critical-alerts
+title: Статус:** ACCEPTED
 status: approved
 class: as is
 priority: P0
@@ -7,7 +7,7 @@ area: ops
 function:
 - VF9
 domain: ops
-summary: '# Critical Infrastructure Alerts & Metrics Specification v1.0'
+summary: Critical Infrastructure Alerts & Metrics Specification v1.0
 topics:
 - ops
 normativeValues:
@@ -18,6 +18,7 @@ normativeValues:
   current: TBD
   source: REQ-NFR.OPS.critical-alerts
 tbd:
+- TBD-process3
 - TBD-covops1
 quality:
   characteristic: maintainability
@@ -35,8 +36,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '# Critical Infrastructure Alerts & Metrics Specification v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.OPS.critical-alerts | | **Уровень** | NFR | | **Атрибут качества** | Supportability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Статус:** ACCEPTED Дата:** 2026-05-17 Область:** production-инфраструктура VEDO Core Аудитория:** SRE, DevOps, Platform Team, Security Lead, DBA Обязательность:** нормативный артефакт для настройки мониторинга и алертинга ## Цель и область Документ фиксирует обязательный стандарт метрик, порогов, уровней критичности и эскалации для инфраструктурных компонентов VEDO Core. Спецификация расширяет существующую severity-модель и устраняет неоднозначность в вопросах: какие сигналы считаются критическими, кто их получает и как быстро команда обязана реагировать. ## Интеграция с существующими ADR ADR-DES.INFRA.critical-alerts-strategy: источник severity-модели P0-P3; этот документ
-  добавляет конкретные метрики и пороги. ADR-DES.INFRA.recovery-objectives-mandate: источник требований по RPO/RTO; здесь заданы алерты на replication lag и угрозу потери данных. ADR-DES.INFRA.otel-observability-strategy: источник требований к observability stack; здесь заданы алерты на недоступность Prometheus/Loki/Tempo. ## Модель критичности алертов | Уровень | Цвет в Grafana | Действие | Время реакции | Целевое начало реакции | Пример | |---------|----------------|----------|---------------|------------------------|--------| | P0 (Critical) | Красный | Немедленное вмешательство инженера, будит on-call | 15 минут | ≤ 5 минут | Полная потеря сервиса, потеря данных, split-brain | | P1 (High) | Оранжевый | Вмешательство в течение часа | 1 час | — | Высокая задержка, деградация сервиса | | P2 (Warning) | Жёлтый | Мониторинг, плановое исправление | 24 часа | — | Почти полное использование ресурсов | | P3 (Info) | Синий | Логирование, без действий | Не требуется | — | Событие не требует реакции'
+description: 'Critical Infrastructure Alerts & Metrics Specification v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.OPS.critical-alerts | | **Уровень** | NFR | | **Атрибут качества** | Supportability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Статус:** ACCEPTED Дата:** 2026-05-17 Область:** production-инфраструктура VEDO Core Аудитория:** SRE, DevOps, Platform Team, Security Lead, DBA Обязательность:** нормативный артефакт для настройки мониторинга и алертинга Цель и область Документ фиксирует обязательный стандарт метрик, порогов, уровней критичности и эскалации для инфраструктурных компонентов VEDO Core. Спецификация расширяет существующую severity-модель и устраняет неоднозначность в вопросах: какие сигналы считаются критическими, кто их получает и как быстро команда обязана реагировать. Интеграция с существующими ADR ADR-DES.INFRA.critical-alerts-strategy: источник severity-модели P0-P3; этот документ
+  добавляет конкретные метрики и пороги. ADR-DES.INFRA.recovery-objectives-mandate: источник требований по RPO/RTO; здесь заданы алерты на replication lag и угрозу потери данных. ADR-DES.INFRA.otel-observability-strategy: источник требований к observability stack; здесь заданы алерты на недоступность Prometheus/Loki/Tempo. Модель критичности алертов | Уровень | Цвет в Grafana | Действие | Время реакции | Целевое начало реакции | Пример | |---------|----------------|----------|---------------|------------------------|--------| | P0 (Critical) | Красный | Немедленное вмешательство инженера, будит on-call | 15 минут | ≤ 5 минут | Полная потеря сервиса, потеря данных, split-brain | | P1 (High) | Оранжевый | Вмешательство в течение часа | 1 час | — | Высокая задержка, деградация сервиса | | P2 (Warning) | Жёлтый | Мониторинг, плановое исправление | 24 часа | — | Почти полное использование ресурсов | | P3 (Info) | Синий | Логирование, без действий | Не требуется | — | Событие не требует реакции
+  | Любой ал'
 acceptanceCriteria:
 - id: AC-1
   metric: RPO

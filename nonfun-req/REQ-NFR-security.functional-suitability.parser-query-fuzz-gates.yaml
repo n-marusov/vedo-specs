@@ -1,5 +1,5 @@
 id: REQ-NFR-security.functional-suitability.parser-query-fuzz-gates
-title: REQ-NFR-security.functional-suitability.parser-query-fuzz-gates
+title: Спецификация fuzz-тестирования, performance-тестирования и runtime-защиты для парсеров и обработчиков
 status: approved
 class: as is
 priority: P1
@@ -7,7 +7,7 @@ area: security
 function:
 - VF1
 domain: security
-summary: '# Parser and Query Fuzz & Performance Gates Specification v1.0'
+summary: Parser and Query Fuzz & Performance Gates Specification v1.0
 topics:
 - security
 normativeValues: []
@@ -29,9 +29,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '# Parser and Query Fuzz & Performance Gates Specification v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.SECURITY.parser-query-fuzz-gates | | **Уровень** | NFR | | **Атрибут качества** | Functionality | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Спецификация fuzz-тестирования, performance-тестирования и runtime-защиты для парсеров и обработчиков запросов VEDO Core. Определяет workload-профили, пороги блокировки релиза, инструменты, CI-интеграцию и production-мониторинг для предотвращения superlinear деградации, ReDoS, OOM и stack overflow. ## Оглавление 1. Определения 2. Workload Profiles 3. Пороги блокировки релиза 4. Runtime Protection (Production) 5. Инструменты 6. CI Интеграция 7. Baseline Establishment 8. False Positive Handling 9. Historical Regression Tracking 10. Мониторинг (Production) 11. Ответственность 12. Исключения 13. Примеры ## 1. Определения ### 1.1 Superlinear деградация Рост
-  времени выполнения или потребления памяти быстрее линейного относительно размера входных данных. Характерные классы сложности: | Класс | Сложность | Пример в VEDO Core | |-------|-----------|-------------------| | Квадратичная | O(n²) | Turtle парсер: глубоко вложенные blank nodes с перекрёстными ссылками — каждый blank node может ссылаться на n других, total = n² триплетов | | Кубическая | O(n³) | SPARQL: трижды вложенный OPTIONAL с NOT EXISTS — планировщик строит декартово произведение трёх граф-паттернов | | Экспоненциальная | O(2ⁿ) | SPARQL: цепочка UNION внутри OPTIONAL — каждое соединение удваивает количество планов | | Факториальная | O(n!) | SPARQL: множественные property paths с произвольной длиной (rdfs:subClassOf+) — комбинаторный взрыв при переборе путей | ### 1.2 ReDoS (Regular Expression Denial of Service) Атака на основе regex с катастрофическим возвратом (catastrophic backtracking). Возникает, когда regex содержит: Вложенные квантификаторы: (a+)+ Перекрывающиеся альтернативы
-  с кван'
+description: 'Parser and Query Fuzz & Performance Gates Specification v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.SECURITY.parser-query-fuzz-gates | | **Уровень** | NFR | | **Атрибут качества** | Functionality | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Спецификация fuzz-тестирования, performance-тестирования и runtime-защиты для парсеров и обработчиков запросов VEDO Core. Определяет workload-профили, пороги блокировки релиза, инструменты, CI-интеграцию и production-мониторинг для предотвращения superlinear деградации, ReDoS, OOM и stack overflow. Оглавление 1. Определения 2. Workload Profiles 3. Пороги блокировки релиза 4. Runtime Protection (Production) 5. Инструменты 6. CI Интеграция 7. Baseline Establishment 8. False Positive Handling 9. Historical Regression Tracking 10. Мониторинг (Production) 11. Ответственность 12. Исключения 13. Примеры 1. Определения 1.1 Superlinear деградация Рост времени выполнения
+  или потребления памяти быстрее линейного относительно размера входных данных. Характерные классы сложности: | Класс | Сложность | Пример в VEDO Core | |-------|-----------|-------------------| | Квадратичная | O(n²) | Turtle парсер: глубоко вложенные blank nodes с перекрёстными ссылками — каждый blank node может ссылаться на n других, total = n² триплетов | | Кубическая | O(n³) | SPARQL: трижды вложенный OPTIONAL с NOT EXISTS — планировщик строит декартово произведение трёх граф-паттернов | | Экспоненциальная | O(2ⁿ) | SPARQL: цепочка UNION внутри OPTIONAL — каждое соединение удваивает количество планов | | Факториальная | O(n!) | SPARQL: множественные property paths с произвольной длиной (rdfs:subClassOf+) — комбинаторный взрыв при переборе путей | 1.2 ReDoS (Regular Expression Denial of Service) Атака на основе regex с катастрофическим возвратом (catastrophic backtracking). Возникает, когда regex содержит: Вложенные квантификаторы: (a+)+ Перекрывающиеся альтернативы с квантификаторами:
+  (a'
 acceptanceCriteria:
 - id: AC-1
   metric: TBD-process3

@@ -11,15 +11,14 @@ topics:
 - integration
 keyFacts:
 - id: F1
-  fact: Кэшированныетокены:**Списываютсяпотарифу,сниженномуна50%(аналогGitHubCopilotcachediscount).
+  fact: Кэшированные токены:** Списываются по тарифу, сниженному на 50% (аналог GitHub Copilot cache discount).
   source: REQ-FUN.INTEGRATION.cost-calculation
 tbd:
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

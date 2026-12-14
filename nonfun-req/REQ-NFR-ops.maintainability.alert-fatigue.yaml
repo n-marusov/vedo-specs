@@ -1,5 +1,5 @@
 id: REQ-NFR-ops.maintainability.alert-fatigue
-title: REQ-NFR-ops.maintainability.alert-fatigue
+title: 'Только P0 и P1, где требуется ручное вмешательство менее 2 часов. Запрещено будить для:'
 status: approved
 class: as is
 priority: P1
@@ -7,7 +7,7 @@ area: ops
 function:
 - VF9
 domain: ops
-summary: '# Лимиты alert fatigue'
+summary: Лимиты alert fatigue
 topics:
 - ops
 normativeValues:
@@ -17,7 +17,8 @@ normativeValues:
   phase: as is
   current: TBD
   source: REQ-NFR.OPS.alert-fatigue
-tbd: []
+tbd:
+- TBD-process3
 quality:
   characteristic: maintainability
   subcharacteristic: maintainability
@@ -34,9 +35,9 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '# Лимиты alert fatigue | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.OPS.alert-fatigue | | **Уровень** | NFR | | **Атрибут качества** | Supportability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Допустимые лимиты | Метрика | Лимит | Способ измерения | |---|---|---| | **P1+ alerts на on-call в день при normal operation** | ≤ 5 | Prometheus alertmanager_alerts_total за 24h | | **P0 false-positive rate** | < 1% | p0_false_positive_ratio за rolling 30d | | **P1 false-positive rate** | < 5% | p1_false_positive_ratio за rolling 30d | | **P0 alerts на on-call в день при normal operation** | 0 | P0 — это critical outage, не норма | | **Total alerts (P0-P3) на on-call в день** | ≤ 20 | Общее количество за 24h | | **Non-actionable P1+ pages в месяц (цель)** | ≤ 10% | alertmanager_alerts{severity="p0\|p1"} + ручная аннотация actionable=true/false | | **Non-actionable P1+ pages в месяц (предел)** | ≤ 20% |
-  | | **Actionable-only для on-call пробуждения** | Только P0/P1, требующие ручного вмешательства < 2 часов | Автоматически разрешаемые проблемы (CPU spike < 5 мин) — запрещены к пробуждению | ## Типы алертов, имеющие право будить on-call Только P0 и P1, где требуется ручное вмешательство менее 2 часов. Запрещено будить для: Автоматически разрешаемых проблем (CPU spike < 5 минут) Плановых событий (backup start) Предупреждений о capacity, которые можно отложить до утра ## Обязанность SRE Команда SRE еженедельно пересматривает алерты, деактивирует шумные, переводит неоперативные P1 в P2. Целевые пороги MTTA/MTTR и release-gates по скорости реакции определены в incident-response-slo.md. ## Механизмы контроля 1. **Traffic threshold для latency alerts** — P0 latency alert активируется только при объёме ≥ 100 запросов/минуту (зафиксировано в ADR-DES.INFRA.critical-alerts-strategy). 2. **False-positive regression gate** — если p0_false_positive_ratio > 1%, следующий deploy должен включать фикс
-  или явное r'
+description: 'Лимиты alert fatigue | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.OPS.alert-fatigue | | **Уровень** | NFR | | **Атрибут качества** | Supportability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Допустимые лимиты | Метрика | Лимит | Способ измерения | |---|---|---| | **P1+ alerts на on-call в день при normal operation** | ≤ 5 | Prometheus alertmanager_alerts_total за 24h | | **P0 false-positive rate** | < 1% | p0_false_positive_ratio за rolling 30d | | **P1 false-positive rate** | < 5% | p1_false_positive_ratio за rolling 30d | | **P0 alerts на on-call в день при normal operation** | 0 | P0 — это critical outage, не норма | | **Total alerts (P0-P3) на on-call в день** | ≤ 20 | Общее количество за 24h | | **Non-actionable P1+ pages в месяц (цель)** | ≤ 10% | alertmanager_alerts{severity="p0\|p1"} + ручная аннотация actionable=true/false | | **Non-actionable P1+ pages в месяц (предел)** | ≤ 20% | | |
+  **Actionable-only для on-call пробуждения** | Только P0/P1, требующие ручного вмешательства < 2 часов | Автоматически разрешаемые проблемы (CPU spike < 5 мин) — запрещены к пробуждению | Типы алертов, имеющие право будить on-call Только P0 и P1, где требуется ручное вмешательство менее 2 часов. Запрещено будить для: Автоматически разрешаемых проблем (CPU spike < 5 минут) Плановых событий (backup start) Предупреждений о capacity, которые можно отложить до утра Обязанность SRE Команда SRE еженедельно пересматривает алерты, деактивирует шумные, переводит неоперативные P1 в P2. Целевые пороги MTTA/MTTR и release-gates по скорости реакции определены в incident-response-slo.md. Механизмы контроля 1. **Traffic threshold для latency alerts** — P0 latency alert активируется только при объёме ≥ 100 запросов/минуту (зафиксировано в ADR-DES.INFRA.critical-alerts-strategy). 2. **False-positive regression gate** — если p0_false_positive_ratio > 1%, следующий deploy должен включать фикс или явное risk
+  acceptance'
 acceptanceCriteria:
 - id: AC-1
   metric: quality-threshold

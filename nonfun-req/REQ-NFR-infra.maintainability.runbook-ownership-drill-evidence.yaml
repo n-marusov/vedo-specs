@@ -1,5 +1,5 @@
 id: REQ-NFR-infra.maintainability.runbook-ownership-drill-evidence
-title: REQ-NFR-infra.maintainability.runbook-ownership-drill-evidence
+title: Фиксирует обязательный стандарт владения эксплуатационными runbook, периодичности review, периодичности drill и формата drill evidence для VEDO Core.
 status: approved
 class: as is
 priority: P1
@@ -7,7 +7,7 @@ area: infra
 function:
 - VF1
 domain: infra
-summary: '# Runbook Ownership, Review Cadence & Drill Evidence Specification v1.0'
+summary: Runbook Ownership, Review Cadence & Drill Evidence Specification v1.0
 topics:
 - infra
 normativeValues:
@@ -17,7 +17,8 @@ normativeValues:
   phase: as is
   current: TBD
   source: REQ-NFR.INFRA.runbook-ownership-drill-evidence
-tbd: []
+tbd:
+- TBD-process3
 quality:
   characteristic: maintainability
   subcharacteristic: maintainability
@@ -34,8 +35,8 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '# Runbook Ownership, Review Cadence & Drill Evidence Specification v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.INFRA.runbook-ownership-drill-evidence | | **Уровень** | NFR | | **Атрибут качества** | Supportability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Что описывает Фиксирует обязательный стандарт владения эксплуатационными runbook, периодичности review, периодичности drill и формата drill evidence для VEDO Core. Принципы: Без владельца процедура не существует. Без drill процедура не доказана. ## Связанные ADR ADR-DES.INFRA.recovery-objectives-mandate ADR-DES.INFRA.backup-policy-strategy ADR-DES.INFRA.restore-drill-strategy ADR-DES.PROCESS.major-version-migration-strategy ADR-DES.SECURITY.break-glass-access-strategy ## 1) Базовые принципы ownership, review и drills Каждый runbook обязан иметь Runbook ID, Owner role, Backup role, Review cadence, Drill period. Review подтверждает актуальность
-  шагов, команд, зависимостей, порогов RTO/RPO и эскалации. Drill подтверждает исполнимость runbook в условиях, приближенных к production. Отсутствие owner или просроченный обязательный drill для P0/P1 сценария блокирует production-релиз. ## 2) Lifecycle runbook mermaid flowchart LR A[Create Runbook] --> B[Assign Owner + Backup] B --> C[Peer Review + Approval] C --> D[Operational Drill] D --> E[Drill Evidence Stored] E --> F{Pass?} F -->|Yes| G[Mark Verified] F -->|No| H[Mitigation Plan + Re-drill] H --> D G --> I[Periodic Review Cadence] I --> J{Architecture Changed?} J -->|Yes| K[Update Runbook] K --> C J -->|No| L[Keep Active] L --> I G --> M[Archive on Decommission] ## 3) Полный реестр runbook (A-G) Поля: Обязательные метрики evidence: что обязательно приложить в drill evidence. | Категория | Runbook ID | Название и краткое описание | Owner role | Review cadence | Drill period | Обязательные метрики evidence | |---|---|---|---|---|---|---| | A: DR | DR-001 | PostgreSQL restore (восстано'
+description: 'Runbook Ownership, Review Cadence & Drill Evidence Specification v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.INFRA.runbook-ownership-drill-evidence | | **Уровень** | NFR | | **Атрибут качества** | Supportability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Что описывает Фиксирует обязательный стандарт владения эксплуатационными runbook, периодичности review, периодичности drill и формата drill evidence для VEDO Core. Принципы: Без владельца процедура не существует. Без drill процедура не доказана. Связанные ADR ADR-DES.INFRA.recovery-objectives-mandate ADR-DES.INFRA.backup-policy-strategy ADR-DES.INFRA.restore-drill-strategy ADR-DES.PROCESS.major-version-migration-strategy ADR-DES.SECURITY.break-glass-access-strategy 1) Базовые принципы ownership, review и drills Каждый runbook обязан иметь Runbook ID, Owner role, Backup role, Review cadence, Drill period. Review подтверждает актуальность шагов,
+  команд, зависимостей, порогов RTO/RPO и эскалации. Drill подтверждает исполнимость runbook в условиях, приближенных к production. Отсутствие owner или просроченный обязательный drill для P0/P1 сценария блокирует production-релиз. 2) Lifecycle runbook mermaid flowchart LR A[Create Runbook] --> B[Assign Owner + Backup] B --> C[Peer Review + Approval] C --> D[Operational Drill] D --> E[Drill Evidence Stored] E --> F{Pass?} F -->|Yes| G[Mark Verified] F -->|No| H[Mitigation Plan + Re-drill] H --> D G --> I[Periodic Review Cadence] I --> J{Architecture Changed?} J -->|Yes| K[Update Runbook] K --> C J -->|No| L[Keep Active] L --> I G --> M[Archive on Decommission] 3) Полный реестр runbook (A-G) Поля: Обязательные метрики evidence: что обязательно приложить в drill evidence. | Категория | Runbook ID | Название и краткое описание | Owner role | Review cadence | Drill period | Обязательные метрики evidence | |---|---|---|---|---|---|---| | A: DR | DR-001 | PostgreSQL restore (восстановление primary/да'
 acceptanceCriteria:
 - id: AC-1
   metric: RTO

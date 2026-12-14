@@ -15,12 +15,11 @@ keyFacts:
   fact: 'Раздел содержит:'
   source: REQ-FUN.DOC.llm-privacy-policy
 tbd:
+- TBD-trace
 - TBD-covgeneral1
 source:
-  useCase:
-  - UC-support.community.participate-in-community-forum
-  userStory:
-  - US-support.community.forum
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: '| Endpoint | Метод | Описание | |----------|-------|----------| | /api/v1/user/queries/export | POST | Запуск экспорта → { "job_id": "...", "status": "processing" } | | /api/v1/user/queries/export/{job_id} | GET | Провер'
   source: REQ-FUN.API.query-export-api
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

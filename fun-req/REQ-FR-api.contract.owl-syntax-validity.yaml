@@ -11,14 +11,13 @@ topics:
 - api
 keyFacts:
 - id: F1
-  fact: Пороговоезначение:****100%**(абсолютныйзапрет).
+  fact: Пороговое значение:** **100%** (абсолютный запрет).
   source: REQ-FUN.API.owl-syntax-validity
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

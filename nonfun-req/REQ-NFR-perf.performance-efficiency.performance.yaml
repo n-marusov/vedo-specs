@@ -1,5 +1,5 @@
 id: REQ-NFR-perf.performance-efficiency.performance
-title: REQ-NFR-perf.performance-efficiency.performance
+title: Единица масштаба для производительности, SLA, QA benchmarks и capacity planning зафиксирована в human/artifacts/requirements/REQ-NFR.PERF.canonical-workload-pro
 status: approved
 class: as is
 priority: P0
@@ -7,7 +7,7 @@ area: perf
 function:
 - VF1
 domain: perf
-summary: '# Спецификация производительности — VEDO Core'
+summary: Спецификация производительности — VEDO Core
 topics:
 - perf
 normativeValues:
@@ -18,6 +18,7 @@ normativeValues:
   current: TBD
   source: REQ-NFR.PERF.performance
 tbd:
+- TBD-process3
 - TBD-covperf1
 quality:
   characteristic: performance-efficiency
@@ -35,8 +36,8 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '# Спецификация производительности — VEDO Core | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.PERF.performance | | **Уровень** | NFR | | **Атрибут качества** | Performance | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## 0. Канонический профиль нагрузки Единица масштаба для производительности, SLA, QA benchmarks и capacity planning зафиксирована в human/artifacts/requirements/соответствующее требование Базовый профиль: 1M аксиом, ~4M триплетов, 50K классов, 100K индивидов, 5 параллельных редакторов, 10 API requests/sec. ## 1. Пул соединений Neo4j ### 1.1. Стратегия VEDO Core использует **адаптивный пул соединений** для Neo4j, настроенный под каждое окружение. mermaid graph LR subgraph "Applications" A1[Ontology Service] A2[Query Service] A3[Reasoner] end subgraph "Neo4j Connection Pool" B[Connection Pool] B1[Active: 50] B2[Idle: 20] B3[Max: 100] end subgraph "Neo4j Cluster" C1[Core 1<br/>Read/Write] C2[Core
-  2<br/>Read/Write] C3[Replica 1<br/>Read Only] end A1 --> B A2 --> B A3 --> B B --> C1 & C2 B --> C3 ### 1.2. Лимиты соединений по окружениям | Окружение | Neo4j Core | Neo4j Replicas | Максимум соединений | На сервис | Timeout | |-------------|------------|----------------|-----------------|-------------|---------| | **Sandbox** | 1 (single) | 0 | 20 | 5 | 30 сек | | **Staging** | 3 (cluster) | 1 | 100 | 20 | 10 сек | | **Production** | 3-5 (cluster) | 2-5 | 500 | 50 | 5 сек | | **Enterprise** | 5+ (cluster) | 5+ | 2000 | 100 | 3 сек | ### 1.3. Конфигурация сервера Neo4j conf # neo4j.conf dbms.netty.max_inbound_connections = 5000 dbms.netty.max_inbound_connections_per_ip = 250 dbms.connector.http.idle_timeout = 120s dbms.connector.bolt.idle_timeout = 120s dbms.threads.worker_count = 200 dbms.memory.transaction.global_max_size = 1G dbms.memory.transaction.max_size = 128M ## 2. Конфигурация памяти Redis ### 2.1. Сценарии использования Кэш (запросы к онтологии) Блокировки (бло'
+description: 'Спецификация производительности — VEDO Core | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.PERF.performance | | **Уровень** | NFR | | **Атрибут качества** | Performance | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | 0. Канонический профиль нагрузки Единица масштаба для производительности, SLA, QA benchmarks и capacity planning зафиксирована в human/artifacts/requirements/TBD-req1 Базовый профиль: 1M аксиом, ~4M триплетов, 50K классов, 100K индивидов, 5 параллельных редакторов, 10 API requests/sec. 1. Пул соединений Neo4j 1.1. Стратегия VEDO Core использует **адаптивный пул соединений** для Neo4j, настроенный под каждое окружение. mermaid graph LR subgraph "Applications" A1[Ontology Service] A2[Query Service] A3[Reasoner] end subgraph "Neo4j Connection Pool" B[Connection Pool] B1[Active: 50] B2[Idle: 20] B3[Max: 100] end subgraph "Neo4j Cluster" C1[Core 1<br/>Read/Write] C2[Core 2<br/>Read/Write] C3[Replica
+  1<br/>Read Only] end A1 --> B A2 --> B A3 --> B B --> C1 & C2 B --> C3 1.2. Лимиты соединений по окружениям | Окружение | Neo4j Core | Neo4j Replicas | Максимум соединений | На сервис | Timeout | |-------------|------------|----------------|-----------------|-------------|---------| | **Sandbox** | 1 (single) | 0 | 20 | 5 | 30 сек | | **Staging** | 3 (cluster) | 1 | 100 | 20 | 10 сек | | **Production** | 3-5 (cluster) | 2-5 | 500 | 50 | 5 сек | | **Enterprise** | 5+ (cluster) | 5+ | 2000 | 100 | 3 сек | 1.3. Конфигурация сервера Neo4j conf neo4j.conf dbms.netty.max_inbound_connections = 5000 dbms.netty.max_inbound_connections_per_ip = 250 dbms.connector.http.idle_timeout = 120s dbms.connector.bolt.idle_timeout = 120s dbms.threads.worker_count = 200 dbms.memory.transaction.global_max_size = 1G dbms.memory.transaction.max_size = 128M 2. Конфигурация памяти Redis 2.1. Сценарии использования Кэш (запросы к онтологии) Блокировки (блокировка узлов для коллабораци'
 acceptanceCriteria:
 - id: AC-1
   metric: SLA

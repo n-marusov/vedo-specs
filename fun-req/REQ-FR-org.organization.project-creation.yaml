@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: Определить требования к функциональности создания проекта в рамках группы организации. Проект является контейнером для онтологии (1:1 Project ↔ Ontology) и основным объектом разграничения доступа.
   source: REQ-FUN.ORG.project-creation
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-org.groups.manage-group-lifecycle
-  userStory:
-  - US-org.groups.create
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

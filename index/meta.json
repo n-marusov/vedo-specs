@@ -1,14 +1,14 @@
 {
   "contract_schema": 1,
-  "corpus_sha256": "e2ca51dc4c6ed98d962b0b6f4cd3675339162f96d0d5fd809c3fd09302db739a",
+  "corpus_sha256": "4c74793cce00475590c2a3800db2f1d089ad3583dd75b662f4c910f1581ea54a",
   "counts": {
     "aliases": 263,
     "artifacts": 620,
     "contract_operations": 347,
     "contracts": 11,
-    "fragments": 6639,
-    "gaps": 351,
-    "graph": 1861,
+    "fragments": 6650,
+    "gaps": 356,
+    "graph": 1258,
     "records": 635,
     "root_docs": 4,
     "slices": 55
@@ -17,7 +17,7 @@
     "by_kind": {
       "background": 92,
       "contract": 11,
-      "criterion": 1244,
+      "criterion": 1247,
       "description": 314,
       "document": 329,
       "element": 33,
@@ -28,22 +28,23 @@
       "message": 206,
       "operation": 141,
       "refs": 1805,
-      "relationship": 124,
+      "relationship": 125,
       "scenario": 183,
-      "section": 209,
+      "section": 211,
       "statement": 15,
       "table": 11,
-      "table-row": 308,
+      "table-row": 313,
       "threat": 7,
       "view": 5
     },
     "by_topic": {
-      "api": 83,
+      "api": 84,
       "api-key": 1,
       "approval": 1,
       "audit": 1,
-      "billing": 8,
+      "biz": 7,
       "branching": 2,
+      "con": 1,
       "cross": 3,
       "data": 39,
       "doc": 5,
@@ -59,7 +60,6 @@
       "ops": 17,
       "org": 2,
       "perf": 2,
-      "policy": 8,
       "process": 16,
       "protection": 1,
       "publish": 1,
@@ -67,9 +67,9 @@
       "retention": 1,
       "review": 1,
       "roles": 1,
-      "security": 50,
+      "security": 51,
       "stack": 7,
-      "sup": 1,
+      "sup": 7,
       "support": 1,
       "tests": 1,
       "ui": 66,
@@ -103,6 +103,6 @@
   "schema": 1,
   "tokens": {
     "max_fragment": 18084,
-    "total": 614865
+    "total": 615782
   }
 }

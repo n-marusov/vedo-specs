@@ -1,5 +1,5 @@
 id: REQ-NFR-cross.functional-suitability.constraints
-title: REQ-NFR-cross.functional-suitability.constraints
+title: 'Единица масштаба для производительности/SLA: Canonical Workload Profile из human/artifacts/requirements/REQ-NFR.PERF.canonical-workload-profile.md.'
 status: approved
 class: as is
 priority: P0
@@ -7,7 +7,7 @@ area: cross
 function:
 - VF1
 domain: cross
-summary: '# Технические ограничения'
+summary: Технические ограничения
 topics:
 - cross
 normativeValues:
@@ -18,6 +18,7 @@ normativeValues:
   current: TBD
   source: REQ-CON.CROSS.constraints
 tbd:
+- TBD-process3
 - TBD-covcross1
 quality:
   characteristic: functional-suitability
@@ -35,8 +36,8 @@ source:
   - vision.md §2.8
   businessRules: []
 related: []
-description: '# Технические ограничения | Атрибут | Значение | |---------|----------| | **ID** | REQ-CON.CROSS.constraints | | **Уровень** | CON | | **Атрибут качества** | — | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Производительность (из human/constraints/performance.yaml) Единица масштаба для производительности/SLA: Canonical Workload Profile из human/artifacts/requirements/соответствующее требование | Метрика | Значение | |---------|----------| | Задержка p95 | 120 ms | | Задержка p99 | 250 ms | | Максимальная доля ошибок | 0.5% | | SLO доступности | 99.9% для MVP SaaS; 99.95% для Enterprise production; 99.99% только Premium Enterprise по согласованию | | Time-to-Diagnose P0 | ≤ 10 минут через vedo-cli diagnose | | Time-to-Diagnose P1 | ≤ 30 минут через vedo-cli diagnose | Валидация: 30 сек прогрева, 5 мин тестового окна, HDR histogram. Политика SLO доступности зафиксирована в human/artifacts/requirements/соответствующее
-  требование ## Безопасность (из human/constraints/security.yaml) Критические правила: prepared_statements_only**: Все запросы к БД — параметризованные no_secrets_in_logs**: Секреты, токены, пароли не логируются authn_required**: Все endpoints, изменяющие состояние, требуют аутентификации oauth_providers**: Поддержка авторизации через российские OAuth провайдеры (ЕСИА/Госуслуги, Яндекс, VK) и Google admin_operations_via_vedo_cli**: Прямой административный доступ к Neo4j/PostgreSQL/S3/MinIO в production допускается только через vedo-cli или согласованный break-glass процесс. admin_audit_required**: Все действия vedo-cli логируются с actor, role, command, target environment, trace_id/correlation_id, result и redacted input summary. Исключения: требуют одобрения команды безопасности и даты истечения (max 30 дней). Подробнее: human/artifacts/requirements/соответствующее требование — хранение Shamir-частей Emergency Admin пароля и аудит break-glass доступа. ## Набл'
+description: 'Технические ограничения | Атрибут | Значение | |---------|----------| | **ID** | REQ-CON.CROSS.constraints | | **Уровень** | CON | | **Атрибут качества** | — | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Производительность (из human/constraints/performance.yaml) Единица масштаба для производительности/SLA: Canonical Workload Profile из human/artifacts/requirements/TBD-req1 | Метрика | Значение | |---------|----------| | Задержка p95 | 120 ms | | Задержка p99 | 250 ms | | Максимальная доля ошибок | 0.5% | | SLO доступности | 99.9% для MVP SaaS; 99.95% для Enterprise production; 99.99% только Premium Enterprise по согласованию | | Time-to-Diagnose P0 | ≤ 10 минут через vedo-cli diagnose | | Time-to-Diagnose P1 | ≤ 30 минут через vedo-cli diagnose | Валидация: 30 сек прогрева, 5 мин тестового окна, HDR histogram. Политика SLO доступности зафиксирована в human/artifacts/requirements/TBD-req1 Безопасность (из human/constraints/security.yaml)
+  Критические правила: prepared_statements_only**: Все запросы к БД — параметризованные no_secrets_in_logs**: Секреты, токены, пароли не логируются authn_required**: Все endpoints, изменяющие состояние, требуют аутентификации oauth_providers**: Поддержка авторизации через российские OAuth провайдеры (ЕСИА/Госуслуги, Яндекс, VK) и Google admin_operations_via_vedo_cli**: Прямой административный доступ к Neo4j/PostgreSQL/S3/MinIO в production допускается только через vedo-cli или согласованный break-glass процесс. admin_audit_required**: Все действия vedo-cli логируются с actor, role, command, target environment, trace_id/correlation_id, result и redacted input summary. Исключения: требуют одобрения команды безопасности и даты истечения (max 30 дней). Подробнее: human/artifacts/requirements/TBD-req1 — хранение Shamir-частей Emergency Admin пароля и аудит break-glass доступа. Наблюдаемость ('
 acceptanceCriteria:
 - id: AC-1
   metric: SLA

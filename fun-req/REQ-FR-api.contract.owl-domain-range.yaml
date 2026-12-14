@@ -13,12 +13,11 @@ keyFacts:
 - id: F1
   fact: 'Для каждого ObjectProperty система проверяет: 1. rdfs:domain указывает на существующий класс 2. rdfs:range указывает на существующий класс 3. Domain и range не конфликтуют (domain — класс, range — литерал)'
   source: REQ-FUN.API.owl-domain-range
-tbd: []
+tbd:
+- TBD-trace
 source:
-  useCase:
-  - UC-api.auth.issue-and-validate-jwt-tokens
-  userStory:
-  - US-api.auth.jwt
+  useCase: []
+  userStory: []
   problems: []
   businessRules: []
 events:

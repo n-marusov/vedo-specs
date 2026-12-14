@@ -1261,7 +1261,7 @@
       "id": "ADR-DES.UI.public-landing-architecture",
       "type": "ADR",
       "path": "specs/adr/ADR-DES.UI.public-landing-architecture.md",
-      "sha256": "0117b0249f5b19874bd675abfe069049f4c9f4866d5bfe02f65ca3adc193c8c0",
+      "sha256": "6847875674cfa416ca7c0131df50354e1cf1d631f93a87cbd5db4aa00a60dee3",
       "title": "# ADR-DES.UI.public-landing-architecture",
       "status": "ПРЕДЛОЖЕНО",
       "maturity": null,

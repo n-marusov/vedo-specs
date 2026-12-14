@@ -31,7 +31,7 @@ VEDO Hub — новый продукт в новой категории («со�
 
 ## Требование-источник
 
-- `specs/requirements/REQ-FR-ui.experience.public-landing.md` — полные требования к лендингу (R1–R8)
+- [REQ-FR-ui.experience.public-landing.yaml](../fun-req/REQ-FR-ui.experience.public-landing.yaml) — полные требования к лендингу (R1–R8)
 - `specs/vision.md` §1.5 «Положение о концепции», §2.5 «MVP scope»
 - `.ai-factory/ROADMAP.md` M5 «Public landing page + demo showcase», M7 «Public landing verification», M11 «Public Browse 1.0»
 - `.ai-factory/RESEARCH.md` — анализ GitHub/GitLab лендингов (сессия 2026-08-01)

@@ -1,0 +1,43 @@
+id: REQ-NFR-security.functional-suitability.fuzz-fz-p-p6
+title: REQ-NFR-security.functional-suitability.fuzz-fz-p-p6
+status: approved
+class: as is
+priority: P1
+area: security
+function:
+- VF16
+domain: api
+summary: '#### P6: Catastrophic backtracking (Turtle)'
+topics:
+- api
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: ≤ 1 сек
+  phase: as is
+  current: TBD
+  source: FZ-P-P6
+tbd: []
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: quality-threshold
+  target: ≤ 1 сек
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '#### P6: Catastrophic backtracking (Turtle) | Свойство | Значение | |----------|----------| | **ID** | FZ-P-P6 | | **Название** | Катастрофический возврат в Turtle | | **Входные данные** | Turtle-файл с длинной строкой, провоцирующей backtracking в regex парсинга IRI или lang-тега: @prefix : <http://...# + 100,000 символов без закрывающего > | | **Размер** | ~100 KB | | **Назначение** | Проверка, что все regex в парсере используют bounded repeat или не подвержены backtracking | | **Ожидаемое поведение** | Парсер завершает разбор (с ошибкой или success) за ≤ 1 сек | | **Механизм защиты** | Все regex в парсерах — bounded (не используют .* или .+ с вложенными квантификаторами), regex timeout = 1 сек | ### 2.2 SPARQL profiles (Q1–Q6) #### Q1: Deep property paths | Свойство | Значение | |----------|----------| | **ID** |'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: ≤ 1 сек
+  verification: проверка в CI с блокировкой при нарушении

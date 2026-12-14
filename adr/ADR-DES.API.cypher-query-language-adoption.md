@@ -20,7 +20,7 @@ VEDO Core хранит граф знаний в Neo4j (primary triple store). О
 
 ## Требование-источник
 - `vision.md` — F10.2
-- `REQ-FUN.API.cypher-query-language`
+- `REQ-FR-api.contract.cypher-query-language`
 
 ## Решение
 

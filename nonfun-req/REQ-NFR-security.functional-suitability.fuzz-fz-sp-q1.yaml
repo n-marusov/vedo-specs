@@ -1,0 +1,43 @@
+id: REQ-NFR-security.functional-suitability.fuzz-fz-sp-q1
+title: REQ-NFR-security.functional-suitability.fuzz-fz-sp-q1
+status: approved
+class: as is
+priority: P1
+area: security
+function:
+- VF16
+domain: api
+summary: '#### Q1: Deep property paths'
+topics:
+- api
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: 10,000 классов
+  phase: as is
+  current: TBD
+  source: FZ-SP-Q1
+tbd: []
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: quality-threshold
+  target: 10,000 классов
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '#### Q1: Deep property paths | Свойство | Значение | |----------|----------| | **ID** | FZ-SP-Q1 | | **Название** | Глубокие property paths | | **Входные данные** | SPARQL-запрос с цепочкой property paths произвольной длины: ?s rdfs:subClassOf+ / rdfs:subClassOf+ / rdfs:subClassOf+ ?o на онтологии с 10,000 классов | | **Назначение** | Проверка exponential blowup при переборе транзитивных замыканий | | **Ожидаемое поведение** | Запрос выполняется за ≤ 30 сек или отклоняется таймаутом с error code SPARQL_TIMEOUT | | **Механизм защиты** | SPARQL query timeout = 30 сек, property path depth limit | #### Q2: Nested OPTIONAL + NOT EXISTS | Свойство | Значение | |----------|----------| | **ID** |'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: 10,000 классов
+  verification: проверка в CI с блокировкой при нарушении

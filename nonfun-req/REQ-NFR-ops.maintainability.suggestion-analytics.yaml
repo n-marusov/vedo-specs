@@ -1,0 +1,42 @@
+id: REQ-NFR-ops.maintainability.suggestion-analytics
+title: Обеспечить сбор аналитики по AI-подсказкам для оценки качества и итеративного улучшения моделей.
+status: proposed
+class: to be
+priority: P2
+area: ops
+function:
+- VF9
+domain: ops
+summary: Обеспечить сбор аналитики по AI-подсказкам для оценки качества и итеративного улучшения моделей.
+topics:
+- ops
+normativeValues:
+- id: NV1
+  metric: p95
+  target: 4. Пользователь
+  phase: as is
+  current: TBD
+  source: REQ-NFR.OPS.suggestion-analytics
+tbd: []
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: p95
+  target: 4. Пользователь
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: Система собирает аналитику по AI-подсказкам для оценки качества и улучшения промптов. Метрики:** | Метрика | Описание | |---|---| | **Acceptance rate** | Доля принятых подсказок от всех предложенных | | **Rejection rate** | Доля отклонённых подсказок | | **Confidence vs acceptance** | Корреляция confidence и acceptance rate | | **Average confidence** | Средняя уверенность всех подсказок | | **Latency** | Время генерации подсказок (p50/p95/p99) | | **Top suggestion types** | Какие типы подсказок чаще всего принимаются | | **User feedback** | Ручная оценка качества подсказок (лайк/дизлайк) |
+acceptanceCriteria:
+- id: AC-1
+  metric: p95
+  target: 4. Пользователь
+  verification: проверка в CI с блокировкой при нарушении

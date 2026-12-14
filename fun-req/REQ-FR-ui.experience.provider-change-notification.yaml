@@ -1,0 +1,48 @@
+id: REQ-FR-ui.experience.provider-change-notification
+title: Уведомлять пользователей при изменении списка доступных LLM-провайдеров (добавление нового или удаление существующего).
+status: proposed
+class: to be
+priority: P1
+function:
+- VF1
+channel: GUI
+summary: Уведомлять пользователей при изменении списка доступных LLM-провайдеров (добавление нового или удаление существующего).
+topics:
+- ui
+keyFacts:
+- id: F1
+  fact: 'При изменении списка провайдеров все активные пользователи получают уведомление:'
+  source: REQ-USR.UI.provider-change-notification
+tbd: []
+source:
+  useCase:
+  - UC-browse.graph.view-ontology-graph-with-pagination
+  userStory:
+  - US-browse.graph.paginated
+  problems: []
+  businessRules: []
+events:
+- CommentAdded
+related: []
+description: 'При изменении списка провайдеров все активные пользователи получают уведомление: «Обновление: VEDO Hub теперь использует [новый/удалённый провайдер] для AI-функций. Ознакомьтесь с политикой конфиденциальности: [ссылка].» Каналы:** In-app (banner, 7 дней) + Email (однократно). Уведомление содержит: название провайдера, ссылку на его privacy policy, дату изменения.'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Уведомление при добавлении нового провайдера.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Уведомление при удалении провайдера.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Ссылка на privacy policy провайдера.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: In-app banner на 7 дней + email.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Не применяется к on-premise (локальная LLM).
+  then: критерий выполнен и подтверждён проверкой

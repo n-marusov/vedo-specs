@@ -1,0 +1,48 @@
+id: REQ-FR-api.contract.owl-supported-constructs
+title: Проверять, что сгенерированная OWL-онтология использует только поддерживаемые VEDO Core конструкции — информационная валидация.
+status: proposed
+class: to be
+priority: P1
+function:
+- VF16
+channel: API
+summary: Проверять, что сгенерированная OWL-онтология использует только поддерживаемые VEDO Core конструкции — информационная валидация.
+topics:
+- api
+keyFacts:
+- id: F1
+  fact: Система проверяет использование OWL-конструкций на соответствие поддерживаемому профилю OWL DL.
+  source: REQ-FUN.API.owl-supported-constructs
+tbd: []
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related: []
+description: 'Система проверяет использование OWL-конструкций на соответствие поддерживаемому профилю OWL DL. Поддерживаемые:** owl:Class, rdfs:subClassOf, owl:equivalentClass, owl:disjointWith, owl:ObjectProperty, owl:DatatypeProperty, rdfs:domain, rdfs:range, owl:inverseOf, owl:TransitiveProperty, owl:SymmetricProperty, rdfs:label, rdfs:comment, owl:versionInfo, xsd:string, xsd:integer, xsd:decimal, xsd:boolean, xsd:date, xsd:dateTime. НЕ поддерживаются** (отмечаются предупреждениями): owl:hasKey, owl:propertyChainAxiom, owl:sameAs, owl:differentFrom, owl:AllDifferent, owl:oneOf. Тип:** 🟡 Информационная — онтология показывается с предупреждениями.'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Проверка выполняется для всех сгенерированных онтологий.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Предупреждения отображаются с указанием неподдерживаемой конструкции.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Неподдерживаемые конструкции игнорируются или заменяются на поддерживаемый аналог.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Документация содержит список поддерживаемых OWL-конструкций.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Время проверки ≤ 200 мс для 100 аксиом.
+  then: критерий выполнен и подтверждён проверкой

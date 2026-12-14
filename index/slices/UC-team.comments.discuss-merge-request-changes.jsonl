@@ -1,1 +1,2 @@
 {"fragment":"UC-team.comments.discuss-merge-request-changes#header","id":"UC-team.comments.discuss-merge-request-changes","lines":[1,22],"path":"specs/use-cases/UC-team.comments.discuss-merge-request-changes.puml","role":"use-case","slice":"UC-team.comments.discuss-merge-request-changes","tokens":209}
+{"fragment":"US-team.comments.mention#header","id":"US-team.comments.mention","lines":[1,14],"path":"specs/user-stories/US-team.comments.mention.feature","role":"user-story","slice":"UC-team.comments.discuss-merge-request-changes","tokens":113}

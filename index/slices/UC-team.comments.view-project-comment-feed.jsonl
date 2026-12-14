@@ -1,1 +1,2 @@
 {"fragment":"UC-team.comments.view-project-comment-feed#header","id":"UC-team.comments.view-project-comment-feed","lines":[1,22],"path":"specs/use-cases/UC-team.comments.view-project-comment-feed.puml","role":"use-case","slice":"UC-team.comments.view-project-comment-feed","tokens":248}
+{"fragment":"US-team.comments.feed#header","id":"US-team.comments.feed","lines":[1,14],"path":"specs/user-stories/US-team.comments.feed.feature","role":"user-story","slice":"UC-team.comments.view-project-comment-feed","tokens":99}

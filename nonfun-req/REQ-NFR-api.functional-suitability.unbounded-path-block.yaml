@@ -1,0 +1,38 @@
+id: REQ-NFR-api.functional-suitability.unbounded-path-block
+title: Блокировать SPARQL-запросы с операторами * и + без явного ограничения длины для предотвращения бесконечных обходов графа.
+status: proposed
+class: to be
+priority: P0
+area: api
+function:
+- VF16
+domain: api
+summary: Блокировать SPARQL-запросы с операторами * и + без явного ограничения длины для предотвращения бесконечных обходов графа.
+topics:
+- api
+normativeValues: []
+tbd:
+- TBD-process3
+- TBD-covapi1
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: TBD-process3
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: Блокируемые паттерны:** | Паттерн | Пример | Причина | |---------|--------|---------| | rdfs:subClassOf* | ?class rdfs:subClassOf* :Vehicle | Обход всего графа классов | | owl:sameAs* | ?x owl:sameAs* :entity | Обход эквивалентных сущностей | | rdfs:subPropertyOf* | ?prop rdfs:subPropertyOf* :hasPart | Обход иерархии свойств | | (path)+ | (:parentOf)+ | Цикл при наличии циклов | | (path)* | (:parentOf)* | Цикл при наличии циклов | Разрешённые альтернативы:** rdfs:subClassOf{1,10} — явное ограничение длины rdfs:subClassOf+ с LIMIT 100 — ограничение результата
+acceptanceCriteria:
+- id: AC-1
+  metric: TBD-process3
+  target: TBD-process3
+  verification: TBD-process3

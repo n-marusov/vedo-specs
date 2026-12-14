@@ -1,0 +1,42 @@
+id: REQ-NFR-security.security.audit-masking
+title: Обеспечить маскировку sensitive data в audit-логах MCP-инструментов до записи.
+status: proposed
+class: to be
+priority: P0
+area: security
+function:
+- VF1
+domain: security
+summary: Обеспечить маскировку sensitive data в audit-логах MCP-инструментов до записи.
+topics:
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: < 1 мс
+  phase: as is
+  current: TBD
+  source: REQ-NFR.SECURITY.audit-masking
+tbd: []
+quality:
+  characteristic: security
+  subcharacteristic: security
+  metric: quality-threshold
+  target: < 1 мс
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Маскируемые данные:** | Тип данных | Действие | Пример | |------------|----------|--------| | API ключи | Замена на [REDACTED] | "api_key": "[REDACTED]" | | Пароли | Замена на [REDACTED] | "password": "[REDACTED]" | | Токены | Замена на [REDACTED] | "token": "[REDACTED]" | | Персональные данные | Замена на [REDACTED] | "email": "[REDACTED]" | Не маскируются:** IRI онтологии (часть контекста запроса).'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: < 1 мс
+  verification: проверка в CI с блокировкой при нарушении

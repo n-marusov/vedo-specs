@@ -1,0 +1,25 @@
+id: BR-integrity.branch-protection
+type: integrity
+domain: git
+priority: High
+summary: >
+  Защищённая ветка (`main`) не принимает прямых коммитов: изменения попадают
+  в неё только слиянием Merge Request после ревью.
+topics: [branching, protection, merge-request]
+parameters:
+  - id: PR1
+    name: protected-branches
+    value: "main"
+    source: "TBD-process3"
+tbd: [TBD-process3]
+statement: >
+  Любая попытка записи в защищённую ветку вне Merge Request отклоняется, для
+  всех ролей, включая Owner.
+functions: [VF3]
+goals: [G2]
+boundaries: >
+  Действует на уровне проекта; служебные миграции данных не считаются записью
+  в содержимое онтологии.
+source: "ADR о стратегии Merge Request; context.md"
+status: approved
+related: [BR-action.merge-request-workflow, TBD-process3]

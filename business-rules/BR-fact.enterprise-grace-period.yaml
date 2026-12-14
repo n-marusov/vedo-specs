@@ -1,0 +1,17 @@
+id: BR-fact.enterprise-grace-period
+type: fact
+domain: api
+priority: Medium
+summary: Предоставить Enterprise-клиентам дополнительное время для миграции при отключении endpoint'ов.
+topics:
+- billing
+- policy
+parameters: []
+tbd: []
+statement: 'Параметры grace period: до 30 дополнительных дней, основание — критическая интеграция, одобрение — команда VEDO.'
+functions: []
+goals: []
+boundaries: Действует для всех клиентов соответствующего тарифа.
+source: legacy:REQ-BIZ.API.enterprise-grace-period
+status: approved
+related: []

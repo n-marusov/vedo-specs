@@ -1,0 +1,50 @@
+id: REQ-FR-api.contract.excel-supported-formats
+title: Определить поддерживаемые форматы Excel-файлов для импорта.
+status: proposed
+class: to be
+priority: P0
+function:
+- VF16
+channel: API
+summary: Определить поддерживаемые форматы Excel-файлов для импорта.
+topics:
+- api
+keyFacts:
+- id: F1
+  fact: 'Система поддерживает импорт файлов в следующих форматах:'
+  source: REQ-FUN.API.excel-supported-formats
+tbd:
+- TBD-process3
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related: []
+description: 'Система поддерживает импорт файлов в следующих форматах: | Формат | Расширение | Примечание | |--------|-----------|------------| | **Excel (Open XML)** | .xlsx | Основной формат | | **Excel (Macro-enabled)** | .xlsm | Макросы не выполняются (только данные) | | **CSV (UTF-8)** | .csv | С разделителем , или ; | НЕ поддерживаются:** .xls (старый бинарный формат Excel 97-2003) Файлы с защитой паролем Файлы с внешними ссылками'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Поддерживаются .xlsx, .xlsm, .csv (UTF-8).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '.xls файлы отклоняются с сообщением: «Формат .xls не поддерживается. Сохраните файл в .xlsx и повторите попытку.»'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Файлы с паролем отклоняются с соответствующим сообщением.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: CSV файлы с разделителем ; поддерживаются (автоопределение разделителя).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: При нераспознаваемом формате — ошибка с предложением использовать .xlsx.
+  then: критерий выполнен и подтверждён проверкой

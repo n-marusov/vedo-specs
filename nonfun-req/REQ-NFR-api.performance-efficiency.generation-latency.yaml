@@ -1,0 +1,43 @@
+id: REQ-NFR-api.performance-efficiency.generation-latency
+title: Определить допустимые значения времени генерации NL→OWL онтологии для интерактивного использования.
+status: proposed
+class: to be
+priority: P0
+area: api
+function:
+- VF16
+domain: api
+summary: Определить допустимые значения времени генерации NL→OWL онтологии для интерактивного использования.
+topics:
+- api
+normativeValues:
+- id: NV1
+  metric: Время от отправки NL-описания до отображения предпросмотра (включая LLM-вызов, валидацию, рендеринг).
+  target: 10 классов
+  phase: as is
+  current: TBD
+  source: REQ-NFR.API.generation-latency
+tbd:
+- TBD-covapi1
+quality:
+  characteristic: performance-efficiency
+  subcharacteristic: performance-efficiency
+  metric: Время от отправки NL-описания до отображения предпросмотра (включая LLM-вызов, валидацию, рендеринг).
+  target: 10 классов
+  measurement: 1. Автоматическое измерение времени в тестовом окружении (CI/CD).
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: Время генерации NL→OWL онтологии из 10 классов должно быть приемлемым для интерактивного использования. Метрика:** Время от отправки NL-описания до отображения предпросмотра (включая LLM-вызов, валидацию, рендеринг). Пороговые значения (многомерное распределение latency):** | Окружение | p50 | p95 | p99 | |-----------|-----|-----|-----| | **SaaS (внешний LLM)** | ≤ 10 сек | ≤ 20 сек | ≤ 30 сек | | **On-premise (локальная LLM)** | ≤ 20 сек | ≤ 40 сек | ≤ 60 сек | Разница в пороговых значениях обусловлена тем, что локальные LLM могут иметь меньшую вычислительную мощность и более высокую latency, чем облачные провайдеры. Метод верификации:** 1. Автоматическое измерение времени в тестовом окружении (CI/CD). 2. Мониторинг в production через OpenTelemetry (span nl_to_owl.generation).
+acceptanceCriteria:
+- id: AC-1
+  metric: Время от отправки NL-описания до отображения предпросмотра (включая LLM-вызов, валидацию, рендеринг).
+  target: 10 классов
+  verification: 1. Автоматическое измерение времени в тестовом окружении (CI/CD).

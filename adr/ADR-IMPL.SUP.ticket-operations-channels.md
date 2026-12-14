@@ -22,8 +22,8 @@ ADR-IMPL.UI.volt-vs-primevue-vs-vuetify
 
 ## Требование-источник
 
-- `human/artifacts/requirements/REQ-FUN.INTEGRATION.ticket-management.md`
-- `human/artifacts/requirements/REQ-FUN.INFRA.vedo-cli-specification.md`
+- `human/artifacts/requirements/REQ-FR-integration.boundary.ticket-management.md`
+- `human/artifacts/requirements/REQ-FR-infra.platform.vedo-cli-specification.md`
 - `ADR-IMPL.UI.volt-vs-primevue-vs-vuetify`
 
 ## Решение

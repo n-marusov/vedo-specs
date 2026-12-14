@@ -1,0 +1,26 @@
+id: BR-fact.retention-policy
+type: fact
+domain: data
+priority: Medium
+summary: >
+  Данные аудита хранятся не менее срока, заданного политикой клиента; удаление
+  аккаунта запускает retention-период, после которого персональные данные
+  стираются.
+topics: [retention, gdpr, audit]
+parameters:
+  - id: PR1
+    name: audit-retention-default
+    value: "1 год"
+    source: "TBD-infra6"
+tbd: [TBD-infra6]
+statement: >
+  Срок хранения аудита и персональных данных определяется политикой тарифа и
+  фиксируется в NFR; истечение срока влечёт безвозвратное удаление.
+functions: [VF9]
+goals: [G7]
+boundaries: >
+  Действует для PostgreSQL-хранилища версий и аудита; резервные копии
+  подчиняются отдельной политике.
+source: "ADR о retention аккаунта; ADR о retention аудита"
+status: approved
+related: [TBD-infra6]

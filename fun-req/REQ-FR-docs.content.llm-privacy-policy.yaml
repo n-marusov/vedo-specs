@@ -1,0 +1,50 @@
+id: REQ-FR-docs.content.llm-privacy-policy
+title: Обеспечить наличие раздела в документации и privacy policy о факте передачи данных онтологии LLM-провайдерам в SaaS.
+status: proposed
+class: to be
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: Обеспечить наличие раздела в документации и privacy policy о факте передачи данных онтологии LLM-провайдерам в SaaS.
+topics:
+- doc
+- docs
+keyFacts:
+- id: F1
+  fact: 'Раздел содержит:'
+  source: REQ-FUN.DOC.llm-privacy-policy
+tbd:
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-support.community.participate-in-community-forum
+  userStory:
+  - US-support.community.forum
+  problems: []
+  businessRules: []
+events:
+- OntologyPublished
+related: []
+description: 'Раздел содержит: 1. **Какие данные передаются:** NL-запросы, контекст онтологии (классы, свойства), сгенерированные OWL-структуры. 2. **Каким провайдерам:** OpenAI, Anthropic, Google (актуальный список со ссылками на их privacy policy). 3. **Зачем:** Для выполнения AI-функций. 4. **Позиция VEDO:** «В SaaS данные передаются внешнему провайдеру — это архитектурный факт. VEDO не даёт ложных гарантий о неиспользовании данных для обучения.» 5. **Альтернатива:** On-premise с локальной LLM — данные не покидают периметр. 6. **Права:** Согласие, отзыв согласия, контакты DPO. Раздел — часть privacy policy и документации (Antora).'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Раздел в privacy policy.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Раздел в документации (Antora, Admin Guide).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Актуальный список провайдеров.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Чёткая позиция об отсутствии гарантий.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Контакты DPO.
+  then: критерий выполнен и подтверждён проверкой

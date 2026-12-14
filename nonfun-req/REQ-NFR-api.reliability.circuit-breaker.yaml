@@ -1,0 +1,43 @@
+id: REQ-NFR-api.reliability.circuit-breaker
+title: Защитить SPARQL endpoint от перегрузки через автоматический circuit breaker, отклоняющий запросы при деградации производительности.
+status: proposed
+class: to be
+priority: P0
+area: api
+function:
+- VF16
+domain: api
+summary: Защитить SPARQL endpoint от перегрузки через автоматический circuit breaker, отклоняющий запросы при деградации производительности.
+topics:
+- api
+normativeValues:
+- id: NV1
+  metric: p95
+  target: '> 5 сек'
+  phase: as is
+  current: TBD
+  source: REQ-NFR.API.circuit-breaker
+tbd:
+- TBD-covapi1
+quality:
+  characteristic: reliability
+  subcharacteristic: reliability
+  metric: p95
+  target: '> 5 сек'
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Circuit breaker работает в трёх состояниях: CLOSED, OPEN, HALF-OPEN. Параметры переключения:** | Параметр | Значение | |----------|----------| | Порог открытия | p95 latency > 5 сек в течение 60 сек | | Окно измерения | 60 секунд | | Минимальное количество запросов | 10 (для расчёта p95) | | Half-open период | Каждые 15 секунд | | Порог восстановления | 3 успешных запроса подряд | | Порог повторного открытия | 1 ошибка в HALF-OPEN | Поведение по состояниям:** CLOSED:** Все запросы выполняются нормально. OPEN:** Все запросы отклоняются с HTTP 503. HALF-OPEN:** Пропускается ограниченное число запросов для проверки восстановления.'
+acceptanceCriteria:
+- id: AC-1
+  metric: p95
+  target: '> 5 сек'
+  verification: проверка в CI с блокировкой при нарушении

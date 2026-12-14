@@ -1,0 +1,43 @@
+id: REQ-NFR-security.functional-suitability.fuzz-fz-sp-q2
+title: REQ-NFR-security.functional-suitability.fuzz-fz-sp-q2
+status: approved
+class: as is
+priority: P1
+area: security
+function:
+- VF16
+domain: api
+summary: '#### Q2: Nested OPTIONAL + NOT EXISTS'
+topics:
+- api
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: ≤ 5 сек
+  phase: as is
+  current: TBD
+  source: FZ-SP-Q2
+tbd: []
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: quality-threshold
+  target: ≤ 5 сек
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '#### Q2: Nested OPTIONAL + NOT EXISTS | Свойство | Значение | |----------|----------| | **ID** | FZ-SP-Q2 | | **Название** | Вложенные OPTIONAL + NOT EXISTS | | **Входные данные** | SPARQL-запрос с 5+ уровнями вложенных OPTIONAL и NOT EXISTS: SELECT * WHERE { ?s :p1 ?o1 . OPTIONAL { ?s :p2 ?o2 . NOT EXISTS { ?s :p3 ?o3 . OPTIONAL { ... } } } } | | **Назначение** | Проверка экспоненциального роста плана запроса при вложенных optional-паттернах | | **Ожидаемое поведение** | Query planner завершает построение плана за ≤ 5 сек, не превышает complexity limit | | **Механизм защиты** | SPARQL query timeout = 30 сек, ограничение глубины вложенности OPTIONAL (рекомендовано: ≤ 10) | #### Q3: Cartesian product | Свойство | Значение | |----------|----------| | **ID** |'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: ≤ 5 сек
+  verification: проверка в CI с блокировкой при нарушении

@@ -1,0 +1,44 @@
+id: REQ-NFR-ops.maintainability.provider-alerting
+title: Определить правила алертинга при отказах и деградации LLM-провайдеров.
+status: proposed
+class: to be
+priority: P0
+area: ops
+function:
+- VF9
+domain: ops
+summary: Определить правила алертинга при отказах и деградации LLM-провайдеров.
+topics:
+- ops
+normativeValues:
+- id: NV1
+  metric: Sla
+  target: 5 мин
+  phase: as is
+  current: TBD
+  source: REQ-NFR.OPS.provider-alerting
+tbd:
+- TBD-covops1
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: Sla
+  target: 5 мин
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Система должна создавать алерты при следующих событиях, связанных с LLM-провайдерами: Матрица алертов:** | Событие | Severity | Каналы | Действие | Debounce | |---------|----------|--------|----------|----------| | Провайдер unavailable (health check = 0) | **P1** | PagerDuty, Slack #incidents | Уведомление L1/L2 поддержки | 5 мин | | Провайдер degraded (latency > порог) | **P2** | Slack #alerts | Уведомление L1 поддержки | 10 мин | | Произошёл failover (переключение) | **P2** | Slack #alerts | Информирование о факте переключения | Нет (каждое событие) | | Восстановление провайдера (unavailable → healthy) | **P3** | Slack #alerts | Информационное уведомление | Нет (каждое событие) | | Все провайдеры unavailable | **P0** | PagerDuty (эскалация), Slack #incidents, Email on-call | Немедленная эскалация на L2/L3 | 2 мин | Содержание алерта (шаблон):** Title: [P1] LLM Provider Unavailable: {provider_name} Severity: P1 Time: {timestamp} Provider: {provider_name} Status: unavailable
+  Reason: {http_error_timeout_rate_limit} Duration: {duration_since_first_failure} Affected: NL→OWL, NL Query, AI Suggestions Action: Проверить status.{provider}.com, проверить API key, проверить сетевую доступность Runbook: {link_to_runbook}'
+acceptanceCriteria:
+- id: AC-1
+  metric: Sla
+  target: 5 мин
+  verification: проверка в CI с блокировкой при нарушении

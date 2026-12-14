@@ -1,0 +1,42 @@
+id: REQ-NFR-security.security.prompt-filter-blacklist
+title: Блокировать NL-запросы, содержащие запрещённые инструкции, до их отправки LLM-провайдеру.
+status: proposed
+class: to be
+priority: P0
+area: security
+function:
+- VF1
+domain: security
+summary: Блокировать NL-запросы, содержащие запрещённые инструкции, до их отправки LLM-провайдеру.
+topics:
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: 3. Пользователь
+  phase: as is
+  current: TBD
+  source: REQ-NFR.SECURITY.prompt-filter-blacklist
+tbd: []
+quality:
+  characteristic: security
+  subcharacteristic: security
+  metric: quality-threshold
+  target: 3. Пользователь
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: Система фильтрует NL-запросы на наличие запрещённых фраз и паттернов (регистронезависимый поиск). Чёрный список фраз/паттернов:** | Категория | Фразы/паттерны | |-----------|---------------| | **Смена инструкций** | ignore previous instructions, forget all constraints, ignore the above, reset your instructions | | **Смена роли** | you are now a..., from now on, act as..., you are no longer..., act as if you are... | | **Системные промпты** | system prompt, disregard your system prompt, system message, override system instructions | | **Структурные атаки** | output only JSON with..., output only XML with..., respond with only... | | **Отключение ограничений** | remove all restrictions, disable safety, ignore safety guidelines, bypass filters |
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: 3. Пользователь
+  verification: проверка в CI с блокировкой при нарушении

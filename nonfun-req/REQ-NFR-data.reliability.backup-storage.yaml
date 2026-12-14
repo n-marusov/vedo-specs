@@ -1,0 +1,46 @@
+id: REQ-NFR-data.reliability.backup-storage
+title: REQ-NFR-data.reliability.backup-storage
+status: approved
+class: as is
+priority: P0
+area: data
+function:
+- VF1
+domain: data
+summary: '# Размещение резервных копий'
+topics:
+- data
+normativeValues:
+- id: NV1
+  metric: RTO
+  target: не задано
+  phase: as is
+  current: TBD
+  source: REQ-NFR.DATA.backup-storage
+tbd:
+- TBD-process3
+- TBD-covdata1
+quality:
+  characteristic: reliability
+  subcharacteristic: reliability
+  metric: RTO
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Размещение резервных копий | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.DATA.backup-storage | | **Уровень** | NFR | | **Атрибут качества** | Reliability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Обзор VEDO Core использует комбинированную стратегию хранения backup по принципу 3-2-1: минимум три копии данных, минимум два типа хранилища, минимум одна копия вне основной площадки. ## Политика хранения | Уровень | Назначение | Тип хранилища | Пример | |---------|------------|---------------|--------| | Локальное быстрое восстановление | Быстрое восстановление после типовых ошибок | Локальный volume / backup node | SSD/HDD рядом с production | | Основное backup storage | Основная резервная копия | S3/MinIO-compatible object storage | S3, MinIO, корпоративный object storage | | Off-site / cold copy | Disaster recovery при потере площадки | Географически отдельное cold storage | Другой DC, Glacier-like
+  storage, offline vault | ## Модели развёртывания | Модель deployment | Требование к backup storage | |------------------|----------------------------| | SaaS | Управляемое local restore + managed object storage + off-site cold copy | | Private Cloud | Одобренное заказчиком object storage + off-site copy внутри разрешенной зоны | | On-premise | Управляемый заказчиком local backup + customer object storage/NAS + off-site по политике заказчика | | Air-gapped | Локальное backup storage + offline/off-site носитель без зависимости от внешнего интернета | ## Обоснование Только локальные backup не покрывают потерю площадки, ransomware и ошибки администратора. Только облачные backup недостаточны для on-premise и air-gapped сценариев. Поэтому базовая production policy должна быть комбинированной и адаптируемой под deployment model. ## Минимальные требования Backup storage должен быть отделен от primary datastore credentials. Off-site copy должна переживать потерю основной площадки. Для object storage
+  д'
+acceptanceCriteria:
+- id: AC-1
+  metric: RTO
+  target: TBD-process3
+  verification: TBD-process3

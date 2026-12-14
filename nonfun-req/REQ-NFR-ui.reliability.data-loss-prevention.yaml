@@ -1,0 +1,38 @@
+id: REQ-NFR-ui.reliability.data-loss-prevention
+title: Определить требования к предотвращению потери введённых пользователем данных в VEDO Core.
+status: approved
+class: as is
+priority: P0
+area: ui
+function:
+- VF1
+domain: ui
+summary: Определить требования к предотвращению потери введённых пользователем данных в VEDO Core.
+topics:
+- ui
+normativeValues: []
+tbd:
+- TBD-process3
+- TBD-covui1
+quality:
+  characteristic: reliability
+  subcharacteristic: reliability
+  metric: TBD-process3
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'UI VEDO Core должен предотвращать потерю данных при: Сбое вкладки браузера Случайной перезагрузке страницы Потере сетевого соединения Ложном сообщении об успехе при рассинхронизации кэша и сервера Требуется: Локальное хранение черновиков (Draft Store) на клиентской стороне Подтверждённое server-side persistence через read-after-write Единая UI state machine для отслеживания состояния сохранения (draft, saving, persisted, failed, stale)'
+acceptanceCriteria:
+- id: AC-1
+  metric: TBD-process3
+  target: TBD-process3
+  verification: TBD-process3

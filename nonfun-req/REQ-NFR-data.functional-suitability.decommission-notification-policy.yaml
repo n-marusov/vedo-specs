@@ -1,0 +1,44 @@
+id: REQ-NFR-data.functional-suitability.decommission-notification-policy
+title: REQ-NFR-data.functional-suitability.decommission-notification-policy
+status: approved
+class: as is
+priority: P0
+area: data
+function:
+- VF1
+domain: data
+summary: '# Политика уведомлений при выводе из эксплуатации'
+topics:
+- data
+normativeValues:
+- id: NV1
+  metric: SLA
+  target: 180 дней
+  phase: as is
+  current: TBD
+  source: REQ-NFR.DATA.decommission-notification-policy
+tbd:
+- TBD-covdata1
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: SLA
+  target: 180 дней
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Политика уведомлений при выводе из эксплуатации | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.DATA.decommission-notification-policy | | **Уровень** | NFR | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Что описывает Фиксирует обязательные сроки, каналы и подтверждения уведомлений клиентов при decommission/migration. ## Минимальные сроки уведомления | Сценарий | Минимальный срок | |---|---| | Плановый decommission сервиса для Enterprise | 180 дней | | Плановое изменение API/endpoint с миграцией | 90 дней | | Критическое изменение с риском простоя > 30 минут | 30 дней | | Экстренное прекращение по безопасности/ToS | 30 дней (или немедленно по legal requirement) | ## Каналы и подтверждение получения Обязательные каналы: email администратора tenant, status page, in-app banner. Для Enterprise дополнительно: support portal + customer success контакт. Подтверждение
+  получения персонального уведомления: <= 7 календарных дней. При отсутствии подтверждения обязателен повтор через альтернативный канал <= 48 часов. ## Обязательное содержание уведомления Каждое уведомление должно содержать: дату отключения/этапа миграции; затронутые функции, API и tenant scope; обязательные действия клиента и дедлайны; ссылку на runbook экспорта/миграции; каналы эскалации и SLA поддержки на период миграции. ## Контроль исполнения Доля уведомлений с подтверждением получения в срок: >= 99%. Доля уведомлений с неполным содержимым: <= 1% в квартал. Отсутствие уведомления в требуемый срок блокирует decommission milestone. ## Бизнес-правила Публичного объявления без персонального уведомления недостаточно. Уведомление post-factum запрещено, кроме incident/force-majeure сценариев. Все версии уведомлений и подтверждений хранятся append-only >= 3 лет.'
+acceptanceCriteria:
+- id: AC-1
+  metric: SLA
+  target: 180 дней
+  verification: проверка в CI с блокировкой при нарушении

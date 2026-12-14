@@ -1,0 +1,48 @@
+id: REQ-FR-integration.boundary.audit-integration
+title: Интегрировать аудит MCP-инструментов с общей системой аудита VEDO.
+status: proposed
+class: to be
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: Интегрировать аудит MCP-инструментов с общей системой аудита VEDO.
+topics:
+- integration
+keyFacts:
+- id: F1
+  fact: 'Интеграция включает:'
+  source: REQ-FUN.INTEGRATION.audit-integration
+tbd: []
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- OntologyPublished
+related: []
+description: 'Интеграция включает: 1. **Единое хранилище:** Логи MCP хранятся в той же системе, что и другие аудит-логи 2. **Единый интерфейс:** Поиск и просмотр через общий UI аудита 3. **Единые политики:** Retention, маскировка, доступ — едины для всех типов логов 4. **Единый API:** Доступ через общий /api/v1/audit с фильтром source=mcp 5. **Единый trace_id:** Связывание MCP-вызовов с observability (OpenTelemetry)'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Логи MCP доступны в общей системе аудита.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Поиск работает по всем типам логов (включая MCP).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Политики retention едины для всех логов.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: API аудита включает MCP-логи через фильтр source=mcp.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: trace_id связывает MCP-логи с OpenTelemetry-трассировкой.
+  then: критерий выполнен и подтверждён проверкой

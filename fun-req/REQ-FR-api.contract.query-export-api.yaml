@@ -1,0 +1,44 @@
+id: REQ-FR-api.contract.query-export-api
+title: Предоставить программный доступ к экспорту сохранённых запросов через REST API.
+status: proposed
+class: to be
+priority: P1
+function:
+- VF16
+channel: API
+summary: Предоставить программный доступ к экспорту сохранённых запросов через REST API.
+topics:
+- api
+keyFacts:
+- id: F1
+  fact: '| Endpoint | Метод | Описание | |----------|-------|----------| | /api/v1/user/queries/export | POST | Запуск экспорта → { "job_id": "...", "status": "processing" } | | /api/v1/user/queries/export/{job_id} | GET | Провер'
+  source: REQ-FUN.API.query-export-api
+tbd: []
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related: []
+description: '| Endpoint | Метод | Описание | |----------|-------|----------| | /api/v1/user/queries/export | POST | Запуск экспорта → { "job_id": "...", "status": "processing" } | | /api/v1/user/queries/export/{job_id} | GET | Проверка статуса → { "status": "ready", "download_url": "..." } | | /api/v1/user/queries/export/{job_id}/download | GET | Скачивание ZIP-архива | Аутентификация: Bearer JWT. Экспортируются только запросы текущего пользователя (authorization by user_id из токена).'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: API для запуска, проверки статуса и скачивания доступен.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Документация OpenAPI обновлена.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: API защищён аутентификацией и авторизацией.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'Rate limiting: 5 экспортов в час на пользователя.'
+  then: критерий выполнен и подтверждён проверкой

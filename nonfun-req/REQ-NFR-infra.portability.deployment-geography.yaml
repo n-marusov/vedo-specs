@@ -1,0 +1,43 @@
+id: REQ-NFR-infra.portability.deployment-geography
+title: REQ-NFR-infra.portability.deployment-geography
+status: approved
+class: as is
+priority: P1
+area: infra
+function:
+- VF1
+domain: infra
+summary: '# География развёртывания'
+topics:
+- infra
+normativeValues:
+- id: NV1
+  metric: задержки
+  target: 18, час
+  phase: as is
+  current: TBD
+  source: REQ-CON.INFRA.deployment-geography
+tbd: []
+quality:
+  characteristic: portability
+  subcharacteristic: portability
+  metric: задержки
+  target: 18, час
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# География развёртывания | Атрибут | Значение | |---------|----------| | **ID** | REQ-CON.INFRA.deployment-geography | | **Уровень** | CON | | **Атрибут качества** | Physical | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Что описывает Фиксирует ответ на вопрос S1.1: есть ли ограничения по географии развёртывания VEDO Core для РФ, ЕС, США и других регионов. VEDO Core проектируется как географически гибкая платформа: один код, разные регионы. Ограничения связаны не с программной архитектурой, а с правовыми требованиями, такими как 152-ФЗ и GDPR, а также с требованиями заказчика. ## Общая стратегия | Регион | Возможность развёртывания | Ограничения | Специфические требования | |--------|---------------------------|-------------|--------------------------| | Россия | Да, включено в MVP | Данные должны храниться на серверах на территории РФ | 152-ФЗ, ПДн, ФСТЭК для госзаказчиков | | ЕС | Да, P2 | Данные обязаны храниться
+  в ЕС | GDPR audit, Data Processing Agreement | | США | Да, P2 | Cloud Act, HIPAA для медицинских данных | SOC 2 Type II для enterprise | | Другие страны | По требованию | Нет локальных сертификаций по умолчанию | Адаптация под местное законодательство | VEDO Core не запрещает размещение данных в любом регионе. Ограничения вводятся заказчиком, например коммерческая тайна, или регулятором, например 152-ФЗ или GDPR. В отсутствие явных требований VEDO Core может быть развёрнут в любом облаке. Endpoint /emergency/login (break-glass доступ) поддерживается во всех регионах развёртывания, так как не зависит от внешнего IdP/Keycloak и является частью базового стека VEDO Core. Shamir-части Emergency Admin пароля не содержат ПДн и могут храниться за пределами региона data residency доверенными лицами security-команды. Подробнее: human/artifacts/requirements/соответствующее требование ## Развёртывание в России ### Рекомендуемые провайдеры | Провайдер | Наличие ЦОД в РФ | Совместимость с 152'
+acceptanceCriteria:
+- id: AC-1
+  metric: задержки
+  target: 18, час
+  verification: проверка в CI с блокировкой при нарушении

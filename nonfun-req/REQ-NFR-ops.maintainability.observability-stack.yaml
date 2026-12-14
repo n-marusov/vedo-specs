@@ -1,0 +1,45 @@
+id: REQ-NFR-ops.maintainability.observability-stack
+title: 'Фиксирует ответ на вопрос M3.1: какой стек observability обязателен для VEDO Core и какие альтернативы допустимы.'
+status: approved
+class: as is
+priority: P0
+area: ops
+function:
+- VF9
+domain: ops
+summary: 'Фиксирует ответ на вопрос M3.1: какой стек observability обязателен для VEDO Core и какие альтернативы допустимы.'
+topics:
+- ops
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: 30 дней
+  phase: as is
+  current: TBD
+  source: REQ-NFR.OPS.observability-stack
+tbd:
+- TBD-covops1
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: quality-threshold
+  target: 30 дней
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Стек наблюдаемости (observability) | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.OPS.observability-stack | | **Уровень** | NFR | | **Атрибут качества** | Supportability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Назначение Фиксирует ответ на вопрос M3.1: какой стек observability обязателен для VEDO Core и какие альтернативы допустимы. ## Обязательный стек по умолчанию Для VEDO Core обязательным к поставке является следующий стек: | Компонент | Назначение | Обязательность | Причина | |-----------|------------|----------------|---------| | Prometheus | Сбор и хранение метрик | Да | Стандарт де-факто, интеграция с Kubernetes, активное сообщество | | Grafana | Визуализация метрик, логов, трейсов и дашборды | Да | Единая панель для всех метрик, поддержка Prometheus, Loki, Tempo | | OpenTelemetry | Сбор трейсов, метрик и логов | Да | Стандарт W3C, vendor-neutral, унификация инструментария | | Grafana
+  Loki | Хранение и поиск логов | Да | Интегрируется с Grafana, дешёвое хранение, поддержка мета-меток | | Grafana Tempo | Хранение трейсов | Да | Работает с OpenTelemetry, масштабируется, совместим с Jaeger | ## Аргументация Prometheus + Grafana — зрелые, документированные, де-факто стандарт для Kubernetes. OpenTelemetry — единый стандарт; не нужно поддерживать несколько агентов. Loki — легковесная альтернатива Elasticsearch: меньше ресурсов и проще эксплуатация. Tempo — объектное хранилище для трейсов: дешёво и масштабируемо. ## Альтернативы Альтернативы поддерживаются опционально, но не заменяют поставку по умолчанию. | Альтернатива | Какие компоненты заменяет | Уровень поддержки | Примечание | |--------------|---------------------------|-------------------|------------| | Victoria Metrics | Prometheus | Полная через remote write | Для крупных инсталляций больше 1000 узлов | | Elastic Stack / ELK | Loki + Tempo | Частичная | Требует адаптации exporters; документация предоставляется |
+  | Jaeger'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: 30 дней
+  verification: проверка в CI с блокировкой при нарушении

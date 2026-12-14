@@ -1,0 +1,48 @@
+id: REQ-FR-ops.operations.manual-circuit-breaker
+title: Предоставить администратору возможность ручного управления circuit breaker через CLI, API и UI.
+status: proposed
+class: to be
+priority: P1
+function:
+- VF9
+channel: GUI
+summary: Предоставить администратору возможность ручного управления circuit breaker через CLI, API и UI.
+topics:
+- ops
+keyFacts:
+- id: F1
+  fact: Администратор может перевести circuit breaker в любое состояние для управления инцидентами.
+  source: REQ-FUN.OPS.manual-circuit-breaker
+tbd: []
+source:
+  useCase:
+  - UC-admin.access.manage-membership-and-permissions
+  userStory:
+  - US-admin.access.assign-role
+  problems: []
+  businessRules: []
+events:
+- MigrationApplied
+related: []
+description: Администратор может перевести circuit breaker в любое состояние для управления инцидентами. Доступные команды:** open, close, half-open, status. Интерфейсы управления:** CLI:** vedo-cli sparql circuit-breaker --state open API:** POST /api/v1/admin/sparql/circuit-breaker UI:** Административная панель с переключателем состояний
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Администратор может перевести circuit breaker через CLI.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Администратор может перевести через API (с аутентификацией).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Ручное изменение логируется в audit с указанием user_id.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: При ручном OPEN автоматическое восстановление отключается.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: При ручном CLOSED автоматический мониторинг возобновляется.
+  then: критерий выполнен и подтверждён проверкой

@@ -1,0 +1,51 @@
+id: REQ-FR-api.contract.suggestion-confidence-threshold
+title: Отсеивать низкокачественные AI-подсказки через минимальный порог confidence score.
+status: proposed
+class: to be
+priority: P0
+function:
+- VF16
+channel: API
+summary: Отсеивать низкокачественные AI-подсказки через минимальный порог confidence score.
+topics:
+- api
+keyFacts:
+- id: F1
+  fact: Системапоказываеттолькоподсказкисconfidencescore≥70%.Подсказкисболеенизкойуверенностьюнеотображаютсяпользователю.
+  source: REQ-FUN.API.suggestion-confidence-threshold
+- id: F2
+  fact: Метрика:**Confidencescore—оценкаLLMвдиапазоне0–100%.
+  source: REQ-FUN.API.suggestion-confidence-threshold
+tbd: []
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related: []
+description: Система показывает только подсказки с confidence score ≥ 70%. Подсказки с более низкой уверенностью не отображаются пользователю. Метрика:** Confidence score — оценка LLM в диапазоне 0–100%.
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Подсказки с confidence < 70% не отображаются.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Confidence score отображается для каждой подсказки.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Пользователь может видеть, сколько подсказок было отфильтровано (опционально).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Администратор может настроить порог confidence (по умолчанию 70%).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: В audit-логе фиксируется confidence для каждой сгенерированной подсказки (для анализа качества).
+  then: критерий выполнен и подтверждён проверкой

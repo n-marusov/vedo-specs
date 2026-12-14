@@ -49,23 +49,23 @@ VEDO Hub позволяет пользователям сохранять SPARQL
 - **OpenTelemetry** — для trace_id и мониторинга
 
 **Согласование с существующими политиками:**
-- 30-дневный срок экспорта при удалении = 30-дневный период охлаждения из `REQ-NFR.DATA.account-closure-retention`
-- 7-дневный срок ссылки для обычного экспорта = 7-дневная ссылка из `REQ-NFR.DATA.decommission-export`
+- 30-дневный срок экспорта при удалении = 30-дневный период охлаждения из `REQ-NFR-data.reliability.account-closure-retention`
+- 7-дневный срок ссылки для обычного экспорта = 7-дневная ссылка из `REQ-NFR-data.functional-suitability.decommission-export`
 
 ## Требование-источник
 
-- `REQ-FUN.DATA.query-export-format`
-- `REQ-FUN.DATA.gdpr-export-mandate`
-- `REQ-FUN.DATA.query-export-content`
-- `REQ-USR.UI.query-export-availability`
-- `REQ-NFR.DATA.query-export-retention`
-- `REQ-FUN.API.query-export-api`
-- `REQ-USR.UI.query-export-notifications`
-- `REQ-FUN.DATA.query-export-validation`
-- `REQ-NFR.DATA.query-export-auto-delete`
-- `REQ-NFR.DATA.query-export-scaling`
-- `REQ-USR.UI.query-export-localization`
-- `REQ-NFR.DATA.query-export-audit`
+- `REQ-FR-data.model.query-export-format`
+- `REQ-FR-data.model.gdpr-export-mandate`
+- `REQ-FR-data.model.query-export-content`
+- `REQ-FR-ui.experience.query-export-availability`
+- `REQ-NFR-data.reliability.query-export-retention`
+- `REQ-FR-api.contract.query-export-api`
+- `REQ-FR-ui.experience.query-export-notifications`
+- `REQ-FR-data.model.query-export-validation`
+- `REQ-NFR-data.reliability.query-export-auto-delete`
+- `REQ-NFR-data.performance-efficiency.query-export-scaling`
+- `REQ-FR-ui.experience.query-export-localization`
+- `REQ-NFR-data.maintainability.query-export-audit`
 
 ## Решение
 

@@ -1,0 +1,17 @@
+id: BR-fact.tier-data-transparency
+type: fact
+domain: support
+priority: Medium
+summary: Зафиксировать различие условий передачи данных LLM-провайдерам по тарифным планам.
+topics:
+- billing
+- policy
+parameters: []
+tbd: []
+statement: '| План | Передача данных | Примечание | |------|----------------|------------| | **Community** | ✅ Да | Данные публичных онтологий; явное информирование | | **Pro / Team** | ✅ Да (включая приватные) | Явное согласие (consent) | | **Enterprise** | ✅ Да (в SaaS) | Индивидуальное соглашение; приоритетная опция on-premise | | **On-premise** | ❌ Нет | Локальная LLM, данные не покидают периметр |'
+functions: []
+goals: []
+boundaries: Действует для всех клиентов соответствующего тарифа.
+source: legacy:REQ-BIZ.SUP.tier-data-transparency
+status: approved
+related: []

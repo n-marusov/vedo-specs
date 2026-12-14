@@ -1,0 +1,36 @@
+id: REQ-FR-process.workflow.architecture-decomposition
+title: Определить способ декомпозиции VEDO Core на сервисы с учётом доменных границ, профиля нагрузки и требований к масштабированию.
+status: approved
+class: as is
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: Определить способ декомпозиции VEDO Core на сервисы с учётом доменных границ, профиля нагрузки и требований к масштабированию.
+topics:
+- process
+keyFacts:
+- id: F1
+  fact: 'Архитектура VEDO Core должна быть декомпозирована по доменному принципу на независимые сервисы, каждый из которых отвечает за отдельную зону ответственности:'
+  source: REQ-FUN.PROCESS.architecture-decomposition
+tbd:
+- TBD-process3
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-git.branches.manage-branch-workflow
+  userStory:
+  - US-git.branches.create-merge
+  problems: []
+  businessRules:
+  - BR-action.merge-request-workflow
+events:
+- CommitCreated
+related:
+- BR-action.merge-request-workflow
+description: 'Архитектура VEDO Core должна быть декомпозирована по доменному принципу на независимые сервисы, каждый из которых отвечает за отдельную зону ответственности: Graph Operations** — хранение и запросы графов до 1M триплетов Version Control** — Git-подобное версионирование (коммиты, ветки, diff, merge) Декомпозиция должна обеспечивать: Независимое масштабирование сервисов Изоляцию отказов между доменами Возможность использования оптимального языка/стека для каждой зоны ответственности Domain-driven ownership'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'Архитектура VEDO Core должна быть декомпозирована по доменному принципу на независимые сервисы, каждый из которых отвечает за отдельную зону ответственности:'
+  then: критерий выполнен и подтверждён проверкой

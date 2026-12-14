@@ -1,0 +1,36 @@
+id: REQ-FR-process.workflow.architecture-documentation
+title: Определить формат и подход к документированию архитектуры VEDO Core.
+status: approved
+class: as is
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: Определить формат и подход к документированию архитектуры VEDO Core.
+topics:
+- process
+keyFacts:
+- id: F1
+  fact: 'Архитектура VEDO Core должна документироваться в едином иерархическом формате, охватывающем все уровни детализации — от контекста системы до кода. Формат должен нативно рендериться в Markdown и обеспечивать: Единообразие'
+  source: REQ-FUN.PROCESS.architecture-documentation
+tbd:
+- TBD-process3
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-git.branches.manage-branch-workflow
+  userStory:
+  - US-git.branches.create-merge
+  problems: []
+  businessRules:
+  - BR-action.merge-request-workflow
+events:
+- CommitCreated
+related:
+- BR-action.merge-request-workflow
+description: 'Архитектура VEDO Core должна документироваться в едином иерархическом формате, охватывающем все уровни детализации — от контекста системы до кода. Формат должен нативно рендериться в Markdown и обеспечивать: Единообразие архитектурных диаграмм Возможность хранения в репозитории вместе с кодом Простоту ревью архитектурных изменений'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Архитектура VEDO Core должна документироваться в едином иерархическом формате, охватывающем все уровни детализации — от контекста системы до кода. Формат должен нативно рендериться в Markdown и обеспе
+  then: критерий выполнен и подтверждён проверкой

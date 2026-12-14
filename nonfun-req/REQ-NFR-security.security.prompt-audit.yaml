@@ -1,0 +1,42 @@
+id: REQ-NFR-security.security.prompt-audit
+title: Обеспечить полный аудит всех блокировок промпт-инъекций для анализа инцидентов и реагирования.
+status: proposed
+class: to be
+priority: P0
+area: security
+function:
+- VF1
+domain: security
+summary: Обеспечить полный аудит всех блокировок промпт-инъекций для анализа инцидентов и реагирования.
+topics:
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: 90 дней
+  phase: as is
+  current: TBD
+  source: REQ-NFR.SECURITY.prompt-audit
+tbd: []
+quality:
+  characteristic: security
+  subcharacteristic: security
+  metric: quality-threshold
+  target: 90 дней
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: Каждая блокировка промпт-инъекции логируется в audit-системе. Логируемые поля:** | Поле | Описание | |------|----------| | timestamp | Время блокировки | | user_id | Кто отправил запрос | | ontology_id | Какая онтология | | visibility_level | public / internal / private | | request_preview | Первые 100 символов запроса (с маскировкой sensitive data) | | blocked_by | Фильтр / структура / длина | | blocked_pattern | Какая фраза или паттерн вызвал блокировку | | trace_id | OpenTelemetry trace_id |
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: 90 дней
+  verification: проверка в CI с блокировкой при нарушении

@@ -1,1 +1,2 @@
 {"fragment":"UC-support.tickets.manage-ticket-via-vedo-cli#header","id":"UC-support.tickets.manage-ticket-via-vedo-cli","lines":[1,22],"path":"specs/use-cases/UC-support.tickets.manage-ticket-via-vedo-cli.puml","role":"use-case","slice":"UC-support.tickets.manage-ticket-via-vedo-cli","tokens":273}
+{"fragment":"US-support.tickets.create-track#header","id":"US-support.tickets.create-track","lines":[1,14],"path":"specs/user-stories/US-support.tickets.create-track.feature","role":"user-story","slice":"UC-support.tickets.manage-ticket-via-vedo-cli","tokens":111}

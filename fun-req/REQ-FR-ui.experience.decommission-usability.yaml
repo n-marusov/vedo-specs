@@ -1,0 +1,33 @@
+id: REQ-FR-ui.experience.decommission-usability
+title: Описывает измеримые human-factor требования к сценариям вывода из эксплуатации (decommission), закрывающие лакуну 2.4 Эргономика × Утилизация и восстанавливающи
+status: approved
+class: as is
+priority: P1
+function:
+- VF1
+channel: GUI
+summary: Описывает измеримые human-factor требования к сценариям вывода из эксплуатации (decommission), закрывающие лакуну 2.4 Эргономика × Утилизация и восстанавливающие иерархию ячеек 3.4, 4.4, 5.4.
+topics:
+- ui
+keyFacts:
+- id: F1
+  fact: Описывает измеримые human-factor требования к сценариям вывода из эксплуатации (decommission), закрывающие лакуну 2.4 Эргономика × Утилизация и восстанавливающие иерархию ячеек 3.4, 4.4, 5.4.
+  source: REQ-USR.UI.decommission-usability
+tbd:
+- TBD-process3
+source:
+  useCase:
+  - UC-browse.graph.view-ontology-graph-with-pagination
+  userStory:
+  - US-browse.graph.paginated
+  problems: []
+  businessRules: []
+events:
+- CommentAdded
+related: []
+description: 'Описывает измеримые human-factor требования к сценариям вывода из эксплуатации (decommission), закрывающие лакуну 2.4 Эргономика × Утилизация и восстанавливающие иерархию ячеек 3.4, 4.4, 5.4. Лакуна: в артефактах есть требования к форматам экспорта, secure erase, backup retention и vendor retirement, но отсутствует измеримое требование к человеческому фактору сценария вывода из эксплуатации. Администратор может иметь технические команды, но не иметь проверяемого сценария, который подтверждает, что он способен выполнить decommission без потери данных, ошибок последовательности, непонимания статусов и обращения в поддержку.'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Описывает измеримые human-factor требования к сценариям вывода из эксплуатации (decommission), закрывающие лакуну 2.4 Эргономика × Утилизация и восстанавливающие иерархию ячеек 3.4, 4.4, 5.4.
+  then: критерий выполнен и подтверждён проверкой

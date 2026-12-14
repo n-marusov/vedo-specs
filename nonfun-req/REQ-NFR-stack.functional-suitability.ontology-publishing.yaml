@@ -1,0 +1,37 @@
+id: REQ-NFR-stack.functional-suitability.ontology-publishing
+title: Определить требования к публикации онтологий для внешнего просмотра без авторизации.
+status: approved
+class: as is
+priority: P1
+area: stack
+function:
+- VF1
+domain: stack
+summary: Определить требования к публикации онтологий для внешнего просмотра без авторизации.
+topics:
+- stack
+normativeValues: []
+tbd:
+- TBD-process3
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: TBD-process3
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'VEDO Core должен позволять инженерам знаний делиться опубликованными онтологиями с внешними партнёрами и клиентами без создания аккаунта и раскрытия внутренних данных. Требования к публикации: Read-only просмотр опубликованных онтологий без аутентификации 2D/3D навигация по структуре онтологии Полнотекстовый поиск по элементам Полная изоляция опубликованных данных от рабочей онтологии'
+acceptanceCriteria:
+- id: AC-1
+  metric: TBD-process3
+  target: TBD-process3
+  verification: TBD-process3

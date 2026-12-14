@@ -1,0 +1,48 @@
+id: REQ-FR-integration.boundary.audit-api
+title: Предоставить API для программного доступа к audit-логам MCP-инструментов.
+status: proposed
+class: to be
+priority: P1
+function:
+- VF1
+channel: GUI
+summary: Предоставить API для программного доступа к audit-логам MCP-инструментов.
+topics:
+- integration
+keyFacts:
+- id: F1
+  fact: 'API Endpoints (доступ: администратор tenant):**'
+  source: REQ-FUN.INTEGRATION.audit-api
+tbd: []
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- OntologyPublished
+related: []
+description: 'API Endpoints (доступ: администратор tenant):** | Endpoint | Метод | Описание | |----------|-------|----------| | /api/v1/audit/mcp | GET | Список логов с фильтрацией | | /api/v1/audit/mcp/{id} | GET | Детали конкретного вызова | | /api/v1/audit/mcp/export | POST | Экспорт логов | Параметры фильтрации:** start_date, end_date, user_id, tool_name, status, source, limit, offset.'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: API доступен для администратора tenant.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Фильтрация работает по всем параметрам.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Экспорт доступен.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Документация OpenAPI обновлена.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Rate limiting применяется (60 запросов/мин).
+  then: критерий выполнен и подтверждён проверкой

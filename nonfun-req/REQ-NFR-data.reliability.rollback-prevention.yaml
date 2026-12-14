@@ -1,0 +1,43 @@
+id: REQ-NFR-data.reliability.rollback-prevention
+title: REQ-NFR-data.reliability.rollback-prevention
+status: approved
+class: as is
+priority: P1
+area: data
+function:
+- VF1
+domain: data
+summary: '# Защита от нежелательного rollback'
+topics:
+- data
+normativeValues:
+- id: NV1
+  metric: RTO
+  target: 0 %
+  phase: as is
+  current: TBD
+  source: REQ-NFR.DATA.rollback-prevention
+tbd: []
+quality:
+  characteristic: reliability
+  subcharacteristic: reliability
+  metric: RTO
+  target: 0 %
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Защита от нежелательного rollback | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.DATA.rollback-prevention | | **Уровень** | NFR | | **Атрибут качества** | Reliability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Цель VEDO Core должен снижать вероятность полного rollback мажорной версии за счет предварительных проверок, постепенного включения и быстрого обнаружения проблем. ## Механизмы | Механизм | Описание | Позволяет избежать rollback | |----------|----------|-----------------------------| | Бэкап перед миграцией | Полный backup TBox, ABox, Version Store, LFS | Нет, но обеспечивает восстановление | | Тестовая миграция в песочнице | Production-like migration на копии данных | Да | | Feature flag для миграции данных | Миграция включается постепенно: 0%, 1%, 100% трафика | Да | | Откат отдельных классов | Ошибка в одном классе откатывается через commit | Да | | Canary deployment | 1% трафика на
+  новую версию | Да | | Shadow mode | Новая версия получает трафик, но не отвечает пользователю | Да | | Grafana dashboards | Ошибки, latency, health и признаки деградации | Да | | Rollback plan | Runbook процедуры восстановления | Нет, но уменьшает RTO | ## Открытые вопросы Нет по M2.3.'
+acceptanceCriteria:
+- id: AC-1
+  metric: RTO
+  target: 0 %
+  verification: проверка в CI с блокировкой при нарушении

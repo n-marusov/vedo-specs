@@ -1,0 +1,44 @@
+id: REQ-NFR-infra.portability.deployment-tiers
+title: REQ-NFR-infra.portability.deployment-tiers
+status: approved
+class: as is
+priority: P1
+area: infra
+function:
+- VF1
+domain: infra
+summary: '# Deployment Tiers & Reference Architecture Specification v1.0'
+topics:
+- infra
+normativeValues:
+- id: NV1
+  metric: RTO
+  target: 99.9 %
+  phase: as is
+  current: TBD
+  source: REQ-CON.INFRA.deployment-tiers
+tbd: []
+quality:
+  characteristic: portability
+  subcharacteristic: portability
+  metric: RTO
+  target: 99.9 %
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Deployment Tiers & Reference Architecture Specification v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-CON.INFRA.deployment-tiers | | **Уровень** | CON | | **Атрибут качества** | Physical | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Что описывает Фиксирует стандартные deployment tiers для VEDO Core, их целевые SLO/RTO/RPO, минимальные архитектурные требования, стоимость владения, путь миграции и операционные обязательства. Документ предназначен для: SRE и DevOps (проектирование, эксплуатация, failover). Product Management (упаковка SLA/SLO по сегментам клиентов). Enterprise-клиентов (планирование инфраструктуры и бюджета). ## Связанные ADR ADR-BIZ.INFRA.saas-deployment-strategy ADR-DES.INFRA.data-residency-region-strategy ADR-DES.INFRA.recovery-objectives-mandate ADR-DES.INFRA.airgap-offline-deployment-strategy ## 1) Deployment tiers: определение и целевые показатели | Tier | SLO | Допустимый
+  downtime в месяц | Допустимый downtime в год | RTO | RPO | Архитектурный паттерн | Failover | Целевой рынок | |---|---|---:|---:|---:|---:|---|---|---| | Standard | 99.9% | 43.2 мин | 8.76 ч | 1 час | 1 час | Single-region, single-AZ | Ручной | MVP, Community, тестовые среды | | High | 99.95% | 21.6 мин | 4.38 ч | 15 мин | 15 мин | Single-region, multi-AZ | Semi-automatic | Production для бизнес-клиентов | | Premium | 99.99% | 4.32 мин | 52.6 мин | 5 мин | 5 мин | Multi-region active-standby | Automatic (с подтверждением) | Enterprise с критическими онтологиями | ## 2) Reference architecture по tiers ### 2.1 Standard (99.9) Single-region, single-AZ. Допускается единичная отказовая точка в data-layer при обязательном ежедневном backup. Failover только по runbook и с ручным подтверждением. mermaid flowchart LR U[Users] --> LB[L4 Load Balancer] LB --> AG[API Gateway x2] AG --> OS[Ontology Service x2] AG --> VS[Versioning Service x2] AG --> CS[Collaboration Service x2] AG --> AS[Auth Service
+  x2] OS --'
+acceptanceCriteria:
+- id: AC-1
+  metric: RTO
+  target: 99.9 %
+  verification: проверка в CI с блокировкой при нарушении

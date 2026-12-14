@@ -1,1 +1,2 @@
 {"fragment":"UC-io.publish.publish-ontology-snapshot#header","id":"UC-io.publish.publish-ontology-snapshot","lines":[1,22],"path":"specs/use-cases/UC-io.publish.publish-ontology-snapshot.puml","role":"use-case","slice":"UC-io.publish.publish-ontology-snapshot","tokens":247}
+{"fragment":"US-io.publish.snapshot#header","id":"US-io.publish.snapshot","lines":[1,14],"path":"specs/user-stories/US-io.publish.snapshot.feature","role":"user-story","slice":"UC-io.publish.publish-ontology-snapshot","tokens":94}

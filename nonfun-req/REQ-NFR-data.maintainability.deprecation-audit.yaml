@@ -1,0 +1,42 @@
+id: REQ-NFR-data.maintainability.deprecation-audit
+title: Логировать все события deprecation и отключения API endpoint'ов.
+status: proposed
+class: to be
+priority: P1
+area: data
+function:
+- VF1
+domain: data
+summary: Логировать все события deprecation и отключения API endpoint'ов.
+topics:
+- data
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: ≥ 365 дней
+  phase: as is
+  current: TBD
+  source: REQ-NFR.DATA.deprecation-audit
+tbd: []
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: quality-threshold
+  target: ≥ 365 дней
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Логируемые события: объявление deprecation, изменение даты (включая grace period), отключение endpoint''а. Поля: endpoint, дата объявления, дата отключения, причина. Изменения даты — с указанием причины (grace period / перенос). Логи хранятся ≥ 365 дней.'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: ≥ 365 дней
+  verification: проверка в CI с блокировкой при нарушении

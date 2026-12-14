@@ -1,0 +1,43 @@
+id: REQ-NFR-security.functional-suitability.fuzz-fz-p-p4
+title: REQ-NFR-security.functional-suitability.fuzz-fz-p-p4
+status: approved
+class: as is
+priority: P1
+area: security
+function:
+- VF16
+domain: api
+summary: '#### P4: Blank nodes cross-references'
+topics:
+- api
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: 1,000,000 триплетов
+  phase: as is
+  current: TBD
+  source: FZ-P-P4
+tbd: []
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: quality-threshold
+  target: 1,000,000 триплетов
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '#### P4: Blank nodes cross-references | Свойство | Значение | |----------|----------| | **ID** | FZ-P-P4 | | **Название** | Перекрёстные ссылки blank nodes | | **Входные данные** | Turtle-файл: n blank nodes, каждый ссылается на все остальные (полный граф). n = 1000 | | **Размер** | ~10 MB (1,000,000 триплетов) | | **Назначение** | Проверка O(n²) деградации при поточной загрузке blank nodes в граф | | **Ожидаемое поведение** | Парсер не превышает O(n²) по CPU, no free-list fragmentation по memory | | **Механизм защиты** | Batch insert с pre-allocation, bulk Cypher query | #### P5: Malformed input | Свойство | Значение | |----------|----------| | **ID** |'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: 1,000,000 триплетов
+  verification: проверка в CI с блокировкой при нарушении

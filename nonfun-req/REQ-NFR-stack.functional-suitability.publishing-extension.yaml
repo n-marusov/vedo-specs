@@ -1,0 +1,38 @@
+id: REQ-NFR-stack.functional-suitability.publishing-extension
+title: Расширить базовое требование публикации онтологий (REQ-CON.STACK.ontology-publishing) моделью CQRS, бинарной моделью доступа и maintainer-гейтом публикации. Дан
+status: proposed
+class: to be
+priority: P1
+area: stack
+function:
+- VF1
+domain: stack
+summary: Расширить базовое требование публикации онтологий (REQ-CON.STACK.ontology-publishing) моделью CQRS, бинарной моделью доступа и maintainer-гейтом публикации. Данное требование является ревизией (revision) исходного требования публикации и отменяет его отдельные положения в части архитектуры serving layer и доступа.
+topics:
+- stack
+normativeValues: []
+tbd:
+- TBD-process3
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: TBD-process3
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Snapshot-модель (CQRS):** Снимок (snapshot / release) — материализованный read-only serving слой онтологии на конкретном коммите. Чтения ≫ записи: serving слой отделён от editing workspace. Serving store — отдельное read-only хранилище (второй Neo4j или MinIO+index; решение отложено до реализации, см. ADR-DES.INFRA.publishing-extension). Модель доступа (бинарная):** Public** — без аутентификации; базовая защита от DoS (rate limiting). Restricted** — аутентификация через API key (заголовок X-VEDO-API-Key); ключ привязан к конкретному release. Publish gate:** Публикацию выполняет роль **Maintainer+** (вес роли ≥ 2), без отдельной роли publisher. Owner (вес = 3) также может публиковать. Visibility:** Visibility снимка НЕ привязана к visibility Project: приватный проект может публиковать публичный снимок. Именование:** Эндпоинты: /projects/{pid}/releases (GitLab-нейминг; snapshots → releases). Rate limiting:** Per-IP и per-API-key; конфигурируемые лимиты. Управление ключами:**
+  Генерация/отзыв ключей через /projects/{pid}/api_keys (post-MVP) или project settings.'
+acceptanceCriteria:
+- id: AC-1
+  metric: TBD-process3
+  target: TBD-process3
+  verification: TBD-process3

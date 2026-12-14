@@ -1,37 +1,474 @@
-# Каталог доменных событий (EKAS: домен → типизированные связи/YAML).
-# Контракт: specs/domain/_contract.yaml; README: specs/domain/README.md;
-# протокол: specs/AGENTS.md.
-# Имя файла: domain-events.yaml
-# События — PascalCase; внешние webhook-представления — dotted kebab-case.
-# Каталог расширяет vision.md §2.4, не дублируя его.
-
+# Каталог доменных событий VEDO Hub. Расширяет vision.md §2.4.
 version: 1
-
 events:
-  - name: <DomainEventName>
-    trigger: "<что произошло>"
-    producer: "<context-id / component>"
-    consumers:
-      - "<context-id / component>"
-    payload:
-      id: uuid
-      state: string
-      occurredAt: date-time
-    webhook:
-      name: "<domain>.<event>"
-      idempotencyKey: "eventId"
-    traceability:
-      - VF*
-      - UC-<domain>.<subdomain>.<action>
-
+- name: ClassCreated
+  trigger: Нажатие "Сохранить" в форме класса
+  producer: ontology-service
+  consumers:
+  - versioning-service
+  - frontend
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.class-created
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: ClassHierarchyChanged
+  trigger: Drag-n-drop класса
+  producer: ontology-service
+  consumers:
+  - versioning-service
+  - frontend
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.class-hierarchy-changed
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: CommitCreated
+  trigger: Нажатие "Commit"
+  producer: versioning-service
+  consumers:
+  - ontology-service
+  - webhook-dispatcher
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.commit-created
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: BranchMerged
+  trigger: Завершение слияния веток
+  producer: versioning-service
+  consumers:
+  - ontology-service
+  - frontend
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.branch-merged
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: CommentAdded
+  trigger: Добавление комментария к сущности (классу, свойству, индивиду)
+  producer: commenting-service
+  consumers:
+  - notification-service
+  - frontend
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.comment-added
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: OntologyExported
+  trigger: Запрос на экспорт
+  producer: ontology-service
+  consumers:
+  - object-storage
+  - frontend
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.ontology-exported
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: OntologyImported
+  trigger: Загрузка файла
+  producer: ontology-service
+  consumers:
+  - versioning-service
+  - object-storage
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.ontology-imported
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: BackupCreated
+  trigger: '`vedo-cli backup create --full` или расписание'
+  producer: vedo-cli
+  consumers:
+  - postgres
+  - neo4j
+  - object-storage
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.backup-created
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: MigrationApplied
+  trigger: '`vedo-cli migrate apply`'
+  producer: vedo-cli
+  consumers:
+  - postgres
+  - neo4j
+  - audit-log
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.migration-applied
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: IncidentDiagnosed
+  trigger: '`vedo-cli diagnose trace --id <trace_id>`'
+  producer: vedo-cli
+  consumers:
+  - opentelemetry-stack
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.incident-diagnosed
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: SnapshotCreated
+  trigger: Нажатие "Создать снэпшот"
+  producer: publisher-service
+  consumers:
+  - public-browse-api
+  - serving-neo4j
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.snapshot-created
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: OntologyPublished
+  trigger: Публикация снэпшота
+  producer: publisher-service
+  consumers:
+  - public-browse-api
+  - frontend
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.ontology-published
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: SupportTicketCreated
+  trigger: Заполнение формы на портале поддержки / in-app виджет «Сообщить о проблеме»
+  producer: support-service
+  consumers:
+  - pagerduty
+  - slack
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.support-ticket-created
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: TicketEscalated
+  trigger: Истечение времени реакции SLA (L1 не ответил за 30 минут для P0 или за 2 часа для P1 в Enterprise Custom)
+  producer: support-service
+  consumers:
+  - pagerduty
+  - csm
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.ticket-escalated
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: NaturalLanguageQueryExecuted
+  trigger: Отправка NL-запроса через кнопку «Микрофон» в GUI Query Builder
+  producer: ai-orchestration-service
+  consumers:
+  - llm-provider
+  - audit-log
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.natural-language-query-executed
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: FeedbackReceived
+  trigger: Отправка формы NPS / «Оставить отзыв»
+  producer: metrics-service
+  consumers:
+  - analytics
+  - roadmap
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.feedback-received
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: IncidentPublished
+  trigger: Создание инцидента на основе P0/P1 алерта
+  producer: metrics-service
+  consumers:
+  - status-page
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.incident-published
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: OntologyForked
+  trigger: Нажатие «Форкнуть» на странице онтологии
+  producer: ontology-service
+  consumers:
+  - versioning-service
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.ontology-forked
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: PullRequestCreated
+  trigger: Завершение создания PR из форка/ветки
+  producer: versioning-service
+  consumers:
+  - ontology-service
+  - notification-service
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.pull-request-created
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: OntologyStarred
+  trigger: Нажатие «Звезда» на странице онтологии
+  producer: ontology-service
+  consumers:
+  - metrics-service
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.ontology-starred
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: DOIRegistered
+  trigger: Публикация новой версии онтологии
+  producer: publisher-service
+  consumers:
+  - doi-registry
+  - frontend
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.d-o-i-registered
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: OntologyGeneratedFromNL
+  trigger: Отправка NL-описания для генерации OWL
+  producer: ai-orchestration-service
+  consumers:
+  - llm-provider
+  - ontology-service
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.ontology-generated-from-n-l
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: OntologyExtractedFromDocument
+  trigger: Загрузка документа и подтверждение импорта
+  producer: document-extractor
+  consumers:
+  - llm-provider
+  - ontology-service
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.ontology-extracted-from-document
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: SparqlQueryBuilt
+  trigger: Drag-n-drop построение запроса в визуальном конструкторе
+  producer: frontend
+  consumers:
+  - api-gateway
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.sparql-query-built
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: GroupCreated
+  trigger: Создание группы через UI или API
+  producer: auth-service
+  consumers:
+  - audit-log
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.group-created
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: ProjectCreated
+  trigger: Создание проекта в группе
+  producer: auth-service
+  consumers:
+  - versioning-service
+  - audit-log
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.project-created
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: MemberAddedToGroup
+  trigger: Назначение роли участнику на уровне группы
+  producer: auth-service
+  consumers:
+  - audit-log
+  - notification-service
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.member-added-to-group
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: MemberRemovedFromGroup
+  trigger: Отзыв роли у участника на уровне группы
+  producer: auth-service
+  consumers:
+  - audit-log
+  - notification-service
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.member-removed-from-group
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
+- name: ProjectMovedToGroup
+  trigger: Перенос проекта в другую группу
+  producer: auth-service
+  consumers:
+  - versioning-service
+  - audit-log
+  payload:
+    id: uuid
+    state: string
+    occurredAt: date-time
+  webhook:
+    name: vedo.project-moved-to-group
+    idempotencyKey: eventId
+  traceability:
+  - VF2
+  - VF3
 cascades:
-  - from: <DomainEventA>
-    to:
-      - <DomainEventB>
-      - <DomainEventC>
-
-# Правила:
-# - одно событие — одна запись; имя устойчиво;
-# - payload — эскиз, не замена AsyncAPI-контракту (specs/contracts/events/);
-# - webhook идемпотентен, ключ идемпотентности входит в payload;
-# - события не пересекают границы контекстов без явного контракта.
+- from: CommitCreated
+  to:
+  - BranchMerged
+  - OntologyPublished
+- from: SnapshotCreated
+  to:
+  - OntologyPublished
+- from: ProjectCreated
+  to:
+  - CommitCreated

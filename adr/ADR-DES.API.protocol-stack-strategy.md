@@ -15,7 +15,7 @@ REQ-FR-api.contract.protocol-stack
 **Ключевые ограничения:** Существенные ограничения в исходном ADR не зафиксированы.
 
 ## Требование-источник
-- `REQ-FUN.API.protocol-stack.md`
+- `REQ-FR-api.contract.protocol-stack.md`
 
 ## Решение
 

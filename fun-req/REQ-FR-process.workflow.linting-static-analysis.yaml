@@ -1,0 +1,59 @@
+id: REQ-FR-process.workflow.linting-static-analysis
+title: REQ-FR-process.workflow.linting-static-analysis
+status: approved
+class: as is
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: '# Linting & Static Analysis Requirements v1.0'
+topics:
+- process
+keyFacts:
+- id: F1
+  fact: '|**TypeScript/Vue**|frontend,publish-browse-ui|Biome|biome.json|≥1.9|'
+  source: REQ-FUN.PROCESS.linting-static-analysis
+- id: F2
+  fact: '|**Go**|api-gateway,auth-service,commenting-service,ticket-api,ticket-notifier,ticket-telemetry-listener,ticket-sync,support-service|golangci-lint|.golangci.yml|≥1.59|'
+  source: REQ-FUN.PROCESS.linting-static-analysis
+- id: F3
+  fact: '|**Rust**|ontology-service,versioning-service,publisher-service,public-browse-api|Clippy(cargo)|[lints.clippy]вCargo.toml|≥1.77|'
+  source: REQ-FUN.PROCESS.linting-static-analysis
+- id: F4
+  fact: '|**Python**|metrics-service,ticket-classifier|Ruff|[tool.ruff]вpyproject.toml|≥0.4|'
+  source: REQ-FUN.PROCESS.linting-static-analysis
+tbd:
+- TBD-process3
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-git.branches.manage-branch-workflow
+  userStory:
+  - US-git.branches.create-merge
+  problems: []
+  businessRules:
+  - BR-action.merge-request-workflow
+events:
+- CommitCreated
+related:
+- BR-action.merge-request-workflow
+description: '# Linting & Static Analysis Requirements v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.PROCESS.linting-static-analysis | | **Уровень** | FUN | | **Атрибут качества** | Implementation | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Что описывает Документ фиксирует требования к статическому анализу и линтингу кодовой базы VEDO Core, определяет инструменты, правила, gate''ы и ответственность за соблюдение качества кода на каждом этапе разработки. Цель: обеспечить единообразие кода, предотвратить дефекты на ранней стадии, автоматизировать проверку качества в CI/CD. ## 1) Инструменты по языкам | Язык | Сервисы | Линтер | Конфигурация | Версия | |------|---------|--------|-------------|--------| | **TypeScript/Vue** | frontend, publish-browse-ui | Biome | biome.json | ≥ 1.9 | | **Go** | api-gateway, auth-service, commenting-service, ticket-api, ticket-notifier, ticket-telemetry-listener, ticket-sync,
+  support-service | golangci-lint | .golangci.yml | ≥ 1.59 | | **Rust** | ontology-service, versioning-service, publisher-service, public-browse-api | Clippy (cargo) | [lints.clippy] в Cargo.toml | ≥ 1.77 | | **Python** | metrics-service, ticket-classifier | Ruff | [tool.ruff] в pyproject.toml | ≥ 0.4 | ## 2) Правила линтинга ### 2.1 TypeScript/Vue (Biome + vue-tsc) Biome** (стиль и синтаксис): recommended: true — базовый набор правил Biome noUnusedVariables: error — неиспользуемые переменные запрещены (отключено для *.vue, см. ниже) noUnusedImports: error — неиспользуемые импорты запрещены noExplicitAny: warn — использование any требует обоснования noConsoleLog: warn — console.log только для отладки useConst: error — предпочитать const перед let useImportType: error — type-only импорты через import type quoteStyle: single — одинарные кавычки semicolons: asNeeded — точки с запятой только где необходимы lineWidth: 100 — максимальная ширина строки vue-tsc** (проверка типов Vue SFC): vue-tsc
+  --noEmit '
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| **TypeScript/Vue** | frontend, publish-browse-ui | Biome | biome.json | ≥ 1.9 |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| **Go** | api-gateway, auth-service, commenting-service, ticket-api, ticket-notifier, ticket-telemetry-listener, ticket-sync, support-service | golangci-lint | .golangci.yml | ≥ 1.59 |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| **Rust** | ontology-service, versioning-service, publisher-service, public-browse-api | Clippy (cargo) | [lints.clippy] в Cargo.toml | ≥ 1.77 |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| **Python** | metrics-service, ticket-classifier | Ruff | [tool.ruff] в pyproject.toml | ≥ 0.4 |'
+  then: критерий выполнен и подтверждён проверкой

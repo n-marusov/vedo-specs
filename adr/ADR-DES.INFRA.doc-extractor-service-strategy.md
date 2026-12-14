@@ -41,12 +41,12 @@ VEDO Hub внедряет извлечение OWL-онтологии из за�
 
 ## Требование-источник
 
-- `REQ-FUN.API.doc-extract-supported-formats`
-- `REQ-FUN.API.doc-extract-flow`
-- `REQ-FUN.API.doc-extract-sequence-schema`
-- `REQ-NFR.API.doc-extract-performance`
-- `REQ-NFR.SECURITY.doc-extract-security`
-- `REQ-USR.UI.doc-extract-upload`
+- `REQ-FR-api.contract.doc-extract-supported-formats`
+- `REQ-FR-api.contract.doc-extract-flow`
+- `REQ-FR-api.contract.doc-extract-sequence-schema`
+- `REQ-NFR-api.functional-suitability.doc-extract-performance`
+- `REQ-NFR-security.security.doc-extract-security`
+- `REQ-FR-ui.experience.doc-extract-upload`
 - `specs/vision.md` (F14.4, F14.6, F14.7, F14.8)
 
 ## Решение
@@ -128,7 +128,7 @@ VEDO Hub внедряет извлечение OWL-онтологии из за�
 
 ### 3. Sequence JSON Schema
 
-LLM возвращает JSON строгой структуры (см. `REQ-FUN.API.doc-extract-sequence-schema`). Ключевые типы операций:
+LLM возвращает JSON строгой структуры (см. `REQ-FR-api.contract.doc-extract-sequence-schema`). Ключевые типы операций:
 
 | op | Описание | Обязательные поля |
 |---|---|---|
@@ -154,7 +154,7 @@ LLM возвращает JSON строгой структуры (см. `REQ-FUN.
 
 ### 5. LLM-интеграция
 
-- Используется существующий LLM Policy Router (см. `REQ-FUN.API.llm-policy`).
+- Используется существующий LLM Policy Router (см. `REQ-FR-api.contract.llm-policy`).
 - Промпт: system prompt (изолированный, запрещающий вредоносный вывод) + содержимое документа.
 - Чанкинг: при превышении контекста LLM документ разбивается на секции с сохранением структуры.
 - Retry: до 3 попыток при ошибке LLM.

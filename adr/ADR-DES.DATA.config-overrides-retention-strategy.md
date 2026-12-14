@@ -23,7 +23,7 @@ ADR-DES.INFRA.support-metadata-isolation-strategy
 GDPR и 152-ФЗ не устанавливают отдельный прямой retention именно для config overrides как технического класса данных. Для этой категории политика выбирается на основе принципов минимизации данных, privacy-by-design, правовых исключений (legal hold, right to erasure) и операционных ожиданий Enterprise-клиентов по восстановлению.
 
 ## Требование-источник
-- `human/artifacts/requirements/REQ-NFR.INFRA.support-metadata-isolation.md` (раздел `Deployment Config Overrides Retention`, R-01..R-08)
+- `human/artifacts/requirements/REQ-NFR-infra.reliability.support-metadata-isolation.md` (раздел `Deployment Config Overrides Retention`, R-01..R-08)
 - `ADR-DES.DATA.account-closure-retention-strategy`
 - `ADR-DES.INFRA.support-metadata-isolation-strategy`
 
@@ -108,6 +108,6 @@ WHERE tenant_id = $1
 - `ADR-DES.DATA.account-closure-retention-strategy`
 - `ADR-DES.INFRA.backup-policy-strategy`
 - `ADR-IMPL.STACK.vedo-cli-framework-strategy`
-- `human/artifacts/requirements/REQ-NFR.INFRA.support-metadata-isolation.md`
+- `human/artifacts/requirements/REQ-NFR-infra.reliability.support-metadata-isolation.md`
 
 ---

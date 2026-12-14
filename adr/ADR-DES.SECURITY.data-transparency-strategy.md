@@ -21,7 +21,7 @@ ADR-DES.API.llm-policy-router-strategy
 
 ## Контекст
 
-Стратегия роутинга LLM-запросов (`ADR-DES.API.llm-policy-router-strategy`) определяет техническую сторону: какой провайдер, для какой онтологии, с consent или без. Consent-диалог перед первым NL-запросом уже описан в `REQ-USR.UI.external-llm-consent`.
+Стратегия роутинга LLM-запросов (`ADR-DES.API.llm-policy-router-strategy`) определяет техническую сторону: какой провайдер, для какой онтологии, с consent или без. Consent-диалог перед первым NL-запросом уже описан в `REQ-FR-ui.experience.external-llm-consent`.
 
 Однако остались нераскрытыми аспекты прозрачности:
 
@@ -35,14 +35,14 @@ ADR-DES.API.llm-policy-router-strategy
 **Реалистичная позиция VEDO (архитектурное решение):**
 > В SaaS данные передаются внешнему LLM-провайдеру. Это архитектурный факт. VEDO **не даёт ложных гарантий** о неиспользовании данных для обучения — такие гарантии от стороннего провайдера являются юридической фикцией. Единственная альтернатива для полного контроля — on-premise с локальной LLM.
 
-Эта позиция зафиксирована в `REQ-FUN.DOC.llm-privacy-policy` и `REQ-BIZ.SUP.tier-data-transparency`.
+Эта позиция зафиксирована в `REQ-FR-docs.content.llm-privacy-policy` и `BR-fact.tier-data-transparency`.
 
 ## Требование-источник
 
-- `REQ-USR.UI.consent-withdrawal` — отзыв согласия (новое, дополняет `REQ-USR.UI.external-llm-consent`)
-- `REQ-USR.UI.provider-change-notification` — уведомление о смене провайдеров (новое)
-- `REQ-FUN.DOC.llm-privacy-policy` — раздел в документации (новое)
-- `REQ-BIZ.SUP.tier-data-transparency` — различие по тарифам (новое)
+- `REQ-FR-ui.experience.consent-withdrawal` — отзыв согласия (новое, дополняет `REQ-FR-ui.experience.external-llm-consent`)
+- `REQ-FR-ui.experience.provider-change-notification` — уведомление о смене провайдеров (новое)
+- `REQ-FR-docs.content.llm-privacy-policy` — раздел в документации (новое)
+- `BR-fact.tier-data-transparency` — различие по тарифам (новое)
 
 Остальные аспекты (consent-диалог, выбор провайдера, on-premise как альтернатива, аудит) уже покрыты `ADR-DES.API.llm-policy-router-strategy` и связанными REQ Блока 1.1.
 
@@ -56,7 +56,7 @@ VEDO явно декларирует в privacy policy и документаци
 
 > «VEDO Hub SaaS передаёт данные онтологии внешним LLM-провайдерам (OpenAI, Anthropic, Google). Это необходимо для работы AI-функций. VEDO не может гарантировать, что провайдеры не используют данные для обучения моделей — это определяется политикой самого провайдера. Если вам нужен полный контроль над данными, используйте VEDO Hub on-premise с локальной LLM.»
 
-Документация (`REQ-FUN.DOC.llm-privacy-policy`) и тарифная страница (`REQ-BIZ.SUP.tier-data-transparency`) явно отражают эту позицию.
+Документация (`REQ-FR-docs.content.llm-privacy-policy`) и тарифная страница (`BR-fact.tier-data-transparency`) явно отражают эту позицию.
 
 ### 2. Отзыв согласия (Consent Withdrawal)
 
@@ -70,11 +70,11 @@ VEDO явно декларирует в privacy policy и документаци
   → Повторное согласие доступно
 ```
 
-**Отличие от существующего consent:** Существующий consent работает на уровне сессии (до закрытия вкладки). Отзыв — на уровне аккаунта (персистентный, до повторного согласия). Реализация: `REQ-USR.UI.consent-withdrawal`.
+**Отличие от существующего consent:** Существующий consent работает на уровне сессии (до закрытия вкладки). Отзыв — на уровне аккаунта (персистентный, до повторного согласия). Реализация: `REQ-FR-ui.experience.consent-withdrawal`.
 
 ### 3. Уведомление о смене провайдеров
 
-При добавлении или удалении LLM-провайдера все активные пользователи получают уведомление (in-app banner на 7 дней + email). Содержит: название провайдера, ссылку на privacy policy, дату изменения. Реализация: `REQ-USR.UI.provider-change-notification`.
+При добавлении или удалении LLM-провайдера все активные пользователи получают уведомление (in-app banner на 7 дней + email). Содержит: название провайдера, ссылку на privacy policy, дату изменения. Реализация: `REQ-FR-ui.experience.provider-change-notification`.
 
 ### 4. Тарифные различия
 

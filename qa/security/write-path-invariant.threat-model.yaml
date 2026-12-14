@@ -1,0 +1,48 @@
+version: 1
+scope:
+  name: Запись в онтологию — инвариант пути записи
+  description: Обход ветки/коммита через прямые CRUD или импорт.
+  c4:
+    context: specs/c4/workspace.dsl
+    container: specs/c4/workspace.dsl
+assets:
+- id: A-001
+  name: История версий
+  description: Коммиты и ветки как источник истины.
+  owner: domain-architect
+trustBoundaries:
+- id: TB-001
+  name: API Gateway → ontology-service
+  between:
+  - gateway
+  - ontology
+  controls:
+  - branch-scope
+  - validation
+threats:
+- id: T-001
+  category: tampering
+  asset: A-001
+  component: ontology
+  description: Прямой PUT/DELETE в main без коммита.
+  likelihood: high
+  impact: high
+  mitigations:
+  - Отклонение записи без ref/branch
+  - Негативный тест на прямой write
+  requirements:
+  - REQ-NFR-security.functional-suitability.authorization-regression-gates
+  - REQ-NFR-security.functional-suitability.authorization-regression-gates
+  status: open
+- id: T-002
+  category: repudiation
+  asset: A-001
+  component: versioning
+  description: Коммит не применяет дельту к графу, история расходится с состоянием.
+  likelihood: medium
+  impact: high
+  mitigations:
+  - Контрактный тест commit→apply delta
+  requirements:
+  - REQ-NFR-security.functional-suitability.authorization-regression-gates
+  status: open

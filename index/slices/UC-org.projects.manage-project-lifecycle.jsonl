@@ -1,1 +1,2 @@
 {"fragment":"UC-org.projects.manage-project-lifecycle#header","id":"UC-org.projects.manage-project-lifecycle","lines":[1,22],"path":"specs/use-cases/UC-org.projects.manage-project-lifecycle.puml","role":"use-case","slice":"UC-org.projects.manage-project-lifecycle","tokens":204}
+{"fragment":"US-org.projects.create#header","id":"US-org.projects.create","lines":[1,14],"path":"specs/user-stories/US-org.projects.create.feature","role":"user-story","slice":"UC-org.projects.manage-project-lifecycle","tokens":90}

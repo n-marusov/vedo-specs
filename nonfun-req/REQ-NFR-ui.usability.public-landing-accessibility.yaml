@@ -1,0 +1,44 @@
+id: REQ-NFR-ui.usability.public-landing-accessibility
+title: REQ-NFR-ui.usability.public-landing-accessibility
+status: proposed
+class: to be
+priority: P0
+area: ui
+function:
+- VF1
+domain: ui
+summary: '## Требование R6: REQ-NFR.UI.public-landing.accessibility — Доступность лендинга'
+topics:
+- ui
+normativeValues:
+- id: NV1
+  metric: Доступность
+  target: не задано
+  phase: as is
+  current: TBD
+  source: REQ-NFR.UI.public-landing.accessibility
+tbd:
+- TBD-process3
+- TBD-covui1
+quality:
+  characteristic: usability
+  subcharacteristic: usability
+  metric: Доступность
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '## Требование R6: REQ-NFR.UI.public-landing.accessibility — Доступность лендинга | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.UI.public-landing.accessibility | | **Уровень** | NFR | | **Атрибут качества** | Usability | | **Приоритет** | P1 | | **Статус** | ЧЕРНОВИК | | **Источник** | REQ-NFR.UI.accessibility; REQ-NFR.UI.wcag-mvp-scenarios | | **Критерии приёмки** | Lighthouse Accessibility ≥ 90; axe-core — 0 critical violations | ### Описание WCAG 2.1 Level AA как минимум для hero, CTA и навигации Все изображения (иконки, фоновый граф) имеют alt-текст CTA-кнопки контрастны (ratio ≥ 4.5:1) Клавиатурная навигация: Tab по карточкам демо, Enter для открытия lang="ru" на <html> (основной язык — русский, целевая аудитория vision.md) ### Критерии приёмки [ ] Lighthouse Accessibility ≥ 90 [ ] axe-core — 0 critical violations на десктопе и мобильном [ ] Табуляция доходит до всех интерактивных элементов [ ] Контраст текста CTA ≥ 4.5:1 ## Требование R7:'
+acceptanceCriteria:
+- id: AC-1
+  metric: Доступность
+  target: TBD-process3
+  verification: TBD-process3

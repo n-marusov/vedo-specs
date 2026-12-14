@@ -51,20 +51,20 @@ VEDO Hub внедряет импорт из Excel→OWL (F14.4) — функци
 
 ## Требование-источник
 
-- `REQ-FUN.API.excel-error-threshold`
-- `REQ-NFR.API.excel-max-rows`
-- `REQ-NFR.API.excel-max-size`
-- `REQ-FUN.API.excel-import-block`
-- `REQ-USR.UI.excel-error-report`
-- `REQ-USR.UI.excel-preview`
-- `REQ-FUN.API.excel-validation`
-- `REQ-FUN.API.excel-duplicate-handling`
-- `REQ-NFR.API.excel-async-import`
-- `REQ-USR.UI.excel-progress`
-- `REQ-FUN.API.excel-supported-formats`
-- `REQ-USR.UI.excel-templates`
-- `REQ-NFR.SECURITY.excel-import-security`
-- `REQ-USR.UI.excel-export-error-report`
+- `REQ-FR-api.contract.excel-error-threshold`
+- `REQ-NFR-api.performance-efficiency.excel-max-rows`
+- `REQ-NFR-api.performance-efficiency.excel-max-size`
+- `REQ-FR-api.contract.excel-import-block`
+- `REQ-FR-ui.experience.excel-error-report`
+- `REQ-FR-ui.experience.excel-preview`
+- `REQ-FR-api.contract.excel-validation`
+- `REQ-FR-api.contract.excel-duplicate-handling`
+- `REQ-NFR-api.performance-efficiency.excel-async-import`
+- `REQ-FR-ui.experience.excel-progress`
+- `REQ-FR-api.contract.excel-supported-formats`
+- `REQ-FR-ui.experience.excel-templates`
+- `REQ-NFR-security.security.excel-import-security`
+- `REQ-FR-ui.experience.excel-export-error-report`
 
 ## Решение
 

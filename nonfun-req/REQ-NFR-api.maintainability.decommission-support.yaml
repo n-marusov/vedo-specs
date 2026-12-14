@@ -1,0 +1,42 @@
+id: REQ-NFR-api.maintainability.decommission-support
+title: Обеспечить поддержку клиентов после отключения endpoint'а в течение переходного периода.
+status: proposed
+class: to be
+priority: P1
+area: api
+function:
+- VF16
+domain: api
+summary: Обеспечить поддержку клиентов после отключения endpoint'а в течение переходного периода.
+topics:
+- api
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: 30 дней
+  phase: as is
+  current: TBD
+  source: REQ-NFR.API.decommission-support
+tbd: []
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: quality-threshold
+  target: 30 дней
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '| Период после отключения | Уровень поддержки | |--------------------------|-------------------| | 0–30 дней | Полная поддержка по вопросам миграции | | 31–90 дней | Консультации по документации и FAQ | | > 90 дней | Self-service (документация, FAQ) | Документация доступна бессрочно. Enterprise-клиенты получают расширенную поддержку.'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: 30 дней
+  verification: проверка в CI с блокировкой при нарушении

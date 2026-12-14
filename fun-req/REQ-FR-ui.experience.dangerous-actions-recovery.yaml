@@ -1,0 +1,33 @@
+id: REQ-FR-ui.experience.dangerous-actions-recovery
+title: Определить требования к подтверждению и восстановлению опасных действий в онтологии.
+status: approved
+class: as is
+priority: P1
+function:
+- VF1
+channel: GUI
+summary: Определить требования к подтверждению и восстановлению опасных действий в онтологии.
+topics:
+- ui
+keyFacts:
+- id: F1
+  fact: 'Опасные действия в VEDO Core (удаление класса, перемещение в иерархии, массовый импорт, массовое редактирование) должны: Показывать пользователю preview последствий до подтверждения (dry-run) Быть обратимыми (undo/rollba'
+  source: REQ-USR.UI.dangerous-actions-recovery
+tbd:
+- TBD-process3
+source:
+  useCase:
+  - UC-browse.graph.view-ontology-graph-with-pagination
+  userStory:
+  - US-browse.graph.paginated
+  problems: []
+  businessRules: []
+events:
+- CommentAdded
+related: []
+description: 'Опасные действия в VEDO Core (удаление класса, перемещение в иерархии, массовый импорт, массовое редактирование) должны: Показывать пользователю preview последствий до подтверждения (dry-run) Быть обратимыми (undo/rollback) Иметь единый flow: preview → confirm → execute → undo Каждое опасное действие должно моделироваться как Command с обязательным dry-run preview и обратимым исполнением через единый Dangerous Action Flow.'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'Опасные действия в VEDO Core (удаление класса, перемещение в иерархии, массовый импорт, массовое редактирование) должны: Показывать пользователю preview последствий до подтверждения (dry-run) Быть обр'
+  then: критерий выполнен и подтверждён проверкой

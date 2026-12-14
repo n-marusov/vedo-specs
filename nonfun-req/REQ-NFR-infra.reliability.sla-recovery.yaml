@@ -1,0 +1,44 @@
+id: REQ-NFR-infra.reliability.sla-recovery
+title: REQ-NFR-infra.reliability.sla-recovery
+status: approved
+class: as is
+priority: P0
+area: infra
+function:
+- VF1
+domain: infra
+summary: '# SLA восстановления — RTO/RPO'
+topics:
+- infra
+normativeValues:
+- id: NV1
+  metric: SLA
+  target: 99.9 %
+  phase: as is
+  current: TBD
+  source: REQ-NFR.INFRA.sla-recovery
+tbd:
+- TBD-covinfra1
+quality:
+  characteristic: reliability
+  subcharacteristic: reliability
+  metric: SLA
+  target: 99.9 %
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# SLA восстановления — RTO/RPO | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.INFRA.sla-recovery | | **Уровень** | NFR | | **Атрибут качества** | Reliability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Документированы SLA для восстановления после отказов VEDO Core. ## RTO (цель времени восстановления) Политика SLO доступности: human/artifacts/requirements/соответствующее требование Основной базовый уровень для MVP SaaS — 99.9%. Enterprise production — 99.95%. Premium Enterprise — 99.99% только по отдельному согласованию и при отдельной HA-архитектуре. ### По уровням критичности | Уровень | Пример | RTO (цель) | RTO (жесткий предел) | |---------|--------|------------|----------------------| | **Критический (1)** | Полный отказ всех сервисов | 4 часа | 8 часов | | **Высокий (2)** | Падение Ontology Service | 1 час | 2 часа | | **Средний (3)** | Деградация функциональности | 8 часов | 24 часа | | **Низкий
+  (4)** | Потеря производительности | 24 часа | 72 часа | ### По компонентам | Компонент | RTO | Приоритет | |-----------|-----|-----------| | Neo4j (Triple Store) | 1 час | 1 | | PostgreSQL (Version Store) | 2 часа | 2 | | Redis Cluster | 30 минут | 3 | | Frontend + CDN | 2 часа | 2 | | RabbitMQ/Kafka | 3 часа | 4 | ### SLA для клиентов yaml sla: uptime: mvp_saas: 99.9% # ~43 мин/мес enterprise_production: 99.95% # ~22 мин/мес premium_enterprise: 99.99% # ~4.3 мин/мес, по согласованию internal_quarterly_objective: 99.95% rto: mvp_saas_critical: 4 hours enterprise_critical: 2 hours premium_enterprise_critical: 30 minutes high: 1 hour ## RPO (цель точки восстановления) | Тип данных | RPO | Метод | |------------|-----|-------| | **TBox (классы, свойства)** | 5 минут | Синхронная репликация Neo4j | | **ABox (индивиды)** | 15 минут | Асинхронная репликация + WAL | | **Коммиты, ветки** | 1 час | Ежечасный бэкап PostgreSQL | | **LFS-объекты** | 24 часа | Geo-репликация S3/MinIO | ## Процедура'
+acceptanceCriteria:
+- id: AC-1
+  metric: SLA
+  target: 99.9 %
+  verification: проверка в CI с блокировкой при нарушении

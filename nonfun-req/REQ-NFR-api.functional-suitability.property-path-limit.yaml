@@ -1,0 +1,43 @@
+id: REQ-NFR-api.functional-suitability.property-path-limit
+title: Ограничить длину property path в SPARQL-запросах для предотвращения DoS через экспоненциальный обход графа.
+status: proposed
+class: to be
+priority: P0
+area: api
+function:
+- VF16
+domain: api
+summary: Ограничить длину property path в SPARQL-запросах для предотвращения DoS через экспоненциальный обход графа.
+topics:
+- api
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: ≤ 10 hops** (количество шагов в property path).
+  phase: as is
+  current: TBD
+  source: REQ-CON.API.property-path-limit
+tbd:
+- TBD-covapi1
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: quality-threshold
+  target: ≤ 10 hops** (количество шагов в property path).
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: Пороговое значение:** **≤ 10 hops** (количество шагов в property path). Запрещённые паттерны без явного ограничения:** rdfs:subClassOf*, owl:sameAs*, rdfs:subPropertyOf* Любые property path с * или + без явного LIMIT или ограничения длины Сообщение при блокировке:** «Запрос содержит property path без ограничения длины. Максимальная длина — 10 hops. Добавьте LIMIT или используйте фиксированный path.»
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: ≤ 10 hops** (количество шагов в property path).
+  verification: проверка в CI с блокировкой при нарушении

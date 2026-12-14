@@ -1,0 +1,49 @@
+id: REQ-FR-api.contract.migration-guide
+title: Обеспечить клиентов документацией по миграции при deprecation endpoint'ов.
+status: proposed
+class: to be
+priority: P0
+function:
+- VF16
+channel: API
+summary: Обеспечить клиентов документацией по миграции при deprecation endpoint'ов.
+topics:
+- api
+keyFacts:
+- id: F1
+  fact: 'Руководство по миграции доступно в день объявления и содержит:'
+  source: REQ-FUN.API.migration-guide
+tbd:
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related: []
+description: 'Руководство по миграции доступно в день объявления и содержит: 1. **Объявление:** Какой endpoint deprecation, дата отключения. 2. **Причина:** Почему отключается. 3. **Альтернатива:** Какой endpoint использовать вместо deprecated. 4. **Примеры:** Запросы до и после. 5. **FAQ:** Частые вопросы. 6. **Поддержка:** Контакты.'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Доступно в день объявления.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Все 6 разделов присутствуют.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: На русском и английском.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Ссылка в заголовке Link.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Обновляется при изменении сроков.
+  then: критерий выполнен и подтверждён проверкой

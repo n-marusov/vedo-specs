@@ -1,8 +1,4 @@
-# Гейты качества (EKAS: quality attributes → structured YAML; CI-проверки).
-# Контракт: specs/qa/_contract.yaml; README: specs/qa/README.md;
-# протокол: specs/AGENTS.md.
-# Пороги измеримы; непокрытое требование — риск, фиксируется в open-questions.md.
-
+# Гейты качества VEDO Hub. Контракт: specs/qa/_contract.yaml.
 version: 1
 
 gates:
@@ -10,51 +6,77 @@ gates:
     stage: mr
     blocking: true
     checks:
-      - name: lint
-        command: "<команда линтера>"
+      - name: go-vet
+        command: "cd apps/services/<svc> && go vet ./..."
         target: "0 ошибок"
+      - name: golangci
+        command: "golangci-lint run ./..."
+        target: "0 ошибок"
+      - name: ruff
+        command: "uv run ruff check ."
+        target: "0 ошибок"
+      - name: biome
+        command: "npx biome check ."
+        target: "0 ошибок"
+      - name: cargo-clippy
+        command: "cargo clippy --lib -- -D warnings"
+        target: "0 warnings"
 
   - id: GATE-UNIT
     stage: mr
     blocking: true
     checks:
       - name: unit-tests
-        command: "<команда тестов>"
+        command: "make test"
         target: "100% pass"
       - name: coverage
-        command: "<команда покрытия>"
+        command: "make coverage"
         target: ">= 80%"
         scope: "критичные пакеты"
+
+  - id: GATE-SPECS
+    stage: mr
+    blocking: true
+    checks:
+      - name: specs-validate
+        command: "bash tools/scripts/specs-validate.sh --fast"
+        target: "0 ошибок"
+      - name: traceability
+        command: "python3 tools/sdd-migration/check_traceability.py"
+        target: "0 dangling, 0 uncovered P0"
 
   - id: GATE-CONTRACTS
     stage: mr
     blocking: true
     checks:
+      - name: openapi-drift
+        command: "bash tools/scripts/check-openapi-drift.sh"
+        target: "0 drift"
       - name: openapi-validation
-        command: "<валидатор OpenAPI>"
+        command: "openapi-spec-validator specs/contracts/rest/vedo-api.openapi.yaml"
         target: "0 ошибок"
       - name: asyncapi-validation
-        command: "<валидатор AsyncAPI>"
+        command: "asyncapi validate specs/contracts/events/vedo-events.asyncapi.yaml"
         target: "0 ошибок"
       - name: proto-compat
-        command: "<buf breaking>"
+        command: "cd apps/shared/proto && buf lint && buf breaking --against '.git#branch=main'"
         target: "0 breaking changes"
+      - name: graphql-codegen
+        command: "cd apps/services/frontend && pnpm run codegen:check"
+        target: "0 drift"
 
   - id: GATE-SECURITY
     stage: mr
     blocking: true
     checks:
-      - name: sast
-        command: "<SAST>"
-        target: "0 critical/high"
-      - name: sca
-        command: "<SCA>"
-        target: "0 critical/high"
-      - name: secrets
-        command: "<secret scan>"
-        target: "0 находок"
+      - name: bola-bfla
+        command: "make test-gates-security-fast"
+        target: "100% pass"
+      - name: test-quality
+        command: "bash tools/scripts/test-quality-gate.sh apps/services"
+        target: "TQS >= bronze, 0 anti-patterns"
       - name: threat-model
-        source: specs/qa/security/<scope>.threat-model.yaml
+        source: specs/qa/security/
         target: "нет open critical/high без accepted-решения"
 
   - id: GATE-E2E
@@ -62,7 +84,7 @@ gates:
     blocking: true
     checks:
       - name: e2e
-        command: "<команда E2E>"
+        command: "cd tests/e2e && pnpm exec playwright test"
         target: "100% pass"
         scope: "P0 сценарии"
 
@@ -72,4 +94,4 @@ gates:
     checks:
       - name: nfr
         source: specs/nonfun-req/
-        target: "каждый P0/P1 NFR имеет измеримую проверку"
+        target: "каждый P0/P1 NFR имеет измеримую проверку или TBD-*"

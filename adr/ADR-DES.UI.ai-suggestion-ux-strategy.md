@@ -50,19 +50,19 @@ VEDO Hub внедряет AI-подсказки связей (F14.3) — фун�
 
 ## Требование-источник
 
-- `REQ-USR.UI.max-suggestions`
-- `REQ-FUN.API.suggestion-confidence-threshold`
-- `REQ-USR.UI.suggestion-ranking`
-- `REQ-USR.UI.confidence-indicator`
-- `REQ-USR.UI.suggestion-confirmation`
-- `REQ-FUN.API.suggestion-recalculation`
-- `REQ-FUN.API.suggestion-types`
-- `REQ-USR.UI.suggestion-interaction`
-- `REQ-FUN.DATA.suggestion-history`
-- `REQ-NFR.API.suggestion-latency`
-- `REQ-NFR.SECURITY.suggestion-privacy`
-- `REQ-BIZ.SUP.suggestion-cost`
-- `REQ-NFR.OPS.suggestion-analytics`
+- `REQ-FR-ui.experience.max-suggestions`
+- `REQ-FR-api.contract.suggestion-confidence-threshold`
+- `REQ-FR-ui.experience.suggestion-ranking`
+- `REQ-FR-ui.experience.confidence-indicator`
+- `REQ-FR-ui.experience.suggestion-confirmation`
+- `REQ-FR-api.contract.suggestion-recalculation`
+- `REQ-FR-api.contract.suggestion-types`
+- `REQ-FR-ui.experience.suggestion-interaction`
+- `REQ-FR-data.model.suggestion-history`
+- `REQ-NFR-api.performance-efficiency.suggestion-latency`
+- `REQ-NFR-security.security.suggestion-privacy`
+- `BR-fact.suggestion-cost`
+- `REQ-NFR-ops.maintainability.suggestion-analytics`
 
 ## Решение
 

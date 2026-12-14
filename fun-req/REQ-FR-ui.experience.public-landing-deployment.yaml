@@ -1,0 +1,46 @@
+id: REQ-FR-ui.experience.public-landing-deployment
+title: REQ-FR-ui.experience.public-landing-deployment
+status: proposed
+class: to be
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: '## Требование R7: REQ-FUN.UI.public-landing.deployment — Развёртывание лендинга'
+topics:
+- ui
+keyFacts:
+- id: F1
+  fact: '## Требование R7: REQ-FUN.UI.public-landing.deployment — Развёртывание лендинга'
+  source: REQ-FUN.UI.public-landing.deployment
+tbd:
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-browse.graph.view-ontology-graph-with-pagination
+  userStory:
+  - US-browse.graph.paginated
+  problems: []
+  businessRules: []
+events:
+- CommentAdded
+related: []
+description: '## Требование R7: REQ-FUN.UI.public-landing.deployment — Развёртывание лендинга | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.UI.public-landing.deployment | | **Уровень** | FUN | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | ЧЕРНОВИК | | **Источник** | ADR-DES.UI.public-landing-architecture; ROADMAP M5 | | **Критерии приёмки** | Лендинг развёрнут в publish-browse-ui; корневой URL отвечает без авторизации; docker-compose health check зелёный | ### Описание 7.1. Хостинг** Лендинг развёртывается в существующем сервисе publish-browse-ui (Vue 3, nginx) publish-browse-ui — отдельный Docker-контейнер, независимый от основного frontend Nginx обслуживает статику (HTML/CSS/JS) и проксирует API-запросы к public-browse-api Корневой URL (/) возвращает лендинг; /public/{slug} — просмотрщик демо-онтологии 7.2. Интеграция с public-browse-api** publish-browse-ui → HTTP → public-browse-api (Rust, порт из .env.dev) public-browse-api → gRPC →
+  ontology-service (за метаданными демо-проектов: classCount, propertyCount, граф) БЕЗ Keycloak/JWT — публичный доступ 7.3. Docker Compose** publish-browse-ui добавлен в deploy/docker-compose.yml (если ещё нет) Health check: curl http://publish-browse-ui:PORT/ → 200 Зависимость: public-browse-api (health check должен пройти до старта publish-browse-ui) ### Критерии приёмки [ ] docker compose up → лендинг доступен на порту publish-browse-ui [ ] curl http://localhost:PORT/ → 200, HTML содержит positioning statement (R1) [ ] curl http://localhost:PORT/public/{demo-slug} → 200, HTML содержит контейнер для Vue Flow [ ] Health check publish-browse-ui зелёный в docker compose ps ## Требование R8:'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] docker compose up → лендинг доступен на порту publish-browse-ui'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] curl http://localhost:PORT/ → 200, HTML содержит positioning statement (R1)'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] curl http://localhost:PORT/public/{demo-slug} → 200, HTML содержит контейнер для Vue Flow'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Health check publish-browse-ui зелёный в docker compose ps'
+  then: критерий выполнен и подтверждён проверкой

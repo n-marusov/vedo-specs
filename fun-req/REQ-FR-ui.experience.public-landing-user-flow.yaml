@@ -1,0 +1,56 @@
+id: REQ-FR-ui.experience.public-landing-user-flow
+title: REQ-FR-ui.experience.public-landing-user-flow
+status: proposed
+class: to be
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: '## Требование R8: REQ-USR.UI.public-landing.user-flow — Сквозной пользовательский сценарий'
+topics:
+- ui
+keyFacts:
+- id: F1
+  fact: '|**Критерииприёмки**|Неавторизованныйпосетительпроходитпуть:лендинг→демо-граф→регистрация—за≤3клика|'
+  source: REQ-USR.UI.public-landing.user-flow
+- id: F2
+  fact: Ограничениедлиныпути:отлендингадорегистрации—≤3клика(CTA→демо→регистрацияилиCTA→регистрация).
+  source: REQ-USR.UI.public-landing.user-flow
+- id: F3
+  fact: '[]Путь«лендинг→демо→регистрация»:≤3клика'
+  source: REQ-USR.UI.public-landing.user-flow
+- id: F4
+  fact: '|**Конкретныеметрикибезопасности**—«70%MTTRreduction»,«8.3Msecretleaksstopped»|VEDO:«45сек→<1сек»,«2часа→10минут»—каждаяметрикапривязанаксценариюизvision(P1–P13)|R4(метрики)|'
+  source: REQ-USR.UI.public-landing.user-flow
+tbd:
+- TBD-process3
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-browse.graph.view-ontology-graph-with-pagination
+  userStory:
+  - US-browse.graph.paginated
+  problems: []
+  businessRules: []
+events:
+- CommentAdded
+related: []
+description: '## Требование R8: REQ-USR.UI.public-landing.user-flow — Сквозной пользовательский сценарий | Атрибут | Значение | |---------|----------| | **ID** | REQ-USR.UI.public-landing.user-flow | | **Уровень** | USR | | **Атрибут качества** | Usability | | **Приоритет** | P0 | | **Статус** | ЧЕРНОВИК | | **Источник** | vision.md §2.5 «Сквозной MVP-сценарий» (шаги 1–14) | | **Связанные US/UC** | UC-platform.landing.first-visit-and-signup — прецедент использования; US-platform.landing.first-visit — пользовательская история (Gherkin) | | **Критерии приёмки** | Неавторизованный посетитель проходит путь: лендинг → демо-граф → регистрация — за ≤ 3 клика | ### Описание Сквозной сценарий «Бизнес-аналитик Мария впервые открывает VEDO Hub» описан в: Use Case:** UC-platform.landing.first-visit-and-signup — полный основной и альтернативные потоки, постусловия User Story:** US-platform.landing.first-visit — 6 сценариев в формате Gherkin (прямая регистрация, через демо, вход существующего, отказ public-browse-api,
+  путь учёного, путь разработчика) Ограничение длины пути: от лендинга до регистрации — ≤ 3 клика (CTA → демо → регистрация или CTA → регистрация). ### Критерии приёмки [ ] E2E Playwright-тест покрывает сценарий «лендинг → демо → регистрация» (без шага форка — форк тестируется отдельно) [ ] Путь «лендинг → регистрация» (прямой, без демо): 1 клик по primary CTA [ ] Путь «лендинг → демо → регистрация»: ≤ 3 клика [ ] После регистрации пользователь попадает в Dashboard (не обратно на лендинг) ## Связанные требования REQ-FUN.DATA.ontology-visibility-levels — visibility=public для демо-проектов REQ-NFR.UI.accessibility — общие требования доступности REQ-NFR.UI.wcag-mvp-scenarios — WCAG для MVP REQ-USR.UI.graph-navigation — навигация по графу (переиспользуется в R2) ROADMAP.md M5 «Public landing page + demo showcase» ADR-DES.UI.public-landing-architecture — архитектурное решение по структуре лендинга ## Референсные лендинги (анализ и заимствования) Анализ проведён в .ai-factory/RESEARCH.m'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] E2E Playwright-тест покрывает сценарий «лендинг → демо → регистрация» (без шага форка — форк тестируется отдельно)'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Путь «лендинг → регистрация» (прямой, без демо): 1 клик по primary CTA'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Путь «лендинг → демо → регистрация»: ≤ 3 клика'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] После регистрации пользователь попадает в Dashboard (не обратно на лендинг)'
+  then: критерий выполнен и подтверждён проверкой

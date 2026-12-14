@@ -1,0 +1,45 @@
+id: REQ-NFR-doc.maintainability.documentation-training
+title: Фиксирует минимально достаточные требования к обучению и документации VEDO Core для MVP, on-premise и enterprise поставок.
+status: approved
+class: as is
+priority: P1
+area: doc
+function:
+- VF1
+domain: docs
+summary: Фиксирует минимально достаточные требования к обучению и документации VEDO Core для MVP, on-premise и enterprise поставок.
+topics:
+- doc
+- docs
+normativeValues:
+- id: NV1
+  metric: RTO
+  target: <= 2 мин
+  phase: as is
+  current: TBD
+  source: REQ-NFR.DOC.documentation-training
+tbd: []
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: RTO
+  target: <= 2 мин
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Документация и Обучение | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.DOC.documentation-training | | **Уровень** | NFR | | **Атрибут качества** | Supportability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Назначение Фиксирует минимально достаточные требования к обучению и документации VEDO Core для MVP, on-premise и enterprise поставок. Документация является частью продукта: она должна позволять пользователю, администратору и разработчику выполнить базовые сценарии без обращения в поддержку и в пределах целевых usability metrics. ## Обязательные документы MVP | Документ | Целевая аудитория | Формат | Критерий приемки | |----------|-------------------|--------|---------------------| | Краткое руководство пользователя | Инженеры знаний, аналитики | Markdown / HTML | Новый пользователь создаёт первый класс и выполняет навигацию по графу без внешней помощи в пределах time-to-first-task: <= 2 минут
+  для новичков и <= 30 секунд для опытных пользователей по документационному сценарию | | Административное руководство | DevOps, администраторы онтологий | Markdown / HTML | Администратор разворачивает или обновляет кластер без обращения в поддержку, следуя пошаговой инструкции | | Руководство разработчика / API Guide | Разработчики, интеграторы | OpenAPI / Swagger + Markdown | Разработчик создаёт класс и выполняет SPARQL-запрос через API без чтения исходного кода | | Руководство по air-gap deployment | DevOps, специалисты безопасности | Markdown / PDF или offline HTML | Администратор разворачивает VEDO Core в закрытом контуре без интернета, используя поставленные инструкции и файлы | | Руководство по backup & restore | DevOps, инженеры поддержки | Markdown / HTML | Администратор восстанавливает tenant или ontology из backup в пределах RTO 2-4 часа | | Руководство по диагностике инцидентов | Инженеры поддержки | Markdown / HTML | Инженер локализует причину P0-инцидента по данным OpenTelemetry
+  за <'
+acceptanceCriteria:
+- id: AC-1
+  metric: RTO
+  target: <= 2 мин
+  verification: проверка в CI с блокировкой при нарушении

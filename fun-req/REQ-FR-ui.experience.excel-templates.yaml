@@ -1,0 +1,48 @@
+id: REQ-FR-ui.experience.excel-templates
+title: Предоставить пользователям шаблоны Excel с правильной структурой для импорта онтологий.
+status: proposed
+class: to be
+priority: P1
+function:
+- VF1
+channel: GUI
+summary: Предоставить пользователям шаблоны Excel с правильной структурой для импорта онтологий.
+topics:
+- ui
+keyFacts:
+- id: F1
+  fact: Система предоставляет шаблоны Excel для импорта онтологий, чтобы пользователи знали правильную структуру данных.
+  source: REQ-USR.UI.excel-templates
+tbd: []
+source:
+  useCase:
+  - UC-browse.graph.view-ontology-graph-with-pagination
+  userStory:
+  - US-browse.graph.paginated
+  problems: []
+  businessRules: []
+events:
+- CommentAdded
+related: []
+description: Система предоставляет шаблоны Excel для импорта онтологий, чтобы пользователи знали правильную структуру данных. Структура шаблона:** | Name (required) | Parent | Property | Type | Range | Comment | |---|---|---|---|---|---| | Car | Vehicle | hasEngine | ObjectProperty | Engine | Основной класс | | Vehicle | | | | | Родительский класс | | Engine | | | | | Дочерний класс | Обязательные колонки:** Name (имя класса). Опциональные колонки:** Parent (родительский класс), Property (свойство), Type (ObjectProperty / DatatypeProperty), Range (диапазон), Comment (комментарий).
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Шаблон доступен для скачивания в интерфейсе импорта (кнопка «Скачать шаблон»).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Шаблон содержит все обязательные и опциональные колонки.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Шаблон содержит примеры заполнения (не менее 3 строк).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Шаблон содержит комментарии с пояснениями к каждой колонке.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Шаблон доступен на русском и английском языках.
+  then: критерий выполнен и подтверждён проверкой

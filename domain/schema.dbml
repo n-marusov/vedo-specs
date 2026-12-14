@@ -1,43 +1,145 @@
-// Шаблон модели хранения в DBML (EKAS: DB → DBML).
-// Контракт: specs/domain/_contract.yaml; README: specs/domain/README.md;
-// протокол: specs/AGENTS.md.
-// Концептуальная и физическая модели выводятся из DBML; не дублируйте их в UML/ER.
-// Комментарии и note: используйте для доменных ограничений, которые нельзя
-// выразить средствами DBML.
+// Модель хранения VEDO Hub (PostgreSQL + JSONB; граф — Neo4j, см. ontology.ttl).
+// Контракт: specs/domain/_contract.yaml.
 
-Project example_project {
+Project vedo_hub {
   database_type: 'PostgreSQL'
-  Note: 'Шаблон модели хранения <Название проекта>. Замените примерные имена.'
+  Note: 'Контрольная плоскость: организации, членство, версии, публикации, поддержка.'
 }
 
-Table example_entity {
-  id uuid [pk, note: 'Идентификатор агрегата']
-  status varchar [not null, note: 'Состояние из жизненного цикла']
-  created_at timestamp [not null, default: `now()`]
-  updated_at timestamp
-
-  indexes {
-    status [name: 'idx_example_entity_status']
-  }
-
-  Note: 'Корень агрегата <AggregateRoot>. Инварианты: <инвариант>.'
-}
-
-Table example_child {
+Table scope_node {
   id uuid [pk]
-  entity_id uuid [not null]
-  value varchar [not null]
+  type varchar [not null, note: 'group | project']
+  parent_id uuid [note: 'null для группы верхнего уровня']
+  name varchar [not null]
+  slug varchar [not null]
+  visibility varchar [not null, note: 'private | internal | public']
 
   indexes {
-    entity_id [name: 'idx_example_child_entity_id']
+    (parent_id, slug) [unique, name: 'uq_scope_parent_slug']
+    id [name: 'idx_scope_node_id']
+  }
+
+  Note: 'Иерархия групп и проектов; глубина до 20 уровней.'
+}
+
+Table membership {
+  id uuid [pk]
+  scope_id uuid [not null]
+  principal_id uuid [not null, note: 'пользователь или сервисный principal']
+  role varchar [not null, note: 'Owner | Maintainer | Developer | Reporter | Guest']
+  source_scope_id uuid [note: 'источник унаследованной роли']
+  created_at timestamp [not null]
+
+  indexes {
+    (scope_id, principal_id) [unique, name: 'uq_membership_scope_principal']
   }
 }
 
-Ref: example_child.entity_id > example_entity.id
+Table ontology {
+  id uuid [pk]
+  project_id uuid [not null]
+  name varchar [not null]
+  iri varchar [not null, note: 'базовый IRI онтологии']
+  created_at timestamp [not null]
 
-// Enum — допустимые значения, если они стабильны и разделяются таблицами.
-// Enum example_status {
-//   draft
-//   active
-//   archived
-// }
+  indexes {
+    project_id [name: 'idx_ontology_project']
+  }
+}
+
+Table branch {
+  id uuid [pk]
+  ontology_id uuid [not null]
+  name varchar [not null]
+  head_commit_id uuid
+  protected boolean [not null, default: false]
+
+  indexes {
+    (ontology_id, name) [unique, name: 'uq_branch_ontology_name']
+  }
+}
+
+Table commit {
+  id uuid [pk]
+  ontology_id uuid [not null]
+  branch_id uuid [not null]
+  parent_commit_id uuid
+  author_id uuid [not null]
+  message text [not null]
+  delta jsonb [not null, note: 'добавленные/удалённые триплеты']
+  created_at timestamp [not null]
+
+  indexes {
+    (ontology_id, created_at) [name: 'idx_commit_ontology_time']
+  }
+}
+
+Table merge_request {
+  id uuid [pk]
+  ontology_id uuid [not null]
+  source_branch_id uuid [not null]
+  target_branch_id uuid [not null]
+  state varchar [not null, note: 'draft | open | approved | merged | closed']
+  author_id uuid [not null]
+  reviewer_id uuid
+  created_at timestamp [not null]
+
+  indexes {
+    (ontology_id, state) [name: 'idx_mr_ontology_state']
+  }
+}
+
+Table release {
+  id uuid [pk]
+  ontology_id uuid [not null]
+  commit_id uuid [not null]
+  version varchar [not null]
+  doi varchar
+  published_at timestamp
+
+  indexes {
+    (ontology_id, version) [unique, name: 'uq_release_ontology_version']
+  }
+}
+
+Table comment {
+  id uuid [pk]
+  project_id uuid [not null]
+  entity_id varchar [not null, note: 'GUID сущности онтологии']
+  author_id uuid [not null]
+  body text [not null]
+  created_at timestamp [not null]
+}
+
+Table audit_event {
+  id uuid [pk]
+  actor_id uuid
+  action varchar [not null]
+  target varchar [not null]
+  payload jsonb
+  occurred_at timestamp [not null]
+
+  indexes {
+    occurred_at [name: 'idx_audit_occurred_at']
+  }
+}
+
+Table support_ticket {
+  id uuid [pk]
+  project_id uuid
+  severity varchar [not null, note: 'P0 | P1 | P2 | P3']
+  state varchar [not null]
+  sla_due_at timestamp
+  created_at timestamp [not null]
+}
+
+Table capability_scope {
+  id uuid [pk]
+  principal_id uuid [not null]
+  capability varchar [not null]
+  scope_id uuid
+
+  indexes {
+    (principal_id, capability) [name: 'idx_capability_principal']
+  }
+}

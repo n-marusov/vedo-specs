@@ -28,8 +28,8 @@ ADR-DES.INFRA.ontology-publishing
 
 ## Требование-источник
 
-- `REQ-CON.STACK.publishing-extension.md`
-- `REQ-CON.STACK.ontology-publishing.md`
+- `REQ-NFR-stack.functional-suitability.publishing-extension.md`
+- `REQ-NFR-stack.functional-suitability.ontology-publishing.md`
 - [ADR-DES.INFRA.ontology-publishing.md](ADR-DES.INFRA.ontology-publishing.md) — исходное решение
 
 ## Решение
@@ -92,6 +92,6 @@ ADR-DES.INFRA.ontology-publishing
 - [ADR-DES.INFRA.ontology-publishing.md](ADR-DES.INFRA.ontology-publishing.md) — исходное решение (revision of)
 - [ADR-DES.API.rest-gitlab-alignment.md](ADR-DES.API.rest-gitlab-alignment.md) — `/projects/{pid}/releases` нейминг
 - [ADR-DES.SECURITY.public-ontology-access.md](ADR-DES.SECURITY.public-ontology-access.md) — публичный периметр
-- `REQ-CON.STACK.publishing-extension.md`
+- `REQ-NFR-stack.functional-suitability.publishing-extension.md`
 
 ---

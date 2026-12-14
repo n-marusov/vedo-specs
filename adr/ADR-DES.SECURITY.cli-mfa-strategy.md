@@ -44,7 +44,7 @@ REQ-FR-infra.platform.vedo-cli-specification
 - `ADR-DES.SECURITY.mfa-critical-ops-mandate` — категоризация операций и политика MFA
 - `ADR-DES.INFRA.vedo-cli-admin-boundary` — роль vedo-cli в экосистеме
 - `ADR-DES.SECURITY.break-glass-access-strategy` — Emergency Admin при отказе IdP
-- `human/artifacts/requirements/REQ-FUN.INFRA.vedo-cli-specification.md` — требования к CLI
+- `human/artifacts/requirements/REQ-FR-infra.platform.vedo-cli-specification.md` — требования к CLI
 
 ## Решение
 

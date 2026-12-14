@@ -1,1 +1,2 @@
 {"fragment":"UC-io.export.export-ontology-to-docx#header","id":"UC-io.export.export-ontology-to-docx","lines":[1,22],"path":"specs/use-cases/UC-io.export.export-ontology-to-docx.puml","role":"use-case","slice":"UC-io.export.export-ontology-to-docx","tokens":192}
+{"fragment":"US-io.export.docx#header","id":"US-io.export.docx","lines":[1,14],"path":"specs/user-stories/US-io.export.docx.feature","role":"user-story","slice":"UC-io.export.export-ontology-to-docx","tokens":86}

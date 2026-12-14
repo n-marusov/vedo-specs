@@ -1,0 +1,39 @@
+id: REQ-NFR-infra.maintainability.environment-configuration
+title: 'Фиксирует ответ на вопрос T1.3: как VEDO Core обрабатывает конфигурацию между средами dev, staging и prod.'
+status: approved
+class: as is
+priority: P0
+area: infra
+function:
+- VF1
+domain: infra
+summary: 'Фиксирует ответ на вопрос T1.3: как VEDO Core обрабатывает конфигурацию между средами dev, staging и prod.'
+topics:
+- infra
+normativeValues: []
+tbd:
+- TBD-process3
+- TBD-covinfra1
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: TBD-process3
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Конфигурация окружений | Атрибут | Значение | |---------|----------| | **ID** | REQ-CON.INFRA.environment-configuration | | **Уровень** | CON | | **Атрибут качества** | Implementation | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Назначение Фиксирует ответ на вопрос T1.3: как VEDO Core обрабатывает конфигурацию между средами dev, staging и prod. VEDO Core управляет конфигурацией через GitOps: конфигурация хранится в Git и применяется через GitLab CI. Для каждой среды используется отдельный файл Helm values. ## Подход Источник истины для конфигурации окружений — Git-репозиторий. mermaid graph LR A[Git repository] --> B[.gitlab-ci.yml] B --> C[k8s/dev/values.yaml] B --> D[k8s/staging/values.yaml] B --> E[k8s/prod/values.yaml] C -->|helm upgrade --values| F[K8s dev] D -->|helm upgrade --values| G[K8s staging] E -->|helm upgrade --values| H[K8s prod] ## Структура репозитория text vedo-core/ ├── helm-chart/ │ ├── templates/
+  │ └── values.yaml └── k8s/ ├── dev/ │ └── values.yaml ├── staging/ │ └── values.yaml └── prod/ └── values.yaml helm-chart/values.yaml содержит значения по умолчанию и не должен редактироваться вручную для конкретной среды. Переопределения для конкретных окружений хранятся в k8s/<env>/values.yaml. ## Различия окружений | Переменная | dev | staging | prod | Комментарий | |------------|-----|---------|------|-------------| | replicaCount | 1 | 2 | 3 | Меньше ресурсов для dev | | resources.limits.cpu | 500m | 1000m | 2000m | Production получает больше мощности | | resources.limits.memory | 512Mi | 1Gi | 4Gi | Production получает больше памяти | | ingress.host | dev.vedo.ai | staging.vedo.ai | vedo.ai | Разные домены | | database.host | dev-postgres | staging-postgres | prod-postgres | Разные БД | | database.replicaCount | 1 | 1 | 3 | Production использует кластер | | redis.enabled | true | true | true | Redis включён везде | | redis.cluster.enabled | false | false | true | Production использует'
+acceptanceCriteria:
+- id: AC-1
+  metric: TBD-process3
+  target: TBD-process3
+  verification: TBD-process3

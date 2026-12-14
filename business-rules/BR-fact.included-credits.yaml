@@ -1,0 +1,17 @@
+id: BR-fact.included-credits
+type: fact
+domain: support
+priority: High
+summary: Определить количество AI Credits, включённых в каждый тарифный план платформы VEDO.
+topics:
+- billing
+- policy
+parameters: []
+tbd: []
+statement: Каждый тарифный план платформы включает определённое количество AI Credits (1 Credit = $1 USD) для использования VEDO AI Assistant.
+functions: []
+goals: []
+boundaries: Действует для всех клиентов соответствующего тарифа.
+source: legacy:REQ-BIZ.SUP.included-credits
+status: approved
+related: []

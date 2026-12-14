@@ -1,1 +1,2 @@
 {"fragment":"UC-io.reports.generate-ontology-reports#header","id":"UC-io.reports.generate-ontology-reports","lines":[1,22],"path":"specs/use-cases/UC-io.reports.generate-ontology-reports.puml","role":"use-case","slice":"UC-io.reports.generate-ontology-reports","tokens":194}
+{"fragment":"US-io.reports.generate#header","id":"US-io.reports.generate","lines":[1,14],"path":"specs/user-stories/US-io.reports.generate.feature","role":"user-story","slice":"UC-io.reports.generate-ontology-reports","tokens":93}

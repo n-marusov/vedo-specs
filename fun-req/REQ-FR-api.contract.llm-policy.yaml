@@ -1,0 +1,49 @@
+id: REQ-FR-api.contract.llm-policy
+title: 'Определить политику маршрутизации LLM-запросов на основе двух факторов: тип развёртывания VEDO (SaaS / On-premise) и уровень видимости онтологии (Public / Inter'
+status: proposed
+class: to be
+priority: P0
+function:
+- VF16
+channel: API
+summary: 'Определить политику маршрутизации LLM-запросов на основе двух факторов: тип развёртывания VEDO (SaaS / On-premise) и уровень видимости онтологии (Public / Internal / Private).'
+topics:
+- api
+keyFacts:
+- id: F1
+  fact: 'Система применяет политику использования LLM согласно следующей матрице:'
+  source: REQ-FUN.API.llm-policy
+tbd: []
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related: []
+description: 'Система применяет политику использования LLM согласно следующей матрице: | Тип развёртывания | Уровень видимости | Доступные LLM | Примечание | |---|---|---|---| | **SaaS** | Public | Внешние (OpenAI, Anthropic) | С предупреждением пользователю | | **SaaS** | Internal | По умолчанию: ЗАБЛОКИРОВАНЫ. Администратор может разрешить. | Требуется явное административное разрешение | | **SaaS** | Private | По умолчанию: ЗАБЛОКИРОВАНЫ. Администратор может разрешить. | Требуется явное административное разрешение | | **On-premise** | Public | Локальная LLM (URL в VPN) | Внешние провайдеры недоступны по сети | | **On-premise** | Internal | Локальная LLM (URL в VPN) | Внешние провайдеры недоступны по сети | | **On-premise** | Private | Локальная LLM (URL в VPN) | Внешние провайдеры недоступны по сети | Ключевые принципы:** 1. **Локальная LLM существует только в on-premise.** В SaaS локальная LLM не предоставляется. 2. **SaaS использует только внешние LLM-провайдеры** (OpenAI, Anthropic
+  и др.). 3. **On-premise использует только локальную LLM.** Внешние провайдеры недоступны по сети. 4. Для **Internal и Private в SaaS** внешние LLM по умолчанию заблокированы. Администратор может сознательно разрешить (см. REQ-FUN.UI.external-llm-override). 5. Для **Public в SaaS** внешние LLM разрешены всегда (с предупреждением пользователю — см. REQ-USR.UI.external-llm-consent). Политика применяется до вызова LLM-провайдера. В M2 — на уровне API Gateway, в M3+ — на уровне ai-orchestration-service (см. ADR-DES.API.llm-policy-router-strategy, ADR-DES.INFRA.ai-orchestration-service-strategy).'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: В SaaS для Public онтологий AI-функции используют внешние LLM-провайдеры.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: В SaaS для Internal/Private онтологий AI-функции по умолчанию блокируются с кодом ошибки LLM_BLOCKED_BY_POLICY.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: В On-premise все AI-функции используют локальную LLM.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Каждое применение политики логируется в audit с полем llm_policy_decision.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Политика едина для всех AI-функций (NL→OWL, NL-запросы, AI-подсказки).
+  then: критерий выполнен и подтверждён проверкой

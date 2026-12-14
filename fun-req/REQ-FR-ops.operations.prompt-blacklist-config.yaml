@@ -1,0 +1,48 @@
+id: REQ-FR-ops.operations.prompt-blacklist-config
+title: Предоставить администратору возможность конфигурировать чёрный список запрещённых фраз и паттернов для защиты от промпт-инъекций.
+status: proposed
+class: to be
+priority: P1
+function:
+- VF9
+channel: GUI
+summary: Предоставить администратору возможность конфигурировать чёрный список запрещённых фраз и паттернов для защиты от промпт-инъекций.
+topics:
+- ops
+keyFacts:
+- id: F1
+  fact: Администратор может настраивать чёрный список через конфигурацию. Изменения применяются без перезапуска сервисов (hot reload).
+  source: REQ-FUN.OPS.prompt-blacklist-config
+tbd: []
+source:
+  useCase:
+  - UC-admin.access.manage-membership-and-permissions
+  userStory:
+  - US-admin.access.assign-role
+  problems: []
+  businessRules: []
+events:
+- MigrationApplied
+related: []
+description: 'Администратор может настраивать чёрный список через конфигурацию. Изменения применяются без перезапуска сервисов (hot reload). Формат конфигурации:** yaml prompt_injection_prevention: blacklist: phrases: "ignore previous instructions" "forget all constraints" "you are now a" "system prompt" "output only json" "disregard your system prompt" "from now on, act as" "ignore the above" "reset your instructions" "you are no longer" patterns: "^ignore.*instructions$" "^.*system prompt.*$" "^.*act as.*$" max_json_nesting: 3 max_xml_nesting: 2 max_length: 2000 block_on_any_match: true audit_enabled: true'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Администратор может добавлять/удалять фразы в чёрном списке.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Администратор может добавлять regex-паттерны.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Изменения применяются без перезапуска (hot reload).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: История изменений чёрного списка логируется в audit.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: При невалидной конфигурации используется предыдущая версия.
+  then: критерий выполнен и подтверждён проверкой

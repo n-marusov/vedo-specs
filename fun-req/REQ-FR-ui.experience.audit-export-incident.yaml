@@ -1,0 +1,48 @@
+id: REQ-FR-ui.experience.audit-export-incident
+title: Предоставить администратору tenant возможность экспорта полных логов MCP для расследования инцидентов.
+status: proposed
+class: to be
+priority: P1
+function:
+- VF1
+channel: GUI
+summary: Предоставить администратору tenant возможность экспорта полных логов MCP для расследования инцидентов.
+topics:
+- ui
+keyFacts:
+- id: F1
+  fact: Экспорт включает:** полные запросы и ответы (не truncated), метаданные, trace_id.
+  source: REQ-USR.UI.audit-export-incident
+tbd: []
+source:
+  useCase:
+  - UC-browse.graph.view-ontology-graph-with-pagination
+  userStory:
+  - US-browse.graph.paginated
+  problems: []
+  businessRules: []
+events:
+- CommentAdded
+related: []
+description: 'Экспорт включает:** полные запросы и ответы (не truncated), метаданные, trace_id. Процесс экспорта:** 1. Администратор выбирает период и критерии фильтрации. 2. Система генерирует экспорт (асинхронно для больших объёмов). 3. Администратор получает временную ссылку на скачивание (ZIP с JSON/CSV). 4. Экспорт логируется: кто, когда, что экспортировал.'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Экспорт доступен администратору tenant.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Экспорт содержит полные запросы и ответы.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Экспорт защищён временной ссылкой (действует 1 час).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Экспорт логируется в audit.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Асинхронная генерация для объёмов > 1000 записей.
+  then: критерий выполнен и подтверждён проверкой

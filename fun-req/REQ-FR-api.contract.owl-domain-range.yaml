@@ -1,0 +1,44 @@
+id: REQ-FR-api.contract.owl-domain-range
+title: Проверять согласованность domain и range для каждого ObjectProperty — информационная валидация.
+status: proposed
+class: to be
+priority: P1
+function:
+- VF16
+channel: API
+summary: Проверять согласованность domain и range для каждого ObjectProperty — информационная валидация.
+topics:
+- api
+keyFacts:
+- id: F1
+  fact: 'Для каждого ObjectProperty система проверяет: 1. rdfs:domain указывает на существующий класс 2. rdfs:range указывает на существующий класс 3. Domain и range не конфликтуют (domain — класс, range — литерал)'
+  source: REQ-FUN.API.owl-domain-range
+tbd: []
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related: []
+description: 'Для каждого ObjectProperty система проверяет: 1. rdfs:domain указывает на существующий класс 2. rdfs:range указывает на существующий класс 3. Domain и range не конфликтуют (domain — класс, range — литерал) Тип:** 🟡 Информационная — онтология показывается с предупреждениями.'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Проверка выполняется для всех сгенерированных онтологий.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Предупреждения отображаются в экране предпросмотра с указанием проблемного свойства и рекомендацией.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Пользователь может продолжить работу с онтологией.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Время проверки ≤ 300 мс для 50 свойств.
+  then: критерий выполнен и подтверждён проверкой

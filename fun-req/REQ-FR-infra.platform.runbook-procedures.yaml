@@ -1,0 +1,56 @@
+id: REQ-FR-infra.platform.runbook-procedures
+title: REQ-FR-infra.platform.runbook-procedures
+status: approved
+class: as is
+priority: P1
+function:
+- VF1
+channel: GUI
+summary: '# Runbook: DDoS Attack Response'
+topics:
+- infra
+keyFacts:
+- id: F1
+  fact: '|Резкийрост5xxошибок|Gatewaymetrics|>5%за1минуту|'
+  source: REQ-FUN.INFRA.runbook-procedures
+- id: F2
+  fact: '|Ratelimitingviolationsspike|Gatewaymetrics|>1000rate-limitedза1минуту|'
+  source: REQ-FUN.INFRA.runbook-procedures
+- id: F3
+  fact: '|SPARQLlatencyp99>30s|SPARQLmetrics|Принагрузке>60req/minperIP|'
+  source: REQ-FUN.INFRA.runbook-procedures
+- id: F4
+  fact: '|WebSocketconnectionflood|CollaborationServicemetrics|>1000новыхсоединений/мин|'
+  source: REQ-FUN.INFRA.runbook-procedures
+tbd:
+- TBD-process3
+source:
+  useCase:
+  - UC-admin.access.manage-membership-and-permissions
+  userStory:
+  - US-admin.access.assign-role
+  problems: []
+  businessRules: []
+events:
+- BackupCreated
+related: []
+description: '# Runbook: DDoS Attack Response | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.INFRA.runbook-procedures | | **Уровень** | FUN | | **Атрибут качества** | Supportability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Runbook ID:** SEC-004 Owner:** SRE Lead + Security Lead Backup role:** Senior SRE Review cadence:** 3 мес Drill period:** 6 мес Severity:** P1 Связанные алерты:** DDoS L7 detection, Rate limiting violations spike, WebSocket connection flood, SPARQL endpoint overload, Single IP traffic anomaly ## Цель и scope Обеспечение непрерывности сервиса при DDoS-атаке на VEDO Core. Runbook покрывает этапы подтверждения, mitigation, эскалации и post-mortem для атак на уровнях L3/L4 и L7. Scope:** API Gateway, Collaboration Service, SPARQL endpoint, WAF, cloud provider DDoS mitigation. Out of scope:** Атаки на инфраструктуру ниже API Gateway (cloud provider physical network), атаки на on-premise окружения
+  заказчика. ## Диагностика ### Признаки атаки | Сигнал | Источник | Порог | |--------|----------|-------| | Резкий рост 5xx ошибок | Gateway metrics | > 5% за 1 минуту | | Алерт "Possible DDoS attack detected" | Prometheus Alertmanager | P1 | | Rate limiting violations spike | Gateway metrics | > 1000 rate-limited за 1 минуту | | SPARQL latency p99 > 30s | SPARQL metrics | При нагрузке > 60 req/min per IP | | WebSocket connection flood | Collaboration Service metrics | > 1000 новых соединений/мин | | Жалобы пользователей на недоступность | Support / Status page | — | ### Команды проверки bash # Проверить общий RPS через API Gateway vedo-cli diagnose metrics --query "sum(rate(api_gateway_requests_total[1m]))" # Проверить 5xx rate vedo-cli diagnose metrics --query "sum(rate(api_gateway_5xx_total[1m])) / sum(rate(api_gateway_requests_total[1m]))" # Проверить rate limiting violations vedo-cli diagnose metrics --query "sum(rate(api_gateway_rate_limited_total[1m]))" # Проверить топ источников
+  трафика ('
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| Резкий рост 5xx ошибок | Gateway metrics | > 5% за 1 минуту |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| Rate limiting violations spike | Gateway metrics | > 1000 rate-limited за 1 минуту |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| SPARQL latency p99 > 30s | SPARQL metrics | При нагрузке > 60 req/min per IP |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| WebSocket connection flood | Collaboration Service metrics | > 1000 новых соединений/мин |'
+  then: критерий выполнен и подтверждён проверкой

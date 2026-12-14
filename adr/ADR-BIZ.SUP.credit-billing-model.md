@@ -63,18 +63,18 @@ VEDO Hub внедряет AI Assistant (M2) с функциями:
 
 ## Требование-источник
 
-- `REQ-BIZ.SUP.modular-billing`
-- `REQ-BIZ.SUP.included-credits`
-- `REQ-FUN.INTEGRATION.cost-calculation`
-- `REQ-FUN.INTEGRATION.provider-rate-sync`
-- `REQ-BIZ.SUP.credit-consumption`
-- `REQ-FUN.OPS.credit-zero-block`
-- `REQ-FUN.INTEGRATION.credit-top-up`
-- `REQ-FUN.OPS.organization-pool`
-- `REQ-FUN.OPS.provider-rate-config`
-- `REQ-USR.UI.cost-transparency`
-- `REQ-FUN.OPS.auto-top-up`
-- `REQ-USR.UI.model-cost-awareness`
+- `BR-fact.modular-billing`
+- `BR-fact.included-credits`
+- `REQ-FR-integration.boundary.cost-calculation`
+- `REQ-FR-integration.boundary.provider-rate-sync`
+- `BR-fact.credit-consumption`
+- `REQ-FR-ops.operations.credit-zero-block`
+- `REQ-FR-integration.boundary.credit-top-up`
+- `REQ-FR-ops.operations.organization-pool`
+- `REQ-FR-ops.operations.provider-rate-config`
+- `REQ-FR-ui.experience.cost-transparency`
+- `REQ-FR-ops.operations.auto-top-up`
+- `REQ-FR-ui.experience.model-cost-awareness`
 
 ## Решение
 

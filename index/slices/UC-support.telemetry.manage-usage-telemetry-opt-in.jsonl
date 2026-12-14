@@ -1,1 +1,2 @@
 {"fragment":"UC-support.telemetry.manage-usage-telemetry-opt-in#header","id":"UC-support.telemetry.manage-usage-telemetry-opt-in","lines":[1,22],"path":"specs/use-cases/UC-support.telemetry.manage-usage-telemetry-opt-in.puml","role":"use-case","slice":"UC-support.telemetry.manage-usage-telemetry-opt-in","tokens":241}
+{"fragment":"US-support.telemetry.opt-in#header","id":"US-support.telemetry.opt-in","lines":[1,14],"path":"specs/user-stories/US-support.telemetry.opt-in.feature","role":"user-story","slice":"UC-support.telemetry.manage-usage-telemetry-opt-in","tokens":108}

@@ -28,8 +28,8 @@ TBD-adr6
 - Внутренние сервисы (`versioning-service`, `auth-service`, `metrics-service`, `publisher-service`, `public-browse-api`, `commenting-service`, `ticket-api`, `ticket-classifier`, `ticket-telemetry-listener`, `ticket-notifier`, `document-extractor`) ранее публиковались на host через `ports`. В процессе имплементации ADR (2026-07-24) переведены на `expose` в рамках bridge-сети Docker.
 - В `deploy/docker-compose.observability.yml` уже используются порты observability: `9090` (Prometheus), `3100` (Loki), `3200` (Tempo), `4317/4318` (OTLP), `8888/8889` (otel-collector); Grafana опубликована как `3001:3000` из-за занятости `3000` фронтендом.
 - В `deploy/README.md` зафиксированы пользовательские endpoints (`http://localhost:3000`, `http://localhost:8080/health`, `http://localhost:3001`, `http://localhost:9090`).
-- В `requirements/REQ-CON.INFRA.deployment-strategy.md` требования к конкретным номерам портов не найдены (документ про rollout-стратегии).
-- В `requirements/REQ-NFR.DATA.backup-retention.md` требования к портам не найдены (документ про retention/SLA purge).
+- В `requirements/REQ-NFR-infra.portability.deployment-strategy.md` требования к конкретным номерам портов не найдены (документ про rollout-стратегии).
+- В `requirements/REQ-NFR-data.reliability.backup-retention.md` требования к портам не найдены (документ про retention/SLA purge).
 
 ## Решение
 

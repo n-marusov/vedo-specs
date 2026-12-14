@@ -1,0 +1,43 @@
+id: REQ-NFR-security.functional-suitability.bola-bfla-negative-tests
+title: REQ-NFR-security.functional-suitability.bola-bfla-negative-tests
+status: approved
+class: as is
+priority: P0
+area: security
+function:
+- VF1
+domain: security
+summary: '# BOLA/BFLA Negative Authorization Tests Specification v1.0'
+topics:
+- security
+normativeValues:
+- id: NV1
+  metric: покрытие
+  target: 3. Классификация
+  phase: as is
+  current: TBD
+  source: REQ-NFR.SECURITY.bola-bfla-negative-tests
+tbd: []
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: покрытие
+  target: 3. Классификация
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# BOLA/BFLA Negative Authorization Tests Specification v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.SECURITY.bola-bfla-negative-tests | | **Уровень** | NFR | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Domain:** Security Status:** Approved Applies to:** API Gateway, Ontology Service, Auth Service, Collaboration Service, all backend components OWASP References:** ASVS 4.0.3 V4 (Access Control), V5 (Authorization), API Security Top 10 #1 (BOLA) ## 1. Definition ### 1.1 BOLA (Broken Object Level Authorization) BOLA возникает, когда API не проверяет, имеет ли аутентифицированный пользователь право доступа к конкретному объекту по его ID. Атакующий подменяет идентификатор объекта (например, tenantId, ontologyId) в запросе и получает доступ к чужому объекту. ### 1.2 BFLA (Broken Function Level Authorization) BFLA возникает, когда пользователь с недостаточными
+  привилегиями вызывает функцию (эндпоинт), требующую более высокой роли. Подмена role или вызов admin-эндпоинта рядовым пользователем. ### 1.3 IDOR (Insecure Direct Object Reference) Частный случай BOLA, когда объектный ID является предсказуемым (integer, base64-encoded UUID, последовательный идентификатор), что упрощает атаку перебором. ### 1.4 Контекст VEDO Core VEDO Core — мультитенантная платформа управления онтологиями. Каждый запрос содержит: tenantId в URL пути или JWT Идентификаторы онтологий, классов, свойств, индивидуумов Роль пользователя в контексте tenant Авторизация проверяется на уровне API Gateway (JWT + tenant context) и на уровне сервисов (object-level policy). ## 2. Перечень endpoint-классов с обязательными negative тестами ### 2.1 REST API | № | Endpoint класс | Объектные ID | Приоритет | |---|---------------|--------------|-----------| | 1 | /api/v1/tenants/{tenantId}/* | tenantId | P0 | | 2 | /api/v1/ontologies/{ontologyId}/* | ontologyId, tenantId | P0 | | 3 | /api/v1/branch'
+acceptanceCriteria:
+- id: AC-1
+  metric: покрытие
+  target: 3. Классификация
+  verification: проверка в CI с блокировкой при нарушении

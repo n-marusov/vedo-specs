@@ -1,0 +1,44 @@
+id: REQ-NFR-infra.reliability.router-resilience
+title: Обеспечить отказоустойчивость компонента LLM Router (ai-orchestration-service), чтобы он не становился единой точкой отказа для всех AI-функций.
+status: proposed
+class: to be
+priority: P0
+area: infra
+function:
+- VF1
+domain: infra
+summary: Обеспечить отказоустойчивость компонента LLM Router (ai-orchestration-service), чтобы он не становился единой точкой отказа для всех AI-функций.
+topics:
+- infra
+normativeValues:
+- id: NV1
+  metric: доступность
+  target: 30 сек
+  phase: as is
+  current: TBD
+  source: REQ-NFR.INFRA.router-resilience
+tbd:
+- TBD-covinfra1
+quality:
+  characteristic: reliability
+  subcharacteristic: reliability
+  metric: доступность
+  target: 30 сек
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Компонент LLM Router должен быть спроектирован с учётом отказоустойчивости и горизонтального масштабирования. Архитектурные требования:** 1. **Горизонтальное масштабирование:** LLM Router должен поддерживать запуск ≥ 2 реплик. При падении одной реплики запросы автоматически перенаправляются на оставшиеся через load balancer. 2. **Stateless:** Роутер не хранит состояние между запросами (кроме кэша visibility онтологий). Любая реплика может обработать любой запрос. 3. **Kubernetes probes:** readinessProbe: HTTP GET /health/ready — проверяет доступность зависимостей (Ontology Service, LLM-адаптеры). livenessProbe: HTTP GET /health/live — проверяет, что процесс жив. 4. **Graceful shutdown:** При получении SIGTERM роутер завершает текущие запросы (grace period 30 секунд) и перестаёт принимать новые. 5. **Кэширование visibility:** Уровень видимости онтологий кэшируется локально в памяти каждой реплики (TTL 60 сек) для снижения зависимости от Ontology Service. При недоступности Ontology
+  Service используется последнее известное значение из кэша (stale-while-revalidate). 6. **Timeout для LLM-вызовов:** Каждый запрос к LLM-провайдеру имеет timeout 30 секунд. При превышении — запрос отменяется, провайдер помечается для health check downgrade. 7. **Circuit breaker на провайдера:** При достижении failure_threshold (3 последовательных ошибки) провайдер временно исключается из ротации без ожидания health check интервала.'
+acceptanceCriteria:
+- id: AC-1
+  metric: доступность
+  target: 30 сек
+  verification: проверка в CI с блокировкой при нарушении

@@ -20,7 +20,7 @@ ADR-DES.INFRA.support-metadata-isolation-strategy
 `support-metadata-isolation.md` фиксирует изоляцию Support DB от tenant DB, но не определяет реализуемую стратегию синхронизации метаданных tenant. Без отдельного решения остаются открытыми вопросы о механизме доставки изменений, регулярной сверке, обработке расхождений и восстановлении после сбоев.
 
 ## Требование-источник
-- `human/artifacts/requirements/REQ-NFR.INFRA.support-metadata-isolation.md` (раздел `Synchronization Requirements`, R-01..R-08)
+- `human/artifacts/requirements/REQ-NFR-infra.reliability.support-metadata-isolation.md` (раздел `Synchronization Requirements`, R-01..R-08)
 - `ADR-DES.INFRA.support-metadata-isolation-strategy`
 
 ## Решение
@@ -104,6 +104,6 @@ CREATE TABLE sync_discrepancies (
 
 ## Ссылки
 - `ADR-DES.INFRA.support-metadata-isolation-strategy`
-- `human/artifacts/requirements/REQ-NFR.INFRA.support-metadata-isolation.md`
+- `human/artifacts/requirements/REQ-NFR-infra.reliability.support-metadata-isolation.md`
 
 ---

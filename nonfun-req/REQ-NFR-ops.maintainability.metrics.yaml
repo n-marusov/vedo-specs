@@ -1,0 +1,46 @@
+id: REQ-NFR-ops.maintainability.metrics
+title: REQ-NFR-ops.maintainability.metrics
+status: approved
+class: as is
+priority: P0
+area: ops
+function:
+- VF9
+domain: ops
+summary: '# Сервис метрик — Управление метриками и аналитика'
+topics:
+- ops
+normativeValues:
+- id: NV1
+  metric: p95
+  target: не задано
+  phase: as is
+  current: TBD
+  source: REQ-NFR.OPS.metrics
+tbd:
+- TBD-process3
+- TBD-covops1
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: p95
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Сервис метрик — Управление метриками и аналитика | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.OPS.metrics | | **Уровень** | NFR | | **Атрибут качества** | Supportability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Обзор Сервис метрик (Python) собирает и предоставляет аналитику по онтологиям: количество классов, свойств, индивидов, глубина иерархии, время выполнения запросов. ## Ключевые возможности ### 1. Метрики онтологии typescript interface OntologyMetrics { ontologyId: string; // Counts classCount: number; objectPropertyCount: number; datatypePropertyCount: number; individualCount: number; axiomCount: number; // Все триплеты // Hierarchy maxClassDepth: number; // Максимальная глубина в дереве классов avgClassChildren: number; // Среднее количество детей на класс // Complexity branchingFactor: number; // Коэффициент ветвления orphanClasses: number; // Классы без родителей (кроме owl:Thing)
+  deepClasses: number; // Классы с глубиной > 5 // Data coverage individualsPerClass: number; // Среднее количество индивидов на класс propertyUsageRate: number; // Процент используемых свойств } ### 2. Метрики производительности typescript interface QueryMetrics { queryId: string; timestamp: Date; // Timing durationMs: number; parseDurationMs: number; executionDurationMs: number; // Resource usage neo4jReadTimeMs: number; cacheHit: boolean; resultSize: number; // Количество возвращённых элементов // Context userId: string; ontologyId: string; queryType: ''class'' | ''property'' | ''individual'' | ''search''; } ### 3. Метрики активности пользователей typescript interface UserActivityMetrics { userId: string; period: ''day'' | ''week'' | ''month''; // Activity loginCount: number; activeMinutes: number; operationsCount: number; // CRUD операции // Operations breakdown classesCreated: number; classesModified: number; propertiesCreated: number; individualsCreated: number; // Commits commitsCount:
+  number; mergeCount'
+acceptanceCriteria:
+- id: AC-1
+  metric: p95
+  target: TBD-process3
+  verification: TBD-process3

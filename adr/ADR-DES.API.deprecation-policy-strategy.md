@@ -39,15 +39,15 @@ VEDO Hub предоставляет API для внешних клиентов: 
 
 ## Требование-источник
 
-- `REQ-NFR.API.deprecation-periods`
-- `REQ-FUN.API.sunset-header`
-- `REQ-USR.API.deprecation-notification`
-- `REQ-FUN.API.migration-guide`
-- `REQ-BIZ.API.enterprise-grace-period`
-- `REQ-USR.UI.status-page-deprecation`
-- `REQ-NFR.DATA.deprecation-audit`
-- `REQ-NFR.API.decommission-support`
-- `REQ-FUN.API.gradual-rollback`
+- `REQ-NFR-api.maintainability.deprecation-periods`
+- `REQ-FR-api.contract.sunset-header`
+- `REQ-FR-api.contract.deprecation-notification`
+- `REQ-FR-api.contract.migration-guide`
+- `BR-fact.enterprise-grace-period`
+- `REQ-FR-ui.experience.status-page-deprecation`
+- `REQ-NFR-data.maintainability.deprecation-audit`
+- `REQ-NFR-api.maintainability.decommission-support`
+- `REQ-FR-api.contract.gradual-rollback`
 
 ## Решение
 

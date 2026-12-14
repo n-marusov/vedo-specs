@@ -1,0 +1,43 @@
+id: REQ-NFR-security.functional-suitability.fuzz-fz-gql-g4
+title: REQ-NFR-security.functional-suitability.fuzz-fz-gql-g4
+status: approved
+class: as is
+priority: P1
+area: security
+function:
+- VF16
+domain: api
+summary: '#### G4: Expensive computed fields'
+topics:
+- api
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: ≤ 30 сек
+  phase: as is
+  current: TBD
+  source: FZ-GQL-G4
+tbd: []
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: quality-threshold
+  target: ≤ 30 сек
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '#### G4: Expensive computed fields | Свойство | Значение | |----------|----------| | **ID** | FZ-GQL-G4 | | **Название** | Тяжёлые вычисляемые поля | | **Входные данные** | GraphQL query: { class(id: "X") { impactAnalysis { ... } subgraph(depth: 100) { ... } validationReport { ... } } } | | **Назначение** | Проверка, что query с множеством дорогих computed fields не превышает time/memory limit | | **Ожидаемое поведение** | Запрос выполняется ≤ 30 сек (общий таймаут) или частично ошибается с error code FIELD_TIMEOUT | | **Механизм защиты** | GraphQL complexity limit = 1000, per-field timeouts | ### 2.4 Regex profiles (R1–R3) #### R1: ReDoS patterns (Static) | Свойство | Значение | |----------|----------| | **ID** |'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: ≤ 30 сек
+  verification: проверка в CI с блокировкой при нарушении

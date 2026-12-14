@@ -1,1 +1,2 @@
 {"fragment":"UC-api.docs.view-openapi-specification#header","id":"UC-api.docs.view-openapi-specification","lines":[1,22],"path":"specs/use-cases/UC-api.docs.view-openapi-specification.puml","role":"use-case","slice":"UC-api.docs.view-openapi-specification","tokens":222}
+{"fragment":"US-api.docs.openapi#header","id":"US-api.docs.openapi","lines":[1,14],"path":"specs/user-stories/US-api.docs.openapi.feature","role":"user-story","slice":"UC-api.docs.view-openapi-specification","tokens":99}

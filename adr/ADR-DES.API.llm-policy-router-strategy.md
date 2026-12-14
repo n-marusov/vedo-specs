@@ -33,7 +33,7 @@ M2 (AI Assistant & Low-Barrier Onboarding) вводит AI-функции, ис�
 | **SaaS** | Внешние (OpenAI, Anthropic и др.) |
 | **On-premise** | Локальная (разворачивается клиентом внутри периметра) |
 
-Уровни видимости онтологий (Public / Internal / Private — см. `REQ-FUN.DATA.ontology-visibility-levels`) накладывают дополнительные ограничения на использование LLM в SaaS:
+Уровни видимости онтологий (Public / Internal / Private — см. `REQ-FR-data.model.ontology-visibility-levels`) накладывают дополнительные ограничения на использование LLM в SaaS:
 
 | Уровень | SaaS (по умолчанию) | On-premise |
 |---------|---------------------|------------|
@@ -41,18 +41,18 @@ M2 (AI Assistant & Low-Barrier Onboarding) вводит AI-функции, ис�
 | **Internal** | Внешние LLM ЗАБЛОКИРОВАНЫ | Локальная LLM |
 | **Private** | Внешние LLM ЗАБЛОКИРОВАНЫ | Локальная LLM |
 
-Для SaaS администратор группы/онтологии может явно разрешить внешние LLM для Internal/Private через настройки (см. `REQ-FUN.UI.external-llm-override`).
+Для SaaS администратор группы/онтологии может явно разрешить внешние LLM для Internal/Private через настройки (см. `REQ-FR-ui.experience.external-llm-override`).
 
 Без централизованного механизма роутинга логика политик будет дублироваться в каждом AI-компоненте (NL→OWL, NL-запросы, подсказки), что приведёт к расхождению поведения и усложнит аудит.
 
 ## Требование-источник
 
-- `REQ-FUN.API.llm-policy`
-- `REQ-FUN.DATA.ontology-visibility-levels`
-- `REQ-FUN.UI.external-llm-override`
-- `REQ-CON.INFRA.saas-llm-limitations`
-- `REQ-CON.INFRA.on-premise-llm-limitations`
-- `REQ-USR.UI.external-llm-consent`
+- `REQ-FR-api.contract.llm-policy`
+- `REQ-FR-data.model.ontology-visibility-levels`
+- `REQ-FR-ui.experience.external-llm-override`
+- `REQ-NFR-infra.functional-suitability.saas-llm-limitations`
+- `REQ-NFR-infra.functional-suitability.on-premise-llm-limitations`
+- `REQ-FR-ui.experience.external-llm-consent`
 
 ## Решение
 
@@ -108,7 +108,7 @@ function route_llm_request(ontology_id, action):
     visibility = ontology_service.get_visibility(ontology_id)  # cached, TTL 60s
 
     if visibility == "public":
-        check_consent(ontology_id)          # REQ-USR.UI.external-llm-consent
+        check_consent(ontology_id)          # REQ-FR-ui.experience.external-llm-consent
         audit_log(visibility="public", provider=selected_provider, consent=consent_status)
         return route_to(selected_external_provider)
 
@@ -121,7 +121,7 @@ function route_llm_request(ontology_id, action):
                      "Администратор может разрешить внешние LLM в настройках.")
 
     # Admin override granted
-    check_consent(ontology_id)              # REQ-USR.UI.external-llm-consent
+    check_consent(ontology_id)              # REQ-FR-ui.experience.external-llm-consent
     audit_log(visibility=visibility, override=true, consent=consent_status)
     return route_to(selected_external_provider)
 ```
@@ -241,8 +241,8 @@ llm:
 - [ ] Административные настройки override в UI
 - [ ] Кэширование visibility в Ontology Service (60s TTL)
 - [ ] Audit-логирование всех решений роутера
-2. Consent-диалог в UI (REQ-USR.UI.external-llm-consent)
-- [ ] Визуальный индикатор политики в AI-интерфейсе (REQ-USR.UI.visibility-indicator)
+2. Consent-диалог в UI (REQ-FR-ui.experience.external-llm-consent)
+- [ ] Визуальный индикатор политики в AI-интерфейсе (REQ-FR-ui.experience.visibility-indicator)
 - [ ] Документация Admin Guide: конфигурация LLM для SaaS и on-premise
 - [ ] Документация User Guide: как работают AI-функции в зависимости от уровня видимости
 - [ ] Интеграционные тесты: все комбинации deployment × visibility × override
@@ -261,7 +261,7 @@ Per `ADR-DES.INFRA.ai-orchestration-service-strategy`, the LLM Policy Router wil
 **What changes:**
 - Deployment location: API Gateway -> ai-orchestration-service
 - API surface: direct Go function call -> gRPC call from Gateway to ai-orchestration-service
-- Resilience requirements from `REQ-NFR.INFRA.router-resilience` apply to ai-orchestration-service (not Gateway)
+- Resilience requirements from `REQ-NFR-infra.reliability.router-resilience` apply to ai-orchestration-service (not Gateway)
 
 **What stays the same:**
 - Policy decision algorithm (deployment type x visibility x admin override)

@@ -1,0 +1,42 @@
+id: REQ-NFR-api.functional-suitability.doc-extract-performance
+title: Определить требования к производительности извлечения онтологии из документов.
+status: proposed
+class: to be
+priority: P1
+area: api
+function:
+- VF16
+domain: api
+summary: Определить требования к производительности извлечения онтологии из документов.
+topics:
+- api
+normativeValues:
+- id: NV1
+  metric: p95
+  target: < 30 сек
+  phase: as is
+  current: TBD
+  source: REQ-NFR.API.doc-extract-performance
+tbd: []
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: p95
+  target: < 30 сек
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Система должна удовлетворять следующим показателям производительности: | Параметр | Значение | Примечание | |----------|----------|------------| | **Максимальный размер файла** | 20 MB | Для файлов больше 20 MB — асинхронный режим (20+ MB → async task) | | **Максимальное количество страниц (PDF/DOCX)** | 200 страниц | Для документов >200 стр. — чанкинг + multi-step LLM | | **Максимальное количество классов в sequence** | 500 | Лимит на одну загрузку | | **Максимальное количество шагов в sequence** | 2000 | Ограничение gRPC message size | | **Латентность LLM (p95)** | < 30 секунд | Для документа до 50 стр. | | **Латентность парсинга (p95)** | < 5 секунд | Для PDF/DOCX до 100 стр. | | **Латентность gRPC ApplySequence (p95)** | < 3 секунд | Для sequence до 500 шагов | | **Preview latency (p95)** | < 2 секунд | Время от подтверждения до отображения preview | | **Async threshold** | > 20 MB или > 200 стр. | Переключение на асинхронный режим с уведомлением |'
+acceptanceCriteria:
+- id: AC-1
+  metric: p95
+  target: < 30 сек
+  verification: проверка в CI с блокировкой при нарушении

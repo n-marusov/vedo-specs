@@ -1,47 +1,101 @@
 @startuml domain-model
-' Контракт: specs/domain/_contract.yaml; README: specs/domain/README.md;
-' протокол: specs/AGENTS.md.
-' Шаблон UML-модели домена (EKAS: UML + PlantUML).
-' Замените примерные имена контекстов, агрегатов и сущностей значениями проекта.
-' Источник истины структуры — этот файл; README объясняет границы и правила.
+' Доменная модель VEDO Hub: контексты, агрегаты, ключевые связи.
+' Источник истины структуры — этот файл; поведение — behavior.puml.
 
-title <Название проекта> — доменная модель
+title VEDO Hub — доменная модель
 
 skinparam classAttributeIconSize 0
 hide empty members
 
-package "<Context A>" as context_a {
-    class "<AggregateRoot>" as AggregateRoot <<Aggregate Root>> {
+package "Организация (org)" as org {
+    class ScopeNode <<Aggregate Root>> {
         + id : UUID
-        + status : <Status>
-        + <operation>() : void
+        + type : group | project
+        + visibility : private | internal | public
+        + parentId : UUID
     }
-
-    class "<Entity>" as Entity <<Entity>> {
+    class Membership <<Entity>> {
         + id : UUID
-        + <attribute> : <Type>
-    }
-
-    class "<ValueObject>" as ValueObject <<Value Object>> {
-        + <attribute> : <Type>
+        + role : Owner | Maintainer | Developer | Reporter | Guest
+        + sourceScopeId : UUID
     }
 }
 
-package "<Context B>" as context_b {
-    class "<OtherAggregate>" as OtherAggregate <<Aggregate Root>> {
+package "Онтология (editor/abox)" as ontology {
+    class Ontology <<Aggregate Root>> {
         + id : UUID
+        + iri : IRI
+        + projectId : UUID
+    }
+    class Class <<Entity>> {
+        + iri : IRI
+        + label : String
+    }
+    class Property <<Entity>> {
+        + iri : IRI
+        + kind : Object | Datatype | Annotation
+    }
+    class Individual <<Entity>> {
+        + iri : IRI
     }
 }
 
-' Внутри агрегата — композиция; между агрегатами — ссылка по ID.
-AggregateRoot *-- Entity
-AggregateRoot *-- ValueObject
-AggregateRoot --> OtherAggregate : <relation> (by id)
+package "Версионирование (git)" as versioning {
+    class Commit <<Aggregate Root>> {
+        + id : UUID
+        + message : String
+        + delta : JSON
+    }
+    class Branch <<Aggregate Root>> {
+        + id : UUID
+        + name : String
+        + protected : Boolean
+    }
+    class MergeRequest <<Aggregate Root>> {
+        + id : UUID
+        + state : draft | open | approved | merged | closed
+    }
+}
 
-note right of AggregateRoot
-    Инварианты:
-    - <инвариант 1>
-    - <инвариант 2>
+package "Публикация (io)" as publishing {
+    class Release <<Aggregate Root>> {
+        + id : UUID
+        + version : String
+        + doi : String
+    }
+}
+
+package "Командная работа (team)" as team {
+    class Comment <<Entity>> {
+        + id : UUID
+        + entityId : String
+        + body : Text
+    }
+}
+
+package "Поддержка (support)" as support {
+    class SupportTicket <<Aggregate Root>> {
+        + id : UUID
+        + severity : P0 | P1 | P2 | P3
+        + slaDueAt : DateTime
+    }
+}
+
+ScopeNode "1" o-- "0..*" Membership : назначает роли
+ScopeNode "1" o-- "0..*" Ontology : содержит
+Ontology "1" o-- "0..*" Class
+Ontology "1" o-- "0..*" Property
+Ontology "1" o-- "0..*" Individual
+Ontology "1" o-- "0..*" Branch
+Branch "1" o-- "0..*" Commit : история
+MergeRequest "0..*" --> "1" Branch : source
+MergeRequest "0..*" --> "1" Branch : target
+Release "0..*" --> "1" Commit : снимок
+Ontology "1" o-- "0..*" Comment
+
+note right of MergeRequest
+    Инвариант: изменение защищённой ветки
+    только через Merge Request (BR-action.merge-request-workflow).
 end note
 
 @enduml

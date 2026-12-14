@@ -1,0 +1,44 @@
+id: REQ-NFR-infra.portability.deployment-model
+title: REQ-NFR-infra.portability.deployment-model
+status: approved
+class: as is
+priority: P0
+area: infra
+function:
+- VF1
+domain: infra
+summary: '# Модель развёртывания — VEDO Core'
+topics:
+- infra
+normativeValues:
+- id: NV1
+  metric: Sla
+  target: 100 пользователей
+  phase: as is
+  current: TBD
+  source: REQ-CON.INFRA.deployment-model
+tbd:
+- TBD-covinfra1
+quality:
+  characteristic: portability
+  subcharacteristic: portability
+  metric: Sla
+  target: 100 пользователей
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Модель развёртывания — VEDO Core | Атрибут | Значение | |---------|----------| | **ID** | REQ-CON.INFRA.deployment-model | | **Уровень** | CON | | **Атрибут качества** | Physical | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Модели развёртывания VEDO Core: SaaS, on-premise, private cloud, hybrid. ## Обзор моделей развёртывания | Модель | Приоритет | Управление инфраструктурой | Изоляция | Целевой сегмент | |--------|-----------|---------------------------|----------|-----------------| | **SaaS (мультитенант)** | P0 (MVP) | VEDO | Логическая | Стартапы, малый/средний бизнес | | **On-premise** | P2 | Заказчик | Физическая | Enterprise, финтех, госсектор | | **Приватное облако** | P3 | VEDO + IaaS заказчика | Физическая | Крупные корпорации | | **Гибрид** | P3 | Разделено | Частичная | R&D с локальными данными | ## SaaS (мультитенант) — P0 MVP ### Архитектура Одна инсталляция в облаке (AWS, Azure, Yandex Cloud) Мультитенантность
+  через изоляцию на уровне ontology_id и user_id Keycloak для управления пользователями (общий на всех тенантов) Neo4j, PostgreSQL, Redis — общие кластеры с логическим разделением ### Изоляция данных | Ресурс | Способ изоляции | |--------|----------------| | TBox | Namespace + префикс: tenant_123/Person | | ABox | Таблицы с колонкой tenant_id | | Коммиты, ветки | ontology_id как внешний ключ | | Пользователи и роли | Keycloak realm per tenant или группы | ### Ограничения SaaS Нет доступа к raw-логам (только через API) Нет возможности установить свой SSL-сертификат Общий лимит на квоты (диск, соединения) Нет on-premise агентов для локальных данных ## On-premise — P2 Enterprise ### Требования к инфраструктуре заказчика Минимальные (proof-of-concept):** 4 vCPU, 16 GB RAM, 100 GB SSD PostgreSQL 15+ Neo4j 5+ (Enterprise или Community) Redis 7.2+ MinIO или S3-совместимое хранилище Production (100 пользователей):** 8 vCPU, 32 GB RAM, 500 GB SSD (K8s, 3 узла) PostgreSQL кластер (primary + replica'
+acceptanceCriteria:
+- id: AC-1
+  metric: Sla
+  target: 100 пользователей
+  verification: проверка в CI с блокировкой при нарушении

@@ -1,0 +1,42 @@
+id: REQ-NFR-api.performance-efficiency.excel-async-import
+title: Обеспечить асинхронный режим импорта для больших файлов с уведомлением пользователя по email при завершении.
+status: proposed
+class: to be
+priority: P1
+area: api
+function:
+- VF16
+domain: api
+summary: Обеспечить асинхронный режим импорта для больших файлов с уведомлением пользователя по email при завершении.
+topics:
+- api
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: 2. Пользователь
+  phase: as is
+  current: TBD
+  source: REQ-NFR.API.excel-async-import
+tbd: []
+quality:
+  characteristic: performance-efficiency
+  subcharacteristic: performance-efficiency
+  metric: quality-threshold
+  target: 2. Пользователь
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: Для файлов с количеством строк > 1,000 импорт выполняется асинхронно. Пользователь получает уведомление по email при завершении. Порог для асинхронного режима:** > 1,000 строк. Поведение:** 1. **Запрос:** Пользователь загружает файл, система возвращает task_id. 2. **Статус:** Пользователь может отслеживать прогресс (в % или количестве обработанных строк). 3. **Завершение:** При завершении пользователь получает email с результатом (успех / количество импортированных строк / ошибки). 4. **Ошибка:** При ошибке пользователь получает email с отчётом об ошибках.
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: 2. Пользователь
+  verification: проверка в CI с блокировкой при нарушении

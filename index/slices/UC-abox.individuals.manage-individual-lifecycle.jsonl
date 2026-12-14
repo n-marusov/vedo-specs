@@ -1,1 +1,2 @@
 {"fragment":"UC-abox.individuals.manage-individual-lifecycle#header","id":"UC-abox.individuals.manage-individual-lifecycle","lines":[1,22],"path":"specs/use-cases/UC-abox.individuals.manage-individual-lifecycle.puml","role":"use-case","slice":"UC-abox.individuals.manage-individual-lifecycle","tokens":183}
+{"fragment":"US-abox.individuals.create#header","id":"US-abox.individuals.create","lines":[1,14],"path":"specs/user-stories/US-abox.individuals.create.feature","role":"user-story","slice":"UC-abox.individuals.manage-individual-lifecycle","tokens":108}

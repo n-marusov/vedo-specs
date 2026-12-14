@@ -1,0 +1,34 @@
+id: REQ-FR-data.model.storage-stack
+title: Определить компоненты для хранения данных VEDO Core.
+status: approved
+class: as is
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: Определить компоненты для хранения данных VEDO Core.
+topics:
+- data
+keyFacts:
+- id: F1
+  fact: 'VEDO Core требует стек хранения данных, покрывающий разные типы данных: Графовое хранилище** — для хранения и запросов RDF/OWL графов (TBox, ABox) с поддержкой Cypher и корпоративной кластеризации Version Store** — реляц'
+  source: REQ-FUN.DATA.storage-stack
+tbd:
+- TBD-process3
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-abox.individuals.export-individuals-to-xlsx
+  userStory:
+  - US-abox.individuals.create
+  problems: []
+  businessRules: []
+events:
+- OntologyImported
+related: []
+description: 'VEDO Core требует стек хранения данных, покрывающий разные типы данных: Графовое хранилище** — для хранения и запросов RDF/OWL графов (TBox, ABox) с поддержкой Cypher и корпоративной кластеризации Version Store** — реляционное хранение с версионированием (коммиты, ветки, diff) Кэш и блокировки** — TTL-кэширование и распределённые блокировки с низкой задержкой Очереди сообщений** — event-driven конвейер для уведомлений и фоновых задач Базовый MIT-дистрибутив не должен требовать функций Enterprise-класса (кластеризация, HA/failover, enterprise backup).'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'VEDO Core требует стек хранения данных, покрывающий разные типы данных: Графовое хранилище** — для хранения и запросов RDF/OWL графов (TBox, ABox) с поддержкой Cypher и корпоративной кластеризации Ver'
+  then: критерий выполнен и подтверждён проверкой

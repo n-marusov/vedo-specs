@@ -1,0 +1,44 @@
+id: REQ-FR-data.model.query-export-validation
+title: Обеспечить проверку целостности сгенерированного экспорта запросов.
+status: proposed
+class: to be
+priority: P1
+function:
+- VF1
+channel: GUI
+summary: Обеспечить проверку целостности сгенерированного экспорта запросов.
+topics:
+- data
+keyFacts:
+- id: F1
+  fact: 1. manifest.json содержит SHA-256 hash каждого файла. 2. Структура архива проверяется при создании (все обязательные директории присутствуют). 3. .sparql/.cypher файлы опционально проверяются на синтаксическую корректнос
+  source: REQ-FUN.DATA.query-export-validation
+tbd: []
+source:
+  useCase:
+  - UC-abox.individuals.export-individuals-to-xlsx
+  userStory:
+  - US-abox.individuals.create
+  problems: []
+  businessRules: []
+events:
+- OntologyImported
+related: []
+description: '1. manifest.json содержит SHA-256 hash каждого файла. 2. Структура архива проверяется при создании (все обязательные директории присутствуют). 3. .sparql/.cypher файлы опционально проверяются на синтаксическую корректность. 4. При повреждении архива пользователь видит ошибку до скачивания. Инструкция для пользователя (включается в экспорт):** unzip -t query_export_*.zip # проверка структуры sha256sum sparql/*.sparql cypher/*.cypher # проверка hash'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: manifest.json содержит hash каждого файла.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Валидация выполняется при создании экспорта.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: При ошибке валидации экспорт не предоставляется пользователю.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: README с инструкцией по проверке целостности включается в архив.
+  then: критерий выполнен и подтверждён проверкой

@@ -1,0 +1,42 @@
+id: REQ-NFR-data.maintainability.query-export-audit
+title: Логировать каждый экспорт запросов для compliance-отчётности и chain of custody.
+status: proposed
+class: to be
+priority: P1
+area: data
+function:
+- VF1
+domain: data
+summary: Логировать каждый экспорт запросов для compliance-отчётности и chain of custody.
+topics:
+- data
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: 365 дней
+  phase: as is
+  current: TBD
+  source: REQ-NFR.DATA.query-export-audit
+tbd: []
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: quality-threshold
+  target: 365 дней
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: Логируемые поля:** timestamp, user_id, export_type (manual/deletion), total_queries, export_format (zip), status (processing/ready/downloaded/deleted), download_count, ip_address (опционально). Логи хранятся минимум 365 дней (как метаданные аудита). Доступ ограничен администратором VEDO.
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: 365 дней
+  verification: проверка в CI с блокировкой при нарушении

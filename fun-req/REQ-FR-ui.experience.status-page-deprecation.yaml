@@ -1,0 +1,48 @@
+id: REQ-FR-ui.experience.status-page-deprecation
+title: Публиковать информацию о deprecation API endpoint'ов на публичной статус-странице.
+status: proposed
+class: to be
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: Публиковать информацию о deprecation API endpoint'ов на публичной статус-странице.
+topics:
+- ui
+keyFacts:
+- id: F1
+  fact: 'Статус-страница содержит: название endpoint''а, даты (объявления/отключения), статус (active/deprecated/sunset/decommissioned), альтернативу, ссылку на руководство, контакты поддержки.'
+  source: REQ-USR.UI.status-page-deprecation
+tbd: []
+source:
+  useCase:
+  - UC-browse.graph.view-ontology-graph-with-pagination
+  userStory:
+  - US-browse.graph.paginated
+  problems: []
+  businessRules: []
+events:
+- CommentAdded
+related: []
+description: 'Статус-страница содержит: название endpoint''а, даты (объявления/отключения), статус (active/deprecated/sunset/decommissioned), альтернативу, ссылку на руководство, контакты поддержки. История deprecation доступна для просмотра. Информация обновляется при изменении сроков.'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Информация публикуется на статус-странице.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Статус endpoint'а в реальном времени.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Ссылка на руководство доступна.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Обновляется при изменениях.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: История доступна.
+  then: критерий выполнен и подтверждён проверкой

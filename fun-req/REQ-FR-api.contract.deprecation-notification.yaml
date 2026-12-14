@@ -1,0 +1,50 @@
+id: REQ-FR-api.contract.deprecation-notification
+title: Обеспечить многоуровневое уведомление клиентов о deprecation API endpoint'ов.
+status: proposed
+class: to be
+priority: P0
+function:
+- VF16
+channel: API
+summary: Обеспечить многоуровневое уведомление клиентов о deprecation API endpoint'ов.
+topics:
+- api
+keyFacts:
+- id: F1
+  fact: Каналы:** Email (зарегистрированные клиенты), Status page, Blog, In-app.
+  source: REQ-USR.API.deprecation-notification
+tbd:
+- TBD-process3
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related: []
+description: 'Каналы:** Email (зарегистрированные клиенты), Status page, Blog, In-app. Тайминг уведомлений:** | Событие | Тайминг | |---------|---------| | Первое уведомление | День объявления deprecation | | Напоминание | За 30 дней до отключения | | Финальное напоминание | За 7 дней до отключения | | Уведомление об отключении | День отключения | Уведомление содержит: название endpoint''а, дату отключения, руководство по миграции.'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Уведомление в день объявления.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Напоминания за 30 и 7 дней.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Содержит endpoint, дату, руководство.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Доступно на статус-странице.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Enterprise — персональное уведомление.
+  then: критерий выполнен и подтверждён проверкой

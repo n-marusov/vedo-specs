@@ -1,0 +1,59 @@
+id: REQ-FR-process.workflow.preprod-release-gates
+title: REQ-FR-process.workflow.preprod-release-gates
+status: approved
+class: as is
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: '# Блокирующие pre-prod проверки перед 100% rollout'
+topics:
+- process
+keyFacts:
+- id: F1
+  fact: '#Блокирующиеpre-prodпроверкиперед100%rollout'
+  source: REQ-FUN.PROCESS.preprod-release-gates
+- id: F2
+  fact: Фиксируетобязательныеpre-prodпроверки,безпрохождениякоторыхзапрещенпереходrolloutк100%production-трафика.
+  source: REQ-FUN.PROCESS.preprod-release-gates
+- id: F3
+  fact: Всеmajor/minorрелизы;hotfixдопускаетсокращенныйнаборпоbreak-glassсобязательнымpost-factumreview<=24часов.
+  source: REQ-FUN.PROCESS.preprod-release-gates
+- id: F4
+  fact: '|Smoke|100%passпокритичнымhealth/auth/read/writesmoketests|Да|'
+  source: REQ-FUN.PROCESS.preprod-release-gates
+tbd:
+- TBD-process3
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-git.branches.manage-branch-workflow
+  userStory:
+  - US-git.branches.create-merge
+  problems: []
+  businessRules:
+  - BR-action.merge-request-workflow
+events:
+- CommitCreated
+related:
+- BR-action.merge-request-workflow
+description: '# Блокирующие pre-prod проверки перед 100% rollout | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.PROCESS.preprod-release-gates | | **Уровень** | FUN | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Что описывает Фиксирует обязательные pre-prod проверки, без прохождения которых запрещен переход rollout к 100% production-трафика. ## Область действия Все production релизы с изменением кода, конфигурации, схемы данных, security policy, API контрактов. Все major/minor релизы; hotfix допускает сокращенный набор по break-glass с обязательным post-factum review <= 24 часов. ## Блокирующие категории проверок | Категория | Минимальный критерий pass | Блокирует rollout | |---|---|---| | Smoke | 100% pass по критичным health/auth/read/write smoke tests | Да | | Security | 0 critical findings в SAST/SCA/secret scan, 0 failed policy checks | Да | | Performance | p95/p99 не
+  хуже baseline более чем на 20%/30% | Да | | Data integrity | 100% pass миграционных и checksum проверок | Да | | Backward compatibility | 100% pass обязательных contract tests | Да | ## Детальные пороги ### Smoke Все обязательные сценарии auth, read, write, rollback-health должны быть PASS. ### Security | Проверка | Инструмент | Порог блокировки релиза | |----------|------------|------------------------| | SAST | Semgrep | 0 critical | | SCA | cargo-audit, govulncheck, safety, trivy | 0 CRITICAL/HIGH | | **Secret scan (CI)** | **gitleaks + GitLab Secret Detection** | **0 Block-секретов (см. REQ-SEC-80)** | | **Secret scan (pre-commit)** | **gitleaks (рекомендован, не блокирует CI)** | **Предупреждение, commit не блокируется** | | **SLSA provenance** | **slsa-verifier** | **Присутствует и верифицирован (Level 2)** | | **Подпись артефакта** | **cosign** | **Верифицирована (cosign verify)** | | **License compliance** | **cargo-deny, go-licenses, pip-licenses, license-checker** | **0 запрещённых
+  лице'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '# Блокирующие pre-prod проверки перед 100% rollout'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Фиксирует обязательные pre-prod проверки, без прохождения которых запрещен переход rollout к 100% production-трафика.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Все major/minor релизы; hotfix допускает сокращенный набор по break-glass с обязательным post-factum review <= 24 часов.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| Smoke | 100% pass по критичным health/auth/read/write smoke tests | Да |'
+  then: критерий выполнен и подтверждён проверкой

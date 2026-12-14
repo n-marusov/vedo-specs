@@ -1,0 +1,43 @@
+id: REQ-NFR-data.maintainability.audit-retention
+title: Определить сроки хранения различных категорий audit-данных MCP-инструментов.
+status: proposed
+class: to be
+priority: P0
+area: data
+function:
+- VF1
+domain: data
+summary: Определить сроки хранения различных категорий audit-данных MCP-инструментов.
+topics:
+- data
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: 90 дней
+  phase: as is
+  current: TBD
+  source: REQ-NFR.DATA.audit-retention
+tbd:
+- TBD-covdata1
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: quality-threshold
+  target: 90 дней
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '| Тип данных | Срок хранения | Действие после срока | |------------|---------------|----------------------| | **Полные логи** (запрос + полный результат) | **90 дней** | Удаление | | **Метаданные** (без полного текста) | **365 дней** | Архивирование (опционально) | | **Агрегированная аналитика** | Бессрочно | Хранение обезличенных данных | Исключения:** Enterprise-тенанты могут запросить увеличенный срок (индивидуально) При активном расследовании инцидента логи могут быть заморожены'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: 90 дней
+  verification: проверка в CI с блокировкой при нарушении

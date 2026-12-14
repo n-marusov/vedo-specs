@@ -48,19 +48,19 @@ VEDO Hub генерирует OWL-онтологии через LLM (NL→OWL, F
 
 ## Требование-источник
 
-- `REQ-FUN.API.owl-syntax-validation`
-- `REQ-FUN.API.owl-no-cycles`
-- `REQ-FUN.API.owl-unique-iri`
-- `REQ-FUN.API.owl-domain-range`
-- `REQ-FUN.API.owl-supported-constructs`
-- `REQ-FUN.API.owl-labels`
-- `REQ-FUN.API.owl-reference-integrity`
-- `REQ-FUN.API.owl-datatype-validation`
-- `REQ-USR.UI.validation-feedback`
-- `REQ-USR.UI.validation-fix`
-- `REQ-NFR.API.validation-latency`
-- `REQ-FUN.API.validation-import`
-- `REQ-FUN.API.validation-pr`
+- `REQ-FR-api.contract.owl-syntax-validation`
+- `REQ-FR-api.contract.owl-no-cycles`
+- `REQ-FR-api.contract.owl-unique-iri`
+- `REQ-FR-api.contract.owl-domain-range`
+- `REQ-FR-api.contract.owl-supported-constructs`
+- `REQ-FR-api.contract.owl-labels`
+- `REQ-FR-api.contract.owl-reference-integrity`
+- `REQ-FR-api.contract.owl-datatype-validation`
+- `REQ-FR-ui.experience.validation-feedback`
+- `REQ-FR-ui.experience.validation-fix`
+- `REQ-NFR-api.performance-efficiency.validation-latency`
+- `REQ-FR-api.contract.validation-import`
+- `REQ-FR-api.contract.validation-pr`
 
 ## Решение
 

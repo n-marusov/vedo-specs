@@ -1,0 +1,49 @@
+id: REQ-FR-data.model.ontology-identifier-standard
+title: 'Определить стандарт идентификаторов для сущностей Ontology в VEDO Core. Ontology должна использовать UUID v4 в качестве первичного идентификатора (ontology_id) '
+status: proposed
+class: to be
+priority: P1
+function:
+- VF1
+channel: GUI
+summary: Определить стандарт идентификаторов для сущностей Ontology в VEDO Core. Ontology должна использовать UUID v4 в качестве первичного идентификатора (ontology_id) вместо адресных/составных строк (например, scope-based id вида "project/" + name).
+topics:
+- data
+keyFacts:
+- id: F1
+  fact: При создании Project (и его paired Ontology) идентификатор онтологии ontology_id должен быть UUID v4 по RFC 4122, сгенерированный криптостойким генератором случайных чисел (например, crypto/rand в Go).
+  source: REQ-FUN.DATA.ontology-identifier-standard
+tbd:
+- TBD-process3
+source:
+  useCase:
+  - UC-abox.individuals.export-individuals-to-xlsx
+  userStory:
+  - US-abox.individuals.create
+  problems: []
+  businessRules: []
+events:
+- OntologyImported
+related: []
+description: При создании Project (и его paired Ontology) идентификатор онтологии ontology_id должен быть UUID v4 по RFC 4122, сгенерированный криптостойким генератором случайных чисел (например, crypto/rand в Go).
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: POST /api/v1/projects возвращает ontology_id в формате UUID v4, а не "project/" + name.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Сгенерированный UUID парсится валидатором UUID без ошибок.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: GET /api/v1/ontologies/{id} принимает UUID в качестве онтологий.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Существующие legacy-записи (с ontology_id = "project/...") продолжают работать — они не пересоздаются.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: ontology-service может идентифицировать онтологию по UUID.
+  then: критерий выполнен и подтверждён проверкой

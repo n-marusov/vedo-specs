@@ -1,1 +1,2 @@
 {"fragment":"UC-io.forms.configure-import-form-templates#header","id":"UC-io.forms.configure-import-form-templates","lines":[1,22],"path":"specs/use-cases/UC-io.forms.configure-import-form-templates.puml","role":"use-case","slice":"UC-io.forms.configure-import-form-templates","tokens":218}
+{"fragment":"US-io.forms.configure-templates#header","id":"US-io.forms.configure-templates","lines":[1,14],"path":"specs/user-stories/US-io.forms.configure-templates.feature","role":"user-story","slice":"UC-io.forms.configure-import-form-templates","tokens":98}

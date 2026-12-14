@@ -1,0 +1,52 @@
+id: REQ-FR-api.contract.doc-extract-flow
+title: Определить полный поток извлечения OWL-онтологии из загружаемого документа.
+status: proposed
+class: to be
+priority: P0
+function:
+- VF16
+channel: API
+summary: Определить полный поток извлечения OWL-онтологии из загружаемого документа.
+topics:
+- api
+keyFacts:
+- id: F1
+  fact: 'Система реализует следующий поток для извлечения онтологии из документа:'
+  source: REQ-FUN.API.doc-extract-flow
+tbd: []
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related: []
+description: 'Система реализует следующий поток для извлечения онтологии из документа:'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Пользователь загружает файл → получает preview sequence.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: В preview пользователь видит классы, свойства, связи без знания OWL.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Пользователь может удалить/изменить шаги в preview.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: После подтверждения sequence атомарно применяется к онтологии.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Создаётся коммит с сообщением «Извлечено из <filename>».
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-6
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Исходный файл прикрепляется к коммиту как артефакт.
+  then: критерий выполнен и подтверждён проверкой

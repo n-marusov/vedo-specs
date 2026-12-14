@@ -1,1 +1,2 @@
 {"fragment":"UC-admin.system.manage-platform-configuration#header","id":"UC-admin.system.manage-platform-configuration","lines":[1,22],"path":"specs/use-cases/UC-admin.system.manage-platform-configuration.puml","role":"use-case","slice":"UC-admin.system.manage-platform-configuration","tokens":186}
+{"fragment":"US-admin.endpoints.create-bind#header","id":"US-admin.endpoints.create-bind","lines":[1,14],"path":"specs/user-stories/US-admin.endpoints.create-bind.feature","role":"user-story","slice":"UC-admin.system.manage-platform-configuration","tokens":107}

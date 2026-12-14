@@ -31,8 +31,8 @@ VEDO Core использует GitLab-like модель организации (
 
 ## Требование-источник
 
-- `REQ-NFR.SECURITY.organization-access-model.md`
-- `REQ-FUN.DATA.ontology-visibility-levels.md`
+- `REQ-NFR-security.functional-suitability.organization-access-model.md`
+- `REQ-FR-data.model.ontology-visibility-levels.md`
 - [ADR-DES.SECURITY.gitlab-like-organization-model.md](ADR-DES.SECURITY.gitlab-like-organization-model.md)
 - [ADR-DES.API.write-idempotency-strategy.md](ADR-DES.API.write-idempotency-strategy.md)
 - `.ai-factory/references/gitlab-projects-groups-api.md` — GitLab Projects & Groups API (authoritative reference for endpoint shapes, access levels, pagination, transfer semantics).
@@ -127,7 +127,7 @@ Auth-service использует строковые scope-идентифика�
 
 ### Idempotency
 
-Все write-эндпоинты принимают заголовок `Idempotency-Key` (REQ-FUN.API.write-idempotency, `ADR-DES.API.write-idempotency-strategy`). Эндпоинты **groups** (создание, обновление, удаление), members, visibility и policies **требуют** его наличия — отсутствие ключа возвращает `400 INVALID_IDEMPOTENCY_KEY`. Это предотвращает:
+Все write-эндпоинты принимают заголовок `Idempotency-Key` (REQ-FR-api.contract.write-idempotency, `ADR-DES.API.write-idempotency-strategy`). Эндпоинты **groups** (создание, обновление, удаление), members, visibility и policies **требуют** его наличия — отсутствие ключа возвращает `400 INVALID_IDEMPOTENCY_KEY`. Это предотвращает:
 - duplicate-создание групп при двойном клике / network retry;
 - duplicate-вставки членства и повторные изменения visibility/policies при сетевых ретрях.
 

@@ -1,1 +1,2 @@
 {"fragment":"UC-admin.airgap.prepare-air-gapped-package-via-cli#header","id":"UC-admin.airgap.prepare-air-gapped-package-via-cli","lines":[1,22],"path":"specs/use-cases/UC-admin.airgap.prepare-air-gapped-package-via-cli.puml","role":"use-case","slice":"UC-admin.airgap.prepare-air-gapped-package-via-cli","tokens":256}
+{"fragment":"US-admin.airgap.prepare#header","id":"US-admin.airgap.prepare","lines":[1,14],"path":"specs/user-stories/US-admin.airgap.prepare.feature","role":"user-story","slice":"UC-admin.airgap.prepare-air-gapped-package-via-cli","tokens":98}

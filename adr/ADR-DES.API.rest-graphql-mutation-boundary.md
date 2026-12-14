@@ -31,7 +31,7 @@ ADR-DES.API.sparql-dos-protection
 
 ## Требование-источник
 
-- `REQ-FUN.API.graphql-sparql.md`
+- `REQ-FR-api.contract.graphql-sparql.md`
 - [ADR-DES.API.graphql-sparql-split-strategy.md](ADR-DES.API.graphql-sparql-split-strategy.md)
 - [ADR-DES.API.protocol-stack-strategy.md](ADR-DES.API.protocol-stack-strategy.md)
 - [ADR-DES.API.sparql-dos-protection.md](ADR-DES.API.sparql-dos-protection.md)
@@ -66,7 +66,7 @@ ADR-DES.API.sparql-dos-protection
 
 ### Почему GraphQL-мутации для сущностей онтологии запрещены
 
-1. **Обход Idempotency-Key.** REST write-эндпоинты требуют `Idempotency-Key` header (REQ-FUN.API.write-idempotency). GraphQL mutations не имеют единого канала для HTTP-header-контроля — это привело бы к дублированию или потере idempotency.
+1. **Обход Idempotency-Key.** REST write-эндпоинты требуют `Idempotency-Key` header (REQ-FR-api.contract.write-idempotency). GraphQL mutations не имеют единого канала для HTTP-header-контроля — это привело бы к дублированию или потере idempotency.
 2. **Обход auth-мидлвэра.** Auth middleware API Gateway сидит на `/api/v1/*`. GraphQL passthrough в routes.go (`api.Any("/graphql", ...)`) наследует middleware, но CircuitBreaker и DoS-филtreы, специфичные для `/sparql`, к GraphQL не применяются.
 3. **Аудит-лог write-операций.** Аудит событий организован на уровне REST handlers (`handlers/*.go`), GraphQL mutations проходят мимо этого слоя.
 4. **Согласованность спецификаций.** OpenAPI остаётся единственным публичным контрактом для writes. Дублирование того же поведения в GraphQL-схеме усложняет интеграцию и тестирование.

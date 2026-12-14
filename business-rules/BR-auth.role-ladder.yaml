@@ -1,0 +1,27 @@
+id: BR-auth.role-ladder
+type: auth
+domain: org
+priority: High
+summary: >
+  Доступ определяется ролью в группе или проекте: Owner управляет членством,
+  Maintainer — рабочим процессом и merge, Developer пишет в ветки, Reporter
+  комментирует, Guest только читает. Роль группы наследуется вложенными
+  подгруппами и проектами.
+topics: [rbac, roles, membership]
+parameters:
+  - id: PR1
+    name: roles
+    value: "Owner, Maintainer, Developer, Reporter, Guest"
+    source: "TBD-auth4"
+tbd: [TBD-auth4]
+statement: >
+  Ни одна операция не выполняется, если роль участника (прямая или
+  унаследованная) не покрывает требуемое действие; наследование не повышает роль.
+functions: [VF17]
+goals: [G2, G9]
+boundaries: >
+  Действует для всех групп и проектов; сервисные аккаунты подчиняются тем же
+  правилам с ограниченным scope.
+source: "context.md (GitLab-подобная модель); ADR о модели организации"
+status: approved
+related: [TBD-auth4]

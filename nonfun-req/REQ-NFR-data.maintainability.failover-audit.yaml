@@ -1,0 +1,44 @@
+id: REQ-NFR-data.maintainability.failover-audit
+title: Обеспечить полный аудит всех событий failover LLM-провайдеров для post-mortem анализа, compliance и расчёта SLO.
+status: proposed
+class: to be
+priority: P0
+area: data
+function:
+- VF1
+domain: data
+summary: Обеспечить полный аудит всех событий failover LLM-провайдеров для post-mortem анализа, compliance и расчёта SLO.
+topics:
+- data
+normativeValues:
+- id: NV1
+  metric: доступности
+  target: 90 дней
+  phase: as is
+  current: TBD
+  source: REQ-NFR.DATA.failover-audit
+tbd:
+- TBD-covdata1
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: доступности
+  target: 90 дней
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Каждое событие, связанное с изменением статуса LLM-провайдера или переключением (failover), логируется в audit-системе. Логируемые поля:** | Поле | Тип | Описание | |------|-----|----------| | id | UUID | Уникальный идентификатор записи | | timestamp | TIMESTAMPTZ | Время события | | event_type | ENUM | provider_unavailable / provider_degraded / failover_started / failover_completed / provider_recovered / all_providers_unavailable / all_providers_recovered | | provider_name | TEXT | Провайдер, к которому относится событие | | previous_provider | TEXT | Предыдущий активный провайдер (для failover) | | new_provider | TEXT | Новый активный провайдер (для failover) | | reason | TEXT | Причина: timeout, http_5xx, rate_limit_429, connection_refused, health_check_failure | | health_check_details | JSON | Детали последних health check''ов | | duration_ms | INTEGER | Время переключения (для failover_started → failover_completed) | | trace_id | TEXT | OpenTelemetry trace_id для корреляции
+  | Запрещено логировать:** API keys, токены доступа. Полные URL эндпоинтов с query-параметрами. Персональные данные пользователей. Срок хранения:** 90 дней для operational логов. 365 дней для compliance (Enterprise). Отчётность:** Администратор имеет доступ к отчёту по failover событиям за период (месяц, квартал): Количество failover''ов по провайдерам. Суммарное время недоступности каждого провайдера. SLO compliance: (total_time - downtime) / total_time * 100%.'
+acceptanceCriteria:
+- id: AC-1
+  metric: доступности
+  target: 90 дней
+  verification: проверка в CI с блокировкой при нарушении

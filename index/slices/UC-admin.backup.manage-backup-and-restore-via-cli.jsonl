@@ -1,1 +1,2 @@
 {"fragment":"UC-admin.backup.manage-backup-and-restore-via-cli#header","id":"UC-admin.backup.manage-backup-and-restore-via-cli","lines":[1,22],"path":"specs/use-cases/UC-admin.backup.manage-backup-and-restore-via-cli.puml","role":"use-case","slice":"UC-admin.backup.manage-backup-and-restore-via-cli","tokens":282}
+{"fragment":"US-admin.backup.daily#header","id":"US-admin.backup.daily","lines":[1,14],"path":"specs/user-stories/US-admin.backup.daily.feature","role":"user-story","slice":"UC-admin.backup.manage-backup-and-restore-via-cli","tokens":106}

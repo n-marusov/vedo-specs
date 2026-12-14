@@ -1,0 +1,44 @@
+id: REQ-NFR-ui.usability.accessibility
+title: REQ-NFR-ui.usability.accessibility
+status: approved
+class: as is
+priority: P0
+area: ui
+function:
+- VF1
+domain: ui
+summary: '# Доступность — VEDO Core'
+topics:
+- ui
+normativeValues:
+- id: NV1
+  metric: Доступность
+  target: 70 %
+  phase: as is
+  current: TBD
+  source: REQ-NFR.UI.accessibility
+tbd:
+- TBD-covui1
+quality:
+  characteristic: usability
+  subcharacteristic: usability
+  metric: Доступность
+  target: 70 %
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Доступность — VEDO Core | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.UI.accessibility | | **Уровень** | NFR | | **Атрибут качества** | Usability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Стратегия поддержки WCAG 2.1 для обеспечения доступности веб-приложения. ## Целевой уровень | Фаза | Уровень | Assistive technologies | Статус | |------|---------|----------------------|--------| | MVP | WCAG 2.1 Level AA (5 критических категорий) | NVDA (Windows), VoiceOver (macOS) | Требуется | | Релиз 1.0 (P1) | WCAG 2.2 Level AA (полный) | + JAWS (Windows), + TalkBack (Android, browser) | Требуется | | Enterprise (P3) | Полная сертификация (по запросу) | Все вышеперечисленные | Опционально | ### PASS/FAIL критерий (общий) PASS:** Все обязательные сценарии MVP (A1–F2) пройдены с screen reader AND keyboard-only, за время ≤ 3× норматива обычного пользователя, без подсказок, без использования мыши. FAIL:** Хотя
+  бы один обязательный сценарий недоступен или требует подсказки от разработчика. ## Обоснование уровня | Уровень | Охват | Применимость к VEDO Core | |---------|-------|--------------------------| | **Level AA (6 категорий)** | 6 критических категорий сценариев | MVP: аутентификация, навигация, редактирование, версионирование, коллаборация, публичный просмотр | | **Level AA (полный)** | ~70% критериев | Релиз 1.0: все экраны редактора; требование для госзакупок, баланс затрат | | **Level AAA** | ~100% | Нецелесообразно (требует радикального пересмотра UI) | Рекомендация:** Level AA для 6 критических категорий на MVP позволяет участвовать в госзакупках (ФЗ № 419-ФЗ), соответствует Section 508 и European Accessibility Act с первого релиза. ## MVP Mandatory Scenarios (WCAG 2.1 AA) ### Категория A — Аутентификация | ID | Сценарий | WCAG критерии | Keyboard expectation | Screen reader expectation | PASS/FAIL | |----|----------|---------------|---------------------|--------------------------|---------'
+acceptanceCriteria:
+- id: AC-1
+  metric: Доступность
+  target: 70 %
+  verification: проверка в CI с блокировкой при нарушении

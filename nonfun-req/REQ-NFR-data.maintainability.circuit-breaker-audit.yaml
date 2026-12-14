@@ -1,0 +1,43 @@
+id: REQ-NFR-data.maintainability.circuit-breaker-audit
+title: Логировать все события circuit breaker в audit-системе для анализа инцидентов и post-mortem расследований.
+status: proposed
+class: to be
+priority: P0
+area: data
+function:
+- VF1
+domain: data
+summary: Логировать все события circuit breaker в audit-системе для анализа инцидентов и post-mortem расследований.
+topics:
+- data
+normativeValues:
+- id: NV1
+  metric: p95
+  target: 90 дней
+  phase: as is
+  current: TBD
+  source: REQ-NFR.DATA.circuit-breaker-audit
+tbd:
+- TBD-covdata1
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: p95
+  target: 90 дней
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Каждое событие circuit breaker логируется с полями: | Поле | Описание | |------|----------| | timestamp | Время события | | event_type | transition / manual_override / alert | | from_state | Предыдущее состояние (CLOSED/OPEN/HALF-OPEN) | | to_state | Новое состояние | | trigger | latency_threshold / manual / error_count / recovery | | latency_p95 | Текущая p95 latency (сек) | | request_count | Запросов в окне наблюдения | | error_count | Ошибок в окне наблюдения | | user_id | При ручном переключении | | trace_id | OpenTelemetry trace_id |'
+acceptanceCriteria:
+- id: AC-1
+  metric: p95
+  target: 90 дней
+  verification: проверка в CI с блокировкой при нарушении

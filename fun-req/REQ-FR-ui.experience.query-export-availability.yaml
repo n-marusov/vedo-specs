@@ -1,0 +1,51 @@
+id: REQ-FR-ui.experience.query-export-availability
+title: Обеспечить доступность экспорта сохранённых запросов через UI и API.
+status: proposed
+class: to be
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: Обеспечить доступность экспорта сохранённых запросов через UI и API.
+topics:
+- ui
+keyFacts:
+- id: F1
+  fact: '|**Настройкиаккаунта**|Кнопка«Экспортироватьзапросы»|≤50запросов—синхронно;>50—асинхронносemail|'
+  source: REQ-USR.UI.query-export-availability
+- id: F2
+  fact: ≤50запросов:немедленнаязагрузка(≤5сек)
+  source: REQ-USR.UI.query-export-availability
+tbd: []
+source:
+  useCase:
+  - UC-browse.graph.view-ontology-graph-with-pagination
+  userStory:
+  - US-browse.graph.paginated
+  problems: []
+  businessRules: []
+events:
+- CommentAdded
+related: []
+description: '| Способ | Где | Режим | |--------|-----|-------| | **Настройки аккаунта** | Кнопка «Экспортировать запросы» | ≤ 50 запросов — синхронно; > 50 — асинхронно с email | | **При удалении аккаунта** | Опция в процессе удаления | Асинхронно с email | | **API** | POST /api/v1/user/queries/export | Асинхронно | Пороги:** ≤ 50 запросов: немедленная загрузка (≤ 5 сек) 50 запросов: асинхронно, email со ссылкой'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Кнопка доступна в настройках аккаунта.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Опция доступна при удалении аккаунта (в течение 30-дневного периода).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: API доступен для программного доступа.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: При ≤ 50 запросах файл скачивается сразу.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: При > 50 запросах пользователь получает email со ссылкой.
+  then: критерий выполнен и подтверждён проверкой

@@ -1,1 +1,2 @@
 {"fragment":"UC-git.commits.manage-commit-history#header","id":"UC-git.commits.manage-commit-history","lines":[1,22],"path":"specs/use-cases/UC-git.commits.manage-commit-history.puml","role":"use-case","slice":"UC-git.commits.manage-commit-history","tokens":190}
+{"fragment":"US-git.commits.create#header","id":"US-git.commits.create","lines":[1,14],"path":"specs/user-stories/US-git.commits.create.feature","role":"user-story","slice":"UC-git.commits.manage-commit-history","tokens":96}

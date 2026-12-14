@@ -29,10 +29,10 @@ REQ-FR-integration.boundary.collaboration
 
 ## Требование-источник
 
-- `REQ-CON.SECURITY.write-path-invariant.md`
+- `BR-integrity.write-path-invariant.md`
 - [ADR-DES.DATA.storage-stack-strategy.md](ADR-DES.DATA.storage-stack-strategy.md) — «deltas per commit»
 - [ADR-DES.PROCESS.merge-request-strategy.md](ADR-DES.PROCESS.merge-request-strategy.md) — MR-жизненный цикл
-- `REQ-FUN.INTEGRATION.collaboration.md` — §3.3
+- `REQ-FR-integration.boundary.collaboration.md` — §3.3
 
 ## Решение
 
@@ -91,6 +91,6 @@ branch → commit → MR → review → merge
 - [ADR-DES.DATA.storage-stack-strategy.md](ADR-DES.DATA.storage-stack-strategy.md) — «deltas per commit»
 - [ADR-DES.PROCESS.merge-request-strategy.md](ADR-DES.PROCESS.merge-request-strategy.md) — MR-жизненный цикл (enforcement backbone)
 - [ADR-DES.API.rest-gitlab-alignment.md](ADR-DES.API.rest-gitlab-alignment.md) — REST-структура (branch-local snapshots)
-- `REQ-CON.SECURITY.write-path-invariant.md`
+- `BR-integrity.write-path-invariant.md`
 
 ---

@@ -1,1 +1,2 @@
 {"fragment":"UC-io.import.import-structured-data#header","id":"UC-io.import.import-structured-data","lines":[1,22],"path":"specs/use-cases/UC-io.import.import-structured-data.puml","role":"use-case","slice":"UC-io.import.import-structured-data","tokens":251}
+{"fragment":"US-io.document.extract-structured#header","id":"US-io.document.extract-structured","lines":[1,14],"path":"specs/user-stories/US-io.document.extract-structured.feature","role":"user-story","slice":"UC-io.import.import-structured-data","tokens":108}

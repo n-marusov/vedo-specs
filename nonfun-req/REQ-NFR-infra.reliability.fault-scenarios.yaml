@@ -1,0 +1,45 @@
+id: REQ-NFR-infra.reliability.fault-scenarios
+title: REQ-NFR-infra.reliability.fault-scenarios
+status: approved
+class: as is
+priority: P0
+area: infra
+function:
+- VF1
+domain: infra
+summary: '# Сценарии отказов и режимы деградации — VEDO Core'
+topics:
+- infra
+normativeValues:
+- id: NV1
+  metric: RTO
+  target: 1 мин
+  phase: as is
+  current: TBD
+  source: REQ-NFR.INFRA.fault-scenarios
+tbd:
+- TBD-covinfra1
+quality:
+  characteristic: reliability
+  subcharacteristic: reliability
+  metric: RTO
+  target: 1 мин
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Сценарии отказов и режимы деградации — VEDO Core | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.INFRA.fault-scenarios | | **Уровень** | NFR | | **Атрибут качества** | Reliability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Поведение системы при отказах компонентов и допустимый режим деградации. ## Матрица отказов сервисов | Сервис | Полный отказ | Режим деградации | Read-only режим | Восстановление | |--------|-------------|---------------|----------------|----------------| | **Ontology Service** | Интерфейс недоступен | Ошибки при сохранении, просмотр работает | ✅ (просмотр TBox/ABox) | Авто restart, 1 мин | | **Versioning Service** | Коммиты недоступны | Ошибки при фиксации | ✅ (просмотр без изменений) | Авто restart, 1 мин | | **Neo4j (Triple Store)** | Критический — данные недоступны | — | — | RTO: 1 час | | **PostgreSQL (Version Store)** | Частичный — история недоступна | Новые коммиты не создаются
+  | ✅ | RTO: 2 часа | | **Redis** | Кэш недоступен | Запросы идут в БД напрямую | ✅ | RTO: 30 мин | ## Критерии режима деградации ### Приемлемый режим деградации (система работает) | Состояние | Описание | Когда применяется | |-----------|----------|-------------------| | **Read-only** | Пользователи видят данные, не могут редактировать | Отказ Ontology Service или конфликт репликации | | **Без коммитов** | Редактирование работает, создание коммитов недоступно | Отказ Versioning Service или PostgreSQL | | **Без кэша** | Медленнее, но всё работает | Отказ Redis | ### Неприемлемый режим деградации (система должна отключиться) | Состояние | Причина | |-----------|---------| | **Нет Triple Store** | Невозможно прочитать онтологию — нет смысла в интерфейсе | | **Нет авторизации** | Безопасность данных под угрозой | | **Полная потеря данных** | Данные повреждены или недоступны | ## Политика circuit breaker yaml circuit_breaker: versioning_service: failure_threshold: 3 timeout: 60s degraded_mode:
+  "'
+acceptanceCriteria:
+- id: AC-1
+  metric: RTO
+  target: 1 мин
+  verification: проверка в CI с блокировкой при нарушении

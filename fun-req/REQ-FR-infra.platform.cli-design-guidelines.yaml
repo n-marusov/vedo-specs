@@ -1,0 +1,56 @@
+id: REQ-FR-infra.platform.cli-design-guidelines
+title: REQ-FR-infra.platform.cli-design-guidelines
+status: approved
+class: as is
+priority: P1
+function:
+- VF1
+channel: GUI
+summary: '# CLI Design Guidelines for VEDO Core'
+topics:
+- infra
+keyFacts:
+- id: F1
+  fact: 1.**Вседлительныеоперации(>5секунд)имеютиндикациюпрогресса.**
+  source: REQ-USR.INFRA.cli-design-guidelines
+- id: F2
+  fact: iffileInfo,_:=os.Stdout.Stat();(fileInfo.Mode()&os.ModeCharDevice)!=0{
+  source: REQ-USR.INFRA.cli-design-guidelines
+- id: F3
+  fact: │████████████████████████████████████████░░░░░░░░░░78%│
+  source: REQ-USR.INFRA.cli-design-guidelines
+- id: F4
+  fact: │Обработано:78432/100000триплетов│
+  source: REQ-USR.INFRA.cli-design-guidelines
+tbd:
+- TBD-process3
+source:
+  useCase:
+  - UC-admin.access.manage-membership-and-permissions
+  userStory:
+  - US-admin.access.assign-role
+  problems: []
+  businessRules: []
+events:
+- BackupCreated
+related: []
+description: '# CLI Design Guidelines for VEDO Core | Атрибут | Значение | |---------|----------| | **ID** | REQ-USR.INFRA.cli-design-guidelines | | **Уровень** | USR | | **Атрибут качества** | Usability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Общие принципы 1. **Все длительные операции (> 5 секунд) имеют индикацию прогресса.** 2. **Цветовой вывод используется только если stdout — TTY.** 3. **Exit codes соответствуют стандартам (0 = успех, 1 = общая ошибка, 130 = SIGINT).** 4. **Поддержка --quiet и --verbose — для всех команд.** ## Прогресс-бары | Библиотека | Язык | Рекомендация | |------------|------|--------------| | progressbar | Go | github.com/schollz/progressbar | | indicatif | Rust | indicatif::ProgressBar | | tqdm | Python | from tqdm import tqdm | Пример использования (Go):** go bar := progressbar.DefaultBytes(totalBytes, "Экспорт триплетов") for _, chunk := range chunks { bar.Add(len(chunk)) // обработка } ## Спиннеры
+  | Библиотека | Язык | Рекомендация | |------------|------|--------------| | spinner | Go | github.com/briandowns/spinner | | indicatif | Rust | indicatif::ProgressBar с spinner стилем | | halo | Python | halo.Halo | ## Цвета | Статус | Цвет | ANSI код | |--------|------|----------| | Успех (✓) | Зелёный | \033[32m | | Ошибка (✗) | Красный | \033[31m | | Предупреждение (⚠) | Жёлтый | \033[33m | | Информация (ℹ) | Синий | \033[34m | | Сброс | — | \033[0m | Проверка TTY:** go if fileInfo, _ := os.Stdout.Stat(); (fileInfo.Mode() & os.ModeCharDevice) != 0 { // TTY, можно использовать цвета } ## Verbosity уровни | Уровень | Флаг | Вывод | |---------|------|-------| | 0 | --quiet (-q) | Только ошибки (stderr) | | 1 | (по умолчанию) | Прогресс, основные этапы, итоговый результат | | 2 | --verbose (-v) | Детальный вывод, технические параметры | | 3 | --verbose --verbose (-vv) | Очень детальный (debug) | ## Dry-run Для destructive операций обязателен флаг --dry-run: bash $ vedo-cli decommission
+  tenan'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 1. **Все длительные операции (> 5 секунд) имеют индикацию прогресса.**
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: if fileInfo, _ := os.Stdout.Stat(); (fileInfo.Mode() & os.ModeCharDevice) != 0 {
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: │ ████████████████████████████████████████░░░░░░░░░░ 78% │
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '│ Обработано: 78 432 / 100 000 триплетов │'
+  then: критерий выполнен и подтверждён проверкой

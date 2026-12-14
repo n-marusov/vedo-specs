@@ -1,0 +1,68 @@
+id: REQ-FR-ui.experience.public-landing-demo-showcase
+title: REQ-FR-ui.experience.public-landing-demo-showcase
+status: proposed
+class: to be
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: '## Требование R2: REQ-USR.UI.public-landing.demo-showcase — Живая витрина демо-онтологий'
+topics:
+- ui
+keyFacts:
+- id: F1
+  fact: '|**Критерииприёмки**|Посетительвидитминимум3демо-онтологиискарточками;кликпокарточкеоткрываетпросмотрщикскликабельнымграфом(VueFlow);графзагружаетсяза≤2сек|'
+  source: REQ-USR.UI.public-landing.demo-showcase
+- id: F2
+  fact: '|Количествоклассов|public-browse-api→classCount|«24класса»|'
+  source: REQ-USR.UI.public-landing.demo-showcase
+- id: F3
+  fact: '[]Посетительвидиткарточки≥3демо-онтологий(из5вVEDODemos)'
+  source: REQ-USR.UI.public-landing.demo-showcase
+- id: F4
+  fact: '[]Графотображаетузлы(классы,свойства)ирёбра(связи)за≤2сек(p95)'
+  source: REQ-USR.UI.public-landing.demo-showcase
+tbd:
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-browse.graph.view-ontology-graph-with-pagination
+  userStory:
+  - US-browse.graph.paginated
+  problems: []
+  businessRules: []
+events:
+- CommentAdded
+related: []
+description: '## Требование R2: REQ-USR.UI.public-landing.demo-showcase — Живая витрина демо-онтологий | Атрибут | Значение | |---------|----------| | **ID** | REQ-USR.UI.public-landing.demo-showcase | | **Уровень** | USR | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | ЧЕРНОВИК | | **Источник** | vision.md P5 («онтологии зарыты, невозможно посмотреть без специального ПО»); ROADMAP M5 «VEDO Demos (5 проектов)» | | **Критерии приёмки** | Посетитель видит минимум 3 демо-онтологии с карточками; клик по карточке открывает просмотрщик с кликабельным графом (Vue Flow); граф загружается за ≤ 2 сек | ### Описание 2.1. Карточки демо-проектов** Секция показывает карточки демо-онтологий из группы VEDO Demos. Состав карточки: | Поле | Источник | Пример | |------|----------|--------| | Название | Project.name | «Организация» | | Краткое описание | Project.description | «Базовая онтология организационной структуры: департаменты, роли, сотрудники» | | Количество классов
+  | public-browse-api → classCount | «24 класса» | | Количество свойств | public-browse-api → propertyCount | «18 свойств» | | Тематическая иконка | Статический mapping по имени проекта | 🏢 для «Организация» | 2.2. Просмотрщик демо-онтологии (клик по карточке)** Клик по карточке открывает страницу /public/{project-slug} с тремя панелями — на основе существующего компонента PublicOntologyPage.vue: | Панель | Что показывает | Текущее состояние | М5-задача | |--------|---------------|-------------------|-----------| | **Левая: дерево классов** | Иерархия subClassOf, кликабельная, с поиском | Реализовано в PublicOntologyPage.vue | — | | **Центр: граф (Vue Flow)** | Узлы — классы и свойства; рёбра — связи (subClassOf, domain, range). **Кликабельный:** клик по узлу → подсветка связей, раскрытие карточки | ⚠ Сейчас плейсхолдер («Published ontology with N classes…») | **Реализовать**: Vue Flow-визуализацию | | **Правая: свойства** | Список ObjectProperty / DatatypeProperty | Реализовано | — | 2.3.
+  Требовани'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Посетитель видит карточки ≥ 3 демо-онтологий (из 5 в VEDO Demos)'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Клик по карточке → открывается /public/{slug} с Vue Flow-графом'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Граф отображает узлы (классы, свойства) и рёбра (связи) за ≤ 2 сек (p95)'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Клик по узлу графа → подсвечиваются инцидентные рёбра и связанные узлы'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Двойной клик → карточка с label/comment'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-6
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Страница /public/{slug} не требует авторизации (requiresAuth: false)'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-7
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Данные приходят через public-browse-api (не через основной API Gateway c авторизацией)'
+  then: критерий выполнен и подтверждён проверкой

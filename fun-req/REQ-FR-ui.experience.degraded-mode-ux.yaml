@@ -1,0 +1,55 @@
+id: REQ-FR-ui.experience.degraded-mode-ux
+title: REQ-FR-ui.experience.degraded-mode-ux
+status: approved
+class: as is
+priority: P1
+function:
+- VF1
+channel: GUI
+summary: '# Деградированный режим и минимальная доступность'
+topics:
+- ui
+keyFacts:
+- id: F1
+  fact: gateway_5xx_rate>2%втечение2минут;
+  source: REQ-USR.UI.degraded-mode-ux
+- id: F2
+  fact: auth_token_issuance_p99>2sвтечение5минут;
+  source: REQ-USR.UI.degraded-mode-ux
+- id: F3
+  fact: недоступностьprimarydata-store>30секунд;
+  source: REQ-USR.UI.degraded-mode-ux
+- id: F4
+  fact: межрегиональнаяпотерясвязности>20%packetlossвтечение1минуты.
+  source: REQ-USR.UI.degraded-mode-ux
+tbd:
+- TBD-process3
+source:
+  useCase:
+  - UC-browse.graph.view-ontology-graph-with-pagination
+  userStory:
+  - US-browse.graph.paginated
+  problems: []
+  businessRules: []
+events:
+- CommentAdded
+related: []
+description: '# Деградированный режим и минимальная доступность | Атрибут | Значение | |---------|----------| | **ID** | REQ-USR.UI.degraded-mode-ux | | **Уровень** | USR | | **Атрибут качества** | Usability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Что описывает Определяет обязательный деградированный режим для сохранения доступности базовых сценариев при отказах зависимостей. ## Триггеры входа в деградированный режим Система должна автоматически входить в degraded mode, если выполняется хотя бы одно условие: gateway_5xx_rate > 2% в течение 2 минут; auth_token_issuance_p99 > 2s в течение 5 минут; недоступность primary data-store > 30 секунд; межрегиональная потеря связности > 20% packet loss в течение 1 минуты. ## Обязательное поведение в degraded mode | Сценарий | Требование | |---|---| | Просмотр онтологии | Доступен (read-only), SLO >= 99.9% | | Аутентификация | Доступна для already-known users, success >= 99.5% | | Изменение
+  данных | Отклоняется с кодом 503_DEGRADED_WRITE_BLOCKED | | Экспорт данных | Доступен только для ранее запущенных задач | ## Ограничения и время восстановления Переход в degraded mode: <= 60 секунд с момента срабатывания триггера. Выход из degraded mode разрешен только после 10 минут стабильных метрик ниже порогов. Максимальная длительность непрерывного degraded mode без executive escalation: 4 часа. ## UX и API семантика UI обязан показывать баннер "Read-only degraded mode" с причиной и ETA следующего обновления. API write endpoints обязаны возвращать детерминированный код ошибки 503_DEGRADED_WRITE_BLOCKED. Доля write-запросов, отклоненных без корректного кода в degraded mode: 0%. ## Бизнес-правила Полное отключение системы без попытки деградации запрещено, кроме сценариев security containment. В degraded mode приоритетом является целостность данных над функциональной полнотой. Все входы/выходы degraded mode должны фиксироваться в audit trail.'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: gateway_5xx_rate > 2% в течение 2 минут;
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: auth_token_issuance_p99 > 2s в течение 5 минут;
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: недоступность primary data-store > 30 секунд;
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: межрегиональная потеря связности > 20% packet loss в течение 1 минуты.
+  then: критерий выполнен и подтверждён проверкой

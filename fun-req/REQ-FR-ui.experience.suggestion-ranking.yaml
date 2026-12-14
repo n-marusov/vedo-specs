@@ -1,0 +1,45 @@
+id: REQ-FR-ui.experience.suggestion-ranking
+title: Отображать AI-подсказки в порядке убывания уверенности модели для оптимального восприятия пользователем.
+status: proposed
+class: to be
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: Отображать AI-подсказки в порядке убывания уверенности модели для оптимального восприятия пользователем.
+topics:
+- ui
+keyFacts:
+- id: F1
+  fact: AI-подсказки отображаются в порядке убывания confidence score. Наиболее вероятные связи показываются первыми.
+  source: REQ-USR.UI.suggestion-ranking
+tbd:
+- TBD-process3
+source:
+  useCase:
+  - UC-browse.graph.view-ontology-graph-with-pagination
+  userStory:
+  - US-browse.graph.paginated
+  problems: []
+  businessRules: []
+events:
+- CommentAdded
+related: []
+description: AI-подсказки отображаются в порядке убывания confidence score. Наиболее вероятные связи показываются первыми.
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Подсказки отсортированы по confidence (от высокой к низкой).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: При одинаковом confidence — порядок не определён (может быть случайным или по типу связи).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Визуально выделяется подсказка с наивысшим confidence (например, «⭐ Рекомендуемая связь»).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: При обновлении подсказок (пересчёте) порядок сохраняется.
+  then: критерий выполнен и подтверждён проверкой

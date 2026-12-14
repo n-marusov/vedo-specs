@@ -1,0 +1,45 @@
+id: REQ-NFR-security.functional-suitability.fuzz-fz-rx-r3
+title: REQ-NFR-security.functional-suitability.fuzz-fz-rx-r3
+status: approved
+class: as is
+priority: P1
+area: security
+function:
+- VF16
+domain: api
+summary: '#### R3: Unicode normalization attack'
+topics:
+- api
+- security
+normativeValues:
+- id: NV1
+  metric: p95
+  target: = 1 сек
+  phase: as is
+  current: TBD
+  source: FZ-RX-R3
+tbd: []
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: p95
+  target: = 1 сек
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '#### R3: Unicode normalization attack | Свойство | Значение | |----------|----------| | **ID** | FZ-RX-R3 | | **Название** | Unicode-нормализация | | **Входные данные** | Строка 100 KB с многократно нормализованными Unicode-символами (NFC/NFD/NFKC/NFKD комбинации) | | **Назначение** | Проверка O(n²) деградации при нормализации Unicode в regex-движке | | **Ожидаемое поведение** | Нормализация завершается за ≤ 2× времени от ASCII строки того же размера | | **Механизм защиты** | Unicode normalization bounds, regex timeout = 1 сек | ## 3. Пороги блокировки релиза ### 3.1 Таблица порогов | ID Workload | Метрика | Baseline (ожидание) | Предел (block release) | Способ измерения | |-------------|---------|---------------------|------------------------|------------------| | FZ-P-P1 | CPU time | ≤ 2 сек | > +50% (> 3 сек) | hyperfine --warmup 3 | | FZ-P-P2 | Memory allocation | ≤ 55 MB | > +100% (> 110 MB) или > 2 GB | valgrind --tool=massif | | FZ-P-P3 | CPU time | ≤ 5 сек | > +50%
+  (> 7.5 сек) | hyperfine --warmup 3 | | FZ-P-P4 | CPU time | ≤ 10 сек | > +50% (> 15 сек) | hyperfine --warmup 3 | | FZ-P-P5 | Crash/OOM | 0 | Любой crash/OOM → block | AFL++ / cargo-fuzz | | FZ-P-P6 | CPU time (regex) | ≤ 0.5 сек | > 1 сек | timeout 1 + hyperfine | | FZ-SP-Q1 | CPU time | ≤ 10 сек | > +100% (> 20 сек) | hyperfine + SPARQL endpoint | | FZ-SP-Q2 | CPU time | ≤ 2 сек | > +100% (> 4 сек) | hyperfine + SPARQL endpoint | | FZ-SP-Q3 | CPU time (detection) | ≤ 0.5 сек | > +100% (> 1 сек) | hyperfine + SPARQL endpoint | | FZ-SP-Q4 | CPU time | ≤ 3 сек | > +20% (> 3.6 сек) | hyperfine + SPARQL endpoint | | FZ-SP-Q5 | ReDoS timeout | ≤ 0.5 сек | > 1 сек | timeout 1 + SPARQL endpoint | | FZ-SP-Q6 | CPU time | ≤ 3 сек | > +20% (> 3.6 сек) | hyperfine + SPARQL endpoint | | FZ-GQL-G1 | Error code | GRAPHQL_DEPTH_EXCEEDED | Любой другой код или success → block | Интеграционный тест | | FZ-GQL-G2 | Error code | GRAPHQL_COMPLEXITY_EXCEEDED | Любой другой код или success → block | Интеграционный
+  тес'
+acceptanceCriteria:
+- id: AC-1
+  metric: p95
+  target: = 1 сек
+  verification: проверка в CI с блокировкой при нарушении

@@ -1,0 +1,25 @@
+id: BR-action.hitl-approval
+type: action
+domain: io
+priority: High
+summary: >
+  Записи, предложенные ИИ-агентом, применяются только после явного
+  подтверждения человеком с ролью Developer и выше; отказ не меняет граф.
+topics: [llm, human-in-the-loop, approval]
+parameters:
+  - id: PR1
+    name: approving-role
+    value: "Developer"
+    source: "TBD-process3"
+tbd: [TBD-process3]
+statement: >
+  Ни одно изменение онтологии, инициированное LLM-агентом, не становится
+  частью ветки без подтверждения человеком; факт подтверждения аудируется.
+functions: [VF14]
+goals: [G5, G7]
+boundaries: >
+  Действует для NLP→OWL, документ→OWL и агентских операций; ручное
+  редактирование человеком не требует дополнительного подтверждения.
+source: "ADR о защите от prompt injection; research summary"
+status: approved
+related: [TBD-process3]

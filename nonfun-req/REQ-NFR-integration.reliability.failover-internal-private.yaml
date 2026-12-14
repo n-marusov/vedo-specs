@@ -1,0 +1,38 @@
+id: REQ-NFR-integration.reliability.failover-internal-private
+title: Определить применение политики failover для Internal/Private онтологий, где администратор явно разрешил использование внешних LLM-провайдеров.
+status: proposed
+class: to be
+priority: P1
+area: integration
+function:
+- VF1
+domain: integration
+summary: Определить применение политики failover для Internal/Private онтологий, где администратор явно разрешил использование внешних LLM-провайдеров.
+topics:
+- integration
+normativeValues: []
+tbd:
+- TBD-process3
+quality:
+  characteristic: reliability
+  subcharacteristic: reliability
+  metric: TBD-process3
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Для Internal/Private онтологий в SaaS, где администратор включил настройку «Разрешить использование внешних LLM-провайдеров» (см. REQ-FUN.UI.external-llm-override), применяется та же политика автоматического failover, что и для Public онтологий. Поведение в зависимости от конфигурации:** | Уровень | Внешние разрешены? | Failover применяется? | Комментарий | |---------|-------------------|----------------------|-------------| | Public | Да (по умолчанию) | ✅ Да | Стандартный failover | | Internal | Да (админ разрешил) | ✅ Да | Та же политика, что и для Public | | Internal | Нет (по умолчанию) | ❌ Нет | Запросы блокируются политикой — failover не нужен | | Private | Да (админ разрешил) | ✅ Да | Та же политика, что и для Public | | Private | Нет (по умолчанию) | ❌ Нет | Запросы блокируются политикой — failover не нужен | | Любой (on-premise) | N/A | ❌ Нет | Только локальная LLM, один провайдер | При отказе всех провайдеров:** Для Internal/Private с разрешёнными внешними: graceful
+  degradation (как для Public). Для Internal/Private без разрешения: запросы блокируются политикой (как и в штатном режиме).'
+acceptanceCriteria:
+- id: AC-1
+  metric: TBD-process3
+  target: TBD-process3
+  verification: TBD-process3

@@ -1,0 +1,618 @@
+asyncapi: 3.0.0
+info:
+  title: VEDO Hub domain events
+  version: 0.1.0
+  description: События домена; источник — domain/domain-events.yaml.
+channels:
+  vedo.events.ProjectMovedToGroup:
+    address: vedo.events.ProjectMovedToGroup
+    messages:
+      ProjectMovedToGroup:
+        $ref: '#/components/messages/ProjectMovedToGroup'
+components:
+  messages:
+    ClassCreated:
+      name: ClassCreated
+      title: ClassCreated
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: ontology-service
+      x-consumers:
+      - versioning-service
+      - frontend
+    ClassHierarchyChanged:
+      name: ClassHierarchyChanged
+      title: ClassHierarchyChanged
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: ontology-service
+      x-consumers:
+      - versioning-service
+      - frontend
+    CommitCreated:
+      name: CommitCreated
+      title: CommitCreated
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: versioning-service
+      x-consumers:
+      - ontology-service
+      - webhook-dispatcher
+    BranchMerged:
+      name: BranchMerged
+      title: BranchMerged
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: versioning-service
+      x-consumers:
+      - ontology-service
+      - frontend
+    CommentAdded:
+      name: CommentAdded
+      title: CommentAdded
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: commenting-service
+      x-consumers:
+      - notification-service
+      - frontend
+    OntologyExported:
+      name: OntologyExported
+      title: OntologyExported
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: ontology-service
+      x-consumers:
+      - object-storage
+      - frontend
+    OntologyImported:
+      name: OntologyImported
+      title: OntologyImported
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: ontology-service
+      x-consumers:
+      - versioning-service
+      - object-storage
+    BackupCreated:
+      name: BackupCreated
+      title: BackupCreated
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: vedo-cli
+      x-consumers:
+      - postgres
+      - neo4j
+      - object-storage
+    MigrationApplied:
+      name: MigrationApplied
+      title: MigrationApplied
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: vedo-cli
+      x-consumers:
+      - postgres
+      - neo4j
+      - audit-log
+    IncidentDiagnosed:
+      name: IncidentDiagnosed
+      title: IncidentDiagnosed
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: vedo-cli
+      x-consumers:
+      - opentelemetry-stack
+    SnapshotCreated:
+      name: SnapshotCreated
+      title: SnapshotCreated
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: publisher-service
+      x-consumers:
+      - public-browse-api
+      - serving-neo4j
+    OntologyPublished:
+      name: OntologyPublished
+      title: OntologyPublished
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: publisher-service
+      x-consumers:
+      - public-browse-api
+      - frontend
+    SupportTicketCreated:
+      name: SupportTicketCreated
+      title: SupportTicketCreated
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: support-service
+      x-consumers:
+      - pagerduty
+      - slack
+    TicketEscalated:
+      name: TicketEscalated
+      title: TicketEscalated
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: support-service
+      x-consumers:
+      - pagerduty
+      - csm
+    NaturalLanguageQueryExecuted:
+      name: NaturalLanguageQueryExecuted
+      title: NaturalLanguageQueryExecuted
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: ai-orchestration-service
+      x-consumers:
+      - llm-provider
+      - audit-log
+    FeedbackReceived:
+      name: FeedbackReceived
+      title: FeedbackReceived
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: metrics-service
+      x-consumers:
+      - analytics
+      - roadmap
+    IncidentPublished:
+      name: IncidentPublished
+      title: IncidentPublished
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: metrics-service
+      x-consumers:
+      - status-page
+    OntologyForked:
+      name: OntologyForked
+      title: OntologyForked
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: ontology-service
+      x-consumers:
+      - versioning-service
+    PullRequestCreated:
+      name: PullRequestCreated
+      title: PullRequestCreated
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: versioning-service
+      x-consumers:
+      - ontology-service
+      - notification-service
+    OntologyStarred:
+      name: OntologyStarred
+      title: OntologyStarred
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: ontology-service
+      x-consumers:
+      - metrics-service
+    DOIRegistered:
+      name: DOIRegistered
+      title: DOIRegistered
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: publisher-service
+      x-consumers:
+      - doi-registry
+      - frontend
+    OntologyGeneratedFromNL:
+      name: OntologyGeneratedFromNL
+      title: OntologyGeneratedFromNL
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: ai-orchestration-service
+      x-consumers:
+      - llm-provider
+      - ontology-service
+    OntologyExtractedFromDocument:
+      name: OntologyExtractedFromDocument
+      title: OntologyExtractedFromDocument
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: document-extractor
+      x-consumers:
+      - llm-provider
+      - ontology-service
+    SparqlQueryBuilt:
+      name: SparqlQueryBuilt
+      title: SparqlQueryBuilt
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: frontend
+      x-consumers:
+      - api-gateway
+    GroupCreated:
+      name: GroupCreated
+      title: GroupCreated
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: auth-service
+      x-consumers:
+      - audit-log
+    ProjectCreated:
+      name: ProjectCreated
+      title: ProjectCreated
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: auth-service
+      x-consumers:
+      - versioning-service
+      - audit-log
+    MemberAddedToGroup:
+      name: MemberAddedToGroup
+      title: MemberAddedToGroup
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: auth-service
+      x-consumers:
+      - audit-log
+      - notification-service
+    MemberRemovedFromGroup:
+      name: MemberRemovedFromGroup
+      title: MemberRemovedFromGroup
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: auth-service
+      x-consumers:
+      - audit-log
+      - notification-service
+    ProjectMovedToGroup:
+      name: ProjectMovedToGroup
+      title: ProjectMovedToGroup
+      payload:
+        type: object
+        required:
+        - id
+        - occurredAt
+        properties:
+          id:
+            type: string
+            format: uuid
+          state:
+            type: string
+          occurredAt:
+            type: string
+            format: date-time
+      x-producer: auth-service
+      x-consumers:
+      - versioning-service
+      - audit-log

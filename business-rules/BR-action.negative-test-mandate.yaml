@@ -1,0 +1,21 @@
+id: BR-action.negative-test-mandate
+type: action
+domain: security
+priority: High
+summary: >
+  Каждая security-граница (BOLA/BFLA, обход видимости, инъекции) покрывается
+  негативным тестом с реальным HTTP-вызовом, доказывающим отказ.
+topics: [security, tests, negative]
+parameters: []
+tbd: []
+statement: >
+  Изменение, затрагивающее авторизацию или ввод пользователя, не считается
+  завершённым без негативного теста, который падает при отключении защиты.
+functions: [VF16, VF17]
+goals: [G7]
+boundaries: >
+  Действует для API Gateway, auth-service и всех сервисов, принимающих
+  пользовательский ввод.
+source: "ADR об обязательных BOLA/BFLA негативных тестах; .ai-factory/rules/base.md"
+status: approved
+related: []

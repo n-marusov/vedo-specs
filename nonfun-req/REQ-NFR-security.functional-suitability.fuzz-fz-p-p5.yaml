@@ -1,0 +1,43 @@
+id: REQ-NFR-security.functional-suitability.fuzz-fz-p-p5
+title: REQ-NFR-security.functional-suitability.fuzz-fz-p-p5
+status: approved
+class: as is
+priority: P1
+area: security
+function:
+- VF16
+domain: api
+summary: '#### P5: Malformed input'
+topics:
+- api
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: 1 байта
+  phase: as is
+  current: TBD
+  source: FZ-P-P5
+tbd: []
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: quality-threshold
+  target: 1 байта
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '#### P5: Malformed input | Свойство | Значение | |----------|----------| | **ID** | FZ-P-P5 | | **Название** | Некорректный ввод | | **Входные данные** | Мутированные Turtle/RDF/XML/JSON-LD/OWL/XML файлы из AFL++ корпуса | | **Размер** | От 1 байта до 10 MB, случайные бинарные последовательности | | **Назначение** | Проверка error handling: парсер не должен паниковать, зависать или аллоцировать бесконтрольно | | **Ожидаемое поведение** | Парсер возвращает синтаксическую ошибку с указанием позиции, не падает, не зависает, memory ≤ 50 MB | | **Механизм защиты** | Structured error handling (never .unwrap() в парсерах), bounded allocation | #### P6: Catastrophic backtracking (Turtle) | Свойство | Значение | |----------|----------| | **ID** |'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: 1 байта
+  verification: проверка в CI с блокировкой при нарушении

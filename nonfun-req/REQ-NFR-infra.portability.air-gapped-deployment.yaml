@@ -1,0 +1,45 @@
+id: REQ-NFR-infra.portability.air-gapped-deployment
+title: 'Фиксирует ответ на вопрос S1.2: требуется ли работа VEDO Core в изолированной среде без доступа в интернет.'
+status: approved
+class: as is
+priority: P1
+area: infra
+function:
+- VF1
+domain: infra
+summary: 'Фиксирует ответ на вопрос S1.2: требуется ли работа VEDO Core в изолированной среде без доступа в интернет.'
+topics:
+- infra
+normativeValues:
+- id: NV1
+  metric: Sla
+  target: не задано
+  phase: as is
+  current: TBD
+  source: REQ-CON.INFRA.air-gapped-deployment
+tbd:
+- TBD-process3
+quality:
+  characteristic: portability
+  subcharacteristic: portability
+  metric: Sla
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Изолированное развертывание без интернета (Air-Gapped Deployment) | Атрибут | Значение | |---------|----------| | **ID** | REQ-CON.INFRA.air-gapped-deployment | | **Уровень** | CON | | **Атрибут качества** | Physical | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Назначение Фиксирует ответ на вопрос S1.2: требуется ли работа VEDO Core в изолированной среде без доступа в интернет. Изолированная среда (air-gapped environment) - это среда, полностью отключенная от интернета. Такие требования возникают в государственных информационных системах, оборонной промышленности, финансовых системах с высоким уровнем защиты и кластерных ЦОД, где физически нет доступа во внешнюю сеть. Ключевой факт: ПО VEDO Core распространяется под лицензией MIT, что не накладывает ограничений на модификацию и распространение. Сервер лицензий не требуется: нет trial logic и online license checks. Вопрос air-gap сводится к технической возможности
+  работы offline, а не к юридической. ## Готовность к автономной работе | Компонент | Зависимость от интернета | Возможность работы offline | Модификация для air-gap | |-----------|--------------------------|----------------------------|-------------------------| | Код VEDO Core | Нет, не вызывает внешние API | Да | Не требуется | | Neo4j | Нет, не проверяет лицензию online | Да | Не требуется | | PostgreSQL | Нет | Да | Не требуется | | Redis | Нет | Да | Не требуется | | RabbitMQ / Kafka | Нет | Да | Не требуется | | Keycloak / SSO | Может проверять внешний IdP или LDAP | Да, если LDAP локальный | Не требуется | | Docker Hub / GitHub | Требуется при развертывании | Нет | Образы должны быть загружены в локальный registry | | Grafana / Prometheus | Grafana может проверять обновления | Да | Отключить проверки версий и обновлений | Вывод: VEDO Core полностью готов к работе в air-gap, но процесс установки требует модификации. Вместо загрузки образов и charts из интернета нужно загрузить container
+  ima'
+acceptanceCriteria:
+- id: AC-1
+  metric: Sla
+  target: TBD-process3
+  verification: TBD-process3

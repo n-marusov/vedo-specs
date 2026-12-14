@@ -1,0 +1,44 @@
+id: REQ-NFR-integration.reliability.automatic-failover
+title: Определить механизм автоматического переключения (failover) между LLM-провайдерами при отказе основного провайдера.
+status: proposed
+class: to be
+priority: P0
+area: integration
+function:
+- VF1
+domain: integration
+summary: Определить механизм автоматического переключения (failover) между LLM-провайдерами при отказе основного провайдера.
+topics:
+- integration
+normativeValues:
+- id: NV1
+  metric: доступность
+  target: 30 сек
+  phase: as is
+  current: TBD
+  source: REQ-NFR.INTEGRATION.automatic-failover
+tbd:
+- TBD-covintegration1
+quality:
+  characteristic: reliability
+  subcharacteristic: reliability
+  metric: доступность
+  target: 30 сек
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Система должна автоматически переключаться на резервного LLM-провайдера при отказе основного. Переключение происходит без ручного вмешательства. Механизм failover:** 1. **Health check:** Система периодически проверяет доступность каждого провайдера (см. REQ-NFR.OPS.provider-health-checks). 2. **Детекция отказа:** При 3 последовательных неудачных health check''ах (с интервалом 30 секунд) провайдер помечается как unavailable. 3. **Автоматическое переключение:** Все новые запросы направляются на следующего доступного провайдера согласно конфигурации приоритетов. 4. **Приоритет провайдеров:** Конфигурируется администратором (например: OpenAI > Anthropic > Local). См. REQ-FUN.INFRA.provider-priority-config. 5. **Восстановление:** При 2 последовательных успешных health check''ах провайдер помечается как healthy, и система возвращается на него как на основной (если его приоритет выше). Scope failover:** Применяется для Public онтологий (внешние LLM разрешены по умолчанию). Применяется
+  для Internal/Private онтологий, если администратор разрешил внешние LLM (см. REQ-NFR.INTEGRATION.failover-internal-private). НЕ применяется в on-premise (только локальная LLM).'
+acceptanceCriteria:
+- id: AC-1
+  metric: доступность
+  target: 30 сек
+  verification: проверка в CI с блокировкой при нарушении

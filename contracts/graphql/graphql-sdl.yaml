@@ -1,0 +1,17 @@
+version: 1
+type: graphql-sdl
+name: Ontology GraphQL SDL
+description: >
+  Авторитетная схема GraphQL живёт в ontology-service. Контракт регистрирует
+  её путь и drift-гейт codegen:check; SDL не дублируется в specs/.
+sdl_path: apps/services/ontology-service/schema.graphql
+operation_scope: graph-only
+codegen:
+  package_path: apps/services/frontend
+  script: codegen:check
+  config: apps/services/frontend/codegen.ts
+boundary:
+  forbidden:
+    - imperative mutations through GraphQL without branch/commit
+    - public ontology access through GraphQL
+  adr: ADR-DES.API.rest-graphql-mutation-boundary

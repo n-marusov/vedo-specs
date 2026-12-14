@@ -1,0 +1,58 @@
+id: REQ-FR-process.workflow.e2e-testing
+title: REQ-FR-process.workflow.e2e-testing
+status: approved
+class: as is
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: '# E2E Testing Specification v1.0'
+topics:
+- process
+keyFacts:
+- id: F1
+  fact: retries=2вCIдлявременныхсбоев;
+  source: REQ-FUN.PROCESS.e2e-testing
+- id: F2
+  fact: полныйE2E-набор(40-60тестов):неболее10минутвCI;
+  source: REQ-FUN.PROCESS.e2e-testing
+- id: F3
+  fact: workers=4вplaywright.config.ts;
+  source: REQ-FUN.PROCESS.e2e-testing
+- id: F4
+  fact: MR:100%прохождениеrequiredP0сценариев;
+  source: REQ-FUN.PROCESS.e2e-testing
+tbd:
+- TBD-process3
+source:
+  useCase:
+  - UC-git.branches.manage-branch-workflow
+  userStory:
+  - US-git.branches.create-merge
+  problems: []
+  businessRules:
+  - BR-action.merge-request-workflow
+events:
+- CommitCreated
+related:
+- BR-action.merge-request-workflow
+description: '# E2E Testing Specification v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.PROCESS.e2e-testing | | **Уровень** | FUN | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## 1. Purpose and Scope Этот документ определяет единый стандарт E2E-тестирования для VEDO Core в среде, максимально приближенной к production. Цель E2E-тестирования: гарантировать работоспособность критических пользовательских сценариев после каждого изменения; снизить риск регрессий в распределенной архитектуре (API Gateway, Ontology Service, Versioning Service, Commenting Service и др.); обеспечить воспроизводимую диагностику падений тестов в CI и локально. Область покрытия: UI-потоки пользователя (Editor/Browse UI); интеграционные пользовательские цепочки с backend-сервисами; кроссбраузерные проверки (Chromium, Firefox, WebKit) в контексте требований доступности (WCAG); критические сценарии
+  из human/artifacts/use-cases.md (Gherkin). Вне области этого документа: нагрузочное тестирование (perf/soak); security pentest; unit/integration тесты сервисов. ## 2. Tooling Standard: Playwright Для E2E в VEDO Core используется **Playwright** как обязательный инструмент. Обоснование выбора: кроссбраузерный запуск из коробки (Chromium, Firefox, WebKit) для SaaS и WCAG-стратегии; параллелизация выполнения и встроенные retries для сокращения времени CI; встроенный trace viewer, video и screenshot артефакты для быстрой отладки; поддержка mobile emulation для публичного Browse UI; API-first возможности (REST/GraphQL) для ускоренной подготовки тестовых состояний. ## 3. Directory and File Structure Базовая структура E2E-пакета: text tests/e2e/ ├── specs/ # тест-кейсы по функциональным доменам │ ├── auth/ # авторизация, регистрация │ ├── ontology/ # F1-F4: просмотр, редактирование, индивиды │ ├── versioning/ # F3: коммиты, ветки, слияния │ ├── collaboration/ # F5: комментарии │ ├── sparql/ #
+  F10: SPARQL '
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: retries = 2 в CI для временных сбоев;
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'полный E2E-набор (40-60 тестов): не более 10 минут в CI;'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: workers = 4 в playwright.config.ts;
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'MR: 100% прохождение required P0 сценариев;'
+  then: критерий выполнен и подтверждён проверкой

@@ -1,0 +1,44 @@
+id: REQ-NFR-security.security.llm-excessive-agency-control
+title: Чем больше автономии и полномочий у LLM-компонента, тем строже должен быть мониторинг, аудит и возможность вмешательства. Автономия без контроля приводит к ката
+status: proposed
+class: to be
+priority: P1
+area: security
+function:
+- VF1
+domain: security
+summary: Чем больше автономии и полномочий у LLM-компонента, тем строже должен быть мониторинг, аудит и возможность вмешательства. Автономия без контроля приводит к катастрофам (агент «почистить почту» с высокими полномочиями и высокой автономией, без контроля, удалил критичные данные).
+topics:
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: ≤ 120 сек
+  phase: as is
+  current: TBD
+  source: REQ-NFR.SECURITY.llm-excessive-agency-control
+tbd: []
+quality:
+  characteristic: security
+  subcharacteristic: security
+  metric: quality-threshold
+  target: ≤ 120 сек
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Управление автономией LLM-компонентов и контроль Excessive Agency | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.SECURITY.llm-excessive-agency-control | | **Уровень** | NFR | | **Атрибут качества** | Security | | **Приоритет** | P1 | | **Статус** | ЧЕРНОВИК | | **Источник** | Принцип Vulnerability = Autonomy × Authority (Don Song), контроль excessive agency | ## Назначение Чем больше автономии и полномочий у LLM-компонента, тем строже должен быть мониторинг, аудит и возможность вмешательства. Автономия без контроля приводит к катастрофам (агент «почистить почту» с высокими полномочиями и высокой автономией, без контроля, удалил критичные данные). В VEDO формула применяется так: если LLM-компонент получает право делать много шагов (multi-call chains, retry-loops, nested tool-calls), система мониторинга обязана охватывать целые цепочки задач, а не только технические метрики HTTP. См. REQ-FUN.API.max-refinement-iterations, REQ-NFR.OPS.llm-agent-observability.
+  ## Требование ### 1. Bounded autonomy в коде | Параметр | Требование | |---|---| | Maximun итераций LLM-вызова на одну задачу (task) | Жёсткий лимит в коде (≈ N итераций, конкретное значение согласно max-refinement-iterations); при превышении — task завершается ошибкой, без последующих попыток | | Maximun число retry одной и той же операции LLM подряд (без изменения контекста) | Жёсткий лимит (по умолчанию 3); при превышении — alert + остановка chain | | Maximun длительность одной LLM-задачи (wall-clock) | Жёсткий timeout, по умолчанию ≤ 120 сек на одну задачу; продление явным решением | | Nested tool-call (LLM → tool → LLM → ...) | Запрещено по умолчанию; допускается только при явном allow-list в политике (см. REQ-NFR.SECURITY.llm-tool-least-privilege) | | Автоматическое оздоровление (LLM сама ретраит проблему) | Запрещено для destructive-операций; разрешено только для read-only запросов с лимитом | ### 2. Контроль за runaway chains Мониторинг детектирует «плохие циклы» (semantic repetition:
+  а'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: ≤ 120 сек
+  verification: проверка в CI с блокировкой при нарушении

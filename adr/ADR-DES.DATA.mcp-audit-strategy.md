@@ -45,17 +45,17 @@ MCP-сервер принят ADR `ADR-DES.INTEGRATION.mcp-server-query-adoption
 
 ## Требование-источник
 
-- `REQ-FUN.INTEGRATION.audit-log-content` — состав полей audit-записи
-- `REQ-NFR.DATA.audit-retention` — сроки хранения (90/365 дней)
-- `REQ-FUN.INTEGRATION.full-response-storage` — хранение полных ответов в S3
-- `REQ-USR.UI.audit-access` — матрица доступа к логам
-- `REQ-USR.UI.audit-ui` — интерфейс просмотра логов
-- `REQ-NFR.SECURITY.audit-masking` — маскировка sensitive data
-- `REQ-FUN.INTEGRATION.audit-api` — API для доступа к логам
-- `REQ-FUN.INTEGRATION.audit-integration` — интеграция с общей системой аудита
-- `REQ-NFR.SECURITY.audit-access-audit` — аудит доступа к audit-логам
-- `REQ-USR.UI.audit-export-incident` — экспорт для расследования инцидентов
-- `REQ-NFR.SECURITY.audit-encryption` — шифрование и защита
+- `REQ-FR-integration.boundary.audit-log-content` — состав полей audit-записи
+- `REQ-NFR-data.maintainability.audit-retention` — сроки хранения (90/365 дней)
+- `REQ-FR-integration.boundary.full-response-storage` — хранение полных ответов в S3
+- `REQ-FR-ui.experience.audit-access` — матрица доступа к логам
+- `REQ-FR-ui.experience.audit-ui` — интерфейс просмотра логов
+- `REQ-NFR-security.security.audit-masking` — маскировка sensitive data
+- `REQ-FR-integration.boundary.audit-api` — API для доступа к логам
+- `REQ-FR-integration.boundary.audit-integration` — интеграция с общей системой аудита
+- `REQ-NFR-security.security.audit-access-audit` — аудит доступа к audit-логам
+- `REQ-FR-ui.experience.audit-export-incident` — экспорт для расследования инцидентов
+- `REQ-NFR-security.security.audit-encryption` — шифрование и защита
 
 ## Решение
 

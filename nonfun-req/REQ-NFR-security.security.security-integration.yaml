@@ -1,0 +1,42 @@
+id: REQ-NFR-security.security.security-integration
+title: Обеспечить интеграцию защиты от промпт-инъекций с существующими системами безопасности VEDO.
+status: proposed
+class: to be
+priority: P1
+area: security
+function:
+- VF1
+domain: security
+summary: Обеспечить интеграцию защиты от промпт-инъекций с существующими системами безопасности VEDO.
+topics:
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: 4. Ч
+  phase: as is
+  current: TBD
+  source: REQ-NFR.SECURITY.security-integration
+tbd: []
+quality:
+  characteristic: security
+  subcharacteristic: security
+  metric: quality-threshold
+  target: 4. Ч
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Система интегрируется с существующими системами безопасности: 1. **SIEM:** Отправка событий безопасности (блокировки, подозрительные запросы). 2. **WAF:** Web Application Firewall для защиты API-эндпоинтов. 3. **Rate limiting:** Ограничение количества запросов от одного пользователя. 4. **Threat intelligence:** Обновление чёрного списка из внешних источников (опционально).'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: 4. Ч
+  verification: проверка в CI с блокировкой при нарушении

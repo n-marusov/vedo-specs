@@ -1,60 +1,84 @@
-# Шаблон OWL 2-онтологии предметной области (Turtle).
-# Контракт: specs/domain/_contract.yaml; README: specs/domain/README.md;
-# протокол: specs/AGENTS.md.
-#
-# Назначение: формализовать классы контекстов и сущностей, object/data
-# properties и метки доменной модели (domain-model.puml), не заменяя
-# структурную и поведенческую модели.
-#
-# Правила:
-# - замените IRI <https://example.org/ontology#> на IRI проекта;
-# - IRI свойств — English lowerCamelCase;
-# - rdfs:label / rdfs:comment — русские, предметные;
-# - rdfs:domain / rdfs:range задаются на конкретных leaf-properties;
-# - корень агрегата помечается datatype-свойством isAggregateRoot true.
+# OWL 2-онтология предметной области VEDO Hub (Turtle).
+# Формализует понятия доменной модели; не заменяет domain-model.puml.
 
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-@prefix ex:   <https://example.org/ontology#> .
+@prefix vedo: <https://vedo.atol.tech/ontology#> .
 
-ex:Ontology
+vedo:Ontology
     a owl:Ontology ;
-    rdfs:label "<Название проекта>"@ru ;
-    rdfs:comment "Онтология предметной области проекта."@ru .
+    rdfs:label "VEDO Hub — доменная онтология"@ru ;
+    rdfs:comment "Понятия организации, онтологий, версионирования, публикации и поддержки."@ru .
 
-# --- Классы контекстов и сущностей -----------------------------------------
-#
-# ex:<Context> a owl:Class ;
-#     rdfs:label "<название контекста>"@ru ;
-#     rdfs:comment "<назначение контекста>"@ru .
-#
-# ex:<AggregateRoot> a owl:Class ;
-#     rdfs:label "<название агрегата>"@ru .
+vedo:ScopeNode a owl:Class ;
+    rdfs:label "Узел области"@ru ;
+    rdfs:comment "Группа или проект в иерархии организации."@ru .
 
-# --- Отношения (object properties) -----------------------------------------
-#
-# ex:<relationName> a owl:ObjectProperty ;
-#     rdfs:subPropertyOf ex:structuralRelation ;
-#     rdfs:domain ex:<SourceClass> ;
-#     rdfs:range  ex:<TargetClass> ;
-#     rdfs:label "<предметный смысл связи>"@ru .
+vedo:Group a owl:Class ; rdfs:subClassOf vedo:ScopeNode .
+vedo:Project a owl:Class ; rdfs:subClassOf vedo:ScopeNode .
 
-ex:structuralRelation a owl:ObjectProperty ;
-    rdfs:label "структурная связь внутри агрегата"@ru .
+vedo:OntologyArtifact a owl:Class ;
+    rdfs:label "Онтология"@ru ;
+    rdfs:comment "Контейнер классов, свойств и индивидов проекта."@ru .
 
-ex:interAggregateRelation a owl:ObjectProperty ;
-    rdfs:label "связь между агрегатами"@ru .
+vedo:Class a owl:Class ; rdfs:label "Класс"@ru .
+vedo:Property a owl:Class ; rdfs:label "Свойство"@ru .
+vedo:Individual a owl:Class ; rdfs:label "Индивид"@ru .
 
-ex:contextRelation a owl:ObjectProperty ;
-    rdfs:label "связь между ограниченными контекстами"@ru .
+vedo:Commit a owl:Class ;
+    rdfs:label "Коммит"@ru ;
+    rdfs:comment "Атомарное изменение онтологии в ветке."@ru .
+vedo:Branch a owl:Class ; rdfs:label "Ветка"@ru .
+vedo:MergeRequest a owl:Class ; rdfs:label "Запрос на слияние"@ru .
+vedo:Release a owl:Class ; rdfs:label "Релиз"@ru .
+vedo:Comment a owl:Class ; rdfs:label "Комментарий"@ru .
+vedo:SupportTicket a owl:Class ; rdfs:label "Тикет поддержки"@ru .
 
-ex:eventRelation a owl:ObjectProperty ;
-    rdfs:label "связь события с участниками"@ru .
+vedo:belongsTo a owl:ObjectProperty ;
+    rdfs:label "принадлежит"@ru ;
+    rdfs:domain vedo:OntologyArtifact ;
+    rdfs:range vedo:ScopeNode .
 
-# --- Признаки и атрибуты (data properties) ---------------------------------
-#
-# ex:isAggregateRoot a owl:DatatypeProperty ;
-#     rdfs:domain ex:<AggregateRoot> ;
-#     rdfs:range  xsd:boolean ;
-#     rdfs:label "корень агрегата"@ru .
+vedo:hasBranch a owl:ObjectProperty ;
+    rdfs:domain vedo:OntologyArtifact ;
+    rdfs:range vedo:Branch .
+
+vedo:hasCommit a owl:ObjectProperty ;
+    rdfs:domain vedo:Branch ;
+    rdfs:range vedo:Commit .
+
+vedo:mergesInto a owl:ObjectProperty ;
+    rdfs:domain vedo:MergeRequest ;
+    rdfs:range vedo:Branch .
+
+vedo:publishedAs a owl:ObjectProperty ;
+    rdfs:domain vedo:Commit ;
+    rdfs:range vedo:Release .
+
+vedo:hasMember a owl:ObjectProperty ;
+    rdfs:domain vedo:ScopeNode ;
+    rdfs:range vedo:Membership .
+
+vedo:Membership a owl:Class ;
+    rdfs:label "Членство"@ru .
+
+vedo:role a owl:DatatypeProperty ;
+    rdfs:domain vedo:Membership ;
+    rdfs:range xsd:string .
+
+vedo:visibility a owl:DatatypeProperty ;
+    rdfs:domain vedo:ScopeNode ;
+    rdfs:range xsd:string .
+
+vedo:isProtected a owl:DatatypeProperty ;
+    rdfs:domain vedo:Branch ;
+    rdfs:range xsd:boolean .
+
+vedo:doi a owl:DatatypeProperty ;
+    rdfs:domain vedo:Release ;
+    rdfs:range xsd:string .
+
+vedo:isAggregateRoot a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean .

@@ -1,1 +1,2 @@
 {"fragment":"UC-api.webhooks.manage-subscriptions-and-delivery#header","id":"UC-api.webhooks.manage-subscriptions-and-delivery","lines":[1,22],"path":"specs/use-cases/UC-api.webhooks.manage-subscriptions-and-delivery.puml","role":"use-case","slice":"UC-api.webhooks.manage-subscriptions-and-delivery","tokens":235}
+{"fragment":"US-api.webhooks.manage#header","id":"US-api.webhooks.manage","lines":[1,14],"path":"specs/user-stories/US-api.webhooks.manage.feature","role":"user-story","slice":"UC-api.webhooks.manage-subscriptions-and-delivery","tokens":106}

@@ -1,0 +1,37 @@
+id: REQ-NFR-stack.maintainability.frontend-stack
+title: Определить стек технологий для клиентской части VEDO Core — веб-платформы для редактирования онтологий.
+status: approved
+class: as is
+priority: P0
+area: stack
+function:
+- VF1
+domain: stack
+summary: Определить стек технологий для клиентской части VEDO Core — веб-платформы для редактирования онтологий.
+topics:
+- stack
+normativeValues: []
+tbd:
+- TBD-process3
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: TBD-process3
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Клиентская часть VEDO Core должна использовать современный реактивный JavaScript-фреймворк с поддержкой TypeScript, GraphQL и экосистемой для работы с графами и сложными вложенными данными. Ключевые критерии выбора: Реактивность для работы с вложенными данными онтологий Интеграция с GraphQL (кэширование, нормализация, cursor-пагинация) Достаточная экосистема для визуализации графов и сложных UI-компонентов Низкий порог входа для команды'
+acceptanceCriteria:
+- id: AC-1
+  metric: TBD-process3
+  target: TBD-process3
+  verification: TBD-process3

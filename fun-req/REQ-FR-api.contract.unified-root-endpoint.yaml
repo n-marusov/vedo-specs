@@ -1,0 +1,34 @@
+id: REQ-FR-api.contract.unified-root-endpoint
+title: Определить требования к корневому HTTP-эндпоинту для метаданных сервисов.
+status: approved
+class: as is
+priority: P0
+function:
+- VF16
+channel: API
+summary: Определить требования к корневому HTTP-эндпоинту для метаданных сервисов.
+topics:
+- api
+keyFacts:
+- id: F1
+  fact: 'Каждый микросервис VEDO Core должен предоставлять единый корневой эндпоинт /, возвращающий JSON с метаданными по унифицированной схеме: service, version, status, uptime_seconds, description и links.'
+  source: REQ-FUN.API.unified-root-endpoint
+tbd:
+- TBD-process3
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related: []
+description: 'Каждый микросервис VEDO Core должен предоставлять единый корневой эндпоинт /, возвращающий JSON с метаданными по унифицированной схеме: service, version, status, uptime_seconds, description и links. Это обеспечивает: Единый источник метаданных для любого сервиса Упрощение диагностики и service discovery Возможность автоматизации runbook-команд и CLI HTTP management surface каждого внутреннего сервиса должен быть ограничен эндпоинтами /, /health, /ready.'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'Каждый микросервис VEDO Core должен предоставлять единый корневой эндпоинт /, возвращающий JSON с метаданными по унифицированной схеме: service, version, status, uptime_seconds, description и links.'
+  then: критерий выполнен и подтверждён проверкой

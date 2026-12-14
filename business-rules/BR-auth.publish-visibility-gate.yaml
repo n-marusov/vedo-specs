@@ -1,0 +1,24 @@
+id: BR-auth.publish-visibility-gate
+type: auth
+domain: io
+priority: High
+summary: >
+  Публикация снимка доступна роли Maintainer и выше; публично виден только
+  снимок проекта с видимостью public либо явно опубликованный release.
+topics: [publish, visibility, api-key]
+parameters:
+  - id: PR1
+    name: publish-role
+    value: "Maintainer"
+    source: "TBD-auth4"
+tbd: [TBD-auth4, TBD-public5]
+statement: >
+  Публичный просмотр не раскрывает проекты с видимостью private/internal;
+  публикация выполняется только уполномоченной ролью и фиксируется в аудите.
+functions: [VF11, VF17]
+goals: [G4]
+boundaries: >
+  Действует для public-browse-api и публичной посадочной страницы.
+source: "ADR о публикации онтологий; ADR о публичном доступе"
+status: approved
+related: [TBD-auth4, TBD-public5]

@@ -1,0 +1,44 @@
+id: REQ-NFR-infra.portability.sustainability-energy-efficiency
+title: 'Фиксирует ответ на вопрос S1.3: есть ли требования к экологии, энергоэффективности и carbon footprint для VEDO Core.'
+status: approved
+class: as is
+priority: P2
+area: infra
+function:
+- VF1
+domain: infra
+summary: 'Фиксирует ответ на вопрос S1.3: есть ли требования к экологии, энергоэффективности и carbon footprint для VEDO Core.'
+topics:
+- infra
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: < 30 %
+  phase: as is
+  current: TBD
+  source: REQ-NFR.INFRA.sustainability-energy-efficiency
+tbd: []
+quality:
+  characteristic: portability
+  subcharacteristic: portability
+  metric: quality-threshold
+  target: < 30 %
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Экологичность и энергоэффективность | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.INFRA.sustainability-energy-efficiency | | **Уровень** | NFR | | **Атрибут качества** | Physical | | **Приоритет** | P2 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Назначение Фиксирует ответ на вопрос S1.3: есть ли требования к экологии, энергоэффективности и carbon footprint для VEDO Core. Экологические требования к программному обеспечению не являются блокирующими для VEDO Core на текущей стадии, но их учет дает конкурентное преимущество для enterprise, крупных корпораций и государственных тендеров в ЕС, где с 2024 года появляются зеленые критерии. ## Целевые метрики | Метрика | Определение | Целевое значение для VEDO Core | Метод измерения | |---------|-------------|-------------------------------|-----------------| | Energy per Request | Средняя энергия на один API-запрос | < 0.5 Дж/запрос | Intel RAPL, PowerAPI | | Carbon per User
+  per Month | CO2e на одного активного пользователя в месяц | < 100 г CO2e | Cloud provider carbon tools | | Energy Proportionality | Энергопотребление при простое / при нагрузке | < 30% от пикового | Kubernetes, kube-state-metrics | | Compute Utilization | Средняя загрузка CPU в кластере | > 40% | Prometheus, Grafana | ## Архитектурные решения, поддерживающие экологичность | Решение | Влияние на энергоэффективность | Сложность реализации | Статус в VEDO Core | |---------|-------------------------------|----------------------|--------------------| | Rust для ядра: Ontology Service | Высокое: меньше CPU, меньше энергии | Средняя | Реализовано | | Горизонтальное масштабирование HPA | Среднее: ресурсы потребляются по требованию | Средняя | Реализовано | | Снижение idle resource usage | Высокое | Низкая | Настроить HPA с нулевыми репликами при отсутствии трафика | | Go для сетевых сервисов | Среднее | Низкая | Go используется для gateway/network services | | Архитектура, оптимизированная под
+  concurren'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: < 30 %
+  verification: проверка в CI с блокировкой при нарушении

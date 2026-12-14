@@ -1,0 +1,45 @@
+id: REQ-NFR-security.maintainability.sca-sbom-gating
+title: REQ-NFR-security.maintainability.sca-sbom-gating
+status: approved
+class: as is
+priority: P0
+area: security
+function:
+- VF1
+domain: security
+summary: '# SCA/SBOM Vulnerability Gating Specification — Technical Requirements v1.0'
+topics:
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: 7 дней
+  phase: as is
+  current: TBD
+  source: REQ-NFR.SECURITY.sca-sbom-gating
+tbd:
+- TBD-covsecurity1
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: quality-threshold
+  target: 7 дней
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# SCA/SBOM Vulnerability Gating Specification — Technical Requirements v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.SECURITY.sca-sbom-gating | | **Уровень** | NFR | | **Атрибут качества** | Supportability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Обзор Документ определяет политику управления уязвимостями цепочки поставок (Supply Chain Security) для платформы VEDO Core. Регламентирует процедуры SCA-сканирования, генерации и хранения SBOM, правила блокировки merge/release на основе CVSS-порогов, процесс waiver (исключений) и мониторинг метрик безопасности цепочки поставок. Политика применяется ко всем компонентам микросервисной архитектуры VEDO Core: | Компонент | Язык/Экосистема | Инструмент SCA | Источник advisories | |-----------|-----------------|----------------|---------------------| | Frontend (Vue 3) | TypeScript / npm | npm audit | npm Advisory DB, GitHub Advisory DB, OSV | | API
+  Gateway | Go | govulncheck | Go VulnDB, NVD, OSV | | Auth Service | Go | govulncheck | Go VulnDB, NVD, OSV | | Ontology Service | Rust | cargo-audit | RustSec, NVD, OSV | | Versioning Service | Rust | cargo-audit | RustSec, NVD, OSV | | Metrics Service | Python | safety / pip-audit | PyPA Advisory DB, OSV | | Docker base images | Multi-stage | trivy image | NVD, GitHub Advisory DB, OSV | | Helm chart dependencies | YAML/Charts | trivy config | NVD, GitHub Advisory DB | ## 1. Политика SCA Gating ### 1.1 Пороги блокировки | Severity | CVSS диапазон | Merge в main | Релиз | Примечание | |----------|---------------|--------------|-------|------------| | CRITICAL | 9.0–10.0 | Блокирует | Блокирует | Waiver невозможен | | HIGH | 7.0–8.9 | Блокирует | Блокирует | Waiver макс. 7 дней | | MEDIUM | 4.0–6.9 | Warning | Warning | Waiver при накоплении ≥5 | | LOW | 0.1–3.9 | Info | Info | Не блокирует | ### 1.2 Lockfile drift Обнаружение расхождения между декларированными зависимостями и lockfile (lockfile
+  dr'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: 7 дней
+  verification: проверка в CI с блокировкой при нарушении

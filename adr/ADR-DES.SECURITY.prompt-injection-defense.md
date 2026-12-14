@@ -46,16 +46,16 @@ M2 (AI Assistant & Low-Barrier Onboarding) вводит NL-режим для з�
 
 ## Требование-источник
 
-- `REQ-NFR.SECURITY.prompt-filter-blacklist`
-- `REQ-NFR.SECURITY.prompt-structure-detection`
-- `REQ-CON.SECURITY.nl-query-length-limit`
-- `REQ-NFR.SECURITY.system-prompt-hardening`
-- `REQ-NFR.SECURITY.prompt-audit`
-- `REQ-USR.UI.prompt-block-feedback`
-- `REQ-FUN.OPS.prompt-blacklist-config`
-- `REQ-NFR.SECURITY.sandbox-mode`
-- `REQ-NFR.SECURITY.security-integration`
-- `REQ-NFR.PROCESS.prompt-injection-tests`
+- `REQ-NFR-security.security.prompt-filter-blacklist`
+- `REQ-NFR-security.security.prompt-structure-detection`
+- `REQ-NFR-security.functional-suitability.nl-query-length-limit`
+- `REQ-NFR-security.security.system-prompt-hardening`
+- `REQ-NFR-security.security.prompt-audit`
+- `REQ-FR-ui.experience.prompt-block-feedback`
+- `REQ-FR-ops.operations.prompt-blacklist-config`
+- `REQ-NFR-security.security.sandbox-mode`
+- `REQ-NFR-security.security.security-integration`
+- `REQ-NFR-process.security.prompt-injection-tests`
 
 ## Решение
 

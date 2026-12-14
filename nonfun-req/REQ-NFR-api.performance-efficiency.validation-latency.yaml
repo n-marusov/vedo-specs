@@ -1,0 +1,43 @@
+id: REQ-NFR-api.performance-efficiency.validation-latency
+title: Определить допустимые значения времени полной валидации OWL-онтологии для интерактивного использования.
+status: proposed
+class: to be
+priority: P0
+area: api
+function:
+- VF16
+domain: api
+summary: Определить допустимые значения времени полной валидации OWL-онтологии для интерактивного использования.
+topics:
+- api
+normativeValues:
+- id: NV1
+  metric: p95
+  target: 10 классов
+  phase: as is
+  current: TBD
+  source: REQ-NFR.API.validation-latency
+tbd:
+- TBD-covapi1
+quality:
+  characteristic: performance-efficiency
+  subcharacteristic: performance-efficiency
+  metric: p95
+  target: 10 классов
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: Время полной валидации должно оставаться в пределах, приемлемых для интерактивной работы. Пороговые значения (многомерное распределение latency):** | Размер онтологии | p50 | p95 | p99 | |------------------|-----|-----|-----| | 10 классов, 5 свойств | ≤ 500 мс | ≤ 1 с | ≤ 2 с | | 50 классов, 25 свойств | ≤ 2 с | ≤ 4 с | ≤ 6 с | | 100 классов, 50 свойств | ≤ 5 с | ≤ 10 с | ≤ 15 с |
+acceptanceCriteria:
+- id: AC-1
+  metric: p95
+  target: 10 классов
+  verification: проверка в CI с блокировкой при нарушении

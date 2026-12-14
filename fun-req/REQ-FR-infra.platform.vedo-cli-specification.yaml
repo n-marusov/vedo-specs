@@ -1,0 +1,57 @@
+id: REQ-FR-infra.platform.vedo-cli-specification
+title: REQ-FR-infra.platform.vedo-cli-specification
+status: approved
+class: as is
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: "\uFEFF# VEDO CLI — Спецификация требований к административной утилите"
+topics:
+- infra
+keyFacts:
+- id: F1
+  fact: vedo-cliявляетсяключевыминструментомдостижения**G5(ЭксплуатационнаянадёжностьиEnterprise-поддержка)**:P0-инцидентлокализуетсяза≤10мин,реакциянаP0-тикет—≤15мин(24/7),restoreизbackup
+  source: REQ-FUN.INFRA.vedo-cli-specification
+- id: F2
+  fact: '|Time-to-DiagnoseP0|≤10минутчерезvedo-clidiagnose|constraints.md|'
+  source: REQ-FUN.INFRA.vedo-cli-specification
+- id: F3
+  fact: '|Time-to-DiagnoseP1|≤30минутчерезvedo-clidiagnose|constraints.md|'
+  source: REQ-FUN.INFRA.vedo-cli-specification
+- id: F4
+  fact: Интерактивныйрежим:**OIDCResourceOwnerPasswordGrant(ROPG)+TOTPclaim.access_token(TTL:1час),refresh_tokenкэшируетсяв~/.vedo/config.yaml(зашифрован).
+  source: REQ-FUN.INFRA.vedo-cli-specification
+tbd:
+- TBD-process3
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-admin.access.manage-membership-and-permissions
+  userStory:
+  - US-admin.access.assign-role
+  problems: []
+  businessRules: []
+events:
+- BackupCreated
+related: []
+description: "\uFEFF# VEDO CLI — Спецификация требований к административной утилите | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.INFRA.vedo-cli-specification | | **Уровень** | FUN | | **Атрибут качества** | Implementation | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Обзор vedo-cli — единая административная утилита командной строки для экосистемы VEDO Core. Консолидирует операции, которые иначе распадаются на kubectl, helm, neo4j-admin, psql, S3-клиенты и ручные Grafana/Loki/Tempo/Prometheus запросы. vedo-cli не заменяет web UI и public API. Зона ответственности ограничена операциями, требующими автоматизации, повышенных привилегий или работы в air-gapped окружениях. ## Бизнес-контекст ### Бизнес-цель vedo-cli является ключевым инструментом достижения **G5 (Эксплуатационная надёжность и Enterprise-поддержка)**: P0-инцидент локализуется за ≤ 10 мин, реакция на P0-тикет — ≤ 15 мин (24/7), restore из backup — по\
+  \ RTO-протоколу. ### Решаемые проблемы P7** (разрозненные инструменты администрирования): единый CLI вместо kubectl, helm, neo4j-admin, psql, S3-клиентов, Grafana/Loki/Tempo/Prometheus. P8** (ночной P0 без поддержки): vedo-cli diagnose как единая точка входа в диагностику; возможность включения в runbook для L1-инженера. ### Соответствие функциям F9** (Администрирование через vedo-cli): backup/restore, миграции, air-gap, диагностика. F12** (Поддержка и сбор обратной связи): support-команды (tenant-info, audit-trail, emergency-access) и управление тикетами. F3** (Управление версиями): управление Merge Request'ами, ветками, коммитами. ### Нормативные ограничения Из human/artifacts/requirements/соответствующее требование: admin_operations_via_vedo_cli**: Прямой административный доступ к Neo4j/PostgreSQL/S3/MinIO в production допускается только через vedo-cli или согласованный break-glass процесс. admin_audit_required**: Все действия vedo-cli логируются с actor, role, command, target environment,\
+  \ trace_id"
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'vedo-cli является ключевым инструментом достижения **G5 (Эксплуатационная надёжность и Enterprise-поддержка)**: P0-инцидент локализуется за ≤ 10 мин, реакция на P0-тикет — ≤ 15 мин (24/7), restore из backup — по RTO-прот'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| Time-to-Diagnose P0 | ≤ 10 минут через vedo-cli diagnose | constraints.md |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| Time-to-Diagnose P1 | ≤ 30 минут через vedo-cli diagnose | constraints.md |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'Интерактивный режим:** OIDC Resource Owner Password Grant (ROPG) + TOTP claim. access_token (TTL: 1 час), refresh_token кэшируется в ~/.vedo/config.yaml (зашифрован).'
+  then: критерий выполнен и подтверждён проверкой

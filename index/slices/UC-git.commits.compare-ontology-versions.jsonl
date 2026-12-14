@@ -1,1 +1,2 @@
 {"fragment":"UC-git.commits.compare-ontology-versions#header","id":"UC-git.commits.compare-ontology-versions","lines":[1,22],"path":"specs/use-cases/UC-git.commits.compare-ontology-versions.puml","role":"use-case","slice":"UC-git.commits.compare-ontology-versions","tokens":188}
+{"fragment":"US-git.commits.compare#header","id":"US-git.commits.compare","lines":[1,14],"path":"specs/user-stories/US-git.commits.compare.feature","role":"user-story","slice":"UC-git.commits.compare-ontology-versions","tokens":94}

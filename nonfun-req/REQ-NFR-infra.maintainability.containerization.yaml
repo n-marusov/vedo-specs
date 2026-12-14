@@ -1,0 +1,43 @@
+id: REQ-NFR-infra.maintainability.containerization
+title: Определить способ упаковки и развёртывания сервисов VEDO Core.
+status: approved
+class: as is
+priority: P0
+area: infra
+function:
+- VF1
+domain: infra
+summary: Определить способ упаковки и развёртывания сервисов VEDO Core.
+topics:
+- infra
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: 120 сек
+  phase: as is
+  current: TBD
+  source: REQ-CON.INFRA.containerization
+tbd:
+- TBD-covinfra1
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: quality-threshold
+  target: 120 сек
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Все сервисы VEDO Core должны быть контейнеризированы. Контейнеризация обеспечивает: Единый способ развёртывания на всех этапах (разработка, тестирование, production) Изоляцию сервисов Воспроизводимость окружения Согласованные версии runtime-зависимостей Для локальной разработки и тестирования требуется поддержка оркестрации нескольких контейнеров (docker-compose или аналогичный инструмент).'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: 120 сек
+  verification: проверка в CI с блокировкой при нарушении

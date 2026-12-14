@@ -1,0 +1,48 @@
+id: REQ-FR-data.model.suggestion-history
+title: Сохранять историю AI-подсказок для каждой сущности с возможностью просмотра и аудита.
+status: proposed
+class: to be
+priority: P1
+function:
+- VF1
+channel: GUI
+summary: Сохранять историю AI-подсказок для каждой сущности с возможностью просмотра и аудита.
+topics:
+- data
+keyFacts:
+- id: F1
+  fact: confidence—уверенностьLLM(0–100%)
+  source: REQ-FUN.DATA.suggestion-history
+tbd: []
+source:
+  useCase:
+  - UC-abox.individuals.export-individuals-to-xlsx
+  userStory:
+  - US-abox.individuals.create
+  problems: []
+  businessRules: []
+events:
+- OntologyImported
+related: []
+description: Система сохраняет историю подсказок для каждой сущности, показывая, какие подсказки были предложены, приняты или отклонены. История включает поля:** timestamp — когда была предложена suggestion_type — subClassOf / ObjectProperty / DatatypeProperty / EquivalentClass / DisjointClass details — какая связь предлагалась confidence — уверенность LLM (0–100%) status — pending / accepted / rejected / applied_manually action_by — кто принял/отклонил
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: История подсказок доступна для каждой сущности.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Отображается в отдельной вкладке/панели.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Фильтрация по статусу (pending / accepted / rejected).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Отклонённая подсказка не предлагается повторно.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: История хранится в составе версионирования (коммиты).
+  then: критерий выполнен и подтверждён проверкой

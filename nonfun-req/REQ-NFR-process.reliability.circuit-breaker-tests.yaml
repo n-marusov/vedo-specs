@@ -1,0 +1,42 @@
+id: REQ-NFR-process.reliability.circuit-breaker-tests
+title: Обеспечить автоматическое тестирование circuit breaker в CI/CD для предотвращения регрессий.
+status: proposed
+class: to be
+priority: P1
+area: process
+function:
+- VF1
+domain: process
+summary: Обеспечить автоматическое тестирование circuit breaker в CI/CD для предотвращения регрессий.
+topics:
+- process
+normativeValues:
+- id: NV1
+  metric: p95
+  target: '> 5 сек'
+  phase: as is
+  current: TBD
+  source: REQ-NFR.PROCESS.circuit-breaker-tests
+tbd: []
+quality:
+  characteristic: reliability
+  subcharacteristic: reliability
+  metric: p95
+  target: '> 5 сек'
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Тестовые сценарии:** | Сценарий | Ожидаемый результат | |----------|---------------------| | Симуляция p95 > 5 сек в течение 60 сек | Переход в OPEN | | В OPEN, через 15 сек | Переход в HALF-OPEN | | В HALF-OPEN, 3 успешных запроса | Переход в CLOSED | | В HALF-OPEN, 1 ошибка | Возврат в OPEN | | API: admin/circuit-breaker/open | Ручной переход в OPEN | | API: admin/circuit-breaker/close | Ручной переход в CLOSED |'
+acceptanceCriteria:
+- id: AC-1
+  metric: p95
+  target: '> 5 сек'
+  verification: проверка в CI с блокировкой при нарушении

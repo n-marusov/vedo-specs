@@ -1,0 +1,58 @@
+id: REQ-FR-process.workflow.ci-cd-procedures
+title: REQ-FR-process.workflow.ci-cd-procedures
+status: approved
+class: as is
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: '# Процедуры CI/CD'
+topics:
+- process
+keyFacts:
+- id: F1
+  fact: УрокKnightCapital(2013):$440Mпотеряноза45минутиз-затого,что1из8серверовнеполучилобновление,аdeployment-процесснеобеспечилпроверкувсехузлов.Автоматическаяфиксацияevidenceнакаждомузл
+  source: REQ-FUN.PROCESS.ci-cd-procedures
+- id: F2
+  fact: '|Поднятьлокальныйстек(docker-compose)|15минут|makedev-setup|'
+  source: REQ-FUN.PROCESS.ci-cd-procedures
+- id: F3
+  fact: '|Прогнатьвсетесты|10минут|maketest|'
+  source: REQ-FUN.PROCESS.ci-cd-procedures
+- id: F4
+  fact: '|ВоспроизвестиRDF/import(100Kтриплетов)|5минут|makedemo-ontology|'
+  source: REQ-FUN.PROCESS.ci-cd-procedures
+tbd:
+- TBD-process3
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-git.branches.manage-branch-workflow
+  userStory:
+  - US-git.branches.create-merge
+  problems: []
+  businessRules:
+  - BR-action.merge-request-workflow
+events:
+- CommitCreated
+related:
+- BR-action.merge-request-workflow
+description: '# Процедуры CI/CD | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.PROCESS.ci-cd-procedures | | **Уровень** | FUN | | **Атрибут качества** | Implementation | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Что описывает Фиксирует ответ на вопрос T1.1: какие процедуры CI/CD обязательны для VEDO Core и какая CI/CD платформа используется. VEDO Core поставляется с готовой конфигурацией GitLab CI в файле .gitlab-ci.yml. Все обязательные процедуры выполняются автоматически при push или merge request. Документация собирается с помощью Antora в многостраничный HTML site с поиском и навигацией. ## Платформа CI Обязательная платформа по умолчанию: GitLab CI. GitLab CI выбран как базовая поставка CI/CD, потому что он объединяет repository, merge requests, container registry, pipeline execution, artifacts, environments и manual approvals в одной платформе. ## Обязательные процедуры CI | ID | Процедура | Триггер | Инструмент
+  | |----|-----------|---------|------------| | CI-1 | Линтинг кода Rust, Go, Python, TypeScript | Push в любую ветку | clippy, golangci-lint, ruff, eslint | | CI-2 | Модульные тесты | Push в любую ветку | cargo test, go test, pytest, vitest | | CI-3 | Интеграционные тесты API | Merge Request в main | pytest + requests | | CI-4 | Сборка Docker images | Push в main | docker build | | CI-5 | Сборка документации | Push в main | antora | ## Обязательные процедуры CD | ID | Процедура | Триггер | Среда | |----|-----------|---------|-------| | CD-1 | Deploy в dev | Автоматически после CI в main | dev | | CD-2 | Smoke tests | После deploy в dev | dev | | CD-3 | Deploy в staging | Вручную, кнопка | staging | | CD-4 | Regression tests | После deploy в staging | staging | | CD-5 | Deploy в production | Вручную, подтверждение | prod | | CD-6 | Rollback | Вручную, до 5 версий | prod | ## Конфигурация GitLab CI VEDO Core поставляется с .gitlab-ci.yml, включающим стадии: yaml stages: lint test build docs'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'Урок Knight Capital (2013): $440M потеряно за 45 минут из-за того, что 1 из 8 серверов не получил обновление, а deployment-процесс не обеспечил проверку всех узлов. Автоматическая фиксация evidence на каждом узле предотв'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| Поднять локальный стек (docker-compose) | 15 минут | make dev-setup |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| Прогнать все тесты | 10 минут | make test |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| Воспроизвести RDF/import (100K триплетов) | 5 минут | make demo-ontology |'
+  then: критерий выполнен и подтверждён проверкой

@@ -48,16 +48,16 @@ SELECT ?class WHERE { ?class rdfs:subClassOf* :Vehicle }
 
 ## Требование-источник
 
-- `REQ-CON.API.property-path-limit`
-- `REQ-CON.API.unbounded-path-block`
-- `REQ-NFR.API.circuit-breaker`
-- `REQ-FUN.OPS.manual-circuit-breaker`
-- `REQ-USR.UI.circuit-breaker-feedback`
-- `REQ-NFR.OPS.circuit-breaker-monitoring`
-- `REQ-NFR.DATA.circuit-breaker-audit`
-- `REQ-NFR.PROCESS.circuit-breaker-tests`
-- `REQ-NFR.API.circuit-breaker-integration`
-- `REQ-FUN.OPS.circuit-breaker-config`
+- `REQ-NFR-api.functional-suitability.property-path-limit`
+- `REQ-NFR-api.functional-suitability.unbounded-path-block`
+- `REQ-NFR-api.reliability.circuit-breaker`
+- `REQ-FR-ops.operations.manual-circuit-breaker`
+- `REQ-FR-ui.experience.circuit-breaker-feedback`
+- `REQ-NFR-ops.maintainability.circuit-breaker-monitoring`
+- `REQ-NFR-data.maintainability.circuit-breaker-audit`
+- `REQ-NFR-process.reliability.circuit-breaker-tests`
+- `REQ-NFR-api.reliability.circuit-breaker-integration`
+- `REQ-FR-ops.operations.circuit-breaker-config`
 
 ## Решение
 

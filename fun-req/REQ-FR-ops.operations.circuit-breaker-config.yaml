@@ -1,0 +1,48 @@
+id: REQ-FR-ops.operations.circuit-breaker-config
+title: Предоставить администратору возможность конфигурировать параметры circuit breaker через YAML-конфигурацию с поддержкой hot reload.
+status: proposed
+class: to be
+priority: P1
+function:
+- VF9
+channel: GUI
+summary: Предоставить администратору возможность конфигурировать параметры circuit breaker через YAML-конфигурацию с поддержкой hot reload.
+topics:
+- ops
+keyFacts:
+- id: F1
+  fact: 'yaml sparql_circuit_breaker: enabled: true latency_threshold_seconds: 5.0 observation_window_seconds: 60 min_requests_for_observation: 10 half_open_period_seconds: 15 recovery_success_count: 3 reopen_error_count: 1 manua'
+  source: REQ-FUN.OPS.circuit-breaker-config
+tbd: []
+source:
+  useCase:
+  - UC-admin.access.manage-membership-and-permissions
+  userStory:
+  - US-admin.access.assign-role
+  problems: []
+  businessRules: []
+events:
+- MigrationApplied
+related: []
+description: 'yaml sparql_circuit_breaker: enabled: true latency_threshold_seconds: 5.0 observation_window_seconds: 60 min_requests_for_observation: 10 half_open_period_seconds: 15 recovery_success_count: 3 reopen_error_count: 1 manual_override_enabled: true alerting_enabled: true audit_enabled: true'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Все параметры конфигурируются через YAML.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Изменения применяются без перезапуска (hot reload).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: При невалидной конфигурации используется предыдущая версия.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Изменения логируются в audit.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Документация содержит описание всех параметров и их допустимых диапазонов.
+  then: критерий выполнен и подтверждён проверкой

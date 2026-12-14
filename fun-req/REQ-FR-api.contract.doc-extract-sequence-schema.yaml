@@ -1,0 +1,48 @@
+id: REQ-FR-api.contract.doc-extract-sequence-schema
+title: Определить JSON-схему sequence операций, которую LLM генерирует при извлечении онтологии из документа.
+status: proposed
+class: to be
+priority: P0
+function:
+- VF16
+channel: API
+summary: Определить JSON-схему sequence операций, которую LLM генерирует при извлечении онтологии из документа.
+topics:
+- api
+keyFacts:
+- id: F1
+  fact: LLM должна возвращать sequence операций в строгом JSON-формате для последующего применения через gRPC ApplySequence.
+  source: REQ-FUN.API.doc-extract-sequence-schema
+tbd: []
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related: []
+description: LLM должна возвращать sequence операций в строгом JSON-формате для последующего применения через gRPC ApplySequence.
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: LLM возвращает sequence в строгом соответствии с JSON Schema.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Все id уникальны в рамках одного sequence.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'Ссылочная целостность: все domain/range/parent ссылаются на id, объявленные ранее в sequence.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Нет циклических иерархий (A → B → A).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Schema валидируется до отправки sequence в gRPC.
+  then: критерий выполнен и подтверждён проверкой

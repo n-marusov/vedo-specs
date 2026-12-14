@@ -1,0 +1,56 @@
+id: REQ-FR-integration.boundary.ticket-management
+title: REQ-FR-integration.boundary.ticket-management
+status: approved
+class: as is
+priority: P1
+function:
+- VF1
+channel: GUI
+summary: '# Ticket Management & Feedback System Specification v1.0'
+topics:
+- integration
+keyFacts:
+- id: F1
+  fact: '|Критический|P0|≤30мин(Enterprise)/≤2ч(Professional)|≤2ч(Enterprise)/besteffort|'
+  source: REQ-FUN.INTEGRATION.ticket-management
+- id: F2
+  fact: '|Высокий|P1|≤2ч(Enterprise)/≤8ч(Professional)|≤4ч(Enterprise)/besteffort|'
+  source: REQ-FUN.INTEGRATION.ticket-management
+- id: F3
+  fact: '|Средний|P2|≤8ч|≤3дня|'
+  source: REQ-FUN.INTEGRATION.ticket-management
+- id: F4
+  fact: '|Низкий|P3|≤2рабочихдня|≤10дней|'
+  source: REQ-FUN.INTEGRATION.ticket-management
+tbd:
+- TBD-process3
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- OntologyPublished
+related: []
+description: '# Ticket Management & Feedback System Specification v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.INTEGRATION.ticket-management | | **Уровень** | FUN | | **Атрибут качества** | Functionality | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Статус:** ПРИНЯТ Дата:** 2026-05-18 Область:** Обратная связь пользователей VEDO Core Аудитория:** Разработчики, QA, Product Manager, Support Team Обязательность:** нормативный артефакт для реализации подсистемы тикетов ## Связанные артефакты | Артефакт | Связь | |----------|-------| | support-sla.md | SLA-показатели времени реакции и восстановления по тарифам | | escalation-matrix.md | Формальная матрица эскалации L1-L6 | | critical-alerts.md | Каталог критических метрик и алертов инфраструктуры | ## 1. Цель и область Система управления тикетами (Ticket Management & Feedback System) предоставляет авторизованным пользователям VEDO Core формальный канал для отправки
+  обратной связи: сообщений об ошибках, проблемах производительности, вопросах, предложениях по улучшению и запросах на документацию. Подсистема охватывает: Форму создания тикета с мастером классификации Автоматическую обработку (классификация, дедупликация, маршрутизация) Полный жизненный цикл тикета внутри VEDO Core (source of truth) Архитектурную готовность к интеграции с GitLab Issues через API/webhook (future) Автоматическое создание тикетов из телеметрии Уведомления и аналитику Единый бэкенд для ручных и автоматических тикетов ### 1.1. Границы v1.0 и фичи на будущее В версии v1.0 приоритет — сбор и обработка обратной связи внутри VEDO Core. Рекомендации с помощью внешнего ИИ-сервиса относятся к future backlog и не являются обязательными для v1.0. Интеграция с GitLab Issues относится к future backlog; в v1.0 реализуется только архитектурная и API-готовность. При включении GitLab-интеграции в будущих релизах VEDO Core обязан получать обратную связь о дальнейшей судьбе тикета (статусы,
+  коммен'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| Критический | P0 | ≤ 30 мин (Enterprise) / ≤ 2 ч (Professional) | ≤ 2 ч (Enterprise) / best effort |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| Высокий | P1 | ≤ 2 ч (Enterprise) / ≤ 8 ч (Professional) | ≤ 4 ч (Enterprise) / best effort |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| Средний | P2 | ≤ 8 ч | ≤ 3 дня |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| Низкий | P3 | ≤ 2 рабочих дня | ≤ 10 дней |'
+  then: критерий выполнен и подтверждён проверкой

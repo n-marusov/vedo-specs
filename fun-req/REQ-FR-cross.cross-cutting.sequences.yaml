@@ -1,0 +1,41 @@
+id: REQ-FR-cross.cross-cutting.sequences
+title: REQ-FR-cross.cross-cutting.sequences
+status: approved
+class: as is
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: '# Диаграммы последовательностей — VEDO Core'
+topics:
+- cross
+keyFacts:
+- id: F1
+  fact: BROWSE->>PBAPI:GET/nodes/{nodeId}/neighbors?depth=1&limit=50
+  source: REQ-FUN.CROSS.sequences
+- id: F2
+  fact: BROWSE->>PBAPI:GET/search?q=Product&limit=20
+  source: REQ-FUN.CROSS.sequences
+tbd:
+- TBD-process3
+source:
+  useCase:
+  - UC-platform.landing.first-visit-and-signup
+  userStory:
+  - US-platform.landing.first-visit
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related: []
+description: '# Диаграммы последовательностей — VEDO Core | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.CROSS.sequences | | **Уровень** | FUN | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Документ синхронизирован с human/artifacts/use-cases.md: для каждого UC есть отдельная sequence-диаграмма или группа потоков внутри одной диаграммы. ## Оглавление UC-editor.classes.manage-class-lifecycle: Управлять классами UC-editor.properties.manage-property-lifecycle: Управлять свойствами UC-editor.properties.manage-ontology-annotations: Управлять аннотациями UC-abox.individuals.manage-individual-lifecycle: Управлять индивидами (ABox) UC-browse.tree.view-ontology-tree-and-graph: Просматривать онтологию UC-browse.graph.view-ontology-graph-with-pagination: Просматривать граф онтологии с пагинацией UC-browse.search.search-ontology-elements: Искать элементы UC-browse.search.execute-sparql-query-through-gui:
+  Выполнить SPARQL-запрос через GUI UC-metrics.analytics.view-ontology-metrics: Анализировать метрики UC-git.commits.manage-commit-history: Управлять версиями UC-git.branches.manage-branch-workflow: Управлять ветками UC-git.commits.compare-ontology-versions: Сравнивать версии UC-team.reviews.review-merge-request: Проводить ревью Merge Request UC-editor.classes.validate-ontology-with-shacl: Валидировать онтологию UC-editor.classes.manage-data-quality-rules: Контролировать качество данных UC-io.import.import-and-export-ontology-data: Обмениваться данными UC-api.integration.integrate-through-platform-apis: Интегрироваться через API UC-admin.system.manage-platform-configuration: Управлять системой UC-admin.access.manage-membership-and-permissions: Настраивать доступ UC-admin.backup.manage-backup-and-restore-via-cli: Управлять backup/restore через vedo-cli UC-admin.migration.apply-migrations-with-rollback-via-cli: Выполнять миграции с rollback через vedo-cli UC-admin.airgap.prepare-air-gapped-package-via-cli'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'BROWSE->>PBAPI: GET /nodes/{nodeId}/neighbors?depth=1&limit=50'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'BROWSE->>PBAPI: GET /search?q=Product&limit=20'
+  then: критерий выполнен и подтверждён проверкой

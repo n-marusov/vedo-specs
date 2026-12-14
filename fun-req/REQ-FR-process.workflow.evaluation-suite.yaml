@@ -1,0 +1,61 @@
+id: REQ-FR-process.workflow.evaluation-suite
+title: Определить состав и порядок работы автоматического evaluation suite для NL→OWL генерации в CI/CD.
+status: proposed
+class: to be
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: Определить состав и порядок работы автоматического evaluation suite для NL→OWL генерации в CI/CD.
+topics:
+- process
+keyFacts:
+- id: F1
+  fact: '|Простаяиерархия|10тестов|3-5классов,2-3свойства|'
+  source: REQ-FUN.PROCESS.evaluation-suite
+- id: F2
+  fact: '|Средняясложность|20тестов|8-12классов,5-8свойств|'
+  source: REQ-FUN.PROCESS.evaluation-suite
+- id: F3
+  fact: '|Сложнаяиерархия|15тестов|15-20классов,10-15свойств|'
+  source: REQ-FUN.PROCESS.evaluation-suite
+tbd:
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-git.branches.manage-branch-workflow
+  userStory:
+  - US-git.branches.create-merge
+  problems: []
+  businessRules:
+  - BR-action.merge-request-workflow
+events:
+- CommitCreated
+related:
+- BR-action.merge-request-workflow
+description: CI/CD включает автоматический evaluation suite для NL→OWL генерации. Suite содержит 50 тестовых пар (NL-описание ↔ эталонная OWL-онтология), созданных вручную экспертами-онтологами. Состав тестового набора:** | Категория | Количество | Описание | |-----------|------------|----------| | Простая иерархия | 10 тестов | 3-5 классов, 2-3 свойства | | Средняя сложность | 20 тестов | 8-12 классов, 5-8 свойств | | Сложная иерархия | 15 тестов | 15-20 классов, 10-15 свойств | | Edge cases | 5 тестов | Пустое описание, конфликтующие сущности, неоднозначные термины | Покрытие предметных областей:** Организационная структура Продукт/каталог Процесс/workflow Глоссарий/термины Биологические/медицинские (опционально, для тестирования domain-specific лексики)
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Suite существует и содержит 50 тестов.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Тесты созданы с участием эксперта-онтолога.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Suite запускается в CI/CD при каждом изменении AI-промптов или LLM-модели.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Результаты доступны в CI/CD отчёте с детализацией по каждому тесту.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: При падении ниже пороговых значений (REQ-FUN.API.class-hierarchy-accuracy, REQ-FUN.API.properties-accuracy, REQ-FUN.API.no-cyclic-hierarchy, REQ-FUN.API.owl-syntax-validity) билд блокируется.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-6
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Эталонные онтологии в тестовом наборе версионируются вместе с кодом.
+  then: критерий выполнен и подтверждён проверкой

@@ -1,0 +1,64 @@
+id: REQ-FR-org.organization.project-creation
+title: Определить требования к функциональности создания проекта в рамках группы организации. Проект является контейнером для онтологии (1:1 Project ↔ Ontology) и осно
+status: proposed
+class: to be
+priority: P0
+function:
+- VF17
+channel: GUI
+summary: Определить требования к функциональности создания проекта в рамках группы организации. Проект является контейнером для онтологии (1:1 Project ↔ Ontology) и основным объектом разграничения доступа.
+topics:
+- org
+keyFacts:
+- id: F1
+  fact: Определить требования к функциональности создания проекта в рамках группы организации. Проект является контейнером для онтологии (1:1 Project ↔ Ontology) и основным объектом разграничения доступа.
+  source: REQ-FUN.ORG.project-creation
+tbd: []
+source:
+  useCase:
+  - UC-org.groups.manage-group-lifecycle
+  userStory:
+  - US-org.groups.create
+  problems: []
+  businessRules: []
+events:
+- GroupCreated
+related: []
+description: Определить требования к функциональности создания проекта в рамках группы организации. Проект является контейнером для онтологии (1:1 Project ↔ Ontology) и основным объектом разграничения доступа.
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: New project на ProjectsPage открывает /dashboard/projects/new, а не диалог.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Селектор группы показывает человеко-читаемые названия, не ID.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'Frontend отправляет canonical JSON: name, description, group_id, visibility.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: API Gateway принимает name; label только как deprecated fallback.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Backend создаёт проект под группой с paired Ontology UUID v4.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-6
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Visibility сохраняется на проекте и не может превышать видимость родительской группы.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-7
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Пользователь становится Owner созданного проекта.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-8
+  given: система доступна и настроена согласно vision.md §2.7
+  when: После успеха показывается Toast и redirect на /project/:id/workspace.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-9
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Проект отображается в списке с человеко-читаемым name.
+  then: критерий выполнен и подтверждён проверкой

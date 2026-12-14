@@ -1,1 +1,2 @@
 {"fragment":"UC-browse.tree.view-ontology-tree-and-graph#header","id":"UC-browse.tree.view-ontology-tree-and-graph","lines":[1,22],"path":"specs/use-cases/UC-browse.tree.view-ontology-tree-and-graph.puml","role":"use-case","slice":"UC-browse.tree.view-ontology-tree-and-graph","tokens":194}
+{"fragment":"US-browse.tree.graph-view#header","id":"US-browse.tree.graph-view","lines":[1,14],"path":"specs/user-stories/US-browse.tree.graph-view.feature","role":"user-story","slice":"UC-browse.tree.view-ontology-tree-and-graph","tokens":99}

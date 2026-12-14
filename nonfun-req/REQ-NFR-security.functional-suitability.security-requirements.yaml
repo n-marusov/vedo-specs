@@ -1,0 +1,43 @@
+id: REQ-NFR-security.functional-suitability.security-requirements
+title: REQ-NFR-security.functional-suitability.security-requirements
+status: approved
+class: as is
+priority: P0
+area: security
+function:
+- VF1
+domain: security
+summary: '# Требования безопасности'
+topics:
+- security
+normativeValues:
+- id: NV1
+  metric: доступности
+  target: 5 час
+  phase: as is
+  current: TBD
+  source: REQ-NFR.SECURITY.security-requirements
+tbd: []
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: доступности
+  target: 5 час
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Требования безопасности | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.SECURITY.security-requirements | | **Уровень** | NFR | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Emergency Admin (Break-Glass Access) ### Управление emergency-доступом Emergency Admin пароль разделяется через Shamir Secret Sharing M-of-N (минимум 3 из 5 частей для восстановления). Каждая часть хранится у отдельного доверенного лица (security-команда). ### Хранение частей Shamir-разделённого пароля Части пароля хранятся вне VEDO Core: каждая часть — в индивидуальном защищённом хранилище доверенного лица (HashiCorp Vault, password manager с MFA, hardware token или сейф). VEDO Core не хранит полный пароль Emergency Admin в какой-либо базе данных или конфигурации. Для восстановления пароля требуется M-of-N объединение частей в безопасной среде (offline или trusted build agent). Пароль ротируется
+  каждые 90 дней и после каждого использования. Сброс пароля требует повторного Shamir-разделения и рассылки новых частей держателям. ### Endpoint /emergency/login Endpoint **не зависит от Keycloak** и доступен при полной недоступности IdP. Аутентификация: полный пароль, восстановленный из M-of-N частей Shamir. Сессия: строго ограничена по времени (max 30 минут), автоматическое завершение (logout) по истечении. После успешной аутентификации доступны только: emergency readonly, restore, diagnose, управление admin-учётками. ### Аудит и уведомления Все операции Emergency Admin логируются с actor, timestamp, использованными операциями, результатом, correlation ID. Выход из emergency-сессии автоматически завершает сессию; повторный вход требует повторного ввода полного пароля. Немедленное уведомление security-команды при каждой активации Emergency Admin. Любое использование L1 (Emergency Admin) или escalation на L2/L3 фиксируется в immutable audit log. ## REQ-SEC-50: SCA Toolchain Version Pinnin'
+acceptanceCriteria:
+- id: AC-1
+  metric: доступности
+  target: 5 час
+  verification: проверка в CI с блокировкой при нарушении

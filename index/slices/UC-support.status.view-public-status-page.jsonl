@@ -1,1 +1,2 @@
 {"fragment":"UC-support.status.view-public-status-page#header","id":"UC-support.status.view-public-status-page","lines":[1,22],"path":"specs/use-cases/UC-support.status.view-public-status-page.puml","role":"use-case","slice":"UC-support.status.view-public-status-page","tokens":264}
+{"fragment":"US-support.status.incident#header","id":"US-support.status.incident","lines":[1,14],"path":"specs/user-stories/US-support.status.incident.feature","role":"user-story","slice":"UC-support.status.view-public-status-page","tokens":105}

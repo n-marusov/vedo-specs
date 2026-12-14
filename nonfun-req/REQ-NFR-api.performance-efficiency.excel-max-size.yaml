@@ -1,0 +1,43 @@
+id: REQ-NFR-api.performance-efficiency.excel-max-size
+title: Ограничить максимальный размер Excel-файла для импорта.
+status: proposed
+class: to be
+priority: P0
+area: api
+function:
+- VF16
+domain: api
+summary: Ограничить максимальный размер Excel-файла для импорта.
+topics:
+- api
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: ≤ 5 МБ**.
+  phase: as is
+  current: TBD
+  source: REQ-NFR.API.excel-max-size
+tbd:
+- TBD-covapi1
+quality:
+  characteristic: performance-efficiency
+  subcharacteristic: performance-efficiency
+  metric: quality-threshold
+  target: ≤ 5 МБ**.
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Система поддерживает импорт Excel-файлов размером до указанного лимита. Пороговое значение:** **≤ 5 МБ**. Поведение при превышении:** Файл отклоняется с сообщением: «Размер файла превышает 5 МБ. Максимальный поддерживаемый размер — 5 МБ. Пожалуйста, оптимизируйте файл или обратитесь к администратору.»'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: ≤ 5 МБ**.
+  verification: проверка в CI с блокировкой при нарушении

@@ -1,0 +1,43 @@
+id: REQ-NFR-security.functional-suitability.fuzz-fz-rx-r1
+title: REQ-NFR-security.functional-suitability.fuzz-fz-rx-r1
+status: approved
+class: as is
+priority: P1
+area: security
+function:
+- VF16
+domain: api
+summary: '#### R1: ReDoS patterns (Static)'
+topics:
+- api
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: = 1 сек
+  phase: as is
+  current: TBD
+  source: FZ-RX-R1
+tbd: []
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: quality-threshold
+  target: = 1 сек
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '#### R1: ReDoS patterns (Static) | Свойство | Значение | |----------|----------| | **ID** | FZ-RX-R1 | | **Название** | ReDoS паттерны (статический анализ) | | **Входные данные** | Корпус известных ReDoS паттернов из OWASP ReDoS database (100+ паттернов) | | **Назначение** | Проверка, что все regex в кодовой базе не содержат ReDoS-уязвимостей | | **Ожидаемое поведение** | re2 / regex_safe анализатор не находит опасных паттернов | | **Механизм защиты** | Pre-commit hook: grep для (a+)+, (a|aa)+, (.*)+ паттернов; timeout = 1 сек в production | #### R2: Long input regex | Свойство | Значение | |----------|----------| | **ID** |'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: = 1 сек
+  verification: проверка в CI с блокировкой при нарушении

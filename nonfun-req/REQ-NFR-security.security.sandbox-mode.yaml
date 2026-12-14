@@ -1,0 +1,42 @@
+id: REQ-NFR-security.security.sandbox-mode
+title: Обеспечить изолированное выполнение подозрительных NL-запросов в режиме «песочницы» с ограниченными правами.
+status: proposed
+class: to be
+priority: P2
+area: security
+function:
+- VF1
+domain: security
+summary: Обеспечить изолированное выполнение подозрительных NL-запросов в режиме «песочницы» с ограниченными правами.
+topics:
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: 50 %
+  phase: as is
+  current: TBD
+  source: REQ-NFR.SECURITY.sandbox-mode
+tbd: []
+quality:
+  characteristic: security
+  subcharacteristic: security
+  metric: quality-threshold
+  target: 50 %
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'При обнаружении подозрительных паттернов запрос выполняется в изолированном окружении: 1. **Ограничение контекста:** В LLM передаётся только минимальный контекст (без структуры онтологии). 2. **Ограничение прав:** Запрос не может модифицировать данные. 3. **Лимит токенов:** Уменьшенный лимит (50% от обычного). 4. **Аудит:** Повышенный уровень логирования. 5. **Результат:** При успешном выполнении возвращается с пометкой «песочница».'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: 50 %
+  verification: проверка в CI с блокировкой при нарушении

@@ -1,0 +1,43 @@
+id: REQ-NFR-api.performance-efficiency.excel-max-rows
+title: Ограничить максимальное количество строк в Excel-файле для импорта.
+status: proposed
+class: to be
+priority: P0
+area: api
+function:
+- VF16
+domain: api
+summary: Ограничить максимальное количество строк в Excel-файле для импорта.
+topics:
+- api
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: ≤ 10,000 строк**.
+  phase: as is
+  current: TBD
+  source: REQ-NFR.API.excel-max-rows
+tbd:
+- TBD-covapi1
+quality:
+  characteristic: performance-efficiency
+  subcharacteristic: performance-efficiency
+  metric: quality-threshold
+  target: ≤ 10,000 строк**.
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Система поддерживает импорт Excel-файлов с количеством строк до указанного лимита. Пороговое значение:** **≤ 10,000 строк**. Поведение при превышении:** Файл отклоняется с сообщением: «Файл содержит более 10,000 строк. Максимальный поддерживаемый размер — 10,000 строк. Пожалуйста, разделите данные на несколько файлов или обратитесь к администратору.»'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: ≤ 10,000 строк**.
+  verification: проверка в CI с блокировкой при нарушении

@@ -1,0 +1,38 @@
+id: REQ-NFR-ui.usability.error-feedback
+title: Определить требования к отображению ошибок в интерфейсе VEDO Core.
+status: approved
+class: as is
+priority: P0
+area: ui
+function:
+- VF1
+domain: ui
+summary: Определить требования к отображению ошибок в интерфейсе VEDO Core.
+topics:
+- ui
+normativeValues: []
+tbd:
+- TBD-process3
+- TBD-covui1
+quality:
+  characteristic: usability
+  subcharacteristic: usability
+  metric: TBD-process3
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Пользователи VEDO Core включают инженеров знаний, ИТ-архитекторов, бизнес-пользователей и аналитиков. Технические ошибки вида "Invalid IRI", "Error 403", "domain is null" без привязки к объекту или полю недопустимы. Требуется: Единый структурированный error contract между серверной и клиентской частью Error Presentation Layer для отображения понятных пользователю сообщений Привязка ошибок к конкретным полям, объектам или операциям Локализация сообщений об ошибках Recovery hints для пользователя'
+acceptanceCriteria:
+- id: AC-1
+  metric: TBD-process3
+  target: TBD-process3
+  verification: TBD-process3

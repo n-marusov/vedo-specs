@@ -1,0 +1,38 @@
+id: REQ-NFR-stack.maintainability.ui-design-tool
+title: Определить инструмент для создания wireframes, прототипов и дизайн-спецификаций VEDO Core.
+status: approved
+class: as is
+priority: P0
+area: stack
+function:
+- VF1
+domain: stack
+summary: Определить инструмент для создания wireframes, прототипов и дизайн-спецификаций VEDO Core.
+topics:
+- stack
+normativeValues: []
+tbd:
+- TBD-process3
+- TBD-covstack1
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: TBD-process3
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Команда VEDO Core должна использовать единый инструмент для UI-проектирования, который: Обеспечивает низкопороговый командный доступ к проектированию Поддерживает экспорт в формат, пригодный для хранения в репозитории Интегрируется с рабочим процессом разработки Позволяет хранить спецификации вместе с кодом'
+acceptanceCriteria:
+- id: AC-1
+  metric: TBD-process3
+  target: TBD-process3
+  verification: TBD-process3

@@ -1,0 +1,59 @@
+id: REQ-FR-process.workflow.deployment-checklist
+title: REQ-FR-process.workflow.deployment-checklist
+status: approved
+class: as is
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: '# Deployment Checklist Specification — Blast Radius, Canary, Rollback Path v1.0'
+topics:
+- process
+keyFacts:
+- id: F1
+  fact: Процесспостепеннойраскаткитрафиканановуюверсиюсмониторингомключевыхметрикнакаждомэтапе.Этапы:0%→5%→25%→50%→100%.Послекаждогоэтапасравниваютсяметрикиcanary(новаяверсия)иbaseline(тек
+  source: REQ-FUN.PROCESS.deployment-checklist
+- id: F2
+  fact: '|affected_services|[string]|[ontology-service,api-gateway]|hard(>3→SRELeadapproval)|'
+  source: REQ-FUN.PROCESS.deployment-checklist
+- id: F3
+  fact: '|affected_tenants_pct|float|36.0|hard(>20%→POapproval)|'
+  source: REQ-FUN.PROCESS.deployment-checklist
+- id: F4
+  fact: '|feature_flags|[{name:string,ramp_from:int,ramp_to:int}]|[{new-layout:0→100}]|hard(ramp>10%→approval)|'
+  source: REQ-FUN.PROCESS.deployment-checklist
+tbd:
+- TBD-process3
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-git.branches.manage-branch-workflow
+  userStory:
+  - US-git.branches.create-merge
+  problems: []
+  businessRules:
+  - BR-action.merge-request-workflow
+events:
+- CommitCreated
+related:
+- BR-action.merge-request-workflow
+description: '# Deployment Checklist Specification — Blast Radius, Canary, Rollback Path v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.PROCESS.deployment-checklist | | **Уровень** | FUN | | **Атрибут качества** | Supportability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | Domain:** SRE / DevOps Status:** Approved Applies to:** Production deployments (EU, РФ, US regions), all VEDO Core services References:** ADR-DES.PROCESS.gitlab-ci-cd-strategy, ADR-DES.PROCESS.deployment-strategy-policy, ADR-DES.PROCESS.major-version-migration-strategy ## 1. Definition ### 1.1 Blast Radius Зона поражения деплоя — множество компонентов, данных и пользователей, которые могут быть затронуты в случае отказа. Измеряется в: Количестве сервисов** — ontology-service, api-gateway, auth-service и т.д. Изменениях схемы БД** — миграции Neo4j, PostgreSQL, Redis структур Breaking API изменениях** — несовместимость запросов/ответов Доле
+  затронутых tenant** — процент клиентов, которых коснётся деплой CPU/Memory impact** — изменение потребления ресурсов ### 1.2 Canary Status Процесс постепенной раскатки трафика на новую версию с мониторингом ключевых метрик на каждом этапе. Этапы: 0% → 5% → 25% → 50% → 100%. После каждого этапа сравниваются метрики canary (новая версия) и baseline (текущая стабильная). ### 1.3 Rollback Path Документированная процедура возврата к предыдущей стабильной версии при обнаружении проблем. Включает: Rollback тип** — code-only (откат образа), code+data (откат образа + миграции), data-only (только откат БД) Rollback команда** — точная CLI-команда или Helm-команда RTO** — целевое время восстановления RPO** — объём потери данных при откате Автоматический триггер** — условие для auto-rollback ## 2. Структура Deployment Checklist ### 2.1 Блок 0: Идентификация деплоя | Поле | Формат | Пример | Blocking | |------|--------|--------|----------| | deploy_id | DEPLOY-YYYY-MM-DD-NNN | DEPLOY-2026-05-16-001
+  | auto-gener'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'Процесс постепенной раскатки трафика на новую версию с мониторингом ключевых метрик на каждом этапе. Этапы: 0% → 5% → 25% → 50% → 100%. После каждого этапа сравниваются метрики canary (новая версия) и baseline (текущая с'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| affected_services | [string] | [ontology-service, api-gateway] | hard (>3 → SRE Lead approval) |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| affected_tenants_pct | float | 36.0 | hard (>20% → PO approval) |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| feature_flags | [{name: string, ramp_from: int, ramp_to: int}] | [{new-layout: 0→100}] | hard (ramp >10% → approval) |'
+  then: критерий выполнен и подтверждён проверкой

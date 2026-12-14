@@ -35,7 +35,7 @@ REQ-FR-infra.platform.vedo-cli-specification
 
 - `ADR-IMPL.STACK.vedo-cli-language-strategy` — Go как язык реализации
 - `human/milestones/002-security-and-cli-foundation/stage_2.md` — Stage 2: vedo-cli framework
-- `human/artifacts/requirements/REQ-FUN.INFRA.vedo-cli-specification.md`
+- `human/artifacts/requirements/REQ-FR-infra.platform.vedo-cli-specification.md`
 - `human/contracts/vedo-cli.md` — CLI-OPS-001
 
 ## Решение
@@ -208,6 +208,6 @@ spinner.Start()
 - `ADR-DES.INFRA.vedo-cli-admin-boundary` — роль vedo-cli в экосистеме VEDO Core
 - `ADR-DES.INFRA.vedo-cli-diagnostics-entrypoint` — vedo-cli как точка входа диагностики
 - `ADR-IMPL.SECURITY.vedo-cli-credentials-strategy` — стратегия получения credentials для vedo-cli
-- `human/artifacts/requirements/REQ-USR.INFRA.cli-design-guidelines.md` — единые стандарты оформления CLI
+- `human/artifacts/requirements/REQ-FR-infra.platform.cli-design-guidelines.md` — единые стандарты оформления CLI
 
 ---

@@ -1,0 +1,34 @@
+id: REQ-FR-integration.boundary.saga-pattern
+title: Определить требования к обеспечению консистентности данных при межсервисных операциях в микросервисной архитектуре VEDO Core.
+status: approved
+class: as is
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: Определить требования к обеспечению консистентности данных при межсервисных операциях в микросервисной архитектуре VEDO Core.
+topics:
+- integration
+keyFacts:
+- id: F1
+  fact: VEDO Core — микросервисная архитектура с 6+ сервисами и раздельными БД (Neo4j, PostgreSQL, Redis, RabbitMQ). Некоторые логические операции требуют согласованных изменений в двух или более независимых хранилищах.
+  source: REQ-FUN.INTEGRATION.saga-pattern
+tbd:
+- TBD-process3
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- OntologyPublished
+related: []
+description: 'VEDO Core — микросервисная архитектура с 6+ сервисами и раздельными БД (Neo4j, PostgreSQL, Redis, RabbitMQ). Некоторые логические операции требуют согласованных изменений в двух или более независимых хранилищах. Требуется механизм распределённой транзакции для операций, где распределённая консистентность критична: Rollback (откат коммита) — затрагивает Versioning Service и Ontology Service Import + Auto-Commit — затрагивает Ontology Service и Versioning Service Для остальных потоков (publish snapshot, access control) допустима согласованность в конечном счёте (eventual consistency) без координации. Механизм должен: Не блокировать ресурсы (в отличие от 2PC) Обеспечивать идемпотентность шагов Иметь детерминированный поток с единой точкой мониторинга Поддерживать компенсирующие транзакции для отката при сбоях'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'VEDO Core — микросервисная архитектура с 6+ сервисами и раздельными БД (Neo4j, PostgreSQL, Redis, RabbitMQ). Некоторые логические операции требуют согласованных изменений в двух или более независимых '
+  then: критерий выполнен и подтверждён проверкой

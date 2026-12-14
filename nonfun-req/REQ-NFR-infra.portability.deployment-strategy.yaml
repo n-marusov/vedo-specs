@@ -1,0 +1,45 @@
+id: REQ-NFR-infra.portability.deployment-strategy
+title: REQ-NFR-infra.portability.deployment-strategy
+status: approved
+class: as is
+priority: P0
+area: infra
+function:
+- VF1
+domain: infra
+summary: '# Стратегия развёртывания'
+topics:
+- infra
+normativeValues:
+- id: NV1
+  metric: SLA
+  target: 0 сек
+  phase: as is
+  current: TBD
+  source: REQ-CON.INFRA.deployment-strategy
+tbd:
+- TBD-covinfra1
+quality:
+  characteristic: portability
+  subcharacteristic: portability
+  metric: SLA
+  target: 0 сек
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Стратегия развёртывания | Атрибут | Значение | |---------|----------| | **ID** | REQ-CON.INFRA.deployment-strategy | | **Уровень** | CON | | **Атрибут качества** | Physical | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Что описывает Фиксирует ответ на вопрос T1.2: есть ли требования к blue-green deployment или canary releases для VEDO Core. ### On-premise deployment prerequisites Перед развёртыванием VEDO Core on-premise убедитесь, что ваша инфраструктура соответствует требованиям: Операционная система:** RHEL 8/9, Ubuntu 22.04/24.04, Debian 12 (см. deployment-geography.md). Гипервизор:** KVM, VMware ESXi 7.0/8.0, Hyper-V 2019/2022. Файловая система:** ext4 или XFS (не NTFS для production). Сеть:** ≤ 10 ms latency между узлами, ≥ 1 Gbps. NTP:** Синхронизация времени обязательна. Полный список требований — в deployment-geography.md и network-requirements.md. VEDO Core определяет обязательные правила deployment strategy
+  для production. Выбор стратегии зависит от типа релиза, SLA, допустимого downtime и технической ёмкости окружения, но не может нарушать блокирующие требования безопасности rollout. ## Матрица стратегий | Стратегия | Рекомендация | Для каких окружений | Допустимый downtime | |-----------|--------------|---------------------|---------------------| | Rolling update | Для minor versions и patches | dev, staging, prod для некритичных обновлений | Около 0 сек, но есть риск частичного трафика на новую версию | | Blue-green | Для major versions и production critical updates | staging, prod | 0 сек на переключение трафика | | Canary release | Опционально для крупных инсталляций | prod, только при A/B testing или progressive rollout | 0 сек | ## Стратегия Rolling Update Rolling update является стратегией по умолчанию для dev, staging и production minor/patch updates. Как работает: Kubernetes постепенно заменяет старые pods новыми через maxSurge и maxUnavailable. yaml deployment: strategy: type:
+  Rollin'
+acceptanceCriteria:
+- id: AC-1
+  metric: SLA
+  target: 0 сек
+  verification: проверка в CI с блокировкой при нарушении

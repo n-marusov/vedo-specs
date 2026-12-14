@@ -29,7 +29,7 @@ REQ-FR-infra.platform.vedo-cli-specification
 
 ## Требование-источник
 
-- `human/artifacts/requirements/REQ-FUN.INFRA.vedo-cli-specification.md`
+- `human/artifacts/requirements/REQ-FR-infra.platform.vedo-cli-specification.md`
 
 ## Решение
 

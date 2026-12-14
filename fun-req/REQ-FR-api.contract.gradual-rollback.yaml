@@ -1,0 +1,55 @@
+id: REQ-FR-api.contract.gradual-rollback
+title: Стимулировать миграцию клиентов через постепенное снижение лимитов deprecated endpoint'а.
+status: proposed
+class: to be
+priority: P2
+function:
+- VF16
+channel: API
+summary: Стимулировать миграцию клиентов через постепенное снижение лимитов deprecated endpoint'а.
+topics:
+- api
+keyFacts:
+- id: F1
+  fact: '|Последние30дней|50%|'
+  source: REQ-FUN.API.gradual-rollback
+- id: F2
+  fact: '|Последние7дней|10%|'
+  source: REQ-FUN.API.gradual-rollback
+- id: F3
+  fact: '|Последние24часа|1%|'
+  source: REQ-FUN.API.gradual-rollback
+tbd:
+- TBD-process3
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related: []
+description: '| Период до отключения | Лимит от исходного | |----------------------|--------------------| | Последние 30 дней | 50% | | Последние 7 дней | 10% | | Последние 24 часа | 1% | Клиенты уведомлены о снижении. При обновлении на новую версию лимиты возвращаются. Enterprise могут запросить исключение.'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Снижение по расписанию.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Клиенты уведомлены.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Восстановление при обновлении.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Логируется.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Enterprise — исключение по запросу.
+  then: критерий выполнен и подтверждён проверкой

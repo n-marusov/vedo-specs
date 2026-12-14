@@ -1,0 +1,43 @@
+id: REQ-NFR-integration.reliability.max-downtime
+title: Определить максимально допустимое время простоя NL-функций (NL→OWL, NL-режим запросов, AI-подсказки) при отказе основного LLM-провайдера.
+status: proposed
+class: to be
+priority: P0
+area: integration
+function:
+- VF1
+domain: integration
+summary: Определить максимально допустимое время простоя NL-функций (NL→OWL, NL-режим запросов, AI-подсказки) при отказе основного LLM-провайдера.
+topics:
+- integration
+normativeValues:
+- id: NV1
+  metric: Время от момента детекции отказа до момента, когда NL-функции снова доступны (через failover или восстановление провайдера).
+  target: ≤ 5 минут** (RTO для NL-функций).
+  phase: as is
+  current: TBD
+  source: REQ-NFR.INTEGRATION.max-downtime
+tbd:
+- TBD-covintegration1
+quality:
+  characteristic: reliability
+  subcharacteristic: reliability
+  metric: Время от момента детекции отказа до момента, когда NL-функции снова доступны (через failover или восстановление провайдера).
+  target: ≤ 5 минут** (RTO для NL-функций).
+  measurement: 1. Автоматические тесты в CI/CD (chaos engineering), симулирующие отказ провайдера.
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'При отказе основного LLM-провайдера NL-функции должны быть восстановлены в течение заданного времени через автоматический failover на резервного провайдера. Метрика:** Время от момента детекции отказа до момента, когда NL-функции снова доступны (через failover или восстановление провайдера). Пороговое значение:** **≤ 5 минут** (RTO для NL-функций). Метод верификации:** 1. Автоматические тесты в CI/CD (chaos engineering), симулирующие отказ провайдера. 2. Мониторинг в production: время между алертом provider_unavailable и восстановлением доступности NL-функций. 3. Периодические drills (учения по отказоустойчивости) не реже 1 раза в квартал.'
+acceptanceCriteria:
+- id: AC-1
+  metric: Время от момента детекции отказа до момента, когда NL-функции снова доступны (через failover или восстановление провайдера).
+  target: ≤ 5 минут** (RTO для NL-функций).
+  verification: 1. Автоматические тесты в CI/CD (chaos engineering), симулирующие отказ провайдера.

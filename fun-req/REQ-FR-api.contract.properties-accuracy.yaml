@@ -1,0 +1,50 @@
+id: REQ-FR-api.contract.properties-accuracy
+title: Определить требования к корректности свойств (ObjectProperty и DatatypeProperty) при NL→OWL генерации онтологии.
+status: proposed
+class: to be
+priority: P0
+function:
+- VF16
+channel: API
+summary: Определить требования к корректности свойств (ObjectProperty и DatatypeProperty) при NL→OWL генерации онтологии.
+topics:
+- api
+keyFacts:
+- id: F1
+  fact: Пороговоезначение:****≥75%**свойствдолжныиметькорректныеdomain/range.
+  source: REQ-FUN.API.properties-accuracy
+- id: F2
+  fact: 2.Автоматическийподсчёт:(количествосвойствскорректнымиdomain/range)/(общееколичествосвойств)*100%.
+  source: REQ-FUN.API.properties-accuracy
+- id: F3
+  fact: 3.Тестсчитаетсяпройденным,еслизначение≥75%.
+  source: REQ-FUN.API.properties-accuracy
+tbd: []
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related: []
+description: 'При NL→OWL генерации онтологии система должна корректно определять свойства (ObjectProperty и DatatypeProperty). Свойство считается корректным, если его domain и range соответствуют NL-описанию. Метрика:** Доля свойств с корректно определёнными domain и range. Пороговое значение:** **≥ 75%** свойств должны иметь корректные domain/range. Метод верификации:** 1. Сравнение с эталонной онтологией для тестового набора из 50 NL-описаний. 2. Автоматический подсчёт: (количество свойств с корректными domain/range) / (общее количество свойств) * 100%. 3. Тест считается пройденным, если значение ≥ 75%.'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Evaluation suite проверяет как ObjectProperty, так и DatatypeProperty.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: CI/CD автоматически запускает проверку при каждом изменении промптов или модели.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: При значении < 75% билд блокируется.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Результаты отображаются в CI/CD отчёте с детализацией по каждому свойству.
+  then: критерий выполнен и подтверждён проверкой

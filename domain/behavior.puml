@@ -1,34 +1,48 @@
 @startuml domain-behavior
-' Контракт: specs/domain/_contract.yaml; README: specs/domain/README.md;
-' протокол: specs/AGENTS.md.
-' Шаблон поведения домена (EKAS: UML Sequence / State / Activity + PlantUML).
-' Оставьте один тип диаграммы: sequence, state или activity.
-' Свяжите элементы с UC/REQ-ID в примечаниях.
+' Поведение ключевого процесса: ветка → коммит → Merge Request → релиз.
+' Связи: UC-git.commits.manage-commit-history, UC-team.reviews.review-merge-request,
+' UC-io.publish.publish-ontology-snapshot, BR-action.merge-request-workflow.
 
-title <Название проекта> — поведение <ключевой процесс>
+title VEDO Hub — жизненный цикл изменения онтологии
 
-' --- Вариант 1: состояния и переходы ---------------------------------------
-state "<Состояние A>" as A
-state "<Состояние B>" as B
-state "<Состояние C>" as C
-[*] --> A : <событие создания>
-A --> B : <команда/событие>
-B --> C : <команда/событие>
-B --> A : <отклонение>
-C --> [*] : <завершение>
+state "Ветка" as Branch {
+  [*] --> Active : создана из main
+  Active --> Merged : Merge Request принят
+  Active --> Closed : MR отклонён и ветка удалена
+  Merged --> [*]
+  Closed --> [*]
+}
 
-note right of B
-    UC-<domain>.<subdomain>.<action>
-    REQ-FR-<domain>.<qualifier>.<action>
+state "Merge Request" as MR {
+  [*] --> Draft : автор открыл MR
+  Draft --> Open : готов к ревью
+  Open --> Approved : Maintainer одобрил Semantic Diff
+  Open --> ChangesRequested : ревьюер оставил замечания
+  ChangesRequested --> Open : автор внёс правки
+  Approved --> Merged : merge в защищённую ветку
+  Approved --> Open : одобрение отозвано
+  Merged --> [*]
+}
+
+state "Релиз" as Release {
+  [*] --> SnapshotCreated : publisher-service создал read-only снимок
+  SnapshotCreated --> Published : снимок опубликован
+  Published --> DOIregistered : DOI присвоен
+  DOIregistered --> [*]
+}
+
+Branch "Active" -down-> MR : изменение
+MR "Merged" -down-> Release : коммит в main
+Release "DOIregistered" -down-> [*] : публичный просмотр
+
+note right of MR
+  Статусы: draft → open → approved → merged/closed.
+  Прямой push в main запрещён (BR-integrity.branch-protection).
 end note
 
-' --- Вариант 2: последовательность -----------------------------------------
-' participant "<Актор>" as actor
-' participant "<Система>" as system
-' participant "<Внешняя система>" as external
-' actor -> system : <команда>
-' system -> external : <вызов по контракту>
-' external --> system : <ответ>
-' system --> actor : <результат>
+note right of Release
+  Публичный просмотр использует serving-Neo4j;
+  write-path invariant действует и для публикации.
+end note
 
 @enduml

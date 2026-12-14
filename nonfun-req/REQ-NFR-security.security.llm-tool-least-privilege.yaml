@@ -1,0 +1,44 @@
+id: REQ-NFR-security.security.llm-tool-least-privilege
+title: 'LLM-компоненты VEDO (document-extractor, NL→OWL, AI-suggestions, NL→SPARQL/CYPHER) не должны получать общих привилегий (общий root-token, общий сервис-аккаунт, '
+status: proposed
+class: to be
+priority: P0
+area: security
+function:
+- VF1
+domain: security
+summary: LLM-компоненты VEDO (document-extractor, NL→OWL, AI-suggestions, NL→SPARQL/CYPHER) не должны получать общих привилегий (общий root-token, общий сервис-аккаунт, общий доступ ко всей БД и бэкапам). Доступ — per-tool, scoped, с минимальными правами, изолированными между инструментами. Allow-list инструментов enforcement-ится в коде, а не в системном промпте.
+topics:
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: ≤ 24 час
+  phase: as is
+  current: TBD
+  source: REQ-NFR.SECURITY.llm-tool-least-privilege
+tbd: []
+quality:
+  characteristic: security
+  subcharacteristic: security
+  metric: quality-threshold
+  target: ≤ 24 час
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Принцип минимальных привилегий и изоляции инструментов для LLM-компонентов | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.SECURITY.llm-tool-least-privilege | | **Уровень** | NFR | | **Атрибут качества** | Security | | **Приоритет** | P0 | | **Статус** | ЧЕРНОВИК | | **Источник** | Принцип least privilege + tool isolation (security in code, не в промпте) | ## Назначение LLM-компоненты VEDO (document-extractor, NL→OWL, AI-suggestions, NL→SPARQL/CYPHER) не должны получать общих привилегий (общий root-token, общий сервис-аккаунт, общий доступ ко всей БД и бэкапам). Доступ — per-tool, scoped, с минимальными правами, изолированными между инструментами. Allow-list инструментов enforcement-ится в коде, а не в системном промпте. Контр-пример из отрасли (Pocket OS): один root-токен Railway давал полный доступ ко всей инфраструктуре (БД + бэкапы + API). Из-за отсутствия разграничения ролей один неверный шаг агента уничтожил прод-БД и бэкапы. Бэкапы лежали в той же
+  системе с тем же токеном, к которому у агента был доступ. ## Требование ### 1. Scoped per-tool credentials | Ресурс | Политика | |---|---| | БД Neo4j (онто-данные) | Отдельный scoped-токен только для операций, требуемых LLM-компонентом (read-only — для NL-запросов; scoped write через ApplySequence — для doc-extract) | | Бэкапы | Бэкапы хранятся в отдельной системе с отдельными правами, к которой у LLM-компонентов и сервисов, ими оркестрирующих, нет доступа. См. REQ-NFR.DATA.backup-storage | | LLM-провайдеры | Отдельные API-ключи per-провайдер, per-тип-операции; ключ не reused между suggestions и doc-extract | | Файловое хранилище | Временный access only (doc-extract scratch storage), TTL ≤ 24 часа, см. REQ-NFR.SECURITY.doc-extract-security | | Сетевые endpointы | LLM-компоненты ограничены сетевой политикой до allow-list endpointов; запрещены произвольные исходящие вызовы | ### 2. Запрет общих root-credentials Общий root/admin токен, дающий доступ одновременно к БД, бэкапам, конфигурациям
+  и API, за'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: ≤ 24 час
+  verification: проверка в CI с блокировкой при нарушении

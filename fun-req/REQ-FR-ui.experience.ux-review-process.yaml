@@ -1,0 +1,34 @@
+id: REQ-FR-ui.experience.ux-review-process
+title: REQ-FR-ui.experience.ux-review-process
+status: approved
+class: as is
+priority: P1
+function:
+- VF1
+channel: GUI
+summary: '# UX Review Process (spec-driven)'
+topics:
+- ui
+keyFacts:
+- id: F1
+  fact: '# UX Review Process (spec-driven)'
+  source: REQ-USR.UI.ux-review-process
+tbd:
+- TBD-process3
+source:
+  useCase:
+  - UC-browse.graph.view-ontology-graph-with-pagination
+  userStory:
+  - US-browse.graph.paginated
+  problems: []
+  businessRules: []
+events:
+- CommentAdded
+related: []
+description: '# UX Review Process (spec-driven) | Атрибут | Значение | |---------|----------| | **ID** | REQ-USR.UI.ux-review-process | | **Уровень** | USR | | **Атрибут качества** | Usability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Принцип При spec-driven разработке код генерируется ИИ. UX review проверяет **спецификацию** (user stories, acceptance criteria), а не код. ## Когда требуется UX review | Тип изменения | UX review обязателен | Что проверяется | |---------------|----------------------|-----------------| | **Новый UI-компонент** | ✅ Да | Acceptance criteria, визуальный эталон (Figma/Pencil) | | **Изменение существующего UI** | ✅ Да | Изменения в acceptance criteria | | **Изменение текстов / label** | ❌ Нет (проверка Product Owner) | — | | **Исправление бага (не меняет UX)** | ❌ Нет | — | | **Backend / API (не UI)** | ❌ Нет | — | ## Процесс UX review mermaid flowchart LR A["Спецификация (user story)"] --> B{"Влияет
+  на UI?"} B -->|"Да"| C["UX Lead review"] B -->|"Нет"| D["Standard review"] C --> E{"AC корректны?"} E -->|"Нет"| F["Доработка спецификации"] F --> A E -->|"Да"| G["Утверждение"] G --> H["ИИ генерирует код"] H --> I["Автоматический скриншот-тест"] I --> J{"Соответствует спецификации?"} J -->|"Нет"| K["Перегенерация / исправление спецификации"] K --> H J -->|"Да"| L["Merge"] ## Автоматические проверки (заменяют ручной UX review кода) | Проверка | Инструмент | Что проверяет | |----------|------------|---------------| | Скриншот-тесты | Playwright | UI соответствует acceptance criteria | | Visual regression | Playwright + Pixelmatch | Изменения UI не имеют регрессий | | Accessibility (авто) | axe-core | WCAG A/AA violations | | Лейблы и тексты | Скрипт проверки | Все тексты соответствуют i18n ключам | ## UX-долг UX-долг — принятые в релиз отклонения от acceptance criteria или визуального эталона, которые не были исправлены до мержа. ### Источники UX-долга | Источник | Пример | |----------|--------| '
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '# UX Review Process (spec-driven)'
+  then: критерий выполнен и подтверждён проверкой

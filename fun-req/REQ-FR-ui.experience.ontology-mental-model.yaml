@@ -1,0 +1,33 @@
+id: REQ-FR-ui.experience.ontology-mental-model
+title: Определить требования к визуальному представлению онтологических типов для снижения порога входа для неэкспертов.
+status: approved
+class: as is
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: Определить требования к визуальному представлению онтологических типов для снижения порога входа для неэкспертов.
+topics:
+- ui
+keyFacts:
+- id: F1
+  fact: 'Новички и бизнес-пользователи могут путать классы, свойства, индивиды, domain/range и наследование. UI VEDO Core должен:'
+  source: REQ-USR.UI.ontology-mental-model
+tbd:
+- TBD-process3
+source:
+  useCase:
+  - UC-browse.graph.view-ontology-graph-with-pagination
+  userStory:
+  - US-browse.graph.paginated
+  problems: []
+  businessRules: []
+events:
+- CommentAdded
+related: []
+description: 'Новички и бизнес-пользователи могут путать классы, свойства, индивиды, domain/range и наследование. UI VEDO Core должен: Использовать единый слой presentation metadata для онтологических типов и связей Обеспечивать одинаковую визуальную семантику (иконки, цвета, подписи, allowed actions) во всех UI-представлениях (дерево, граф, карточки, результаты поиска, diff) Снижать порог входа для неэкспертов через progressive disclosure терминов OWL/RDF без потери точности для инженеров знаний Исключить расхождение визуальных правил между разными компонентами'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'Новички и бизнес-пользователи могут путать классы, свойства, индивиды, domain/range и наследование. UI VEDO Core должен:'
+  then: критерий выполнен и подтверждён проверкой

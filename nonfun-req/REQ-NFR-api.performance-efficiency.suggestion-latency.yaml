@@ -1,0 +1,43 @@
+id: REQ-NFR-api.performance-efficiency.suggestion-latency
+title: Определить допустимые значения времени генерации AI-подсказок для интерактивного использования.
+status: proposed
+class: to be
+priority: P0
+area: api
+function:
+- VF16
+domain: api
+summary: Определить допустимые значения времени генерации AI-подсказок для интерактивного использования.
+topics:
+- api
+normativeValues:
+- id: NV1
+  metric: p95
+  target: ≤ 3 сек
+  phase: as is
+  current: TBD
+  source: REQ-NFR.API.suggestion-latency
+tbd:
+- TBD-covapi1
+quality:
+  characteristic: performance-efficiency
+  subcharacteristic: performance-efficiency
+  metric: p95
+  target: ≤ 3 сек
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: Генерация AI-подсказок должна происходить достаточно быстро, чтобы не нарушать поток работы пользователя. Пороговые значения (многомерное распределение latency):** | Окружение | p50 | p95 | p99 | |---|---|---|---| | **SaaS (внешний LLM)** | ≤ 3 сек | ≤ 7 сек | ≤ 10 сек | | **On-premise (локальная LLM)** | ≤ 5 сек | ≤ 12 сек | ≤ 20 сек |
+acceptanceCriteria:
+- id: AC-1
+  metric: p95
+  target: ≤ 3 сек
+  verification: проверка в CI с блокировкой при нарушении

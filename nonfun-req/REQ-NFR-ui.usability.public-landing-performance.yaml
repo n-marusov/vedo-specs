@@ -1,0 +1,44 @@
+id: REQ-NFR-ui.usability.public-landing-performance
+title: REQ-NFR-ui.usability.public-landing-performance
+status: proposed
+class: to be
+priority: P0
+area: ui
+function:
+- VF1
+domain: ui
+summary: '## Требование R5: REQ-NFR.UI.public-landing.performance — Производительность лендинга'
+topics:
+- ui
+normativeValues:
+- id: NV1
+  metric: p95
+  target: < 1 сек
+  phase: as is
+  current: TBD
+  source: REQ-NFR.UI.public-landing.performance
+tbd:
+- TBD-covui1
+quality:
+  characteristic: usability
+  subcharacteristic: usability
+  metric: p95
+  target: < 1 сек
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '## Требование R5: REQ-NFR.UI.public-landing.performance — Производительность лендинга | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.UI.public-landing.performance | | **Уровень** | NFR | | **Атрибут качества** | Performance | | **Приоритет** | P0 | | **Статус** | ЧЕРНОВИК | | **Источник** | G1 «< 1 сек на 1M аксиом» (философия производительности VEDO) | | **Критерии приёмки** | Lighthouse Performance ≥ 90 (desktop); First Contentful Paint ≤ 1.0 сек; Time to Interactive ≤ 1.5 сек (p95) | ### Описание 5.1. Бюджет загрузки** Лендинг развёртывается как отдельное лёгкое приложение (publish-browse-ui, nginx), **не** внутри основного frontend (Apollo, Keycloak, Vue Flow в бандле лендинга недопустимы). Ограничения: | Метрика | Цель | |---------|------| | Общий размер страницы (сжатый) | ≤ 200 KB | | JS-бандл (сжатый) | ≤ 50 KB (только карточки демо + лёгкая логика) | | First Contentful Paint | ≤ 1.0 сек (p95, desktop, Fast 3G) | | Time to Interactive | ≤ 1.5 сек (p95)
+  | | Lighthouse Performance | ≥ 90 | | Запросов при первой загрузке | ≤ 10 | 5.2. Vue Flow для демо-графа** Vue Flow-компонент (R2) загружается **лениво** (dynamic import) — только при переходе на /public/{slug}, не на главном лендинге. JS-бандл Vue Flow (≈ 80 KB) не входит в бюджет лендинга. 5.3. Без JS** Лендинг должен отображать hero, CTA и карточки демо-проектов **без JavaScript** (graceful degradation). Граф (Vue Flow) — только с JS. ### Критерии приёмки [ ] Lighthouse Performance ≥ 90 (desktop) при запуске через npx lighthouse [ ] First Contentful Paint ≤ 1.0 сек на Fast 3G (p95) [ ] Общий размер страницы ≤ 200 KB (сжатый) [ ] JS-бандл лендинга (без Vue Flow) ≤ 50 KB (сжатый) [ ] Hero и карточки демо отображаются с отключённым JavaScript ## Требование R6:'
+acceptanceCriteria:
+- id: AC-1
+  metric: p95
+  target: < 1 сек
+  verification: проверка в CI с блокировкой при нарушении

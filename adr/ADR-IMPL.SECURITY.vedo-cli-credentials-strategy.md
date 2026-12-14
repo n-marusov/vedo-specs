@@ -26,7 +26,7 @@ REQ-FR-infra.platform.vedo-cli-specification
 
 ## Требование-источник
 
-- `human/artifacts/requirements/REQ-FUN.INFRA.vedo-cli-specification.md` (REQ-VC-SECRETS-001)
+- `human/artifacts/requirements/REQ-FR-infra.platform.vedo-cli-specification.md` (REQ-VC-SECRETS-001)
 
 ## Решение
 
@@ -81,6 +81,6 @@ REQ-FR-infra.platform.vedo-cli-specification
 - В CI/CD Vault остаётся предпочтительным источником, но допускается fallback на masked CI variables.
 - Цепочка разрешения для local dev НЕ заменяет production-цепочку. При деплое в production Vault настраивается отдельно и не входит в базовый compose-файл.
 
-Подробнее: `human/artifacts/requirements/REQ-FUN.PROCESS.ci-cd-requirements.md`.
+Подробнее: `human/artifacts/requirements/REQ-FR-process.workflow.ci-cd-requirements.md`.
 
 ---

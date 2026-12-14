@@ -1,0 +1,42 @@
+id: REQ-NFR-data.performance-efficiency.query-export-scaling
+title: Обеспечить стабильную работу экспорта при большом количестве сохранённых запросов.
+status: proposed
+class: to be
+priority: P1
+area: data
+function:
+- VF1
+domain: data
+summary: Обеспечить стабильную работу экспорта при большом количестве сохранённых запросов.
+topics:
+- data
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: ≤ 5 сек
+  phase: as is
+  current: TBD
+  source: REQ-NFR.DATA.query-export-scaling
+tbd: []
+quality:
+  characteristic: performance-efficiency
+  subcharacteristic: performance-efficiency
+  metric: quality-threshold
+  target: ≤ 5 сек
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '| Количество запросов | Время | Режим | |---------------------|-------|-------| | ≤ 50 | ≤ 5 сек | Синхронный | | 51-500 | ≤ 30 сек | Асинхронный (email) | | 501-5000 | ≤ 5 мин | Асинхронный (email + прогресс) | | > 5000 | ≤ 30 мин | Асинхронный (email + ссылка) |'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: ≤ 5 сек
+  verification: проверка в CI с блокировкой при нарушении

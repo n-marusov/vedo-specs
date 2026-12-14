@@ -1,1 +1,2 @@
 {"fragment":"UC-abox.individuals.navigate-linked-individuals#header","id":"UC-abox.individuals.navigate-linked-individuals","lines":[1,22],"path":"specs/use-cases/UC-abox.individuals.navigate-linked-individuals.puml","role":"use-case","slice":"UC-abox.individuals.navigate-linked-individuals","tokens":216}
+{"fragment":"US-abox.individuals.navigate-link#header","id":"US-abox.individuals.navigate-link","lines":[1,14],"path":"specs/user-stories/US-abox.individuals.navigate-link.feature","role":"user-story","slice":"UC-abox.individuals.navigate-linked-individuals","tokens":114}

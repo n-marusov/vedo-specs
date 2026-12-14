@@ -1,76 +1,345 @@
-# Реестр контрактов <Название проекта> (INDEX.yaml)
-#
-# Машинно-читаемый реестр контрактов каталога specs/contracts/.
-# Схема записи описана в README.md §«Реестр INDEX.yaml»; общие определения
-# (типы/форматы/статусы/SemVer) — в schemas/common.json.
-#
-# Поля записи:
-#   id, name, type (grpc|rest|<protocol>), format (proto|openapi-3.1|custom-yaml),
-#   version (SemVer), from, to, status (implemented|planned),
-#   spec_path (путь от корня репозитория; отсутствует у planned),
-#   source_paths (пути от корня репозитория), traceability.
-
-- id: contract-<slug>
-  name: <название контракта>
+# Реестр контрактов VEDO Hub. Схема: scripts/ci/schemas/contract.schema.json.
+- id: contract-vedo-rest
+  name: VEDO Core REST API
+  type: rest
+  format: openapi-3.1
+  version: 0.3.0
+  from: frontend / external integrators
+  to: api-gateway
+  status: implemented
+  spec_path: specs/contracts/rest/vedo-api.openapi.yaml
+  source_paths:
+  - apps/services/api-gateway/docs/openapi.json
+  - apps/services/api-gateway/internal
+  requirements:
+  - REQ-FR-api.contract.rest-gitlab-alignment
+  operations:
+  - name: GET /ontologies
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /ontologies/{id}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /ontologies/{id}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: DELETE /ontologies/{id}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /ontologies/{id}/classes
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies/{id}/classes
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /ontologies/{id}/classes/{classId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /ontologies/{id}/classes/{classId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: DELETE /ontologies/{id}/classes/{classId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /ontologies/{id}/properties
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies/{id}/properties
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /ontologies/{id}/individuals
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies/{id}/individuals
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /sparql
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /cypher
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /openapi.json
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /groups
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /groups
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /groups/{id}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /groups/{id}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: DELETE /groups/{id}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /groups/{id}/subgroups
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /groups/{id}/members
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /groups/{id}/members
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /projects/{id}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: DELETE /projects/{id}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /projects/{id}/move
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/fork
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/members
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/members
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /projects/{id}/members/{userId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: DELETE /projects/{id}/members/{userId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/visibility
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /projects/{id}/visibility
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/policies
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/policies
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: DELETE /projects/{id}/policies/{policyId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /ontologies/{id}/properties/{propertyId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /ontologies/{id}/properties/{propertyId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: DELETE /ontologies/{id}/properties/{propertyId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /ontologies/{id}/individuals/{individualId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /ontologies/{id}/individuals/{individualId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: DELETE /ontologies/{id}/individuals/{individualId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /ontologies/{id}/export
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies/{id}/import
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /versioning/commits
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /versioning/commits
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /versioning/commits/{id}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /versioning/commits/{id}/delta
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /versioning/commits/{id}/checkout
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /versioning/commits/{id}/rollback
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /versioning/branches
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /versioning/branches
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /versioning/branches/{id}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: DELETE /versioning/branches/{id}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /versioning/branches/{id}/switch
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /versioning/branches/merge
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  traceability:
+  - VF16
+  - UC-api.integration.integrate-through-platform-apis
+- id: contract-grpc-ontology
+  name: OntologyService gRPC contract
   type: grpc
   format: proto
   version: 1.0.0
-  from: <инициатор>
-  to: <получатель>
+  from: api-gateway
+  to: ontology-service
   status: implemented
-  spec_path: specs/contracts/<путь/к/спецификации>
+  spec_path: apps/shared/proto/ontology/v1/ontology.proto
   source_paths:
-    - <путь/к/реализации>
-  requirements:
-    - REQ-FR-<domain>.<qualifier>.<action>
-  operations:
-    - name: <ServiceName>.<Method>
-      requirements:
-        - REQ-FR-<domain>.<qualifier>.<action>
+  - apps/shared/proto/ontology/v1/
+  requirements: []
   traceability:
-    - VF*
-    - UC-<domain>.<subdomain>.*
-    - domain/<AggregateRoot>
-
-- id: contract-<events-slug>
-  name: <событийный контракт>
+  - VF2
+- id: contract-grpc-versioning
+  name: VersioningService gRPC contract
+  type: grpc
+  format: proto
+  version: 1.0.0
+  from: api-gateway
+  to: versioning-service
+  status: implemented
+  spec_path: apps/shared/proto/versioning/v1/versioning.proto
+  source_paths:
+  - apps/shared/proto/versioning/v1/
+  requirements: []
+  traceability:
+  - VF3
+- id: contract-grpc-auth
+  name: AuthService gRPC contract
+  type: grpc
+  format: proto
+  version: 1.0.0
+  from: api-gateway
+  to: auth-service
+  status: implemented
+  spec_path: apps/shared/proto/auth/v1/auth.proto
+  source_paths:
+  - apps/shared/proto/auth/v1/
+  requirements: []
+  traceability:
+  - VF17
+- id: contract-grpc-org
+  name: OrgService gRPC contract
+  type: grpc
+  format: proto
+  version: 1.0.0
+  from: api-gateway
+  to: auth-service
+  status: implemented
+  spec_path: apps/shared/proto/auth/v1/org.proto
+  source_paths:
+  - apps/shared/proto/auth/v1/
+  requirements: []
+  traceability:
+  - VF17
+- id: contract-grpc-commenting
+  name: CommentingService gRPC contract
+  type: grpc
+  format: proto
+  version: 1.0.0
+  from: api-gateway
+  to: commenting-service
+  status: implemented
+  spec_path: apps/shared/proto/commenting/v1/commenting.proto
+  source_paths:
+  - apps/shared/proto/commenting/v1/
+  requirements: []
+  traceability:
+  - VF5
+- id: contract-grpc-ai-orchestration
+  name: AIOrchestrationService gRPC contract
+  type: grpc
+  format: proto
+  version: 1.0.0
+  from: api-gateway
+  to: ai-orchestration-service
+  status: implemented
+  spec_path: apps/shared/proto/ai-orchestration/v1/ai_orchestration.proto
+  source_paths:
+  - apps/shared/proto/ai-orchestration/v1/
+  requirements: []
+  traceability:
+  - VF14
+- id: contract-grpc-publisher
+  name: PublisherService gRPC contract
+  type: grpc
+  format: proto
+  version: 1.0.0
+  from: api-gateway
+  to: publisher-service
+  status: implemented
+  spec_path: apps/shared/proto/publisher/v1/publisher.proto
+  source_paths:
+  - apps/shared/proto/publisher/v1/
+  requirements: []
+  traceability:
+  - VF11
+- id: contract-grpc-public-browse
+  name: PublicBrowseService gRPC contract
+  type: grpc
+  format: proto
+  version: 1.0.0
+  from: api-gateway
+  to: public-browse-api
+  status: implemented
+  spec_path: apps/shared/proto/public_browse/v1/public_browse.proto
+  source_paths:
+  - apps/shared/proto/public_browse/v1/
+  requirements: []
+  traceability:
+  - VF11
+- id: contract-events-vedo
+  name: VEDO Hub domain events
   type: events
   format: asyncapi-3.0
-  version: 1.0.0
-  from: <producer>
-  to: <consumer>
+  version: 0.1.0
+  from: ontology-service, versioning-service, publisher-service, auth-service, ticket services
+  to: api-gateway, webhook-dispatcher, public-browse-api
   status: planned
-  spec_path: specs/contracts/events/<name>.asyncapi.yaml
-  source_paths: []
-  requirements:
-    - REQ-FR-<domain>.<qualifier>.<action>
-  messages:
-    - name: <DomainEventName>
-      channel: <channel-address>
-      requirements:
-        - REQ-FR-<domain>.<qualifier>.<action>
+  spec_path: specs/contracts/events/vedo-events.asyncapi.yaml
+  source_paths:
+  - specs/domain/domain-events.yaml
+  requirements: []
   traceability:
-    - VF*
-    - DomainEventName
-    - domain/<AggregateRoot>
-
-- id: contract-<target-slug>
-  name: <целевой контракт>
-  type: rest
-  format: openapi-3.1
-  version: null                # целевой контракт; версия не назначена
-  from: <инициатор>
-  to: <получатель>
-  status: planned
-  spec_path: null
-  source_paths: []
-  requirements:
-    - REQ-FR-<domain>.<qualifier>.<action>
-  operations:
-    - operationId: <operationId>
-      method: <GET|POST|PUT|PATCH|DELETE>
-      path: /<resource>
-      requirements:
-        - REQ-FR-<domain>.<qualifier>.<action>
+  - VF3
+  - VF16
+- id: contract-graphql-ontology
+  name: Ontology GraphQL SDL
+  type: graphql
+  format: custom-yaml
+  version: 0.1.0
+  from: frontend
+  to: api-gateway
+  status: implemented
+  spec_path: specs/contracts/graphql/graphql-sdl.yaml
+  source_paths:
+  - apps/services/ontology-service/schema.graphql
+  - apps/services/frontend/codegen.ts
+  requirements: []
   traceability:
-    - BR-<тип>.<тег>
+  - VF16
+  - VF2

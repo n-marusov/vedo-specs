@@ -1,0 +1,49 @@
+id: REQ-FR-data.model.ontology-visibility-levels
+title: Определить уровни видимости **Project**, которые применяются к содержимому paired Ontology через 1:1-связь и влияют на политику использования LLM для AI-функций
+status: proposed
+class: to be
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: Определить уровни видимости **Project**, которые применяются к содержимому paired Ontology через 1:1-связь и влияют на политику использования LLM для AI-функций (NL→OWL, NL-запросы, AI-подсказки связей).
+topics:
+- data
+keyFacts:
+- id: F1
+  fact: При создании Project (и его paired Ontology) пользователь обязан выбрать один из трёх уровней видимости (аналогично модели видимости проектов GitLab). Visibility хранится на Project; Ontology наследует её через 1:1-связь
+  source: REQ-FUN.DATA.ontology-visibility-levels
+tbd: []
+source:
+  useCase:
+  - UC-abox.individuals.export-individuals-to-xlsx
+  userStory:
+  - US-abox.individuals.create
+  problems: []
+  businessRules: []
+events:
+- OntologyImported
+related: []
+description: 'При создании Project (и его paired Ontology) пользователь обязан выбрать один из трёх уровней видимости (аналогично модели видимости проектов GitLab). Visibility хранится на Project; Ontology наследует её через 1:1-связь. | Уровень | Определение | Кто имеет доступ | |---------|-------------|-------------------| | **Public** | Публичный Project (и его Ontology) | Все пользователи без авторизации | | **Internal** | Внутренний Project (и его Ontology) | Все аутентифицированные пользователи VEDO | | **Private** | Приватный Project (и его Ontology) | Только владелец и члены команды | Уровень видимости сохраняется в метаданных Project — на строке scopes с type=''project'' (visibility TEXT CHECK (visibility IN (''public'', ''internal'', ''private''))), не на отдельной строке онтологии — и определяет политику использования LLM (см. REQ-FUN.API.llm-policy). Политика применяется к содержимому Ontology через 1:1-связь. При выборе уровня видимости система отображает описание последствий
+  для AI-функций: Public:** «AI-функции доступны. В SaaS данные онтологии будут передаваться внешнему LLM-провайдеру.» Internal:** «AI-функции доступны. В SaaS внешние LLM-провайдеры по умолчанию заблокированы — администратор может разрешить.» Private:** «AI-функции доступны. В SaaS внешние LLM-провайдеры по умолчанию заблокированы — администратор может разрешить.»'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'При создании Project (и его paired Ontology) отображается выбор уровня: Public / Internal / Private.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: При выборе уровня отображается описание последствий для AI-функций.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Система сохраняет классификацию в метаданных Project (строка scopes с type='project'); Ontology наследует видимость через 1:1-связь.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Изменение уровня видимости Project после создания требует подтверждения и логируется в audit.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Уровни видимости согласованы с моделью доступа из ADR-DES.SECURITY.gitlab-like-organization-model и REST-контрактом из ADR-DES.API.organization-rest-endpoints.
+  then: критерий выполнен и подтверждён проверкой

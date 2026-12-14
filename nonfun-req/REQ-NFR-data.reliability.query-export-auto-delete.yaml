@@ -1,0 +1,43 @@
+id: REQ-NFR-data.reliability.query-export-auto-delete
+title: Автоматически удалять файлы экспорта и записи в БД по истечении срока хранения.
+status: proposed
+class: to be
+priority: P0
+area: data
+function:
+- VF1
+domain: data
+summary: Автоматически удалять файлы экспорта и записи в БД по истечении срока хранения.
+topics:
+- data
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: 30 дней
+  phase: as is
+  current: TBD
+  source: REQ-NFR.DATA.query-export-auto-delete
+tbd:
+- TBD-covdata1
+quality:
+  characteristic: reliability
+  subcharacteristic: reliability
+  metric: quality-threshold
+  target: 30 дней
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: PostgreSQL (ежедневный скрипт):** sql DELETE FROM query_exports WHERE status = 'ready' AND ((created_at < NOW() - INTERVAL '7 days' AND is_deletion_export = false) OR (created_at < NOW() - INTERVAL '30 days' AND is_deletion_export = true)); S3 lifecycle:** Автоматическое удаление объектов старше 30 дней в префиксе exports/queries/.
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: 30 дней
+  verification: проверка в CI с блокировкой при нарушении

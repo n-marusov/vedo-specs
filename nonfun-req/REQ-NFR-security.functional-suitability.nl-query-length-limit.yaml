@@ -1,0 +1,43 @@
+id: REQ-NFR-security.functional-suitability.nl-query-length-limit
+title: Ограничить максимальную длину NL-запроса для предотвращения атак через превышение размера и контроля стоимости токенов.
+status: proposed
+class: to be
+priority: P0
+area: security
+function:
+- VF1
+domain: security
+summary: Ограничить максимальную длину NL-запроса для предотвращения атак через превышение размера и контроля стоимости токенов.
+topics:
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: ≤ 2000 символов**.
+  phase: as is
+  current: TBD
+  source: REQ-CON.SECURITY.nl-query-length-limit
+tbd:
+- TBD-covsecurity1
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: quality-threshold
+  target: ≤ 2000 символов**.
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Максимальная длина NL-запроса ограничена. Пороговое значение:** **≤ 2000 символов**. Поведение при превышении:** Запрос блокируется с сообщением: «Запрос превышает максимальную длину в 2000 символов. Пожалуйста, сократите запрос.»'
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: ≤ 2000 символов**.
+  verification: проверка в CI с блокировкой при нарушении

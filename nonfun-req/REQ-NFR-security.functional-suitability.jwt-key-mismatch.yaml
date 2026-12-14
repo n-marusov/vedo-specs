@@ -1,0 +1,37 @@
+id: REQ-NFR-security.functional-suitability.jwt-key-mismatch
+title: Зафиксировать недопустимость регрессии дефекта, при котором self-signed test JWT-токены проверялисьagainst Keycloak JWKS вместо тестового RSA public key (JWT_DE
+status: approved
+class: as is
+priority: P0
+area: security
+function:
+- VF1
+domain: security
+summary: Зафиксировать недопустимость регрессии дефекта, при котором self-signed test JWT-токены проверялисьagainst Keycloak JWKS вместо тестового RSA public key (JWT_DEV_PUBLIC_KEY_PEM), настроенного на API Gateway в test-окружении.
+topics:
+- security
+normativeValues: []
+tbd:
+- TBD-process3
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: TBD-process3
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: API Gateway в test-окружении **обязан** принимать self-signed test JWT-токены, подписанные test-private-key, при условии что JWT_DEV_PUBLIC_KEY_PEM сконфигурирован. Валидация против Keycloak JWKS в test-окружении **запрещена**, если только тест явно не проверяет production-сценарий Keycloak.
+acceptanceCriteria:
+- id: AC-1
+  metric: TBD-process3
+  target: TBD-process3
+  verification: TBD-process3

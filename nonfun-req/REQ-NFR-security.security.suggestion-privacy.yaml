@@ -1,0 +1,37 @@
+id: REQ-NFR-security.security.suggestion-privacy
+title: Обеспечить соблюдение политики конфиденциальности LLM при генерации AI-подсказок связей.
+status: proposed
+class: to be
+priority: P0
+area: security
+function:
+- VF1
+domain: security
+summary: Обеспечить соблюдение политики конфиденциальности LLM при генерации AI-подсказок связей.
+topics:
+- security
+normativeValues: []
+tbd:
+- TBD-process3
+quality:
+  characteristic: security
+  subcharacteristic: security
+  metric: TBD-process3
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Генерация AI-подсказок подчиняется политике конфиденциальности LLM согласно ADR-DES.API.llm-policy-router-strategy: | Уровень онтологии | Используемый LLM | |---|---| | **Public** | Внешний или локальный (по выбору) | | **Internal** | Только локальный (если администратор не разрешил внешний) | | **Private** | Только локальный (если администратор не разрешил внешний) |'
+acceptanceCriteria:
+- id: AC-1
+  metric: TBD-process3
+  target: TBD-process3
+  verification: TBD-process3

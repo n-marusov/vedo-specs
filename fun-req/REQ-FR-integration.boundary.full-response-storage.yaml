@@ -1,0 +1,49 @@
+id: REQ-FR-integration.boundary.full-response-storage
+title: Обеспечить хранение полных результатов MCP-инструментов в отдельном защищённом хранилище.
+status: proposed
+class: to be
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: Обеспечить хранение полных результатов MCP-инструментов в отдельном защищённом хранилище.
+topics:
+- integration
+keyFacts:
+- id: F1
+  fact: 'Полные результаты хранятся в S3/MinIO отдельно от основного audit-лога (PostgreSQL):'
+  source: REQ-FUN.INTEGRATION.full-response-storage
+tbd:
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-api.auth.issue-and-validate-jwt-tokens
+  userStory:
+  - US-api.auth.jwt
+  problems: []
+  businessRules: []
+events:
+- OntologyPublished
+related: []
+description: 'Полные результаты хранятся в S3/MinIO отдельно от основного audit-лога (PostgreSQL): PostgreSQL:** метаданные + response_truncated (500 символов) + response_full_url S3/MinIO:** полный результат (raw JSON/Turtle/CSV) TTL:** 90 дней, автоматическое удаление Доступ:** только администратор tenant'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Полные результаты хранятся в отдельном хранилище (S3/MinIO).
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Доступ к полным результатам ограничен ролью администратора.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Ссылка response_full_url сохраняется в audit-записи.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Автоматическое удаление через 90 дней.
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: 'Хранилище защищено: шифрование at rest, доступ по IAM-ролям.'
+  then: критерий выполнен и подтверждён проверкой

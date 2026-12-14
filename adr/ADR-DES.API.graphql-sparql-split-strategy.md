@@ -54,7 +54,7 @@ GraphQL-схему строить вокруг фиксированных инт
 
 1. **SPARQL/CYPHER-выполнение через GraphQL** — `sparqlQuery` и аналогичные GraphQL-резолверы **запрещены**. Они обходят DoS-защиту API Gateway (rate limiting, Circuit Breaker, query complexity checks в `CircuitBreakerMiddleware`, см. ADR-DES.API.sparql-dos-protection.md). SPARQL доступен только через REST `/api/v1/sparql`.
 2. **GraphQL mutations для CRUD сущностей онтологии** — `createClass`, `createProperty`, `createIndividual`, `updateClass`, `deleteClass` и аналоги **запрещены** в GraphQL-схеме. Запись графа онтологии — только через REST. Это обеспечивает:
-   - Единый путь idempotency (`Idempotency-Key` header на write-эндпоинтах, см. REQ-FUN.API.write-idempotency)
+   - Единый путь idempotency (`Idempotency-Key` header на write-эндпоинтах, см. REQ-FR-api.contract.write-idempotency)
    - Прохождение через auth-мидлвэр API Gateway (OAuth2/JWT)
    - Аудит-лог (audit events) на write-операциях
    - Защиту от случайного обхода Circuit Breaker

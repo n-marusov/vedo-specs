@@ -1,0 +1,44 @@
+id: REQ-NFR-infra.reliability.edge-region-failover
+title: REQ-NFR-infra.reliability.edge-region-failover
+status: approved
+class: as is
+priority: P1
+area: infra
+function:
+- VF1
+domain: infra
+summary: '# Edge & Regional Resilience Specification — Technical Requirements v1.0'
+topics:
+- infra
+normativeValues:
+- id: NV1
+  metric: RTO
+  target: 5 мин
+  phase: as is
+  current: TBD
+  source: REQ-NFR.INFRA.edge-region-failover
+tbd: []
+quality:
+  characteristic: reliability
+  subcharacteristic: reliability
+  metric: RTO
+  target: 5 мин
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Edge & Regional Resilience Specification — Technical Requirements v1.0 | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.INFRA.edge-region-failover | | **Уровень** | NFR | | **Атрибут качества** | Reliability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Обзор Документ определяет требования к отказоустойчивости граничных компонентов (CDN, WAF, Edge-вычисления) и кросс-региональной архитектуре VEDO Core. Регламентирует целевые RTO/RPO, режимы деградации, процедуры failover и rollback, мониторинг, chaos engineering и особенности on-premise/air-gapped развёртываний. Политика распространяется на три модели развёртывания: SaaS (облачный)** — мультирегиональная архитектура с CDN/WAF/Edge у конкретного cloud-провайдера On-premise** — единый регион, CDN/WAF опциональны, failover на уровне Kubernetes/Helm Air-gapped** — полностью изолированный контур, CDN/WAF/Edge отсутствуют, отказоустойчивость на уровне кластера
+  ## 1. Целевые RTO/RPO ### 1.1 Edge-компоненты | Компонент | RTO | RPO | Тип failover | Автоматизация | |-----------|-----|-----|-------------|---------------| | CDN (CloudFront / Cloudflare / Yandex CDN) | 5 мин | 0 | Автоматический к резервному CDN-провайдеру | Полностью автоматический | | WAF (AWS WAF / Cloudflare WAF / Yandex WAF) | 10 мин | 0 | Автоматическое переключение в режим monitor-only/bypass | Полностью автоматический | | Edge-вычисления (Workers / Lambda@Edge) | 15 мин | 0 | Fallback к региональному API Gateway | Автоматический | | API Gateway (один инстанс) | 10 мин | 0 | Read-only или переключение на standby | Частично автоматический (manual switch) | ### 1.2 Региональные компоненты | Компонент | RTO | RPO | Тип failover | Автоматизация | |-----------|-----|-----|-------------|---------------| | Отказ региона А (полный) | 30 мин | 15 мин | Ручной failover на регион Б (warm standby) | Manual approval SRE | | Neo4j (асинхронная репликация) | 30 мин | ≤ 15 мин | Промоция read
+  r'
+acceptanceCriteria:
+- id: AC-1
+  metric: RTO
+  target: 5 мин
+  verification: проверка в CI с блокировкой при нарушении

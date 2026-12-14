@@ -1,0 +1,42 @@
+id: REQ-NFR-security.security.prompt-structure-detection
+title: Детектировать и блокировать NL-запросы, содержащие вложенные JSON/XML структуры, используемые для переопределения контекста LLM.
+status: proposed
+class: to be
+priority: P0
+area: security
+function:
+- VF1
+domain: security
+summary: Детектировать и блокировать NL-запросы, содержащие вложенные JSON/XML структуры, используемые для переопределения контекста LLM.
+topics:
+- security
+normativeValues:
+- id: NV1
+  metric: quality-threshold
+  target: '> 3 уровнях'
+  phase: as is
+  current: TBD
+  source: REQ-NFR.SECURITY.prompt-structure-detection
+tbd: []
+quality:
+  characteristic: security
+  subcharacteristic: security
+  metric: quality-threshold
+  target: '> 3 уровнях'
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: Система детектирует попытки передачи вложенных JSON или XML структур в NL-запросах. Алгоритм детекции:** 1. **JSON детекция:** Поиск пар { и } с подсчётом уровня вложенности. 2. **XML детекция:** Поиск тегов <...> с проверкой на наличие закрывающих тегов и атрибутов. 3. **Порог вложенности JSON:** Блокировка при > 3 уровнях. 4. **Порог XML:** Блокировка при наличии XML-тегов с атрибутами.
+acceptanceCriteria:
+- id: AC-1
+  metric: quality-threshold
+  target: '> 3 уровнях'
+  verification: проверка в CI с блокировкой при нарушении

@@ -1,0 +1,37 @@
+version: 1
+scope:
+  name: AI-слой — excessive agency
+  description: LLM-агент выполняет запись или вызывает инструменты без человека.
+  c4:
+    context: specs/c4/workspace.dsl
+    container: specs/c4/workspace.dsl
+assets:
+- id: A-001
+  name: Онтология проекта
+  description: Граф и его версии.
+  owner: platform-owner
+trustBoundaries:
+- id: TB-001
+  name: AI-агентура → доменные сервисы
+  between:
+  - ai
+  - ontology
+  controls:
+  - capability-scope
+  - hitl
+  - allow-list
+threats:
+- id: T-001
+  category: elevation-of-privilege
+  asset: A-001
+  component: ai
+  description: Агент применяет изменения без подтверждения человеком.
+  likelihood: medium
+  impact: high
+  mitigations:
+  - HITL-подтверждение записи
+  - Ограниченный capability scope
+  requirements:
+  - REQ-NFR-security.security.llm-write-human-approval
+  - REQ-NFR-security.security.llm-excessive-agency-control
+  status: open

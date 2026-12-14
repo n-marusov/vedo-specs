@@ -1,1 +1,2 @@
 {"fragment":"UC-editor.properties.manage-ontology-annotations#header","id":"UC-editor.properties.manage-ontology-annotations","lines":[1,22],"path":"specs/use-cases/UC-editor.properties.manage-ontology-annotations.puml","role":"use-case","slice":"UC-editor.properties.manage-ontology-annotations","tokens":197}
+{"fragment":"US-editor.annotations.add-label#header","id":"US-editor.annotations.add-label","lines":[1,14],"path":"specs/user-stories/US-editor.annotations.add-label.feature","role":"user-story","slice":"UC-editor.properties.manage-ontology-annotations","tokens":109}

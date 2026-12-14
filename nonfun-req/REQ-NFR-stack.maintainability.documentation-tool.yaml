@@ -1,0 +1,39 @@
+id: REQ-NFR-stack.maintainability.documentation-tool
+title: Определить инструмент для генерации и управления документацией VEDO Core.
+status: approved
+class: as is
+priority: P0
+area: stack
+function:
+- VF1
+domain: stack
+summary: Определить инструмент для генерации и управления документацией VEDO Core.
+topics:
+- stack
+normativeValues: []
+tbd:
+- TBD-process3
+- TBD-covstack1
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: TBD-process3
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'VEDO Core требует несколько классов документации: пользовательские инструкции, административные и on-premise runbooks, руководства по развёртыванию в изолированном контуре, API-документацию, архитектурные справочники, ADR, release notes и LTS-документацию для корпоративных клиентов. Инструмент документации должен обеспечивать: Отдельный сайт для каждого типа документации** — каждый класс собирается как самостоятельный статический сайт и запускается в отдельном сервисе docker-compose. Это необходимо для: Разграничения доступа**: пользовательский сайт доступен без аутентификации, административные и операционные runbooks требуют входа, API-документация доступна по роли Developer. Единый сайт не позволяет гибко применять разные политики доступа к разным разделам. Эргономики пользователей**: администратору не нужно пролистывать пользовательские инструкции, а разработчику — операционные runbooks. Раздельные сайты сокращают время поиска и уменьшают когнитивную нагрузку. Версионирование
+  документации по релизам Cross-references между модулями и между сайтами Сборку в CI Offline-поставку для air-gapped environments Поддержку AsciiDoc или аналогичного формата для больших технических документов'
+acceptanceCriteria:
+- id: AC-1
+  metric: TBD-process3
+  target: TBD-process3
+  verification: TBD-process3

@@ -29,7 +29,7 @@ ADR-DES.API.rest-graphql-mutation-boundary
 
 ## Требование-источник
 
-- `REQ-FUN.API.rest-gitlab-alignment.md`
+- `REQ-FR-api.contract.rest-gitlab-alignment.md`
 - [ADR-DES.API.organization-rest-endpoints.md](ADR-DES.API.organization-rest-endpoints.md) — канонический REST-контракт organization model
 - [ADR-DES.API.rest-graphql-mutation-boundary.md](ADR-DES.API.rest-graphql-mutation-boundary.md) — граница GraphQL/REST
 
@@ -100,7 +100,7 @@ ADR-DES.API.rest-graphql-mutation-boundary
 **Отрицательные:**
 - openapi.json — полный rewrite.
 - Затронуты 7 сервисов и 84+ тестовых файлов.
-- Antora docs и traceability.ttl требуют обновления.
+- Antora docs и specs/traceability.yaml требуют обновления.
 - Frontend API clients требуют миграции.
 
 **Меры снижения рисков:**

@@ -1,0 +1,34 @@
+id: REQ-FR-infra.platform.deployment-integrity
+title: Фиксирует требования к проверке версии и checksum артефактов на production-узлах, защите от частичного выката, управлению stale feature flags и dead code. Закры
+status: approved
+class: as is
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: Фиксирует требования к проверке версии и checksum артефактов на production-узлах, защите от частичного выката, управлению stale feature flags и dead code. Закрывает ячейки 1.1 и 5.1.
+topics:
+- infra
+keyFacts:
+- id: F1
+  fact: Фиксирует требования к проверке версии и checksum артефактов на production-узлах, защите от частичного выката, управлению stale feature flags и dead code. Закрывает ячейки 1.1 и 5.1.
+  source: REQ-FUN.INFRA.deployment-integrity
+tbd:
+- TBD-process3
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-admin.access.manage-membership-and-permissions
+  userStory:
+  - US-admin.access.assign-role
+  problems: []
+  businessRules: []
+events:
+- BackupCreated
+related: []
+description: 'Фиксирует требования к проверке версии и checksum артефактов на production-узлах, защите от частичного выката, управлению stale feature flags и dead code. Закрывает ячейки 1.1 и 5.1. Пробел: риск частичного выката (Knight Capital 2013 — 1 из 8 серверов с устаревшим кодом), stale flags и dead code.'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: Фиксирует требования к проверке версии и checksum артефактов на production-узлах, защите от частичного выката, управлению stale feature flags и dead code. Закрывает ячейки 1.1 и 5.1.
+  then: критерий выполнен и подтверждён проверкой

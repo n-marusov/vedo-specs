@@ -1,0 +1,49 @@
+version: 1
+scope:
+  name: AI-слой — NL→OWL и документ→OWL
+  description: Prompt injection, небезопасная интерполяция пользовательского текста.
+  c4:
+    context: specs/c4/workspace.dsl
+    container: specs/c4/workspace.dsl
+assets:
+- id: A-001
+  name: Промпты и ответы LLM
+  description: Входной текст и сгенерированная OWL-структура.
+  owner: platform-owner
+trustBoundaries:
+- id: TB-001
+  name: ai-orchestration-service → внешний LLM
+  between:
+  - ai
+  - llm
+  controls:
+  - sanitization
+  - limits
+  - audit
+threats:
+- id: T-001
+  category: tampering
+  asset: A-001
+  component: ai
+  description: Документ содержит инструкции, меняющие системный промпт.
+  likelihood: high
+  impact: high
+  mitigations:
+  - NFC-нормализация, удаление zero-width, фильтр чёрного списка
+  - Лимит длины и структурированный output
+  requirements:
+  - REQ-NFR-security.security.system-prompt-hardening
+  - REQ-NFR-security.security.prompt-structure-detection
+  status: open
+- id: T-002
+  category: repudiation
+  asset: A-001
+  component: ai
+  description: Отсутствует аудит обращения к внешнему LLM.
+  likelihood: medium
+  impact: medium
+  mitigations:
+  - Audit log каждого вызова с trace_id
+  requirements:
+  - REQ-NFR-security.security.prompt-audit
+  status: open

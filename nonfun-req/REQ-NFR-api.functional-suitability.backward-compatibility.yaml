@@ -1,0 +1,39 @@
+id: REQ-NFR-api.functional-suitability.backward-compatibility
+title: REQ-NFR-api.functional-suitability.backward-compatibility
+status: approved
+class: as is
+priority: P0
+area: api
+function:
+- VF16
+domain: api
+summary: '# Обратная совместимость API'
+topics:
+- api
+normativeValues: []
+tbd:
+- TBD-process3
+- TBD-covapi1
+quality:
+  characteristic: functional-suitability
+  subcharacteristic: functional-correctness
+  metric: TBD-process3
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# Обратная совместимость API | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.API.backward-compatibility | | **Уровень** | NFR | | **Атрибут качества** | Functionality | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## Что фиксирует артефакт Этот артефакт закрывает вопрос M2.2: «Поддерживается ли обратная совместимость API?». Обратная совместимость API означает, что клиент, написанный под старую версию, например 1.0, продолжает работать с новой версией без изменений кода. ## Решение для VEDO Core Для VEDO Core как enterprise-ориентированного продукта выбирается расширенная совместимость (compatible) между мажорными версиями с периодом устаревания. Внутри одной мажорной версии действует строгая совместимость: допускаются только добавления, которые не ломают существующих клиентов. ## Типы совместимости | Тип совместимости | Что не ломается | Что можно менять | |-------------------|-----------------|------------------|
+  | Полная (strict) | Всё: URL, параметры, типы, коды ответов | Только добавление новых полей/опций | | Расширенная | Основные сценарии: CRUD, поиск | Удаление устаревших полей с deprecation | | Отсутствует | Ничего | Любые изменения | ## Политика по типам API | Тип API | Что меняется в мажорной версии | Период устаревания | Обратная совместимость | |---------|-------------------------------|--------------------|------------------------| | REST API | URL + major версия в пути: /v1/ -> /v2/ | 1 год | Одновременная поддержка v1 и v2 | | GraphQL | Схема и изменения в типах | 1 год | Директива устаревания | | gRPC | Protobuf, можно добавлять поля | Без периода устаревания | Совместимость по Protocol Buffers | | SPARQL endpoint | Редко, почти никогда | Не применимо | Совместим всегда как стандарт W3C | ## Ответ заказчику «VEDO Core обеспечивает обратную совместимость API между мажорными версиями с 12-месячным периодом уведомления. REST API: версионирование через /v1, /v2; обе версии работают'
+acceptanceCriteria:
+- id: AC-1
+  metric: TBD-process3
+  target: TBD-process3
+  verification: TBD-process3

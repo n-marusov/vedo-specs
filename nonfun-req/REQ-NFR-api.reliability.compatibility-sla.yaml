@@ -1,0 +1,43 @@
+id: REQ-NFR-api.reliability.compatibility-sla
+title: REQ-NFR-api.reliability.compatibility-sla
+status: approved
+class: as is
+priority: P1
+area: api
+function:
+- VF16
+domain: api
+summary: '# SLA совместимости API'
+topics:
+- api
+normativeValues:
+- id: NV1
+  metric: SLA
+  target: 99.9 %
+  phase: as is
+  current: TBD
+  source: REQ-NFR.API.compatibility-sla
+tbd: []
+quality:
+  characteristic: reliability
+  subcharacteristic: reliability
+  metric: SLA
+  target: 99.9 %
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: '# SLA совместимости API | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.API.compatibility-sla | | **Уровень** | NFR | | **Атрибут качества** | Reliability | | **Приоритет** | P1 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## SLO доступности Основная политика доступности зафиксирована в human/artifacts/requirements/соответствующее требование Для совместимости API и пользовательских API endpoint применяются уровни: MVP SaaS: 99.9%. Enterprise production: 99.95%. Premium Enterprise: 99.99% по отдельному согласованию и при отдельной HA-архитектуре. ## Сроки поддержки старых API | API | Мажорная версия | Поддержка после выхода новой | Период устаревания | Требования | |-----|-----------------|------------------------------|--------------------|-------------| | REST | v1 | 12 месяцев | 12 месяцев, уведомления с 9-го месяца | Одновременная поддержка v1 и v2 | | GraphQL | v1 -> v2 через deprecated | 9 месяцев | 9 месяцев | Директивы
+  @deprecated | | gRPC | Мажорная версия сервиса | Не применимо | Нет | Protobuf совместимость, отдельная версия proto | ## Хронология REST v1 -> v2 mermaid gantt title API deprecation timeline dateFormat YYYY-MM-DD section REST v1 -> v2 v1 active :done, 2024-01-01, 2025-06-01 v2 released :milestone, 2025-06-01 v1 deprecated warnings :crit, 2025-06-01, 2026-06-01 v1 removed :milestone, 2026-06-01 ## Открытые вопросы Нет по M2.2.'
+acceptanceCriteria:
+- id: AC-1
+  metric: SLA
+  target: 99.9 %
+  verification: проверка в CI с блокировкой при нарушении

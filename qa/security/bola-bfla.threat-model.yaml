@@ -1,0 +1,48 @@
+version: 1
+scope:
+  name: API Gateway — авторизация объектов и функций
+  description: BOLA/BFLA на project-scoped REST, GraphQL и gRPC-вызовах.
+  c4:
+    context: specs/c4/workspace.dsl
+    container: specs/c4/workspace.dsl
+assets:
+- id: A-001
+  name: Онтологии проектов
+  description: Содержимое проектов private/internal.
+  owner: domain-architect
+trustBoundaries:
+- id: TB-001
+  name: Внешний клиент → API Gateway
+  between:
+  - spa
+  - gateway
+  controls:
+  - jwt
+  - rate-limit
+  - odic
+threats:
+- id: T-001
+  category: elevation-of-privilege
+  asset: A-001
+  component: gateway
+  description: Пользователь подставляет project_id чужого проекта и получает доступ.
+  likelihood: high
+  impact: high
+  mitigations:
+  - Проверка membership на каждом project-scoped маршруте
+  - Негативный E2E с реальным HTTP-запросом
+  requirements:
+  - REQ-NFR-security.functional-suitability.bola-bfla-negative-tests
+  status: open
+- id: T-002
+  category: information-disclosure
+  asset: A-001
+  component: public-browse-api
+  description: Публичный API отдаёт снимок private-проекта.
+  likelihood: medium
+  impact: high
+  mitigations:
+  - Публикация только по release с visibility=public
+  requirements:
+  - REQ-NFR-security.functional-suitability.authorization-regression-gates
+  status: open

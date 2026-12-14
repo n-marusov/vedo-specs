@@ -1,0 +1,44 @@
+id: REQ-NFR-ops.maintainability.provider-health-checks
+title: Определить параметры мониторинга здоровья и доступности LLM-провайдеров через health checks.
+status: proposed
+class: to be
+priority: P0
+area: ops
+function:
+- VF9
+domain: ops
+summary: Определить параметры мониторинга здоровья и доступности LLM-провайдеров через health checks.
+topics:
+- ops
+normativeValues:
+- id: NV1
+  metric: доступности
+  target: 30 сек
+  phase: as is
+  current: TBD
+  source: REQ-NFR.OPS.provider-health-checks
+tbd:
+- TBD-covops1
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: доступности
+  target: 30 сек
+  measurement: автоматизированный замер в CI
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Система должна непрерывно мониторить доступность и производительность всех настроенных LLM-провайдеров через периодические health checks. Результаты используются для принятия решения о failover. Параметры health check:** | Параметр | Значение | |----------|----------| | **Интервал проверки** | 30 секунд | | **Метод проверки** | HTTP HEAD или GET к /v1/models (OpenAI/Anthropic compatible API) | | **Тайм-аут проверки** | 5 секунд | | **Порог детекции отказа** | 3 последовательных неудачных проверки | | **Порог восстановления** | 2 последовательных успешных проверки | Статусы провайдера:** | Статус | Код | Критерий | |--------|-----|----------| | healthy | 2 | Все health checks успешны | | degraded | 1 | HTTP 429 (rate limit) или p95 latency > 10 сек | | unavailable | 0 | HTTP ошибка (5xx, timeout) или 3 последовательных неудачи | Метрики Prometheus:** llm_provider_status{provider="openai"} # 0/1/2 llm_provider_latency_p95{provider="openai"} # seconds llm_provider_latency_p99{provider="openai"}
+  # seconds llm_provider_errors_total{provider="openai"} # counter llm_provider_failover_count{provider="openai"} # counter llm_provider_health_check_success{provider} # 0/1 per check'
+acceptanceCriteria:
+- id: AC-1
+  metric: доступности
+  target: 30 сек
+  verification: проверка в CI с блокировкой при нарушении

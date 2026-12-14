@@ -90,34 +90,34 @@ AI-хендлеры не являются «маршрутизацией» — �
 - `ADR-IMPL.STACK.api-gateway-go-strategy` — Gateway на Go (ai-orchestration-service наследует язык)
 
 **AI/LLM-специфичные требования:**
-- `REQ-FUN.API.llm-policy` — политика маршрутизации LLM-запросов
-- `REQ-FUN.DATA.ontology-visibility-levels` — уровни видимости (Public/Internal/Private)
-- `REQ-FUN.UI.external-llm-override` — административное разрешение внешних LLM
-- `REQ-CON.INFRA.saas-llm-limitations` — ограничения SaaS (нет локальной LLM)
-- `REQ-CON.INFRA.on-premise-llm-limitations` — ограничения On-premise (только локальная LLM)
-- `REQ-CON.INFRA.on-premise-local-llm` — конфигурация локальной LLM
-- `REQ-NFR.INFRA.router-resilience` — отказоустойчивость LLM Router (требования переносятся на ai-orchestration-service)
-- `REQ-NFR.SECURITY.prompt-filter-blacklist` — чёрный список промптов
-- `REQ-NFR.SECURITY.prompt-structure-detection` — детекция вложенных структур
-- `REQ-NFR.SECURITY.system-prompt-hardening` — усиление системного промпта
-- `REQ-NFR.SECURITY.prompt-audit` — аудит промптов
-- `REQ-NFR.PROCESS.prompt-injection-tests` — тесты промпт-инъекций
+- `REQ-FR-api.contract.llm-policy` — политика маршрутизации LLM-запросов
+- `REQ-FR-data.model.ontology-visibility-levels` — уровни видимости (Public/Internal/Private)
+- `REQ-FR-ui.experience.external-llm-override` — административное разрешение внешних LLM
+- `REQ-NFR-infra.functional-suitability.saas-llm-limitations` — ограничения SaaS (нет локальной LLM)
+- `REQ-NFR-infra.functional-suitability.on-premise-llm-limitations` — ограничения On-premise (только локальная LLM)
+- `REQ-NFR-infra.functional-suitability.on-premise-local-llm` — конфигурация локальной LLM
+- `REQ-NFR-infra.reliability.router-resilience` — отказоустойчивость LLM Router (требования переносятся на ai-orchestration-service)
+- `REQ-NFR-security.security.prompt-filter-blacklist` — чёрный список промптов
+- `REQ-NFR-security.security.prompt-structure-detection` — детекция вложенных структур
+- `REQ-NFR-security.security.system-prompt-hardening` — усиление системного промпта
+- `REQ-NFR-security.security.prompt-audit` — аудит промптов
+- `REQ-NFR-process.security.prompt-injection-tests` — тесты промпт-инъекций
 
 **AI-функции (vision.md F14, F10):**
 - `vision.md` F14.1 — NL-описание → OWL (генерация онтологии)
 - `vision.md` F14.2 — Итеративное уточнение (рефайнмент)
 - `vision.md` F14.3 — AI-подсказки по связям (suggestions)
 - `vision.md` F10.1, F10.2 — NL-режим запросов (SPARQL/CYPHER)
-- `REQ-FUN.API.iterative-refinement-context` — сохранение контекста при уточнении
-- `REQ-FUN.API.max-refinement-iterations` — лимит циклов уточнения (≤ 3)
-- `REQ-FUN.API.suggestion-types` — типы AI-подсказок
-- `REQ-FUN.API.suggestion-confidence-threshold` — порог уверенности подсказок
+- `REQ-FR-api.contract.iterative-refinement-context` — сохранение контекста при уточнении
+- `REQ-FR-api.contract.max-refinement-iterations` — лимит циклов уточнения (≤ 3)
+- `REQ-FR-api.contract.suggestion-types` — типы AI-подсказок
+- `REQ-FR-api.contract.suggestion-confidence-threshold` — порог уверенности подсказок
 
 **Шаблоны и документы:**
-- `REQ-FUN.API.templates-catalog` — каталог из 5 шаблонов MVP
-- `REQ-FUN.API.templates-definition` — структура шаблона онтологии
-- `REQ-FUN.API.templates-import` — импорт шаблонов
-- `REQ-FUN.API.templates-versioning` — версионирование шаблонов
+- `TBD-api7` — каталог из 5 шаблонов MVP
+- `TBD-api7` — структура шаблона онтологии
+- `TBD-api7` — импорт шаблонов
+- `TBD-api7` — версионирование шаблонов
 - `ADR-DES.INFRA.doc-extractor-service-strategy` — document-extractor (Python, использует LLM)
 
 **Связанные ADR (требуют обновления — см. «Воздействие»):**
@@ -378,10 +378,10 @@ MCP Client (Claude Desktop, Cursor)
 
 | Артефакт | Проблема | Требуемое изменение 
 |----------|----------|---------------------|------|
-| `REQ-FUN.API.llm-policy.md:41` | «Политика применяется на уровне API Gateway» | Заменить на «Политика применяется на уровне ai-orchestration-service до вызова LLM» или убрать упоминание конкретного сервиса |
+| `REQ-FR-api.contract.llm-policy.md:41` | «Политика применяется на уровне API Gateway» | Заменить на «Политика применяется на уровне ai-orchestration-service до вызова LLM» или убрать упоминание конкретного сервиса |
 | `ADR-DES.API.llm-policy-router-strategy` (арх. схема) | LLM Policy Router изображён внутри блока «API Gateway» | Добавить addendum: LLM Policy Router мигрирует в ai-orchestration-service. Существующая схема остаётся валидной для промежуточного состояния. |
 | `ADR-DES.SECURITY.prompt-injection-defense` (арх. схема) | Уровни 1-3 изображены внутри блока «API Gateway» | Добавить addendum: уровни 1-3 становятся middleware ai-orchestration-service. Существующая схема остаётся валидной для промежуточного состояния. |
-| `REQ-NFR.INFRA.router-resilience.md:17` | «компонента LLM Router (API Gateway)» — привязка к Gateway | Заменить на «компонента LLM Router (ai-orchestration-service)». Требования к отказоустойчивости без изменений. |
+| `REQ-NFR-infra.reliability.router-resilience.md:17` | «компонента LLM Router (API Gateway)» — привязка к Gateway | Заменить на «компонента LLM Router (ai-orchestration-service)». Требования к отказоустойчивости без изменений. |
 
 ### Требуют дополнения (новый сервис)
 
@@ -434,8 +434,8 @@ MCP Client (Claude Desktop, Cursor)
 - [ ] **MCP-сервер:** спроектировать как тонкий прокси (без LLM-клиента)
 - [ ] **MCP-сервер:** обновить ADR-DES.INTEGRATION.mcp-server-query-adoption
 - [ ] Обновить `ARCHITECTURE.md`: добавить ai-orchestration-service в перечень сервисов
-- [ ] Обновить `REQ-FUN.API.llm-policy.md`: убрать привязку к API Gateway
-- [ ] Обновить `REQ-NFR.INFRA.router-resilience.md`: заменить (API Gateway) на (ai-orchestration-service)
+- [ ] Обновить `REQ-FR-api.contract.llm-policy.md`: убрать привязку к API Gateway
+- [ ] Обновить `REQ-NFR-infra.reliability.router-resilience.md`: заменить (API Gateway) на (ai-orchestration-service)
 - [ ] Добавить addendum о миграции в `ADR-DES.API.llm-policy-router-strategy`
 - [ ] Добавить addendum о миграции в `ADR-DES.SECURITY.prompt-injection-defense`
 

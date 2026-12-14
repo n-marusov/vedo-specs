@@ -44,6 +44,20 @@
 | `TBD-adr9` | ADR ссылается на отсутствующий ADR о stub-репозитории: восстановить решение или снять ссылку. | [adr/ADR-IMPL.PROCESS.repository-layout-strategy.md](adr/ADR-IMPL.PROCESS.repository-layout-strategy.md) | `ADR-IMPL.PROCESS.repository-layout-strategy` | specs-maintainer | `open` |
 | `TBD-api7` | ADR ссылаются на отсутствующие требования `REQ-FUN.API.templates-import` и `REQ-FUN.API.templates-versioning`: восстановить требования или снять ссылки. | `.ai-factory/RESEARCH.md` (Active Summary) | `ADR-DES.INFRA.ai-orchestration-service-strategy` | domain-architect | `open` |
 | `TBD-infra6` | Механизм загрузки serving-store: neosemantics или собственный mapper? Влияет на второй Neo4j, публикацию снимков и проверку целостности. | `.ai-factory/RESEARCH.md` (Active Summary); [known-issues.md](known-issues.md#ki-001) | `VF11`, `REQ-NFR-*`, ADR публикации | platform-owner | `open` |
+| `TBD-covapi1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
+| `TBD-covcross1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
+| `TBD-covdata1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
+| `TBD-covdoc1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
+| `TBD-covgeneral1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
+| `TBD-covinfra1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
+| `TBD-covintegration1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
+| `TBD-covops1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
+| `TBD-covperf1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
+| `TBD-covprocess1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
+| `TBD-covsecurity1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
+| `TBD-covstack1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
+| `TBD-covsup1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
+| `TBD-covui1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
 
 Правила:
 

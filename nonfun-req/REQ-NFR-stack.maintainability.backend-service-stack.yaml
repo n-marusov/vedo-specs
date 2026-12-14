@@ -1,0 +1,38 @@
+id: REQ-NFR-stack.maintainability.backend-service-stack
+title: Определить, как выбирать языки реализации для каждого микросервиса VEDO Core в зависимости от профиля нагрузки.
+status: approved
+class: as is
+priority: P0
+area: stack
+function:
+- VF1
+domain: stack
+summary: Определить, как выбирать языки реализации для каждого микросервиса VEDO Core в зависимости от профиля нагрузки.
+topics:
+- stack
+normativeValues: []
+tbd:
+- TBD-process3
+- TBD-covstack1
+quality:
+  characteristic: maintainability
+  subcharacteristic: maintainability
+  metric: TBD-process3
+  target: TBD-process3
+  measurement: TBD-process3
+  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related: []
+description: 'Для каждого микросервиса VEDO Core выбрать язык реализации, оптимально соответствующий его профилю нагрузки: CPU-интенсивные сервисы** (Ontology Service — graph CRUD, OWL/RDF операции до 1M триплетов; Versioning Service — diff/merge, коммиты, ветки): требуют максимальной производительности, zero-cost abstractions, предсказуемой latency без GC-пауз. I/O-bound сервисы** (Auth Service — high-rate HTTP, JWT, OAuth): требуют лёгкой модели конкурентности, эффективной обработки множества соединений. Analytics/aggregation сервисы** (Metrics Service — сбор метрик, агрегация, аналитика): latency не критичен, важна скорость разработки и богатая экосистема для data processing.'
+acceptanceCriteria:
+- id: AC-1
+  metric: TBD-process3
+  target: TBD-process3
+  verification: TBD-process3

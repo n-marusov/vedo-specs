@@ -1,0 +1,117 @@
+id: REQ-FR-org.organization.group-crud
+title: REQ-FR-org.organization.group-crud
+status: approved
+class: as is
+priority: P0
+function:
+- VF17
+channel: GUI
+summary: '# Group CRUD'
+topics:
+- org
+keyFacts:
+- id: F1
+  fact: СистемаMUSTподдерживатьCRUD-операциидлягруппсиерархическойструктурой(группы,подгруппыдо5уровнейвложенности)иуправлениемвидимостью(visibility).Группыслужатконтейнерамидляпроектовиоб
+  source: REQ-FUN.ORG.group-crud
+- id: F2
+  fact: Глубинаиерархии—неболее5уровней
+  source: REQ-FUN.ORG.group-crud
+- id: F3
+  fact: '[]Созданиегруппысглубиной>5возвращаетHIERARCHY_DEPTH_EXCEEDED.'
+  source: REQ-FUN.ORG.group-crud
+tbd:
+- TBD-process3
+source:
+  useCase:
+  - UC-org.groups.manage-group-lifecycle
+  userStory:
+  - US-org.groups.create
+  problems: []
+  businessRules: []
+events:
+- GroupCreated
+related: []
+description: '# Group CRUD | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.ORG.group-crud | | **Уровень** | FUN | | **Атрибут качества** | Organization | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | ADR-DES.SECURITY.gitlab-like-organization-model | | **Критерии приёмки** | См. раздел «Критерии приёмки» | ## Описание Система MUST поддерживать CRUD-операции для групп с иерархической структурой (группы, подгруппы до 5 уровней вложенности) и управлением видимостью (visibility). Группы служат контейнерами для проектов и обеспечивают наследование прав доступа для участников. ## Функциональные блоки ### 1. Создание группы (Create Group) | Атрибут | Описание | |---------|----------| | **Поле name** | Обязательное, строка. Не может быть пустой или состоять только из пробелов. Каноническое имя поля в REST API — name (поле label — устаревшее, поддерживается для обратной совместимости). | | **Поле slug** | Авто-генерируется бэкендом из name (lowercase, транслитерация
+  латиницей, замена пробелов на -). Уникален в рамках родительской группы. | | **Поле visibility** | Optional. Одно из: private (по умолчанию), internal, public. Для подгруппы: наследуется от родителя, если не указана явно. Подгруппа не может быть более публичной, чем родитель. | | **Поле parent_id** | Optional. UUID родительской группы. Если указан — создаётся подгруппа. | | **Поле description** | Optional. Текстовое описание группы. | | **Роль для создания** | Owner. | HTTP:** POST /api/v1/groups → 201 Created с объектом группы. Запрос:** { name, slug?, description?, visibility?, parent_id? }. Ответ:** { id, name, slug, description, visibility, parent_id, path, created_at }. После успешного создания:** фронтенд перенаправляет на /dashboard/groups/:id и показывает Toast-уведомление. Устаревшие поля:** label (альтернативное имя для name, только обратная совместимость), invite_members (запланировано на будущую итерацию). Валидация:** name — required, trim, не пуст (каноническое поле name,
+  уст'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] POST /api/v1/groups с валидными данными возвращает 201 Created с UUID группы.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] POST /api/v1/groups с полем name (каноническое) создаёт группу.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] POST /api/v1/groups с полем label (устаревшее, fallback) создаёт группу с WARN-логированием.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] POST /api/v1/groups без name возвращает 400 Bad Request с ошибкой валидации.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] После успешного создания: фронтенд перенаправляет на /dashboard/groups/:id и показывает Toast.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-6
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] GET /api/v1/groups возвращает иерархический список групп с полями name, slug, visibility, child_count.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-7
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] GET /api/v1/groups?search=Engineering фильтрует группы по имени.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-8
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] GET /api/v1/groups/:id возвращает детальную информацию о группе (name, slug, path, visibility, children).'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-9
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] PUT /api/v1/groups/:id обновляет name и visibility.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-10
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] DELETE /api/v1/groups/:id удаляет группу и каскадно подгруппы.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-11
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Создание подгруппы с parent_id существующей группы работает.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-12
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Подгруппа не может быть более публичной, чем родитель (Private > Internal > Public).'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-13
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Если visibility не указана для подгруппы — наследуется от родителя.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-14
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Создание группы с несуществующим parent_id возвращает SCOPE_NOT_FOUND.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-15
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Создание группы с глубиной >5 возвращает HIERARCHY_DEPTH_EXCEEDED.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-16
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Создание группы с циклическим parent_id возвращает CYCLE_DETECTED.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-17
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Пользователь без роли Owner не может создать группу (FORBIDDEN_INSUFFICIENT_ROLE).'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-18
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Realm-роли Keycloak обрабатываются case-insensitive: "owner", "Owner", "OWNER" — все разрешаются в weight 3.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-19
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Visibility enum валидируется: допускаются только Private, Internal, Public.'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-20
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '[ ] Идемпотентность: повторный POST /groups с тем же Idempotency-Key возвращает существующую группу.'
+  then: критерий выполнен и подтверждён проверкой

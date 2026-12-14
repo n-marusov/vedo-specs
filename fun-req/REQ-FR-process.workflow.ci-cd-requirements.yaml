@@ -1,0 +1,58 @@
+id: REQ-FR-process.workflow.ci-cd-requirements
+title: REQ-FR-process.workflow.ci-cd-requirements
+status: approved
+class: as is
+priority: P0
+function:
+- VF1
+channel: GUI
+summary: '# CI/CD Requirements'
+topics:
+- process
+keyFacts:
+- id: F1
+  fact: '|**ДоступностьCI**|99.5%(ежемесячно)|УспешныевызовыGitLabAPIдлясозданияpipeline|'
+  source: REQ-FUN.PROCESS.ci-cd-requirements
+- id: F2
+  fact: '|**Максимальноевремяожиданияrunner**|≤5минут(p95)|Времяоттриггерадостартаjob|'
+  source: REQ-FUN.PROCESS.ci-cd-requirements
+- id: F3
+  fact: '|**MTTR(принедоступностиCI)**|≤4часа|Ручноевосстановление(SREon-call)|'
+  source: REQ-FUN.PROCESS.ci-cd-requirements
+- id: F4
+  fact: '|Очисткастарыхартефактов(>30дней)|Еженедельно|DevOps(автоматизировано)|'
+  source: REQ-FUN.PROCESS.ci-cd-requirements
+tbd:
+- TBD-process3
+- TBD-covgeneral1
+source:
+  useCase:
+  - UC-git.branches.manage-branch-workflow
+  userStory:
+  - US-git.branches.create-merge
+  problems: []
+  businessRules:
+  - BR-action.merge-request-workflow
+events:
+- CommitCreated
+related:
+- BR-action.merge-request-workflow
+description: '# CI/CD Requirements | Атрибут | Значение | |---------|----------| | **ID** | REQ-FUN.PROCESS.ci-cd-requirements | | **Уровень** | FUN | | **Атрибут качества** | Implementation | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | ## CI/CD Secrets Management ### REQ-CICD-01: Vault Integration for CI Для CI/CD (GitLab CI) рекомендуется использовать HashiCorp Vault для хранения токенов vedo-cli и других секретов. Пример использования в .gitlab-ci.yml:** yaml deploy: script: vedo-cli backup create secrets: VAULT_TOKEN: vault: secret/vedo/ci/token@secrets-engine ### REQ-CICD-02: Fallback to CI Variables Если Vault недоступен в CI, допускается использование masked CI variables (например, $VEDO_CLI_TOKEN). ### REQ-CICD-03: Local Development (без Vault) Vault **не входит** в docker-compose.yaml на milestone 001. Для локальной разработки токены и секреты хранятся в ~/.vedo/config.yaml или передаются через переменные окружения. Цепочка
+  разрешения credentials для local dev: 1. Переменные окружения (VEDO_CLI_TOKEN). 2. Файл ~/.vedo/config.yaml. Vault и AWS Secrets Manager из цепочки исключены. Полная цепочка (Vault → AWS Secrets Manager → env → plain-text) применяется только в production/CI. | Окружение | Источник credentials | Vault в compose? | |-----------|---------------------|------------------| | Локальная разработка | ~/.vedo/config.yaml / env | ❌ Нет | | CI/CD | Vault (secrets:) / CI variables | N/A | | Production | Vault (отдельный кластер) | N/A | | On-premise | Опционально (Vault или файл) | ❌ (по умолчанию) | ### REQ-CICD-04: No Secrets in Repositories Секреты не должны храниться в Git-репозитории. Файл ~/.vedo/config.yaml находится за пределами репозитория. CI variables используют masked и protected флаги. ## CI/CD Infrastructure Requirements ### CI/CD Runner Resources | Параметр | Минимальное требование | Рекомендованное требование | Обоснование | |----------|------------------------|----------------------------|--'
+acceptanceCriteria:
+- id: AC-1
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| **Доступность CI** | 99.5% (ежемесячно) | Успешные вызовы GitLab API для создания pipeline |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| **Максимальное время ожидания runner** | ≤ 5 минут (p95) | Время от триггера до старта job |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-3
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| **MTTR (при недоступности CI)** | ≤ 4 часа | Ручное восстановление (SRE on-call) |'
+  then: критерий выполнен и подтверждён проверкой
+- id: AC-4
+  given: система доступна и настроена согласно vision.md §2.7
+  when: '| Очистка старых артефактов (> 30 дней) | Еженедельно | DevOps (автоматизировано) |'
+  then: критерий выполнен и подтверждён проверкой

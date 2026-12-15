@@ -188,7 +188,7 @@ relations:
 
 CI проверяет артефакты отдельными job'ами (валидаторы — [`scripts/ci/`](../scripts/ci/));
 те же проверки доступны локально через
-[`tools/dockerfiles/.pre-commit-config.yaml`](../tools/dockerfiles/.pre-commit-config.yaml):
+[`lefthook.yml`](../lefthook.yml):
 
 | Job | Что контролирует |
 |---|---|
@@ -224,7 +224,7 @@ Adoption-режим Markdown без корневых README/AGENTS: `validate_ma
 Structurizr и PlantUML — при изменении соответствующих моделей. Локальный
 прогон: `pip install -r scripts/ci/requirements.txt`, затем
 `python3 scripts/ci/validate_<область>.py`; либо целиком через хуки —
-`prek install` и `prek run --all-files` (см. `tools/dockerfiles/.pre-commit-config.yaml`).
+`lefthook install` и `lefthook run specs-fast` (см. `lefthook.yml`).
 
 ### Точность ответов (retrieval-eval)
 

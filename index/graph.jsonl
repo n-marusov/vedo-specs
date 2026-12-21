@@ -501,6 +501,8 @@
 {"derived":true,"from":"ADR-IMPL.STACK.api-gateway-go-strategy","status":"derived","to":"REQ-NFR-stack.maintainability.backend-service-stack","type":"references"}
 {"derived":true,"from":"ADR-IMPL.STACK.auth-service-go-strategy","status":"derived","to":"REQ-NFR-stack.maintainability.backend-service-stack","type":"references"}
 {"derived":true,"from":"ADR-IMPL.STACK.frontend-vue-strategy","status":"derived","to":"REQ-NFR-stack.maintainability.frontend-stack","type":"references"}
+{"derived":true,"from":"ADR-IMPL.STACK.lefthook-adoption","status":"derived","to":"REQ-FR-process.workflow.ci-cd-procedures","type":"references"}
+{"derived":true,"from":"ADR-IMPL.STACK.lefthook-adoption","status":"derived","to":"REQ-FR-process.workflow.linting-static-analysis","type":"references"}
 {"derived":true,"from":"ADR-IMPL.STACK.metrics-python-strategy","status":"derived","to":"REQ-NFR-stack.maintainability.backend-service-stack","type":"references"}
 {"derived":true,"from":"ADR-IMPL.STACK.microservice-language-stack-strategy","status":"derived","to":"ADR-IMPL.STACK.api-gateway-go-strategy","type":"references"}
 {"derived":true,"from":"ADR-IMPL.STACK.microservice-language-stack-strategy","status":"derived","to":"ADR-IMPL.STACK.auth-service-go-strategy","type":"references"}

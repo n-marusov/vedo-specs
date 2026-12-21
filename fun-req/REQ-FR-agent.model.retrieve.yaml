@@ -1,0 +1,64 @@
+id: REQ-FR-agent.model.retrieve
+title: Внешний агент получает read-only модель Онтологии, привязанную к ветке и Коммиту
+status: proposed
+class: to be
+priority: P0
+function:
+- VF18.3
+channel: Mixed
+
+summary: >
+  Внешний AI-агент получает read-only фрагменты модели Онтологии (каркас, поиск,
+  окрестность, фрагмент, версия/дифф) в пределах capability scope read; каждый
+  ответ привязан к ветке/Коммиту и аудируется; выдача разрешённого фрагмента
+  внешнему клиенту — штатное поведение, а не утечка.
+topics: [agent, api, mcp, ontology]
+keyFacts:
+  - id: F1
+    fact: "Модель включает каркас, поиск по ID/метке/описанию, окрестность сущности на заданной глубине, фрагмент по запросу, привязку к ветке/Коммиту и дифф."
+    source: BR-integrity.agent-autonomy-boundary
+  - id: F2
+    fact: "Агент не видит чужие Проекты, черновики вне capability scope, секреты и внутренние метаданные; Онтология целиком не передаётся."
+    source: REQ-NFR-security.security.llm-tool-least-privilege
+  - id: F3
+    fact: "Выдача фрагмента внешнему клиенту аудируется; данные возвращаются клиенту в рамках scope и не считаются нарушением периметра."
+    source: BR-integrity.agent-autonomy-boundary
+  - id: F4
+    fact: "Агент за ≤2 вызова получает модель, достаточную для предложения Merge Request без уточняющих вопросов о структуре."
+    source: BR-integrity.agent-autonomy-boundary
+tbd:
+- TBD-agent-mcp-surface
+- TBD-agent-embedding-trigger
+source:
+  useCase: []
+  userStory: []
+  problems: [P6, P7]
+  businessRules:
+    - BR-integrity.agent-autonomy-boundary
+    - BR-integrity.write-path-invariant
+events: []
+related:
+  - REQ-FR-agent.assist.propose-changes
+  - REQ-NFR-security.security.llm-tool-least-privilege
+  - ADR-DES.INTEGRATION.mcp-server-query-adoption
+description: >
+  Внешний агент получает read-only модель Онтологии в пределах capability scope
+  read. Каждый ответ содержит привязку к ветке/Коммиту; каждая выдача фрагмента
+  аудируется. Запрещены доступ к чужим Проектам и черновикам вне scope,
+  секретам и внутренним метаданным, передача Онтологии целиком. Состав
+  инструментов MCP/REST — TBD-agent-mcp-surface. Эмбеддинги не входят; возврат к
+  вопросу — при провале сценария «найди похожий класс» на метках и структуре
+  (TBD-agent-embedding-trigger).
+acceptanceCriteria:
+  - id: AC-1
+    given: "внешний агент с capability scope read"
+    when: "агент запрашивает каркас, окрестность или фрагмент"
+    then: "агент получает фрагмент с идентификатором ветки/Коммита; запись аудита создана"
+  - id: AC-2
+    given: "агент запрашивает чужой Проект, черновик вне scope, секреты или внутренние метаданные"
+    when: "вызов поступает в API/MCP"
+    then: "запрос отклонён, данные не возвращены"
+  - id: AC-3
+    given: "задача сформировать Merge Request"
+    when: "агент делает не более двух вызовов модели"
+    then: "предложение не требует уточняющих вопросов о структуре Онтологии"

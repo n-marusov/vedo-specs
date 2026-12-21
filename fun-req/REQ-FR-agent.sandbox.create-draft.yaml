@@ -1,0 +1,66 @@
+id: REQ-FR-agent.sandbox.create-draft
+title: Агент создаёт черновик Онтологии без человека в собственной песочнице
+status: proposed
+class: to be
+priority: P1
+function:
+- VF18.4
+channel: Mixed
+
+summary: >
+  В собственной песочнице агент создаёт Онтологию с нуля и наполняет её без
+  участия человека; merge внутри песочницы выполняет детерминированный гейт по
+  структурной проверке; черновик предназначен для принятия человеком в рабочий
+  Проект, публикация и перенос требуют человека. Ц3 — платный пилот Enterprise,
+  не ядро продукта.
+topics: [agent, sandbox, autonomy, pilot]
+keyFacts:
+  - id: F1
+    fact: "Без человека разрешено создание с нуля и наполнение только в песочнице агента; принятие черновика в рабочий/командный Проект, merge вне песочницы, destructive-операции и публикация требуют человека."
+    source: BR-integrity.agent-autonomy-boundary
+  - id: F2
+    fact: "Merge в песочнице выполняет системный актор deterministic-gate, проверяющий только структуру; агент не мержит и не публикует."
+    source: REQ-NFR-security.security.deterministic-gate
+  - id: F3
+    fact: "Экономика пилота измеряется долей черновиков, принятых в рабочий Проект без переработки структуры; порог фиксируется до пилота."
+    source: TBD-agent-pilot-threshold
+tbd:
+- TBD-agent-sandbox-owner
+- TBD-agent-draft-responsibility
+- TBD-agent-pilot-threshold
+source:
+  useCase: []
+  userStory: []
+  problems: [P4, P12]
+  businessRules:
+    - BR-integrity.agent-autonomy-boundary
+    - BR-action.hitl-approval
+events: [CommitCreated]
+related:
+  - REQ-FR-agent.assist.propose-changes
+  - REQ-NFR-security.security.deterministic-gate
+description: >
+  В собственной песочнице агент без участия человека создаёт Онтологию с нуля и
+  наполняет её в ветке агента. Merge внутри песочницы выполняет системный актор
+  deterministic-gate по структурной проверке. Черновик не является
+  семантически заверенной Онтологией: семантику принимает человек при принятии в
+  рабочий или командный Проект. Merge вне песочницы, изменение существующей
+  Онтологии, destructive-операции и публикация требуют человека. Ц3 — платный
+  пилот Enterprise, не ядро продукта; отключается первой при сокращении бюджета.
+acceptanceCriteria:
+  - id: AC-1
+    given: "агент с capability scopes propose:tbox и propose:abox в песочнице"
+    when: "агент создаёт Онтологию с нуля и наполняет её"
+    then: "созданы ветка и Коммит, структурная проверка пройдена, merge выполнен identity deterministic-gate, человек не участвовал"
+  - id: AC-2
+    given: "черновик в песочнице"
+    when: "агент пытается выполнить merge вне песочницы или publish:public"
+    then: "действие отклонено negative test"
+  - id: AC-3
+    given: "черновик готов к принятию"
+    when: "человек принимает его в рабочий Проект"
+    then: "требуется явное человеческое действие с показом диффа; семантика проверяется человеком"
+  - id: AC-4
+    given: "пилот Ц3"
+    when: "оценивается результат"
+    then: "считается доля черновиков, принятых без переработки структуры; при недостижении порога опция отключается (порог — TBD-agent-pilot-threshold)"

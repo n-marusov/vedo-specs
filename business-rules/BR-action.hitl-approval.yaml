@@ -3,23 +3,38 @@ type: action
 domain: io
 priority: High
 summary: >
-  Записи, предложенные ИИ-агентом, применяются только после явного
-  подтверждения человеком с ролью Developer и выше; отказ не меняет граф.
-topics: [llm, human-in-the-loop, approval]
+  Изменения Онтологии, предложенные ИИ-агентом, применяются только после
+  подтверждения человеком вне песочницы агента; в собственной песочнице
+  подтверждение заменяет детерминированный структурный гейт. Отказ не меняет граф.
+topics: [llm, human-in-the-loop, approval, agent, sandbox]
 parameters:
   - id: PR1
     name: approving-role
-    value: "Developer"
-    source: "TBD-process3"
-tbd: [TBD-process3]
+    value: "Developer и выше вне песочницы агента"
+    source: "TBD-auth4"
+  - id: PR2
+    name: sandbox-approver
+    value: "deterministic-gate (только структурная проверка)"
+    source: "REQ-NFR-security.security.deterministic-gate"
+tbd: [TBD-auth4]
 statement: >
-  Ни одно изменение онтологии, инициированное LLM-агентом, не становится
-  частью ветки без подтверждения человеком; факт подтверждения аудируется.
-functions: [VF14]
-goals: [G5, G7]
+  Ни одно изменение Онтологии, инициированное LLM-агентом, не становится частью
+  ветки личного или командного Проекта без подтверждения человеком; факт
+  подтверждения аудируется. В собственной песочнице агента merge выполняет
+  системный актор deterministic-gate по структурной проверке; гейт не является
+  семантическим сертификатом. Принятие черновика в рабочий Проект, разрушительные
+  операции и публичный релиз требуют человека.
+functions: [VF18, VF18.4, VF18.6]
+goals: [G10]
 boundaries: >
   Действует для NLP→OWL, документ→OWL и агентских операций; ручное
-  редактирование человеком не требует дополнительного подтверждения.
-source: "ADR о защите от prompt injection; research summary"
+  редактирование человеком не требует дополнительного подтверждения. Внутри
+  песочницы агента подтверждение человека заменено структурным детерминированным
+  гейтом; проверка семантики — только человеком при принятии.
+source: "Интервью владельца 2026-12-19; ADR-DES.SECURITY.agent-autonomy-boundary"
 status: approved
-related: [TBD-process3]
+related:
+  - BR-integrity.agent-autonomy-boundary
+  - BR-integrity.write-path-invariant
+  - REQ-NFR-security.security.llm-write-human-approval
+  - TBD-auth4

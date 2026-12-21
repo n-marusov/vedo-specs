@@ -22,6 +22,9 @@ keyFacts:
 - id: F4
   fact: 'Query: ?format=turtle&chunkSize=10000'
   source: REQ-USR.UI.import-export
+- id: F5
+  fact: 'MVP-срез: импорт существующей онтологии в Turtle и RDF/XML (до 10 МБ) и экспорт Turtle; остальные форматы — после MVP.'
+  source: vision.md §2.5
 tbd:
 - TBD-process3
 - TBD-trace

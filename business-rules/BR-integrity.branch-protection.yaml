@@ -3,23 +3,29 @@ type: integrity
 domain: git
 priority: High
 summary: >
-  Защищённая ветка (`main`) не принимает прямых коммитов: изменения попадают
-  в неё только слиянием Merge Request после ревью.
-topics: [branching, protection, merge-request]
+  Защищённая ветка (main) не принимает прямых коммитов: изменения попадают
+  в неё только слиянием Merge Request после ревью. Ветки песочницы агента не
+  являются защищёнными: merge в них выполняет deterministic-gate по структурной
+  проверке; агент не мержит и не публикует.
+topics: [branching, protection, merge-request, sandbox]
 parameters:
   - id: PR1
     name: protected-branches
     value: "main"
-    source: "TBD-process3"
-tbd: [TBD-process3]
+    source: "BR-action.merge-request-workflow"
+tbd: []
 statement: >
   Любая попытка записи в защищённую ветку вне Merge Request отклоняется, для
-  всех ролей, включая Owner.
-functions: [VF3]
-goals: [G2]
+  всех ролей, включая Owner. Ветки песочницы агента (branches/{client}/*)
+  сливаются системным актором deterministic-gate по структурной проверке; merge
+  вне песочницы, принятие черновика и публикация требуют человека.
+functions: [VF3, VF18]
+goals: [G2, G10]
 boundaries: >
   Действует на уровне проекта; служебные миграции данных не считаются записью
   в содержимое онтологии.
-source: "ADR о стратегии Merge Request; context.md"
+source: "ADR о стратегии Merge Request; context.md; интервью владельца 2026-12-19"
 status: approved
-related: [BR-action.merge-request-workflow, TBD-process3]
+related:
+  - BR-action.merge-request-workflow
+  - BR-integrity.agent-autonomy-boundary

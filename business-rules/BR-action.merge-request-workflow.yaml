@@ -1,16 +1,15 @@
-# Правило процесса: изменения только через Merge Request.
-# Источник: легаси-ADR о стратегии Merge Request и context.md (модель GitLab-стиль).
 id: BR-action.merge-request-workflow
 type: action
 domain: git
 priority: High
 
 summary: >
-  Любое изменение защищённой ветки (`main`) выполняется только через Merge
+  Любое изменение защищённой ветки (main) выполняется только через Merge
   Request: автор создаёт ветку, коммиты и MR, ревьюер с ролью Maintainer
   проверяет Semantic Diff и сливает изменения. Прямой push в защищённую ветку
-  запрещён для всех ролей, включая Owner.
-topics: [versioning, branching, merge-request, review]
+  запрещён для всех ролей, включая Owner. В песочнице агента merge выполняет
+  системный актор deterministic-gate по структурной проверке; агент сам не мержит.
+topics: [versioning, branching, merge-request, review, sandbox]
 parameters:
   - id: PR1
     name: required-reviewer-role
@@ -19,26 +18,29 @@ parameters:
   - id: PR2
     name: protected-branch
     value: "main"
-    source: "TBD-process3"
+    source: "BR-integrity.branch-protection"
 tbd:
-  - TBD-process3
+  - TBD-auth4
 
 statement: >
   Изменение онтологии становится частью защищённой ветки только после слияния
   Merge Request, прошедшего ревью Semantic Diff; коммиты вне MR не влияют на
-  защищённую ветку.
+  защищённую ветку. В песочнице агента merge в ветку песочницы выполняет
+  deterministic-gate по структурной проверке; merge вне песочницы, принятие
+  черновика и публикация требуют человека. Агент не выполняет merge сам.
 
-functions: [VF3, VF17]
-goals: [G2, G9]
+functions: [VF3, VF17, VF18]
+goals: [G2, G9, G10]
 
 boundaries: >
   Действует для всех проектов онтологий на платформе, во всех каналах (GUI, API,
   CLI, ИИ-агент). Не действует для служебных операций платформы с данными
   (backup/restore, миграции), которые не меняют содержимое онтологии.
 
-source: "Легаси-ADR о стратегии Merge Request; context.md; модель GitLab-стиль"
+source: "Легаси-ADR о стратегии Merge Request; context.md; модель GitLab-стиль; интервью владельца 2026-12-19"
 status: approved
 
 related:
-  - TBD-process3
   - TBD-auth4
+  - BR-integrity.agent-autonomy-boundary
+  - BR-integrity.branch-protection

@@ -194,6 +194,9 @@ description: Систематизированный перечень терми�
       - [API Key](#api-key)
       - [Capability Scope](#capability-scope)
       - [Write-Path Invariant](#write-path-invariant)
+      - [Песочница агента (Agent Sandbox)](#песочница-агента-agent-sandbox)
+      - [Детерминированный гейт (Deterministic Gate)](#детерминированный-гейт-deterministic-gate)
+      - [Формальное правило (Formal Rule)](#формальное-правило-formal-rule)
       - [gitleaks](#gitleaks)
       - [Secret Scanning](#secret-scanning)
       - [Secret Rotation](#secret-rotation)
@@ -1214,7 +1217,7 @@ OIDC grant type, при котором клиент (в данном случа�
 
 Учётная запись в Keycloak, предназначенная для неинтерактивной аутентификации (CI/CD, автоматизация). Использует `client_credentials` grant для получения `access_token` без участия человека. Service account в `vedo-cli` не имеет MFA, но его scope ограничен предопределённым набором операций (категория D, read-only, backup create) — операции категорий A/B через service account запрещены на уровне Keycloak client scopes. Audit логирует `actor=service-account:<client_id>` для отличения автоматизированных операций от человеческих. Решение зафиксировано в ADR о MFA для CLI.
 
-**Внешние AI-агенты** (DMZ, не часть VEDO) также используют machine identity: к service account привязываются **capability scopes** (`read`, `propose:abox`, `propose:tbox`, `mr:create`, `publish:restricted`), а записи ограничены собственным namespace `branches/{client}/*`. Никогда — `write:direct`, `merge:self`, `publish:public`.
+**Внешние AI-агенты** (DMZ, не часть VEDO) также используют machine identity: к service account привязываются **capability scopes** (`read`, `propose:abox`, `propose:tbox`, `mr:create`, `publish:restricted`), а записи ограничены собственным namespace `branches/{client}/*`. Никогда — `write:direct`, `merge:self`, `publish:public`. Песочница агента — отдельный Проект, принадлежащий service account или организации; системный актор `deterministic-gate` имеет отдельную identity в аудите и не совпадает с identity агента.
 
 #### M2M-токен (Machine-to-Machine token)
 > aliases: Machine-to-Machine token, m2m-токен
@@ -1336,13 +1339,31 @@ Open Web Application Security Project Application Security Verification Standard
 > aliases: capability scope
 `capabilityScope`
 
-Модель разрешений для нечеловеческих акторов (AI-агенты, внешние системы) — НЕ role ladder. Определяет, что внешняя идентичность МОЖЕТ делать: `read`, `propose:abox`, `propose:tbox`, `mr:create`, `publish:restricted`. Никогда не включает `write:direct`, `merge:self`, `publish:public` (требует человека). AI пишет только в собственные ветки `branches/{client}/*`; proposer ≠ approver ≠ publisher; review gate = детерминированный код, не «AI ревьюит AI».
+Модель разрешений для нечеловеческих акторов (AI-агенты, внешние системы) — НЕ role ladder. Определяет, что внешняя идентичность МОЖЕТ делать: `read`, `propose:abox`, `propose:tbox`, `mr:create`, `publish:restricted`. `read` включает read-only модель Онтологии (каркас, поиск, окрестность, фрагмент, версия/дифф) в пределах выданного scope; каждая выдача фрагмента аудируется. Никогда не включает `write:direct`, `merge:self`, `publish:public` (требует человека). AI пишет только в собственные ветки `branches/{client}/*`; proposer ≠ approver ≠ publisher; review gate = детерминированный код, не «AI ревьюит AI». В песочнице агента approver — системный актор `deterministic-gate`; вне песочницы merge, принятие черновика и публикация требуют человека.
 
 #### Write-Path Invariant
 > aliases: write-path invariant
 `writePathInvariant`
 
-Архитектурное ограничение: НЕ существует пути мутации состояния онтологии вне конвейера версионирования. Каждая мутация = branch → commit → MR → review → merge. Применяется ко всем: люди, AI-агенты, администраторы. Каждая мутация — залогированный коммит с аудиторским следом (кто, что, когда, ветка). REST write-эндпоинты работают с branch snapshots. Текущий код, нарушающий инвариант, помечен для миграции в M10.
+Архитектурное ограничение: НЕ существует пути мутации состояния онтологии вне конвейера версионирования. Каждая мутация = branch → commit → MR → review → merge. Применяется ко всем: люди, AI-агенты, администраторы. Каждая мутация — залогированный коммит с аудиторским следом (кто, что, когда, ветка). REST write-эндпоинты работают с branch snapshots. В песочнице агента роль review/merge выполняет системный актор `deterministic-gate` по структурной проверке; вне песочницы review/merge, принятие черновика и публикация требуют человека. Агент никогда не выполняет merge сам и не публикует. Текущий код, нарушающий инвариант, помечен для миграции в M10.
+
+#### Песочница агента (Agent Sandbox)
+> aliases: песочница агента, agent sandbox
+`agentSandbox`
+
+Собственный Проект агента (ветка `branches/{client}/*`), в котором агент без участия человека создаёт Онтологию с нуля и наполняет её. Merge внутри песочницы выполняет системный актор `deterministic-gate` по результату структурной проверки; агент не мержит и не публикует. Принятие черновика в личный/командный Проект, изменение существующей Онтологии, merge вне песочницы, destructive-операции и публичный релиз требуют человека. За семантику черновика до принятия отвечает владелец песочницы, после принятия/публикации — принявший человек или организация; VEDO отвечает за аудит, воспроизводимость Коммита и откат. Владелец песочницы — открытый вопрос `TBD-agent-sandbox-owner`.
+
+#### Детерминированный гейт (Deterministic Gate)
+> aliases: детерминированный гейт, deterministic gate
+`deterministicGate`
+
+Системный актор с отдельной identity в аудите (`deterministic-gate`), версией политики и результатом проверки, который в песочнице агента либо выполняет merge предложенного Коммита, либо отклоняет его. Выполняет только структурную проверку и не является сертификатом семантической корректности; reasoner и вывод новых фактов не входят. Запись об одобрении содержит identity гейта, версию политики, базовый Коммит и результат проверки. Токен агента не имеет `merge` и `publish`; изменение политики гейта аудируется, круг лиц, имеющих право её менять, — открытый вопрос `TBD-gate-policy-authority`.
+
+#### Формальное правило (Formal Rule)
+> aliases: формальное правило, formal rule
+`formalRule`
+
+Машинно-проверяемое утверждение о структуре или данных Онтологии, хранимое в версии Онтологии (Коммит, дифф, откат), а не в настройках платформы. Автор и утверждающий — онтолог-инженер; бизнес-аналитик может предложить текст, агент — помочь сформулировать; комплаенс — потребитель требований. Проверка детерминированная, только валидация (закрытый мир), без reasoner и вывода новых фактов; выразимость ограничена возможностями валидатора (`TBD-formal-rule-expressiveness`). Нарушение содержит правило и сущность, блокирует Merge Request или помечает сущность; отчёт читают человек в редакторе и гейт Merge Request/CI; внешний API отчётов отложен. Ложное срабатывание разбирает онтолог-автор и устраняет изменением правила через Коммит; исключения допускаются только как версионируемая запись в Онтологии.
 
 #### gitleaks
 > aliases: gitleaks

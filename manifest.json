@@ -2,16 +2,16 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 620,
+    "artifacts": 630,
     "contracts": 11,
-    "registrations": 236,
-    "ADR": 126,
-    "BR": 15,
+    "registrations": 265,
+    "ADR": 129,
+    "BR": 17,
     "C4": 1,
     "DOMAIN": 5,
-    "FR": 160,
+    "FR": 164,
     "GATES": 1,
-    "NFR": 154,
+    "NFR": 155,
     "TC": 7,
     "THREAT": 4,
     "UC": 55,
@@ -279,14 +279,17 @@
       "id": "ADR-DES.API.write-path-invariant",
       "type": "ADR",
       "path": "specs/adr/ADR-DES.API.write-path-invariant.md",
-      "sha256": "7a136764e070445b13682247925423bc222074b2cd09f60f41b6b7a711ea481e",
+      "sha256": "ae087b6172d3e2376a1a6fe42619bbadd8b6277a36f1cd9600f8814635733055",
       "title": "# ADR-DES.API.write-path-invariant",
       "status": "ПРИНЯТО",
       "maturity": null,
       "priority": null,
       "sources": [
+        "ADR-DES.DATA.formal-rules-versioning",
         "ADR-DES.DATA.storage-stack-strategy",
+        "ADR-DES.INTEGRATION.agent-model-access",
         "ADR-DES.PROCESS.merge-request-strategy",
+        "ADR-DES.SECURITY.agent-autonomy-boundary",
         "BR-integrity.write-path-invariant",
         "REQ-FR-integration.boundary.collaboration"
       ]
@@ -340,10 +343,26 @@
       "sources": []
     },
     {
+      "id": "ADR-DES.DATA.formal-rules-versioning",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.DATA.formal-rules-versioning.md",
+      "sha256": "154ee45d794feba094abb75aa8707c0a67b08c9638a8f5ef39f9cd076790a26e",
+      "title": "Формальные правила как версионируемая часть Онтологии",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.DATA.owl-validation-strategy",
+        "BR-integrity.formal-rules-versioned",
+        "REQ-FR-agent.rules.validate",
+        "REQ-FR-api.contract.validation-pr"
+      ]
+    },
+    {
       "id": "ADR-DES.DATA.mcp-audit-strategy",
       "type": "ADR",
       "path": "specs/adr/ADR-DES.DATA.mcp-audit-strategy.md",
-      "sha256": "16d59b53452a65850d0754dcd1a9e4bb5efc079d472a0a0d343b943766bce263",
+      "sha256": "3ea6264c0d4a0da366771bae7d5ddb2a1b8c70adca02ae257452258ab8d49db7",
       "title": "# ADR-DES.DATA.mcp-audit-strategy",
       "status": "ПРЕДЛОЖЕНО",
       "maturity": null,
@@ -366,7 +385,7 @@
       "id": "ADR-DES.DATA.owl-validation-strategy",
       "type": "ADR",
       "path": "specs/adr/ADR-DES.DATA.owl-validation-strategy.md",
-      "sha256": "0e434a10810599b200e66da55c99ec169a95d0867215d2bcc4eab79f960fe8f4",
+      "sha256": "cdb4d0a58f8628fd2d93aa0cef7a36932a5833a3c554660a8572de5ab17bd103",
       "title": "# ADR-DES.DATA.owl-validation-strategy",
       "status": "ПРЕДЛОЖЕНО",
       "maturity": null,
@@ -751,15 +770,35 @@
       "sources": []
     },
     {
+      "id": "ADR-DES.INTEGRATION.agent-model-access",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.INTEGRATION.agent-model-access.md",
+      "sha256": "ff7d0e01f0e6f462a37dd8469d6a8be0d759053a84577683bd05727a315d9fab",
+      "title": "Read-only модель Онтологии для внешнего агента",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "BR-integrity.agent-autonomy-boundary",
+        "BR-integrity.write-path-invariant",
+        "REQ-FR-agent.model.retrieve",
+        "REQ-NFR-security.security.llm-tool-least-privilege"
+      ]
+    },
+    {
       "id": "ADR-DES.INTEGRATION.mcp-server-query-adoption",
       "type": "ADR",
       "path": "specs/adr/ADR-DES.INTEGRATION.mcp-server-query-adoption.md",
-      "sha256": "49508fdb2228704425f8b02aeb405c285f6da8341069e129902a72ff611e8d5e",
+      "sha256": "45258663def3442ce7cecea84afad79373c68aa5f5310c861f9b94d6989fee3c",
       "title": "# ADR-DES.INTEGRATION.mcp-server-query-adoption",
       "status": "ПРИНЯТО",
       "maturity": null,
       "priority": null,
-      "sources": []
+      "sources": [
+        "REQ-FR-agent.assist.propose-changes",
+        "REQ-FR-agent.model.retrieve",
+        "VF10.3"
+      ]
     },
     {
       "id": "ADR-DES.INTEGRATION.saga-pattern-strategy",
@@ -914,6 +953,25 @@
       "maturity": null,
       "priority": null,
       "sources": []
+    },
+    {
+      "id": "ADR-DES.SECURITY.agent-autonomy-boundary",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.SECURITY.agent-autonomy-boundary.md",
+      "sha256": "98b62fc2af61f44402f9ef2b2820383597544ba894f9776f27ee41d14c8289a0",
+      "title": "Границы автономии агента, песочница и детерминированный гейт",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "BR-action.hitl-approval",
+        "BR-integrity.agent-autonomy-boundary",
+        "BR-integrity.write-path-invariant",
+        "REQ-FR-agent.assist.propose-changes",
+        "REQ-FR-agent.sandbox.create-draft",
+        "REQ-NFR-security.security.deterministic-gate",
+        "REQ-NFR-security.security.llm-write-human-approval"
+      ]
     },
     {
       "id": "ADR-DES.SECURITY.authorization-policy-gates-strategy",
@@ -1674,28 +1732,35 @@
       "id": "BR-action.hitl-approval",
       "type": "BR",
       "path": "specs/business-rules/BR-action.hitl-approval.yaml",
-      "sha256": "e7a7ed9513bc4c024757a357264e2e7ddba4ba3354cbad1fe6c167f51bff65d9",
-      "title": "Ни одно изменение онтологии, инициированное LLM-агентом, не становится частью ветки без подтверждения человеком; факт подтверждения аудируется.",
+      "sha256": "0046a45f045ba27aa912e46a9972c27b321860d2dc701d8ba64a15c56826b49d",
+      "title": "Ни одно изменение Онтологии, инициированное LLM-агентом, не становится частью ветки личного или командного Проекта без подтверждения человеком; факт подтверждения аудируется.",
       "status": "approved",
       "maturity": null,
       "priority": "High",
       "topics": [
+        "agent",
         "approval",
         "human-in-the-loop",
-        "llm"
+        "llm",
+        "sandbox"
       ],
       "sources": [
-        "G5",
-        "G7",
-        "TBD-process3",
-        "VF14"
+        "ADR-DES.SECURITY.agent-autonomy-boundary",
+        "BR-integrity.agent-autonomy-boundary",
+        "BR-integrity.write-path-invariant",
+        "G10",
+        "REQ-NFR-security.security.llm-write-human-approval",
+        "TBD-auth4",
+        "VF18",
+        "VF18.4",
+        "VF18.6"
       ]
     },
     {
       "id": "BR-action.merge-request-workflow",
       "type": "BR",
       "path": "specs/business-rules/BR-action.merge-request-workflow.yaml",
-      "sha256": "5dd440c262b5eb12996d67d9516486fc8fe52d05f210afd416f0aadb862e29fb",
+      "sha256": "78031a39fb8d9760a474018675457bfae8df905c70ba36eb87d97be08d35d5b2",
       "title": "Изменение онтологии становится частью защищённой ветки только после слияния Merge Request, прошедшего ревью Semantic Diff; коммиты вне MR не влияют на защищённую ветку.",
       "status": "approved",
       "maturity": null,
@@ -1704,14 +1769,18 @@
         "branching",
         "merge-request",
         "review",
+        "sandbox",
         "versioning"
       ],
       "sources": [
+        "BR-integrity.agent-autonomy-boundary",
+        "BR-integrity.branch-protection",
+        "G10",
         "G2",
         "G9",
         "TBD-auth4",
-        "TBD-process3",
         "VF17",
+        "VF18",
         "VF3"
       ]
     },
@@ -1904,10 +1973,35 @@
       "sources": []
     },
     {
+      "id": "BR-integrity.agent-autonomy-boundary",
+      "type": "BR",
+      "path": "specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml",
+      "sha256": "0e188b92621ed9f45f4ae9d87678117916d47e76150f4e3bb5cba07b1c82689b",
+      "title": "Без участия человека агент только создаёт Онтологию с нуля и наполняет её в собственной песочнице; merge внутри песочницы выполняет системный актор deterministic-gate по структурно",
+      "status": "approved",
+      "maturity": null,
+      "priority": "High",
+      "topics": [
+        "agent",
+        "human-in-the-loop",
+        "sandbox",
+        "security",
+        "versioning"
+      ],
+      "sources": [
+        "ADR-DES.SECURITY.agent-autonomy-boundary",
+        "BR-action.hitl-approval",
+        "BR-integrity.write-path-invariant",
+        "G10",
+        "REQ-NFR-security.security.llm-write-human-approval",
+        "VF18"
+      ]
+    },
+    {
       "id": "BR-integrity.branch-protection",
       "type": "BR",
       "path": "specs/business-rules/BR-integrity.branch-protection.yaml",
-      "sha256": "9a6ca637ff241adf6fd20338d88dd51b92a7c37f3e20613c324d3eabb3978a52",
+      "sha256": "a4f22583db366ef7d3b1116836e8fc344fad73875da5be687e5b51df613515ec",
       "title": "Любая попытка записи в защищённую ветку вне Merge Request отклоняется, для всех ролей, включая Owner.",
       "status": "approved",
       "maturity": null,
@@ -1915,29 +2009,164 @@
       "topics": [
         "branching",
         "merge-request",
-        "protection"
+        "protection",
+        "sandbox"
       ],
       "sources": [
         "BR-action.merge-request-workflow",
+        "BR-integrity.agent-autonomy-boundary",
+        "G10",
         "G2",
-        "TBD-process3",
+        "VF18",
         "VF3"
+      ]
+    },
+    {
+      "id": "BR-integrity.formal-rules-versioned",
+      "type": "BR",
+      "path": "specs/business-rules/BR-integrity.formal-rules-versioned.yaml",
+      "sha256": "93cacfa2e4c1ee2a5bd3443cbf190f0f21d4529ca1d555745bf20114a0f659b3",
+      "title": "Формальное правило — машинно-проверяемое утверждение о структуре или данных Онтологии, хранимое в версии Онтологии (Коммит, дифф, откат), не в настройках платформы.",
+      "status": "approved",
+      "maturity": null,
+      "priority": "High",
+      "topics": [
+        "agent",
+        "rules",
+        "validation",
+        "versioning"
+      ],
+      "sources": [
+        "ADR-DES.DATA.formal-rules-versioning",
+        "BR-integrity.agent-autonomy-boundary",
+        "G10",
+        "REQ-FR-api.contract.validation-pr",
+        "VF18.2"
       ]
     },
     {
       "id": "BR-integrity.write-path-invariant",
       "type": "BR",
       "path": "specs/business-rules/BR-integrity.write-path-invariant.yaml",
-      "sha256": "e4c2c129c762793233e04723fcd22dc4fbe6b729976bb437d3c3a1282c0d7a3f",
+      "sha256": "91f87514df04c3c61de41b27258305d9fea7e606e312cd71e70d8a05a8075ed8",
       "title": "Никто не пишет напрямую в хранилище онтологии (Neo4j) — ни люди, ни AI-агенты, ни администраторы.",
-      "status": "proposed",
+      "status": "approved",
       "maturity": null,
       "priority": "High",
       "topics": [
         "con",
         "security"
       ],
-      "sources": []
+      "sources": [
+        "BR-action.hitl-approval",
+        "BR-integrity.agent-autonomy-boundary",
+        "G10",
+        "G2",
+        "REQ-NFR-security.security.deterministic-gate",
+        "VF18",
+        "VF3"
+      ]
+    },
+    {
+      "id": "REQ-FR-agent.assist.propose-changes",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-agent.assist.propose-changes.yaml",
+      "sha256": "871cda2675d1e379739a388787a92a37ed736c4cb716c169d8c0ce9bfe43c054",
+      "title": "Агент предлагает создание каркаса и наполнение Онтологии через ветку, Коммит и Merge Request",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P0",
+      "topics": [
+        "agent",
+        "llm",
+        "ontology",
+        "versioning"
+      ],
+      "sources": [
+        "BR-action.hitl-approval",
+        "BR-integrity.agent-autonomy-boundary",
+        "BR-integrity.write-path-invariant",
+        "P12",
+        "P4",
+        "REQ-FR-agent.model.retrieve",
+        "REQ-NFR-security.security.llm-write-human-approval",
+        "VF18.1"
+      ]
+    },
+    {
+      "id": "REQ-FR-agent.model.retrieve",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-agent.model.retrieve.yaml",
+      "sha256": "f6d704a038269d648920784252b10760c23db6054cf313b462af2a82f3ba8005",
+      "title": "Внешний агент получает read-only модель Онтологии, привязанную к ветке и Коммиту",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P0",
+      "topics": [
+        "agent",
+        "api",
+        "mcp",
+        "ontology"
+      ],
+      "sources": [
+        "ADR-DES.INTEGRATION.mcp-server-query-adoption",
+        "BR-integrity.agent-autonomy-boundary",
+        "BR-integrity.write-path-invariant",
+        "P6",
+        "P7",
+        "REQ-FR-agent.assist.propose-changes",
+        "REQ-NFR-security.security.llm-tool-least-privilege",
+        "VF18.3"
+      ]
+    },
+    {
+      "id": "REQ-FR-agent.rules.validate",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-agent.rules.validate.yaml",
+      "sha256": "740e5fbfaa0ebab24c67666575622ce058aa5ebb756b46ca34aa4f708cf66928",
+      "title": "Формальные правила Онтологии версионируются и проверяются детерминированно без вывода новых фактов",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "agent",
+        "rules",
+        "validation",
+        "versioning"
+      ],
+      "sources": [
+        "BR-integrity.formal-rules-versioned",
+        "P1",
+        "P3",
+        "REQ-FR-api.contract.validation-pr",
+        "REQ-NFR-security.security.deterministic-gate",
+        "VF18.2"
+      ]
+    },
+    {
+      "id": "REQ-FR-agent.sandbox.create-draft",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-agent.sandbox.create-draft.yaml",
+      "sha256": "e8aa8b653e451effc8f7c082c9c2d88fcebaa81c6d75e93a74d0cc89d8db81ea",
+      "title": "Агент создаёт черновик Онтологии без человека в собственной песочнице",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "agent",
+        "autonomy",
+        "pilot",
+        "sandbox"
+      ],
+      "sources": [
+        "BR-action.hitl-approval",
+        "BR-integrity.agent-autonomy-boundary",
+        "P12",
+        "P4",
+        "REQ-FR-agent.assist.propose-changes",
+        "REQ-NFR-security.security.deterministic-gate",
+        "VF18.4"
+      ]
     },
     {
       "id": "REQ-FR-api.contract.class-hierarchy-accuracy",
@@ -2647,8 +2876,8 @@
       "id": "REQ-FR-api.contract.validation-pr",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-api.contract.validation-pr.yaml",
-      "sha256": "becb2d69329238b6cc4490c2879c6fe744e176cb9b245e1eceb5a07b9f8d39d4",
-      "title": "Выполнять валидацию изменений онтологии при создании Pull Request — предотвращение слияния невалидных изменений в основную ветку.",
+      "sha256": "b61fd6a4c671c11eee396a592d090e298966fa3f0cb08c26ee77aa6e279fdf91",
+      "title": "Выполнять структурную и формальную валидацию изменений онтологии при создании Merge Request — предотвращение слияния невалидных изменений в основную ветку.",
       "status": "proposed",
       "maturity": "to be",
       "priority": "P0",
@@ -4010,7 +4239,7 @@
       "id": "REQ-FR-ui.experience.import-export",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.import-export.yaml",
-      "sha256": "08bf4aa6240f954f58cb5252910c50f405c15c32516eee289a7a4d87e5bb8af5",
+      "sha256": "a6c501896b45e2146a4f45f4c0c6e0dc6e90a941f7faa9d4a2a9a17562bbc79c",
       "title": "VEDO Core поддерживает импорт и экспорт онтологий в стандартных форматах RDF: Turtle (.ttl), RDF/XML, OWL (functional syntax).",
       "status": "approved",
       "maturity": "as is",
@@ -6508,6 +6737,30 @@
       ]
     },
     {
+      "id": "REQ-NFR-security.security.deterministic-gate",
+      "type": "NFR",
+      "path": "specs/nonfun-req/REQ-NFR-security.security.deterministic-gate.yaml",
+      "sha256": "4608b0899b739849193da53bdca7d4d2e6f5435fe760573ff37049f0e1c21097",
+      "title": "Детерминированный гейт выполняет только структурную проверку и фиксирует отдельную identity в аудите",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P0",
+      "topics": [
+        "agent",
+        "audit",
+        "gate",
+        "security"
+      ],
+      "sources": [
+        "BR-integrity.agent-autonomy-boundary",
+        "G10",
+        "P3",
+        "REQ-NFR-security.security.llm-tool-least-privilege",
+        "REQ-NFR-security.security.llm-write-human-approval",
+        "VF18.5"
+      ]
+    },
+    {
       "id": "REQ-NFR-security.security.doc-extract-security",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-security.security.doc-extract-security.yaml",
@@ -6575,16 +6828,27 @@
       "id": "REQ-NFR-security.security.llm-excessive-agency-control",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-security.security.llm-excessive-agency-control.yaml",
-      "sha256": "ecb87dcf3e67cd2cbbef97cdf7b7bf394159b04cfe54bc21baf30e4d71741c4b",
-      "title": "Чем больше автономии и полномочий у LLM-компонента, тем строже должен быть мониторинг, аудит и возможность вмешательства.",
+      "sha256": "cd0740d02bd186b67e0d1da5a05a7b120d49f6118bb7ef2fd3c0335103846e34",
+      "title": "Автономия LLM-компонентов ограничена радиусом поражения и контролируется аудитом, лимитами и отдельной identity гейта",
       "status": "proposed",
       "maturity": "to be",
       "priority": "P1",
       "topics": [
+        "agent",
+        "audit",
+        "autonomy",
         "security"
       ],
       "sources": [
-        "VF1"
+        "BR-action.hitl-approval",
+        "BR-integrity.agent-autonomy-boundary",
+        "G10",
+        "P3",
+        "REQ-FR-agent.sandbox.create-draft",
+        "REQ-NFR-security.security.deterministic-gate",
+        "REQ-NFR-security.security.llm-write-human-approval",
+        "VF18.5",
+        "VF18.6"
       ]
     },
     {
@@ -6607,32 +6871,57 @@
       "id": "REQ-NFR-security.security.llm-tool-least-privilege",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-security.security.llm-tool-least-privilege.yaml",
-      "sha256": "3fcff3ab1f39344391e7470ed653b17535eab4163c55d4272c5a4aabb7c4cb7e",
-      "title": "LLM-компоненты VEDO (document-extractor, NL→OWL, AI-suggestions, NL→SPARQL/CYPHER) не должны получать общих привилегий (общий root-token, общий сервис-аккаунт,",
+      "sha256": "1e995e45110d50f6196be2a1b8586e2f7dfb141a225c19ad877d113be2c44d66",
+      "title": "LLM-компоненты и внешние AI-агенты получают только scoped-привилегии и read-only модель в пределах capability scope",
       "status": "proposed",
       "maturity": "to be",
       "priority": "P0",
       "topics": [
+        "agent",
+        "audit",
+        "least-privilege",
         "security"
       ],
       "sources": [
-        "VF1"
+        "BR-integrity.agent-autonomy-boundary",
+        "BR-integrity.write-path-invariant",
+        "G10",
+        "P3",
+        "REQ-FR-agent.model.retrieve",
+        "REQ-NFR-security.security.deterministic-gate",
+        "REQ-NFR-security.security.llm-write-human-approval",
+        "VF18.3",
+        "VF18.5"
       ]
     },
     {
       "id": "REQ-NFR-security.security.llm-write-human-approval",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-security.security.llm-write-human-approval.yaml",
-      "sha256": "6f09a2bcc54cf020f2a116d079db1bbb89b050ef502fa7f70dae1640f75a9c92",
-      "title": "Любая LLM-driven операция, изменяющая онтологию (применение AI-подсказок, утверждение извлечённой из документа структуры, применение LLM-сгенерированной миграци",
+      "sha256": "aa064bcf12bce6d49f05377c5af8a86d11c9638622918ba3867479aabb2b26cc",
+      "title": "LLM-driven мутация Онтологии вне песочницы агента требует подтверждения человеком; в песочнице допускается только структурный детерминированный гейт",
       "status": "proposed",
       "maturity": "to be",
       "priority": "P0",
       "topics": [
+        "agent",
+        "human-in-the-loop",
+        "sandbox",
         "security"
       ],
       "sources": [
-        "VF1"
+        "BR-action.hitl-approval",
+        "BR-integrity.agent-autonomy-boundary",
+        "G10",
+        "P3",
+        "P4",
+        "REQ-FR-agent.assist.propose-changes",
+        "REQ-FR-agent.sandbox.create-draft",
+        "REQ-NFR-security.security.deterministic-gate",
+        "REQ-NFR-security.security.llm-excessive-agency-control",
+        "REQ-NFR-security.security.llm-tool-least-privilege",
+        "VF18.4",
+        "VF18.6"
       ]
     },
     {
@@ -9883,8 +10172,8 @@
       "id": "TBD-adr1",
       "type": "TBD",
       "path": "specs/open-questions.md",
-      "title": "Для ADR о принятии MCP-сервера не указан источник-требование: определить, какое требование он реализует.",
-      "status": "open"
+      "title": "**Закрыт 2026-12-19:** источник требования для MCP — `REQ-FR-agent.model.retrieve` (read-only модель для внешнего агента) и `REQ-FR-agent.assist.propose-changes`; perimeter-формули",
+      "status": "closed"
     },
     {
       "id": "TBD-adr2",
@@ -9943,6 +10232,41 @@
       "status": "open"
     },
     {
+      "id": "TBD-agent-draft-responsibility",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Кто отвечает за семантику черновика до принятия в рабочий Проект: владелец песочницы, запросивший пользователь или платформа?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-agent-embedding-trigger",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Критерий возврата к эмбеддингам: считать ли провал приёмочного сценария «найди похожий класс» на метках и структуре достаточным для пересмотра?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-agent-mcp-surface",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Какие инструменты модели для агента отдавать через MCP, а какие через REST: расширить MCP инструментами модели/версии или оставить MCP только для introspection и запросов?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-agent-pilot-threshold",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Порог метрики пилота «автономный черновик»: фиксированная доля черновиков, принятых без переработки структуры, до пилота или оценка по итогам пилота?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-agent-sandbox-owner",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Кто владелец песочницы агента: service account организации, личный Проект пользователя с признаком «агентский» или отдельный Проект, создаваемый платформой?",
+      "status": "open"
+    },
+    {
       "id": "TBD-api1",
       "type": "TBD",
       "path": "specs/open-questions.md",
@@ -9961,6 +10285,13 @@
       "type": "TBD",
       "path": "specs/open-questions.md",
       "title": "Модель capability: отдельный bot-пользователь или `principal_type` в membership?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-calendar",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Какая календарная дата старта и абсолютные сроки кварталов/этапов?",
       "status": "open"
     },
     {
@@ -10069,6 +10400,27 @@
       "status": "open"
     },
     {
+      "id": "TBD-formal-rule-expressiveness",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Какова выразимость формальных правил: только структурные ограничения или расширенные логические ограничения?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-gate-policy-authority",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Кто вправе менять политику детерминированного гейта и как это ограничено: platform admin с аудитом, dual control/security или владелец песочницы?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-icp",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Какой сегмент первичный: команды из 3–10 инженеров знаний в средних/крупных организациях или сообщество/не-IT-пользователи?",
+      "status": "open"
+    },
+    {
       "id": "TBD-infra6",
       "type": "TBD",
       "path": "specs/open-questions.md",
@@ -10076,11 +10428,25 @@
       "status": "open"
     },
     {
+      "id": "TBD-mvp-pilot-threshold",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Пороги успеха пилота MVP (доля участников, доходящих до Коммита/MR без помощи; доля возвращающихся; доля фактов, принятых без правки) — фиксированные значения до пилота или оценка ",
+      "status": "open"
+    },
+    {
+      "id": "TBD-pricing",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Каковы цены, лимиты и юнит-экономика тиров Community/Pro/Team/Enterprise и готовность целевых покупателей платить?",
+      "status": "open"
+    },
+    {
       "id": "TBD-process3",
       "type": "TBD",
       "path": "specs/open-questions.md",
-      "title": "Оставить HITL (человеческое утверждение) для ИИ-записей или заменить детерминированными гейтами?",
-      "status": "open"
+      "title": "**Закрыт решением 2026-12-19:** «без участия человека» = только создание и наполнение в песочнице агента; merge в песочнице выполняет `deterministic-gate` по структурной проверке; ",
+      "status": "closed"
     },
     {
       "id": "TBD-public5",
@@ -10090,10 +10456,24 @@
       "status": "open"
     },
     {
+      "id": "TBD-relational-mapping-scope",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Маппинг реляционных таблиц/БД → онтология: разовый импорт с повторным запуском или регулярная live-синхронизация?",
+      "status": "open"
+    },
+    {
       "id": "TBD-req1",
       "type": "TBD",
       "path": "specs/open-questions.md",
       "title": "Легаси-требование ссылается на атомарный идентификатор, которого нет в реестре миграции (9 случаев в семействах graph-navigation и sparql-gui): восстановить требование или снять сс",
+      "status": "open"
+    },
+    {
+      "id": "TBD-scale-1m",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Обоснован ли целевой масштаб 1 млн аксиом (~4 млн триплетов) для реальных онтологий первичного сегмента или достаточно меньшего/нужен больший?",
       "status": "open"
     },
     {
@@ -10112,6 +10492,34 @@
     },
     {
       "id": "A10",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "A11",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "A12",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "A13",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "A14",
       "type": "VISION",
       "path": "specs/vision.md",
       "title": null,
@@ -10181,6 +10589,34 @@
       "status": null
     },
     {
+      "id": "D10",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "D11",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "D12",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
+      "id": "D13",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": null,
+      "status": null
+    },
+    {
       "id": "D2",
       "type": "VISION",
       "path": "specs/vision.md",
@@ -10241,6 +10677,13 @@
       "type": "VISION",
       "path": "specs/vision.md",
       "title": "Обеспечить молниеносную работу с онтологиями любого размера",
+      "status": null
+    },
+    {
+      "id": "G10",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Встроить агента в жизненный цикл Онтологии без обхода write-path invariant",
       "status": null
     },
     {
@@ -10878,6 +11321,55 @@
       "type": "VISION",
       "path": "specs/vision.md",
       "title": "Аудит действий",
+      "status": null
+    },
+    {
+      "id": "VF18",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Агентные возможности",
+      "status": null
+    },
+    {
+      "id": "VF18.1",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Помощь в создании и наполнении Онтологии",
+      "status": null
+    },
+    {
+      "id": "VF18.2",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Формальные правила Онтологии",
+      "status": null
+    },
+    {
+      "id": "VF18.3",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Модель Онтологии для внешнего агента",
+      "status": null
+    },
+    {
+      "id": "VF18.4",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Песочница агента и автономный черновик",
+      "status": null
+    },
+    {
+      "id": "VF18.5",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Детерминированный гейт",
+      "status": null
+    },
+    {
+      "id": "VF18.6",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Границы автономии и ответственность",
       "status": null
     },
     {

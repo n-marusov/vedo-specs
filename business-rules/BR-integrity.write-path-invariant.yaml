@@ -8,10 +8,19 @@ topics:
 - security
 parameters: []
 tbd: []
-statement: Никто не пишет напрямую в хранилище онтологии (Neo4j) — ни люди, ни AI-агенты, ни администраторы. Запрет распространяется на ABox и TBox.**
-functions: []
-goals: []
-boundaries: Действует для всех клиентов соответствующего тарифа.
-source: legacy:REQ-CON.SECURITY.write-path-invariant
-status: proposed
-related: []
+statement: >
+  Никто не пишет напрямую в хранилище онтологии (Neo4j) — ни люди, ни AI-агенты,
+  ни администраторы. Запрет распространяется на ABox и TBox. В песочнице агента
+  роль review/merge выполняет системный актор deterministic-gate по структурной
+  проверке; вне песочницы review/merge, принятие черновика и публикация требуют
+  человека. Агент не выполняет merge сам и не публикует.
+functions: [VF3, VF18]
+goals: [G2, G10]
+boundaries: >
+  Действует для всех клиентов и всех Проектов; исключений для прямых записей нет.
+source: legacy:REQ-CON.SECURITY.write-path-invariant; интервью владельца 2026-12-19
+status: approved
+related:
+  - BR-integrity.agent-autonomy-boundary
+  - BR-action.hitl-approval
+  - REQ-NFR-security.security.deterministic-gate

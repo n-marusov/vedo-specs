@@ -1,0 +1,73 @@
+id: REQ-NFR-security.security.deterministic-gate
+title: Детерминированный гейт выполняет только структурную проверку и фиксирует отдельную identity в аудите
+status: proposed
+class: to be
+priority: P0
+area: security
+function:
+- VF18.5
+domain: security
+
+summary: >
+  Детерминированный гейт — системный актор deterministic-gate с версией политики,
+  который в песочнице агента выполняет только структурную проверку предложенного
+  Коммита и либо выполняет merge, либо отклоняет; гейт не является сертификатом
+  семантической корректности, токен агента не имеет merge/publish, изменение
+  политики гейта аудируется.
+topics: [security, agent, audit, gate]
+normativeValues:
+  - id: NV1
+    metric: structural-only-gate
+    target: "100% merge в песочнице с записью identity deterministic-gate, версии политики, базового Коммита и результата проверки"
+    phase: to be
+    current: TBD
+    source: BR-integrity.agent-autonomy-boundary
+  - id: NV2
+    metric: forbidden-agent-actions
+    target: "0 успешных merge вне песочницы и публикаций токеном агента"
+    phase: to be
+    current: TBD
+    source: BR-integrity.agent-autonomy-boundary
+tbd:
+- TBD-gate-policy-authority
+quality:
+  characteristic: security
+  subcharacteristic: security
+  metric: structural-only-gate
+  target: "100% merge в песочнице с записью identity deterministic-gate, версии политики, базового Коммита и результата проверки"
+  measurement: "аудит записей и negative tests в CI"
+  conditions: "production-подобный профиль нагрузки, см. vision.md §2.7"
+source:
+  goals: [G10]
+  problems: [P3]
+  constraints: ["vision.md §2.7"]
+  assumptions: ["vision.md §2.8"]
+  businessRules: [BR-integrity.agent-autonomy-boundary]
+related:
+  - REQ-NFR-security.security.llm-write-human-approval
+  - REQ-NFR-security.security.llm-tool-least-privilege
+description: >
+  Детерминированный гейт действует только в песочнице агента и только как
+  структурная проверка предложенного Коммита. Запись об одобрении содержит
+  identity deterministic-gate, версию политики, базовый Коммит и результат
+  проверки. Гейт не заявляет семантическую корректность; reasoner и вывод новых
+  фактов не входят. Токен агента не имеет прав merge и publish; изменение
+  политики гейта аудируется. Круг лиц, имеющих право менять политику, —
+  TBD-gate-policy-authority.
+acceptanceCriteria:
+  - id: AC-1
+    metric: structural-only-gate
+    target: "запись аудита содержит deterministic-gate, версию политики, базовый Коммит, результат проверки"
+    verification: "тест/аудит в CI с блокировкой при нарушении"
+  - id: AC-2
+    metric: forbidden-agent-actions
+    target: "0 успешных merge вне песочницы и публикаций токеном агента"
+    verification: "negative test в CI с блокировкой при нарушении"
+  - id: AC-3
+    metric: semantic-claim
+    target: "0 утверждений о семантической проверке в отчёте гейта"
+    verification: "проверка контракта отчёта в CI"
+  - id: AC-4
+    metric: policy-change-audit
+    target: "100% изменений политики гейта отражены в аудите"
+    verification: "тест/аудит в CI"

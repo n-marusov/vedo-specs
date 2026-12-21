@@ -14,7 +14,7 @@
 
 Вопросы сгруппированы по областям; префикс ID соответствует области.
 Ни один вопрос не блокирует формальную структуру корпуса, но `TBD-api1`,
-`TBD-process3` и `TBD-auth4` блокируют публичную публикацию API и модель прав.
+`TBD-api1` и `TBD-auth4` блокируют публичную публикацию API и модель прав; `TBD-process3` закрыт решением 2026-12-19.
 
 | Категория | Кол-во | Блокирует MVP |
 |-----------|--------|---------------|
@@ -23,6 +23,13 @@
 | Безопасность и capability-модель | 1 | да |
 | Публичный просмотр | 1 | нет |
 | Инфраструктура serving-store | 1 | нет |
+| AI-агентные возможности | 7 | нет |
+| Стратегия и сегмент (ICP) | 1 | нет |
+| Цены и монетизация | 1 | нет |
+| Календарный план | 1 | нет |
+| Масштаб производительности | 1 | нет |
+| Маппинг реляционных данных | 1 | нет |
+| Порог пилота MVP | 1 | нет |
 
 ## 2. Реестр вопросов
 
@@ -30,10 +37,10 @@
 |----|--------|----------|-------------|----------|--------|
 | `TBD-api1` | Убрать `/api/v1/ontologies/{id}` из публичной поверхности и оставить только project-scoped пути? Решение определяет, является ли плоский ontology-путь поддерживаемым контрактом или удаляется до релиза. | `.ai-factory/RESEARCH.md` (Active Summary); [known-issues.md](known-issues.md#ki-002) | `VF6`, `VF16`, `REQ-FR-*` | domain-architect | `open` |
 | `TBD-api2` | Перейти в GraphQL с `ontology_id` на `project_id` + `branch`, добавить cursor-пагинацию и DataLoader? Без решения схема остаётся привязанной к старой модели 1:1. | `.ai-factory/RESEARCH.md` (Active Summary); [vision.md](vision.md) §2.2 (`VF16`) | `VF16`, `REQ-FR-*`, GraphQL-контракт | domain-architect | `open` |
-| `TBD-process3` | Оставить HITL (человеческое утверждение) для ИИ-записей или заменить детерминированными гейтами? Решение меняет жизненный цикл коммита и требования к аудиту. | `.ai-factory/RESEARCH.md` (Active Summary); [vision.md](vision.md) §2.7 | `VF3`, `VF14`, `BR-*`, E2E HITL-сценарии | platform-owner | `open` |
+| `TBD-process3` | **Закрыт решением 2026-12-19:** «без участия человека» = только создание и наполнение в песочнице агента; merge в песочнице выполняет `deterministic-gate` по структурной проверке; вне песочницы, принятие черновика, destructive-операции и публикация требуют человека. P0 пересмотрен по радиусу поражения. | [ADR-DES.SECURITY.agent-autonomy-boundary](adr/ADR-DES.SECURITY.agent-autonomy-boundary.md); `BR-integrity.agent-autonomy-boundary`; `REQ-NFR-security.security.llm-write-human-approval` | `VF3`, `VF14`, `VF18`, `BR-*`, `REQ-NFR-security.security.llm-write-human-approval` | platform-owner | `closed` |
 | `TBD-auth4` | Модель capability: отдельный bot-пользователь или `principal_type` в membership? Решение определяет форму membership, аудит и ограничения сервисных токенов. | `.ai-factory/RESEARCH.md` (Active Summary); [known-issues.md](known-issues.md#ki-004) | `VF17`, `BR-*`, требования к membership | domain-architect | `open` |
 | `TBD-public5` | Форма публичного API: плоский `/public/snapshots/{id}` или вложенный `/public/projects/{pid}/releases/{id}`? Влияет на публичный просмотр и кэширование. | `.ai-factory/RESEARCH.md` (Active Summary); [vision.md](vision.md) §2.2 (`VF11`) | `VF11`, публичные контракты, `public-browse-api` | domain-architect | `open` |
-| `TBD-adr1` | Для ADR о принятии MCP-сервера не указан источник-требование: определить, какое требование он реализует. | [adr/ADR-DES.INTEGRATION.mcp-server-query-adoption.md](adr/ADR-DES.INTEGRATION.mcp-server-query-adoption.md) | `ADR-DES.INTEGRATION.mcp-server-query-adoption` | specs-maintainer | `open` |
+| `TBD-adr1` | **Закрыт 2026-12-19:** источник требования для MCP — `REQ-FR-agent.model.retrieve` (read-only модель для внешнего агента) и `REQ-FR-agent.assist.propose-changes`; perimeter-формулировка ADR исправлена. | [adr/ADR-DES.INTEGRATION.mcp-server-query-adoption.md](adr/ADR-DES.INTEGRATION.mcp-server-query-adoption.md); [adr/ADR-DES.INTEGRATION.agent-model-access.md](adr/ADR-DES.INTEGRATION.agent-model-access.md) | `ADR-DES.INTEGRATION.mcp-server-query-adoption`, `REQ-FR-agent.model.retrieve` | specs-maintainer | `closed` |
 | `TBD-adr2` | Для ADR о шаблонах через форки не указан источник-требование. | [adr/ADR-DES.PROCESS.templates-via-forks.md](adr/ADR-DES.PROCESS.templates-via-forks.md) | `ADR-DES.PROCESS.templates-via-forks` | specs-maintainer | `open` |
 | `TBD-adr3` | Для ADR об opt-in NL-запросов не указан источник-требование. | [adr/ADR-DES.SECURITY.nl-query-opt-in-mandate.md](adr/ADR-DES.SECURITY.nl-query-opt-in-mandate.md) | `ADR-DES.SECURITY.nl-query-opt-in-mandate` | specs-maintainer | `open` |
 | `TBD-adr4` | Для ADR о структуре репозитория не указан источник-требование. | [adr/ADR-IMPL.PROCESS.repository-layout-strategy.md](adr/ADR-IMPL.PROCESS.repository-layout-strategy.md) | `ADR-IMPL.PROCESS.repository-layout-strategy` | specs-maintainer | `open` |
@@ -63,6 +70,19 @@
 | `TBD-covstack1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
 | `TBD-covsup1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
 | `TBD-covui1` | Покрытие P0-требований тестами в области не подтверждено: добавить `Validates:`-аннотации или закрыть разрыв. | [qa/gates.yaml](qa/gates.yaml) | P0 требования области | qa-lead | `open` |
+| `TBD-icp` | Какой сегмент первичный: команды из 3–10 инженеров знаний в средних/крупных организациях или сообщество/не-IT-пользователи? От решения зависят позиционирование §1.5, приоритеты `G1–G3/G9` и roadmap. | [vision.md](vision.md) §1.1, §1.5 | `VF1–VF3`, `VF14`, `VF17`, `G1–G3`, `G9` | product-owner | `open` |
+| `TBD-pricing` | Каковы цены, лимиты и юнит-экономика тиров Community/Pro/Team/Enterprise и готовность целевых покупателей платить? | [vision.md](vision.md) §2.10, §2.8 (`A13`) | `D13`, `G4`, `G6`, `§2.10` | product-owner + finance | `open` |
+| `TBD-calendar` | Какая календарная дата старта и абсолютные сроки кварталов/этапов? До фиксации сроки в `G*` и roadmap относительные. | [vision.md](vision.md) §1.3, §2.6, §2.8 (`A14`) | `G1–G10`, `§2.6` | product-owner | `open` |
+| `TBD-scale-1m` | Обоснован ли целевой масштаб 1 млн аксиом (~4 млн триплетов) для реальных онтологий первичного сегмента или достаточно меньшего/нужен больший? | [vision.md](vision.md) §1.3 (`G1`), §2.8 (`A10`); `REQ-NFR-perf.performance-efficiency.performance` | `G1`, `D2`, `REQ-NFR-perf.performance-efficiency.performance` | product-owner + tech-lead | `open` |
+| `TBD-relational-mapping-scope` | Маппинг реляционных таблиц/БД → онтология: разовый импорт с повторным запуском или регулярная live-синхронизация? Рекомендуемый дефолт — разовый снимок без live-синхронизации. | [vision.md](vision.md) §1.2, §1.3 (`G3`), §2.7 (#13) | `G3`, `VF6`, `VF8`, `VF10` | product-owner + domain-architect | `open` |
+| `TBD-mvp-pilot-threshold` | Пороги успеха пилота MVP (доля участников, доходящих до Коммита/MR без помощи; доля возвращающихся; доля фактов, принятых без правки) — фиксированные значения до пилота или оценка по итогам? | [vision.md](vision.md) §2.5 | `§2.5`, `D1`, `D11` | product-owner | `open` |
+| `TBD-agent-sandbox-owner` | Кто владелец песочницы агента: service account организации, личный Проект пользователя с признаком «агентский» или отдельный Проект, создаваемый платформой? От решения зависят аудит, перенос и ответственность за черновик. | [vision.md](vision.md) §2.2 (`VF18`); `ADR-DES.API.write-path-invariant` | `VF18`, `TBD-auth4`, `BR-integrity.agent-autonomy-boundary`, `REQ-FR-agent.sandbox.create-draft` | domain-architect (auth/membership), с platform-owner | `open` |
+| `TBD-agent-mcp-surface` | Какие инструменты модели для агента отдавать через MCP, а какие через REST: расширить MCP инструментами модели/версии или оставить MCP только для introspection и запросов? | [vision.md](vision.md) §2.2 (`VF10`, `VF18`); [adr/ADR-DES.INTEGRATION.mcp-server-query-adoption.md](adr/ADR-DES.INTEGRATION.mcp-server-query-adoption.md) | `VF10`, `VF18`, `ADR-DES.INTEGRATION.mcp-server-query-adoption`, `ADR-DES.INTEGRATION.agent-model-access`, `REQ-FR-agent.model.retrieve` | domain-architect | `open` |
+| `TBD-formal-rule-expressiveness` | Какова выразимость формальных правил: только структурные ограничения или расширенные логические ограничения? От этого зависит покрытие проверок и зависимость от внешнего reasoner. | [vision.md](vision.md) §2.2 (`VF18`) | `VF18`, `REQ-FR-api.contract.validation-pr`, `BR-integrity.formal-rules-versioned`, `REQ-FR-agent.rules.validate` | platform-owner с онтологом | `open` |
+| `TBD-agent-embedding-trigger` | Критерий возврата к эмбеддингам: считать ли провал приёмочного сценария «найди похожий класс» на метках и структуре достаточным для пересмотра? | [vision.md](vision.md) §2.2 (`VF18`) | `VF18`, `VF10`, `REQ-FR-agent.model.retrieve` | platform-owner | `open` |
+| `TBD-agent-draft-responsibility` | Кто отвечает за семантику черновика до принятия в рабочий Проект: владелец песочницы, запросивший пользователь или платформа? | [vision.md](vision.md) §2.2 (`VF18`) | `VF18`, `REQ-NFR-security.security.llm-write-human-approval`, `BR-integrity.agent-autonomy-boundary`, `REQ-FR-agent.sandbox.create-draft` | platform-owner | `open` |
+| `TBD-gate-policy-authority` | Кто вправе менять политику детерминированного гейта и как это ограничено: platform admin с аудитом, dual control/security или владелец песочницы? | [vision.md](vision.md) §2.2 (`VF18`) | `VF18`, `ADR-DES.API.write-path-invariant`, `ADR-DES.SECURITY.agent-autonomy-boundary`, `REQ-NFR-security.security.deterministic-gate` | platform-owner + security | `open` |
+| `TBD-agent-pilot-threshold` | Порог метрики пилота «автономный черновик»: фиксированная доля черновиков, принятых без переработки структуры, до пилота или оценка по итогам пилота? | [vision.md](vision.md) §2.2 (`VF18`) | `VF18`, `BR-integrity.agent-autonomy-boundary`, `REQ-FR-agent.sandbox.create-draft` | platform-owner | `open` |
 
 Правила:
 
@@ -75,5 +95,5 @@
 
 Корпус может двигаться к реализации с открытыми `TBD`, если они
 зарегистрированы и не блокируют P0-гейты [qa/gates.yaml](qa/gates.yaml).
-Блокирующие вопросы (`TBD-api1`, `TBD-process3`, `TBD-auth4`) должны быть закрыты
+Блокирующие вопросы (`TBD-api1`, `TBD-auth4`) должны быть закрыты
 до публикации публичного API и включения записи ИИ-агентов.

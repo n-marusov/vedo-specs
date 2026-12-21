@@ -12,6 +12,10 @@ BR-integrity.write-path-invariant
 ADR-DES.DATA.storage-stack-strategy
 ADR-DES.PROCESS.merge-request-strategy
 REQ-FR-integration.boundary.collaboration
+REQ-FR-agent.assist.propose-changes
+REQ-FR-agent.sandbox.create-draft
+REQ-NFR-security.security.deterministic-gate
+BR-integrity.agent-autonomy-boundary
 ```
 
 **Решение (кратко):** Принять write-path invariant как первоклассное архитектурное ограничение: НЕ существует пути мутации состояния онтологии вне конвейера версионирования.
@@ -30,6 +34,9 @@ REQ-FR-integration.boundary.collaboration
 ## Требование-источник
 
 - `BR-integrity.write-path-invariant.md`
+- [ADR-DES.SECURITY.agent-autonomy-boundary.md](ADR-DES.SECURITY.agent-autonomy-boundary.md) — границы автономии агента, песочница и identity `deterministic-gate`
+- [ADR-DES.INTEGRATION.agent-model-access.md](ADR-DES.INTEGRATION.agent-model-access.md) — read-only модель для внешнего агента
+- [ADR-DES.DATA.formal-rules-versioning.md](ADR-DES.DATA.formal-rules-versioning.md) — формальные правила как версионируемая часть Онтологии
 - [ADR-DES.DATA.storage-stack-strategy.md](ADR-DES.DATA.storage-stack-strategy.md) — «deltas per commit»
 - [ADR-DES.PROCESS.merge-request-strategy.md](ADR-DES.PROCESS.merge-request-strategy.md) — MR-жизненный цикл
 - `REQ-FR-integration.boundary.collaboration.md` — §3.3
@@ -58,6 +65,13 @@ branch → commit → MR → review → merge
 - **Security containment:** AI пишет ТОЛЬКО в собственные ветки в пространстве `branches/{client}/*`.
 - **Identity separation:** proposer ≠ approver ≠ publisher даже при полной автоматизации.
 - **Review gate** = детерминированный код (reasoner, policy engine); никогда «AI ревьюит AI».
+
+### Песочница агента и детерминированный гейт (уточнение 2026-12-19)
+
+- Без участия человека агент создаёт и наполняет Онтологию только в собственной песочнице (`branches/{client}/*`); merge внутри песочницы выполняет системный актор `deterministic-gate` по структурной проверке (только структура, не семантический сертификат).
+- Запись об одобрении содержит identity `deterministic-gate`, версию политики, базовый Коммит и результат проверки; токен агента не имеет `merge` и `publish`; изменение политики гейта аудируется (`TBD-gate-policy-authority`).
+- Вне песочницы merge, принятие черновика в личный/командный Проект, изменение существующей Онтологии, destructive-операции и публичный релиз требуют человека. P0 пересмотрен по радиусу поражения (см. `ADR-DES.SECURITY.agent-autonomy-boundary`).
+- Read-only модель для внешнего агента — `ADR-DES.INTEGRATION.agent-model-access`; формальные правила — `ADR-DES.DATA.formal-rules-versioning`.
 
 ## Рассмотренные альтернативы
 

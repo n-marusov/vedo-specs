@@ -1,0 +1,67 @@
+id: REQ-FR-agent.assist.propose-changes
+title: Агент предлагает создание каркаса и наполнение Онтологии через ветку, Коммит и Merge Request
+status: proposed
+class: to be
+priority: P0
+function:
+- VF18.1
+channel: Mixed
+
+summary: >
+  Агент формирует каркас и наполнение Онтологии (классы, свойства, индивиды,
+  аннотации, parent/domain/range) в собственной ветке branches/{client}/*,
+  фиксирует Коммит и предлагает Merge Request; прямые записи и merge агентом
+  запрещены, во внешнем Проекте merge подтверждает человек. Операции ограничены
+  текущим контрактом мутаций: удаление, перенос, переименование, ограничения и
+  семантические проверки вне scope.
+topics: [agent, llm, ontology, versioning]
+keyFacts:
+  - id: F1
+    fact: "Доступные агенту операции — только создание класса, свойства, индивида, аннотации, связей parent/domain/range; удаление, перенос, переименование и ограничения отсутствуют."
+    source: BR-integrity.agent-autonomy-boundary
+  - id: F2
+    fact: "Все изменения агента оформляются как ветка → Коммит → Merge Request; прямой записи нет."
+    source: BR-integrity.write-path-invariant
+  - id: F3
+    fact: "Вне песочницы merge подтверждает человек; агент не получает write:direct и merge:self."
+    source: BR-action.hitl-approval
+  - id: F4
+    fact: "Структурная проверка не является подтверждением семантической корректности."
+    source: REQ-NFR-security.security.deterministic-gate
+tbd: []
+source:
+  useCase: []
+  userStory: []
+  problems: [P4, P12]
+  businessRules:
+    - BR-integrity.agent-autonomy-boundary
+    - BR-integrity.write-path-invariant
+    - BR-action.hitl-approval
+events: [CommitCreated]
+related:
+  - REQ-NFR-security.security.llm-write-human-approval
+  - REQ-FR-agent.model.retrieve
+description: >
+  Агент по запросу человека формирует каркас Онтологии (классы, свойства,
+  иерархию) и предлагает наполнение (индивиды, значения, связи). Результат
+  существует только как ветка, Коммит и Merge Request; прямые записи, merge
+  агентом и публикация запрещены. В личном или командном Проекте Merge Request
+  принимает человек. Удаление, перенос, переименование, ограничения и
+  семантическая проверка не входят в текущий scope.
+acceptanceCriteria:
+  - id: AC-1
+    given: "агент с capability scopes propose:tbox, propose:abox, mr:create"
+    when: "агент создаёт каркас или наполнение"
+    then: "изменения появляются только в ветке агента как Коммит и Merge Request; прямых записей нет"
+  - id: AC-2
+    given: "Merge Request агента в личном или командном Проекте"
+    when: "человек просматривает и принимает изменения"
+    then: "merge выполняет человек; попытка merge агентом отклоняется negative test"
+  - id: AC-3
+    given: "агент пытается предложить удаление, перенос, переименование или ограничение"
+    when: "операция отправляется в контракт мутаций"
+    then: "операция отклоняется как вне scope текущего контракта"
+  - id: AC-4
+    given: "Merge Request агента"
+    when: "запускается структурная проверка"
+    then: "результат сообщает только структурную проверку и не заявляет семантическую корректность"

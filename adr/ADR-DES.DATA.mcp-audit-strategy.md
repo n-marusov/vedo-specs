@@ -19,6 +19,7 @@ REQ-FR-integration.boundary.audit-integration
 REQ-NFR-security.security.audit-access-audit
 REQ-FR-ui.experience.audit-export-incident
 REQ-NFR-security.security.audit-encryption
+REQ-FR-agent.model.retrieve
 ```
 
 **Решение (кратко):** Интегрировать аудит MCP в существующую инфраструктуру VEDO Core без создания новых компонентов:
@@ -235,6 +236,13 @@ CREATE INDEX idx_mcp_access_user_time ON mcp_audit_access_log(user_id, timestamp
 Алерт: `rate(mcp_audit_access_total[5m]) > 10` → P2 «аномальная активность доступа к audit-логам».
 
 ---
+
+## Уточнение (2026-12-19): модель для агента
+
+- Аудит MCP распространяется на read-only инструменты модели Онтологии для внешнего агента (`REQ-FR-agent.model.retrieve`): каркас, поиск, окрестность, фрагмент, версия/дифф, проверка предложения.
+- Каждая выдача фрагмента внешнему клиенту аудируется; возврат разрешённого фрагмента — штатное поведение в пределах capability scope, а не утечка.
+- Инструменты предложений изменений агента (`propose:tbox`/`propose:abox`/`mr:create`) аудируются как Коммит и Merge Request; прямые записи, merge и publish агентом отсутствуют.
+- Перечень `tool_name` расширяется инструментами модели при их реализации; состав инструментов MCP/REST — `TBD-agent-mcp-surface`.
 
 ## Рассмотренные альтернативы
 

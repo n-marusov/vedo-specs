@@ -1,0 +1,45 @@
+id: BR-integrity.agent-autonomy-boundary
+type: integrity
+domain: security
+priority: High
+
+summary: >
+  Автономия агента ограничена радиусом поражения: без человека только создание
+  и наполнение в собственной песочнице; merge в песочнице выполняет
+  детерминированный гейт; вне песочницы и при публикации обязателен человек.
+topics: [agent, security, human-in-the-loop, versioning, sandbox]
+parameters:
+  - id: PR1
+    name: sandbox-owner
+    value: "TBD"
+    source: "TBD-agent-sandbox-owner"
+  - id: PR2
+    name: drafts-responsibility
+    value: "TBD"
+    source: "TBD-agent-draft-responsibility"
+  - id: PR3
+    name: pilot-threshold
+    value: "TBD"
+    source: "TBD-agent-pilot-threshold"
+tbd: [TBD-agent-sandbox-owner, TBD-agent-draft-responsibility, TBD-agent-pilot-threshold]
+
+statement: >
+  Без участия человека агент только создаёт Онтологию с нуля и наполняет её в
+  собственной песочнице; merge внутри песочницы выполняет системный актор
+  deterministic-gate по структурной проверке. Принятие черновика в личный или
+  командный Проект, изменение существующей Онтологии, merge вне песочницы,
+  разрушительные операции и публичный релиз требуют человека. Агент никогда не
+  мержит сам и не публикует; write:direct, merge:self, publish:public запрещены.
+functions: [VF18]
+goals: [G10]
+boundaries: >
+  Действует для всех AI-агентов и LLM-инициированных изменений Онтологии в
+  личных, командных Проектах и публичных релизах. Внутри песочницы агента
+  действует детерминированный структурный гейт; ручное редактирование
+  человеком не требует дополнительного подтверждения.
+source: "Интервью владельца 2026-12-19; ADR-DES.SECURITY.agent-autonomy-boundary"
+status: approved
+related:
+  - BR-action.hitl-approval
+  - BR-integrity.write-path-invariant
+  - REQ-NFR-security.security.llm-write-human-approval

@@ -1,38 +1,81 @@
 id: REQ-NFR-security.security.llm-write-human-approval
-title: Любая LLM-driven операция, изменяющая онтологию (применение AI-подсказок, утверждение извлечённой из документа структуры, применение LLM-сгенерированной миграци
+title: LLM-driven мутация Онтологии вне песочницы агента требует подтверждения человеком; в песочнице допускается только структурный детерминированный гейт
 status: proposed
 class: to be
 priority: P0
 area: security
 function:
-- VF1
+- VF18.6
+- VF18.4
 domain: security
-summary: Любая LLM-driven операция, изменяющая онтологию (применение AI-подсказок, утверждение извлечённой из документа структуры, применение LLM-сгенерированной миграции), требует явного подтверждения человеком в интерфейсе/системе, которую LLM не контролирует. Подтверждение происходит до выполнения транзакции; LLM не может сама инициировать и завершить destructive-операцию.
-topics:
-- security
-normativeValues: []
-tbd:
-- TBD-process3
+summary: >
+  LLM-driven мутация Онтологии вне песочницы агента (применение AI-подсказок,
+  утверждение извлечённой из документа структуры, применение LLM-сгенерированной
+  миграции), принятие черновика в личный или командный Проект, разрушительные
+  операции и публичный релиз требуют явного подтверждения человеком до
+  выполнения транзакции. Внутри собственной песочницы агента подтверждение
+  человека заменяет детерминированный гейт, выполняющий только структурную
+  проверку; гейт не является сертификатом семантической корректности.
+topics: [security, human-in-the-loop, agent, sandbox]
+normativeValues:
+  - id: NV1
+    metric: human-approval-outside-sandbox
+    target: "100% LLM-driven мутаций вне песочницы, принятия черновика, destructive-операций и публикации требуют явного подтверждения человеком"
+    phase: to be
+    current: TBD
+    source: BR-integrity.agent-autonomy-boundary
+  - id: NV2
+    metric: structural-gate-in-sandbox
+    target: "100% merge в песочнице выполняет deterministic-gate по структурной проверке; 0 merge/publish токеном агента"
+    phase: to be
+    current: TBD
+    source: REQ-NFR-security.security.deterministic-gate
+tbd: []
 quality:
   characteristic: security
   subcharacteristic: security
-  metric: TBD-process3
-  target: TBD-process3
-  measurement: TBD-process3
-  conditions: production-подобный профиль нагрузки, см. vision.md §2.7
+  metric: human-approval-boundary
+  target: "100% мутаций вне песочницы требуют человека; в песочнице — структурный детерминированный гейт"
+  measurement: "аудит записей и negative tests в CI"
+  conditions: "production-подобный профиль нагрузки, см. vision.md §2.7"
 source:
-  goals: []
-  problems: []
-  constraints:
-  - vision.md §2.7
-  assumptions:
-  - vision.md §2.8
-  businessRules: []
-related: []
-description: 'Human-in-the-loop для LLM-сгенерированных изменений данных | Атрибут | Значение | |---------|----------| | **ID** | REQ-NFR.SECURITY.llm-write-human-approval | | **Уровень** | NFR | | **Атрибут качества** | Security | | **Приоритет** | P0 | | **Статус** | ЧЕРНОВИК | | **Источник** | Принцип Human-in-the-loop для необратимых действий (security in code) | Назначение Любая LLM-driven операция, изменяющая онтологию (применение AI-подсказок, утверждение извлечённой из документа структуры, применение LLM-сгенерированной миграции), требует явного подтверждения человеком в интерфейсе/системе, которую LLM не контролирует. Подтверждение происходит до выполнения транзакции; LLM не может сама инициировать и завершить destructive-операцию. Контр-пример из отрасли (домашний сервер): агент получил доступ «оптимизировать» систему — начал переписывать конфиги и удалять unit-файлы, что привело к падению сервера. Правильное решение — система-прокси перехватывает вызовы к критическим инструментам
-  и блокирует их до подтверждения оператором в отдельной панели. Требование Cut-across принцип Каждая LLM-driven write-операция в онтологию обязана: 1. Возвращать **preview** изменений до выполнения (decoded для пользователя без знания OWL, где возможно). 2. Требовать явного подтверждения пользователем в UI/CLI, отдельном от процесса генерации LLM. 3. Применяться атомарно в одной транзакции после подтверждения с обязательным созданием коммита (история версий — единственный источник правды). 4. Поддерживать undo/rollback для каждой операции. LLM-компонент не получает прав напрямую исполнять destructive-операции без HITL. Это кодовый enforcement, не инструкция в промпте (см. REQ-NFR.SECURITY.enforced-in-code). Конкретные реализации (не дубликаты, а иллюстрации принципа) | LLM-функция | Конкретное требование HITL | |---|---| | AI-подсказки связей | REQ-USR.UI.suggestion-confirmation (явное Apply / Dismiss) | | Извлечение онтологии из документа | REQ-FUN.API.doc-extract-flow (preview → confirm-extra'
+  goals: [G10]
+  problems: [P3, P4]
+  constraints: ["vision.md §2.7"]
+  assumptions: ["vision.md §2.8"]
+  businessRules: [BR-action.hitl-approval, BR-integrity.agent-autonomy-boundary]
+related:
+  - REQ-NFR-security.security.llm-excessive-agency-control
+  - REQ-NFR-security.security.llm-tool-least-privilege
+  - REQ-NFR-security.security.deterministic-gate
+  - REQ-FR-agent.sandbox.create-draft
+  - REQ-FR-agent.assist.propose-changes
+description: >
+  Каждая LLM-driven write-операция в Онтологию вне собственной песочницы агента
+  (применение AI-подсказок, утверждение извлечённой из документа структуры,
+  применение LLM-сгенерированной миграции), принятие черновика в личный или
+  командный Проект, разрушительные операции и публичный релиз требуют preview
+  изменений, явного подтверждения человеком в UI/CLI отдельно от процесса
+  генерации LLM и атомарного применения с созданием Коммита. Внутри песочницы
+  агента подтверждение человека заменяет системный актор deterministic-gate,
+  проверяющий только структуру; гейт не заявляет семантическую корректность.
+  LLM-компонент не получает прав merge и publish; prompt injection ограничен
+  песочницей; принятие черновика — отдельное человеческое действие с показом
+  диффа. P0 пересмотрен по радиусу поражения (ADR-DES.SECURITY.agent-autonomy-boundary).
 acceptanceCriteria:
-- id: AC-1
-  metric: TBD-process3
-  target: TBD-process3
-  verification: TBD-process3
+  - id: AC-1
+    metric: human-approval-outside-sandbox
+    target: "LLM-driven мутация вне песочницы без подтверждения человеком отклоняется"
+    verification: "negative test в CI с блокировкой при нарушении"
+  - id: AC-2
+    metric: structural-gate-in-sandbox
+    target: "merge в песочнице выполняется только deterministic-gate после структурной проверки; токен агента не имеет merge/publish"
+    verification: "аудит записей и negative test в CI"
+  - id: AC-3
+    metric: semantic-claim
+    target: "отчёт о merge в песочнице не заявляет семантическую корректность"
+    verification: "проверка контракта отчёта в CI"
+  - id: AC-4
+    metric: adoption-human
+    target: "принятие черновика в рабочий Проект и публикация выполняются только человеком"
+    verification: "negative test и аудит в CI"

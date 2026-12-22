@@ -1,3 +1,10 @@
+{"affects":[],"id":"KI-001","lines":[24,24],"path":"specs/known-issues.md","status":"open","type":"ki"}
+{"affects":[],"id":"KI-002","lines":[25,25],"path":"specs/known-issues.md","status":"open","type":"ki"}
+{"affects":[],"id":"KI-003","lines":[26,26],"path":"specs/known-issues.md","status":"open","type":"ki"}
+{"affects":[],"id":"KI-004","lines":[27,27],"path":"specs/known-issues.md","status":"open","type":"ki"}
+{"affects":[],"id":"KI-005","lines":[28,28],"path":"specs/known-issues.md","status":"open","type":"ki"}
+{"affects":[],"id":"KI-006","lines":[29,29],"path":"specs/known-issues.md","status":"open","type":"ki"}
+{"affects":[],"id":"KI-007","lines":[30,30],"path":"specs/known-issues.md","status":"open","type":"ki"}
 {"affects":["ADR-DES.INFRA.ai-orchestration-service-strategy"],"id":"TBD-316973b9","lines":[54,54],"path":"specs/open-questions.md","status":"open","type":"tbd"}
 {"affects":["ADR-DES.INFRA.ai-orchestration-service-strategy"],"id":"TBD-8a55cd23","lines":[56,56],"path":"specs/open-questions.md","status":"open","type":"tbd"}
 {"affects":["ADR-DES.INFRA.ai-orchestration-service-strategy"],"id":"TBD-acd028d8","lines":[55,55],"path":"specs/open-questions.md","status":"open","type":"tbd"}

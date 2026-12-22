@@ -4,7 +4,7 @@
   "counts": {
     "artifacts": 619,
     "contracts": 11,
-    "registrations": 261,
+    "registrations": 268,
     "ADR": 131,
     "BR": 14,
     "C4": 1,
@@ -1571,7 +1571,7 @@
       "id": "ADR-IMPL.STACK.lefthook-adoption",
       "type": "ADR",
       "path": "specs/adr/ADR-IMPL.STACK.lefthook-adoption.md",
-      "sha256": "6152ca73207bbf9323e39e432a31b1f7d3de8b827d58157b330b9d705c870358",
+      "sha256": "ec46fb31f15098dad38d07b51e92eaf97ff3fcef882b39b8f5919608b43f2754",
       "title": "# ADR-IMPL.STACK.lefthook-adoption",
       "status": "ПРИНЯТО",
       "maturity": null,
@@ -9947,6 +9947,55 @@
       "path": "specs/domain/domain-events.yaml",
       "title": "Истечение времени реакции SLA (L1 не ответил за 30 минут для P0 или за 2 часа для P1 в Enterprise Custom)",
       "status": null
+    },
+    {
+      "id": "KI-001",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Публикация онтологий не реализована",
+      "status": "open"
+    },
+    {
+      "id": "KI-002",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Нарушение инварианта пути записи",
+      "status": "open"
+    },
+    {
+      "id": "KI-003",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Коммиты версионирования не применяют дельты к Neo4j",
+      "status": "open"
+    },
+    {
+      "id": "KI-004",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Роли не соответствуют модели веток",
+      "status": "open"
+    },
+    {
+      "id": "KI-005",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Битая ссылка на `requirements/branching-model.md`",
+      "status": "open"
+    },
+    {
+      "id": "KI-006",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Инвариант пути записи покрыт требованиями частично",
+      "status": "open"
+    },
+    {
+      "id": "KI-007",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Реестр прецедентов и матрица US→UC расходятся с файлами",
+      "status": "open"
     },
     {
       "id": "TBD-316973b9",

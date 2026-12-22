@@ -31,7 +31,7 @@ VEDO Core — полиглотный монорепозиторий: Go, Rust, P
 
 Фактическое состояние репозитория (evidence as-is):
 
-- `lefthook.yml` в корне описывает `pre-commit` (generic checks, SDD `specs-validate-fast`, OpenAPI drift, Ruff, Biome, gofmt/vet, cargo fmt), `pre-push` (JSON/YAML, golangci-lint, cargo clippy, go mod tidy) и пользовательские задачи `specs-fast`, `specs-full`, `format`;
+- `lefthook.yml` в корне описывает `pre-commit` (generic checks, SDD `sdd-lint`, OpenAPI drift, Ruff, Biome, gofmt/vet, cargo fmt), `pre-push` (JSON/YAML, golangci-lint, cargo clippy, go mod tidy) и пользовательские задачи `specs-fast`, `specs-full`, `format`;
 - `apps/services/frontend/package.json` фиксирует `lefthook: ^2.1.10` и запускает `lefthook install` в `postinstall`;
 - `Makefile` предоставляет `install-hooks`, `uninstall-hooks`, `run-hooks`, `validate-hooks`;
 - `.ai-factory/RULES.md` уже закрепляет Lefthook как обязательный инструмент pre-commit-проверок;

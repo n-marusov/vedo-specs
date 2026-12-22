@@ -3,9 +3,9 @@ source:
   generated_by: tools/sdd-migration/build_traceability.py
   legacy_ttl: .ai-factory/traceability/traceability.ttl (see Task 27)
   counts:
-    us: 92
-    uc: 55
-    requirements: 314
+    us: 97
+    uc: 56
+    requirements: 320
 relation_types:
 - derives
 - refines
@@ -315,6 +315,22 @@ relations:
   from:
     id: US-abox.individuals.create
     path: specs/user-stories/US-abox.individuals.create.feature
+  to:
+    id: UC-abox.individuals.manage-individual-lifecycle
+    path: specs/use-cases/UC-abox.individuals.manage-individual-lifecycle.puml
+- type: derives
+  status: approved
+  from:
+    id: VF4
+    path: specs/vision.md
+  to:
+    id: US-abox.individuals.delete
+    path: specs/user-stories/US-abox.individuals.delete.feature
+- type: refines
+  status: approved
+  from:
+    id: US-abox.individuals.delete
+    path: specs/user-stories/US-abox.individuals.delete.feature
   to:
     id: UC-abox.individuals.manage-individual-lifecycle
     path: specs/use-cases/UC-abox.individuals.manage-individual-lifecycle.puml
@@ -1169,6 +1185,70 @@ relations:
 - type: derives
   status: approved
   from:
+    id: VF14.3
+    path: specs/vision.md
+  to:
+    id: US-io.ontology.ai-completion
+    path: specs/user-stories/US-io.ontology.ai-completion.feature
+- type: refines
+  status: approved
+  from:
+    id: US-io.ontology.ai-completion
+    path: specs/user-stories/US-io.ontology.ai-completion.feature
+  to:
+    id: UC-io.ontology.generate-and-refine-ontology
+    path: specs/use-cases/UC-io.ontology.generate-and-refine-ontology.puml
+- type: derives
+  status: approved
+  from:
+    id: VF14.3
+    path: specs/vision.md
+  to:
+    id: US-io.ontology.ai-property-suggestions
+    path: specs/user-stories/US-io.ontology.ai-property-suggestions.feature
+- type: refines
+  status: approved
+  from:
+    id: US-io.ontology.ai-property-suggestions
+    path: specs/user-stories/US-io.ontology.ai-property-suggestions.feature
+  to:
+    id: UC-io.ontology.generate-and-refine-ontology
+    path: specs/use-cases/UC-io.ontology.generate-and-refine-ontology.puml
+- type: derives
+  status: approved
+  from:
+    id: VF14.1
+    path: specs/vision.md
+  to:
+    id: US-io.ontology.create-nl-to-owl
+    path: specs/user-stories/US-io.ontology.create-nl-to-owl.feature
+- type: refines
+  status: approved
+  from:
+    id: US-io.ontology.create-nl-to-owl
+    path: specs/user-stories/US-io.ontology.create-nl-to-owl.feature
+  to:
+    id: UC-io.ontology.generate-and-refine-ontology
+    path: specs/use-cases/UC-io.ontology.generate-and-refine-ontology.puml
+- type: derives
+  status: approved
+  from:
+    id: VF14.2
+    path: specs/vision.md
+  to:
+    id: US-io.ontology.iterative-refinement
+    path: specs/user-stories/US-io.ontology.iterative-refinement.feature
+- type: refines
+  status: approved
+  from:
+    id: US-io.ontology.iterative-refinement
+    path: specs/user-stories/US-io.ontology.iterative-refinement.feature
+  to:
+    id: UC-io.ontology.generate-and-refine-ontology
+    path: specs/use-cases/UC-io.ontology.generate-and-refine-ontology.puml
+- type: derives
+  status: approved
+  from:
     id: VF8
     path: specs/vision.md
   to:
@@ -1502,6 +1582,86 @@ relations:
   to:
     id: UC-support.tickets.manage-ticket-via-vedo-cli
     path: specs/use-cases/UC-support.tickets.manage-ticket-via-vedo-cli.puml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-agent.assist.propose-changes
+    path: specs/fun-req/REQ-FR-agent.assist.propose-changes.yaml
+  to:
+    id: BR-integrity.agent-autonomy-boundary
+    path: specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-agent.assist.propose-changes
+    path: specs/fun-req/REQ-FR-agent.assist.propose-changes.yaml
+  to:
+    id: BR-integrity.write-path-invariant
+    path: specs/business-rules/BR-integrity.write-path-invariant.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-agent.assist.propose-changes
+    path: specs/fun-req/REQ-FR-agent.assist.propose-changes.yaml
+  to:
+    id: BR-action.hitl-approval
+    path: specs/business-rules/BR-action.hitl-approval.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-agent.model.retrieve
+    path: specs/fun-req/REQ-FR-agent.model.retrieve.yaml
+  to:
+    id: BR-integrity.agent-autonomy-boundary
+    path: specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-agent.model.retrieve
+    path: specs/fun-req/REQ-FR-agent.model.retrieve.yaml
+  to:
+    id: BR-integrity.write-path-invariant
+    path: specs/business-rules/BR-integrity.write-path-invariant.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-agent.rules.validate
+    path: specs/fun-req/REQ-FR-agent.rules.validate.yaml
+  to:
+    id: BR-integrity.formal-rules-versioned
+    path: specs/business-rules/BR-integrity.formal-rules-versioned.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-agent.sandbox.create-draft
+    path: specs/fun-req/REQ-FR-agent.sandbox.create-draft.yaml
+  to:
+    id: BR-integrity.agent-autonomy-boundary
+    path: specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-agent.sandbox.create-draft
+    path: specs/fun-req/REQ-FR-agent.sandbox.create-draft.yaml
+  to:
+    id: BR-action.hitl-approval
+    path: specs/business-rules/BR-action.hitl-approval.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-infra.platform.byo-llm-provider
+    path: specs/fun-req/REQ-FR-infra.platform.byo-llm-provider.yaml
+  to:
+    id: BR-fact.modular-billing
+    path: specs/business-rules/BR-fact.modular-billing.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-infra.platform.byo-llm-provider
+    path: specs/fun-req/REQ-FR-infra.platform.byo-llm-provider.yaml
+  to:
+    id: BR-auth.byo-llm-provider-configuration
+    path: specs/business-rules/BR-auth.byo-llm-provider-configuration.yaml
 - type: refines
   status: approved
   from:
@@ -1518,6 +1678,502 @@ relations:
   to:
     id: REQ-FR-org.organization.group-crud
     path: specs/fun-req/REQ-FR-org.organization.group-crud.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-browse.search.search-ontology-elements
+    path: specs/use-cases/UC-browse.search.search-ontology-elements.puml
+  to:
+    id: REQ-FR-ui.experience.command-palette
+    path: specs/fun-req/REQ-FR-ui.experience.command-palette.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.search.fulltext-keyboard
+    path: specs/user-stories/US-a11y.search.fulltext-keyboard.feature
+  to:
+    id: REQ-FR-ui.experience.command-palette
+    path: specs/fun-req/REQ-FR-ui.experience.command-palette.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-browse.search.fulltext
+    path: specs/user-stories/US-browse.search.fulltext.feature
+  to:
+    id: REQ-FR-ui.experience.command-palette
+    path: specs/fun-req/REQ-FR-ui.experience.command-palette.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-git.commits.manage-commit-history
+    path: specs/use-cases/UC-git.commits.manage-commit-history.puml
+  to:
+    id: REQ-FR-ui.experience.commit-propose-changes
+    path: specs/fun-req/REQ-FR-ui.experience.commit-propose-changes.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-team.reviews.review-merge-request
+    path: specs/use-cases/UC-team.reviews.review-merge-request.puml
+  to:
+    id: REQ-FR-ui.experience.commit-propose-changes
+    path: specs/fun-req/REQ-FR-ui.experience.commit-propose-changes.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-git.commits.create
+    path: specs/user-stories/US-git.commits.create.feature
+  to:
+    id: REQ-FR-ui.experience.commit-propose-changes
+    path: specs/fun-req/REQ-FR-ui.experience.commit-propose-changes.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-git.branches.create-switch
+    path: specs/user-stories/US-git.branches.create-switch.feature
+  to:
+    id: REQ-FR-ui.experience.commit-propose-changes
+    path: specs/fun-req/REQ-FR-ui.experience.commit-propose-changes.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-ui.experience.commit-propose-changes
+    path: specs/fun-req/REQ-FR-ui.experience.commit-propose-changes.yaml
+  to:
+    id: BR-action.merge-request-workflow
+    path: specs/business-rules/BR-action.merge-request-workflow.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-ui.experience.commit-propose-changes
+    path: specs/fun-req/REQ-FR-ui.experience.commit-propose-changes.yaml
+  to:
+    id: BR-integrity.branch-protection
+    path: specs/business-rules/BR-integrity.branch-protection.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-git.commits.manage-commit-history
+    path: specs/use-cases/UC-git.commits.manage-commit-history.puml
+  to:
+    id: REQ-FR-ui.experience.entity-history
+    path: specs/fun-req/REQ-FR-ui.experience.entity-history.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-git.commits.compare-ontology-versions
+    path: specs/use-cases/UC-git.commits.compare-ontology-versions.puml
+  to:
+    id: REQ-FR-ui.experience.entity-history
+    path: specs/fun-req/REQ-FR-ui.experience.entity-history.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.versioning.commit-history
+    path: specs/user-stories/US-a11y.versioning.commit-history.feature
+  to:
+    id: REQ-FR-ui.experience.entity-history
+    path: specs/fun-req/REQ-FR-ui.experience.entity-history.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-git.commits.compare
+    path: specs/user-stories/US-git.commits.compare.feature
+  to:
+    id: REQ-FR-ui.experience.entity-history
+    path: specs/fun-req/REQ-FR-ui.experience.entity-history.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-team.reviews.review-merge-request
+    path: specs/use-cases/UC-team.reviews.review-merge-request.puml
+  to:
+    id: REQ-FR-ui.experience.merge-request-checks
+    path: specs/fun-req/REQ-FR-ui.experience.merge-request-checks.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-editor.classes.validate-ontology-with-shacl
+    path: specs/use-cases/UC-editor.classes.validate-ontology-with-shacl.puml
+  to:
+    id: REQ-FR-ui.experience.merge-request-checks
+    path: specs/fun-req/REQ-FR-ui.experience.merge-request-checks.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-team.reviews.approve
+    path: specs/user-stories/US-team.reviews.approve.feature
+  to:
+    id: REQ-FR-ui.experience.merge-request-checks
+    path: specs/fun-req/REQ-FR-ui.experience.merge-request-checks.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-editor.classes.validate-shacl
+    path: specs/user-stories/US-editor.classes.validate-shacl.feature
+  to:
+    id: REQ-FR-ui.experience.merge-request-checks
+    path: specs/fun-req/REQ-FR-ui.experience.merge-request-checks.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-ui.experience.merge-request-checks
+    path: specs/fun-req/REQ-FR-ui.experience.merge-request-checks.yaml
+  to:
+    id: BR-action.merge-request-workflow
+    path: specs/business-rules/BR-action.merge-request-workflow.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-team.reviews.review-merge-request
+    path: specs/use-cases/UC-team.reviews.review-merge-request.puml
+  to:
+    id: REQ-FR-ui.experience.merge-request-detail
+    path: specs/fun-req/REQ-FR-ui.experience.merge-request-detail.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-team.comments.discuss-merge-request-changes
+    path: specs/use-cases/UC-team.comments.discuss-merge-request-changes.puml
+  to:
+    id: REQ-FR-ui.experience.merge-request-detail
+    path: specs/fun-req/REQ-FR-ui.experience.merge-request-detail.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-team.reviews.approve
+    path: specs/user-stories/US-team.reviews.approve.feature
+  to:
+    id: REQ-FR-ui.experience.merge-request-detail
+    path: specs/fun-req/REQ-FR-ui.experience.merge-request-detail.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-team.comments.mention
+    path: specs/user-stories/US-team.comments.mention.feature
+  to:
+    id: REQ-FR-ui.experience.merge-request-detail
+    path: specs/fun-req/REQ-FR-ui.experience.merge-request-detail.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-ui.experience.merge-request-detail
+    path: specs/fun-req/REQ-FR-ui.experience.merge-request-detail.yaml
+  to:
+    id: BR-action.merge-request-workflow
+    path: specs/business-rules/BR-action.merge-request-workflow.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-team.comments.discuss-merge-request-changes
+    path: specs/use-cases/UC-team.comments.discuss-merge-request-changes.puml
+  to:
+    id: REQ-FR-ui.experience.notification-inbox
+    path: specs/fun-req/REQ-FR-ui.experience.notification-inbox.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-team.reviews.review-merge-request
+    path: specs/use-cases/UC-team.reviews.review-merge-request.puml
+  to:
+    id: REQ-FR-ui.experience.notification-inbox
+    path: specs/fun-req/REQ-FR-ui.experience.notification-inbox.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-team.comments.mention
+    path: specs/user-stories/US-team.comments.mention.feature
+  to:
+    id: REQ-FR-ui.experience.notification-inbox
+    path: specs/fun-req/REQ-FR-ui.experience.notification-inbox.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-team.reviews.approve
+    path: specs/user-stories/US-team.reviews.approve.feature
+  to:
+    id: REQ-FR-ui.experience.notification-inbox
+    path: specs/fun-req/REQ-FR-ui.experience.notification-inbox.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-org.projects.manage-project-lifecycle
+    path: specs/use-cases/UC-org.projects.manage-project-lifecycle.puml
+  to:
+    id: REQ-FR-ui.experience.ontology-overview
+    path: specs/fun-req/REQ-FR-ui.experience.ontology-overview.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-org.projects.create
+    path: specs/user-stories/US-org.projects.create.feature
+  to:
+    id: REQ-FR-ui.experience.ontology-overview
+    path: specs/fun-req/REQ-FR-ui.experience.ontology-overview.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-io.publish.publish-ontology-snapshot
+    path: specs/use-cases/UC-io.publish.publish-ontology-snapshot.puml
+  to:
+    id: REQ-FR-ui.experience.release-publishing
+    path: specs/fun-req/REQ-FR-ui.experience.release-publishing.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-io.publish.snapshot
+    path: specs/user-stories/US-io.publish.snapshot.feature
+  to:
+    id: REQ-FR-ui.experience.release-publishing
+    path: specs/fun-req/REQ-FR-ui.experience.release-publishing.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-team.reviews.review-merge-request
+    path: specs/use-cases/UC-team.reviews.review-merge-request.puml
+  to:
+    id: REQ-FR-ui.experience.review-decisions
+    path: specs/fun-req/REQ-FR-ui.experience.review-decisions.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-team.reviews.approve
+    path: specs/user-stories/US-team.reviews.approve.feature
+  to:
+    id: REQ-FR-ui.experience.review-decisions
+    path: specs/fun-req/REQ-FR-ui.experience.review-decisions.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-ui.experience.review-decisions
+    path: specs/fun-req/REQ-FR-ui.experience.review-decisions.yaml
+  to:
+    id: BR-action.merge-request-workflow
+    path: specs/business-rules/BR-action.merge-request-workflow.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-ui.experience.review-decisions
+    path: specs/fun-req/REQ-FR-ui.experience.review-decisions.yaml
+  to:
+    id: BR-integrity.branch-protection
+    path: specs/business-rules/BR-integrity.branch-protection.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-git.branches.manage-branch-workflow
+    path: specs/use-cases/UC-git.branches.manage-branch-workflow.puml
+  to:
+    id: REQ-FR-ui.experience.revision-context
+    path: specs/fun-req/REQ-FR-ui.experience.revision-context.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-team.reviews.review-merge-request
+    path: specs/use-cases/UC-team.reviews.review-merge-request.puml
+  to:
+    id: REQ-FR-ui.experience.revision-context
+    path: specs/fun-req/REQ-FR-ui.experience.revision-context.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-git.branches.create-switch
+    path: specs/user-stories/US-git.branches.create-switch.feature
+  to:
+    id: REQ-FR-ui.experience.revision-context
+    path: specs/fun-req/REQ-FR-ui.experience.revision-context.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-a11y.versioning.switch-branch
+    path: specs/user-stories/US-a11y.versioning.switch-branch.feature
+  to:
+    id: REQ-FR-ui.experience.revision-context
+    path: specs/fun-req/REQ-FR-ui.experience.revision-context.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-ui.experience.revision-context
+    path: specs/fun-req/REQ-FR-ui.experience.revision-context.yaml
+  to:
+    id: BR-integrity.branch-protection
+    path: specs/business-rules/BR-integrity.branch-protection.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-git.commits.compare-ontology-versions
+    path: specs/use-cases/UC-git.commits.compare-ontology-versions.puml
+  to:
+    id: REQ-FR-ui.experience.semantic-diff-review
+    path: specs/fun-req/REQ-FR-ui.experience.semantic-diff-review.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-team.reviews.review-merge-request
+    path: specs/use-cases/UC-team.reviews.review-merge-request.puml
+  to:
+    id: REQ-FR-ui.experience.semantic-diff-review
+    path: specs/fun-req/REQ-FR-ui.experience.semantic-diff-review.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-team.comments.discuss-merge-request-changes
+    path: specs/use-cases/UC-team.comments.discuss-merge-request-changes.puml
+  to:
+    id: REQ-FR-ui.experience.semantic-diff-review
+    path: specs/fun-req/REQ-FR-ui.experience.semantic-diff-review.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-git.commits.compare
+    path: specs/user-stories/US-git.commits.compare.feature
+  to:
+    id: REQ-FR-ui.experience.semantic-diff-review
+    path: specs/fun-req/REQ-FR-ui.experience.semantic-diff-review.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-team.reviews.approve
+    path: specs/user-stories/US-team.reviews.approve.feature
+  to:
+    id: REQ-FR-ui.experience.semantic-diff-review
+    path: specs/fun-req/REQ-FR-ui.experience.semantic-diff-review.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-team.comments.mention
+    path: specs/user-stories/US-team.comments.mention.feature
+  to:
+    id: REQ-FR-ui.experience.semantic-diff-review
+    path: specs/fun-req/REQ-FR-ui.experience.semantic-diff-review.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-ui.experience.semantic-diff-review
+    path: specs/fun-req/REQ-FR-ui.experience.semantic-diff-review.yaml
+  to:
+    id: BR-action.merge-request-workflow
+    path: specs/business-rules/BR-action.merge-request-workflow.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-NFR-security.security.byo-llm-endpoint
+    path: specs/nonfun-req/REQ-NFR-security.security.byo-llm-endpoint.yaml
+  to:
+    id: BR-auth.byo-llm-provider-configuration
+    path: specs/business-rules/BR-auth.byo-llm-provider-configuration.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-NFR-security.security.deterministic-gate
+    path: specs/nonfun-req/REQ-NFR-security.security.deterministic-gate.yaml
+  to:
+    id: BR-integrity.agent-autonomy-boundary
+    path: specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-NFR-security.security.llm-excessive-agency-control
+    path: specs/nonfun-req/REQ-NFR-security.security.llm-excessive-agency-control.yaml
+  to:
+    id: BR-integrity.agent-autonomy-boundary
+    path: specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-NFR-security.security.llm-excessive-agency-control
+    path: specs/nonfun-req/REQ-NFR-security.security.llm-excessive-agency-control.yaml
+  to:
+    id: BR-action.hitl-approval
+    path: specs/business-rules/BR-action.hitl-approval.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-NFR-security.security.llm-tool-least-privilege
+    path: specs/nonfun-req/REQ-NFR-security.security.llm-tool-least-privilege.yaml
+  to:
+    id: BR-integrity.agent-autonomy-boundary
+    path: specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-NFR-security.security.llm-tool-least-privilege
+    path: specs/nonfun-req/REQ-NFR-security.security.llm-tool-least-privilege.yaml
+  to:
+    id: BR-integrity.write-path-invariant
+    path: specs/business-rules/BR-integrity.write-path-invariant.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-NFR-security.security.llm-write-human-approval
+    path: specs/nonfun-req/REQ-NFR-security.security.llm-write-human-approval.yaml
+  to:
+    id: BR-action.hitl-approval
+    path: specs/business-rules/BR-action.hitl-approval.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-NFR-security.security.llm-write-human-approval
+    path: specs/nonfun-req/REQ-NFR-security.security.llm-write-human-approval.yaml
+  to:
+    id: BR-integrity.agent-autonomy-boundary
+    path: specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: BR-integrity.agent-autonomy-boundary
+    path: specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml
+  to:
+    id: BR-action.hitl-approval
+    path: specs/business-rules/BR-action.hitl-approval.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: BR-integrity.write-path-invariant
+    path: specs/business-rules/BR-integrity.write-path-invariant.yaml
+  to:
+    id: BR-action.hitl-approval
+    path: specs/business-rules/BR-action.hitl-approval.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: BR-integrity.agent-autonomy-boundary
+    path: specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml
+  to:
+    id: BR-action.merge-request-workflow
+    path: specs/business-rules/BR-action.merge-request-workflow.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: BR-integrity.branch-protection
+    path: specs/business-rules/BR-integrity.branch-protection.yaml
+  to:
+    id: BR-action.merge-request-workflow
+    path: specs/business-rules/BR-action.merge-request-workflow.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-NFR-security.security.byo-llm-endpoint
+    path: specs/nonfun-req/REQ-NFR-security.security.byo-llm-endpoint.yaml
+  to:
+    id: BR-fact.modular-billing
+    path: specs/business-rules/BR-fact.modular-billing.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: BR-action.hitl-approval
+    path: specs/business-rules/BR-action.hitl-approval.yaml
+  to:
+    id: BR-integrity.agent-autonomy-boundary
+    path: specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: BR-integrity.write-path-invariant
+    path: specs/business-rules/BR-integrity.write-path-invariant.yaml
+  to:
+    id: BR-integrity.agent-autonomy-boundary
+    path: specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml
 - type: constrained-by
   status: approved
   from:
@@ -1526,6 +2182,54 @@ relations:
   to:
     id: BR-integrity.branch-protection
     path: specs/business-rules/BR-integrity.branch-protection.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: BR-integrity.agent-autonomy-boundary
+    path: specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml
+  to:
+    id: BR-integrity.branch-protection
+    path: specs/business-rules/BR-integrity.branch-protection.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-FR-api.contract.validation-pr
+    path: specs/fun-req/REQ-FR-api.contract.validation-pr.yaml
+  to:
+    id: BR-integrity.formal-rules-versioned
+    path: specs/business-rules/BR-integrity.formal-rules-versioned.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: BR-integrity.agent-autonomy-boundary
+    path: specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml
+  to:
+    id: BR-integrity.formal-rules-versioned
+    path: specs/business-rules/BR-integrity.formal-rules-versioned.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: BR-integrity.agent-autonomy-boundary
+    path: specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml
+  to:
+    id: BR-integrity.write-path-invariant
+    path: specs/business-rules/BR-integrity.write-path-invariant.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: BR-action.hitl-approval
+    path: specs/business-rules/BR-action.hitl-approval.yaml
+  to:
+    id: BR-integrity.write-path-invariant
+    path: specs/business-rules/BR-integrity.write-path-invariant.yaml
+- type: constrained-by
+  status: approved
+  from:
+    id: REQ-NFR-security.security.deterministic-gate
+    path: specs/nonfun-req/REQ-NFR-security.security.deterministic-gate.yaml
+  to:
+    id: BR-integrity.write-path-invariant
+    path: specs/business-rules/BR-integrity.write-path-invariant.yaml
 - type: decided-by
   status: approved
   from:
@@ -1985,6 +2689,38 @@ relations:
 - type: decided-by
   status: approved
   from:
+    id: REQ-FR-agent.assist.propose-changes
+    path: specs/fun-req/REQ-FR-agent.assist.propose-changes.yaml
+  to:
+    id: ADR-DES.API.write-path-invariant
+    path: specs/adr/ADR-DES.API.write-path-invariant.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-FR-agent.sandbox.create-draft
+    path: specs/fun-req/REQ-FR-agent.sandbox.create-draft.yaml
+  to:
+    id: ADR-DES.API.write-path-invariant
+    path: specs/adr/ADR-DES.API.write-path-invariant.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-NFR-security.security.deterministic-gate
+    path: specs/nonfun-req/REQ-NFR-security.security.deterministic-gate.yaml
+  to:
+    id: ADR-DES.API.write-path-invariant
+    path: specs/adr/ADR-DES.API.write-path-invariant.md
+- type: decided-by
+  status: approved
+  from:
+    id: BR-integrity.agent-autonomy-boundary
+    path: specs/business-rules/BR-integrity.agent-autonomy-boundary.yaml
+  to:
+    id: ADR-DES.API.write-path-invariant
+    path: specs/adr/ADR-DES.API.write-path-invariant.md
+- type: decided-by
+  status: approved
+  from:
     id: REQ-NFR-data.reliability.account-closure-retention
     path: specs/nonfun-req/REQ-NFR-data.reliability.account-closure-retention.yaml
   to:
@@ -2121,6 +2857,14 @@ relations:
 - type: decided-by
   status: approved
   from:
+    id: REQ-FR-agent.model.retrieve
+    path: specs/fun-req/REQ-FR-agent.model.retrieve.yaml
+  to:
+    id: ADR-DES.DATA.mcp-audit-strategy
+    path: specs/adr/ADR-DES.DATA.mcp-audit-strategy.md
+- type: decided-by
+  status: approved
+  from:
     id: REQ-FR-api.contract.owl-syntax-validation
     path: specs/fun-req/REQ-FR-api.contract.owl-syntax-validation.yaml
   to:
@@ -2219,6 +2963,14 @@ relations:
   from:
     id: REQ-FR-api.contract.validation-pr
     path: specs/fun-req/REQ-FR-api.contract.validation-pr.yaml
+  to:
+    id: ADR-DES.DATA.owl-validation-strategy
+    path: specs/adr/ADR-DES.DATA.owl-validation-strategy.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-FR-agent.rules.validate
+    path: specs/fun-req/REQ-FR-agent.rules.validate.yaml
   to:
     id: ADR-DES.DATA.owl-validation-strategy
     path: specs/adr/ADR-DES.DATA.owl-validation-strategy.md
@@ -2790,6 +3542,22 @@ relations:
   to:
     id: ADR-DES.INFRA.vedo-cli-diagnostics-entrypoint
     path: specs/adr/ADR-DES.INFRA.vedo-cli-diagnostics-entrypoint.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-FR-agent.model.retrieve
+    path: specs/fun-req/REQ-FR-agent.model.retrieve.yaml
+  to:
+    id: ADR-DES.INTEGRATION.mcp-server-query-adoption
+    path: specs/adr/ADR-DES.INTEGRATION.mcp-server-query-adoption.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-FR-agent.assist.propose-changes
+    path: specs/fun-req/REQ-FR-agent.assist.propose-changes.yaml
+  to:
+    id: ADR-DES.INTEGRATION.mcp-server-query-adoption
+    path: specs/adr/ADR-DES.INTEGRATION.mcp-server-query-adoption.md
 - type: decided-by
   status: approved
   from:
@@ -3788,8 +4556,8 @@ relations:
     id: REQ-NFR-stack.maintainability.ui-design-tool
     path: specs/nonfun-req/REQ-NFR-stack.maintainability.ui-design-tool.yaml
   to:
-    id: ADR-DES.UI.design-system-contract
-    path: specs/adr/ADR-DES.UI.design-system-contract.md
+    id: ADR-IMPL.PROCESS.ui-design-pencil-adoption
+    path: specs/adr/ADR-IMPL.PROCESS.ui-design-pencil-adoption.md
 - type: decided-by
   status: approved
   from:
@@ -3830,6 +4598,22 @@ relations:
   to:
     id: ADR-IMPL.STACK.frontend-vue-strategy
     path: specs/adr/ADR-IMPL.STACK.frontend-vue-strategy.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-FR-process.workflow.linting-static-analysis
+    path: specs/fun-req/REQ-FR-process.workflow.linting-static-analysis.yaml
+  to:
+    id: ADR-IMPL.STACK.lefthook-adoption
+    path: specs/adr/ADR-IMPL.STACK.lefthook-adoption.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-FR-process.workflow.ci-cd-procedures
+    path: specs/fun-req/REQ-FR-process.workflow.ci-cd-procedures.yaml
+  to:
+    id: ADR-IMPL.STACK.lefthook-adoption
+    path: specs/adr/ADR-IMPL.STACK.lefthook-adoption.md
 - type: decided-by
   status: approved
   from:
@@ -3934,102 +4718,62 @@ relations:
   to:
     id: ADR-IMPL.SUP.ticket-operations-channels
     path: specs/adr/ADR-IMPL.SUP.ticket-operations-channels.md
-- type: decided-by
+- type: verified-by
   status: approved
   from:
-    id: REQ-FR-ui.experience.gui-implementation
-    path: specs/fun-req/REQ-FR-ui.experience.gui-implementation.yaml
+    id: REQ-FR-api.contract.rest-gitlab-alignment
+    path: specs/fun-req/REQ-FR-api.contract.rest-gitlab-alignment.yaml
   to:
-    id: ADR-DES.UI.design-system-contract
-    path: specs/adr/ADR-DES.UI.design-system-contract.md
-- type: decided-by
-  status: proposed
+    id: TC-api.integration.rest
+    path: specs/qa/TC-api.integration.rest.feature
+- type: verified-by
+  status: approved
   from:
-    id: REQ-FR-ui.experience.revision-context
-    path: specs/fun-req/REQ-FR-ui.experience.revision-context.yaml
+    id: REQ-FR-api.contract.rest-gitlab-alignment
+    path: specs/fun-req/REQ-FR-api.contract.rest-gitlab-alignment.yaml
   to:
-    id: ADR-DES.UI.merge-request-review-ui-strategy
-    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
-- type: decided-by
-  status: proposed
+    id: TC-api.sparql.execute
+    path: specs/qa/TC-api.sparql.execute.feature
+- type: verified-by
+  status: approved
   from:
-    id: REQ-FR-ui.experience.commit-propose-changes
-    path: specs/fun-req/REQ-FR-ui.experience.commit-propose-changes.yaml
+    id: REQ-FR-ui.experience.graph-navigation
+    path: specs/fun-req/REQ-FR-ui.experience.graph-navigation.yaml
   to:
-    id: ADR-DES.UI.merge-request-review-ui-strategy
-    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
-- type: decided-by
-  status: proposed
+    id: TC-browse.graph.view
+    path: specs/qa/TC-browse.graph.view.feature
+- type: verified-by
+  status: approved
   from:
-    id: REQ-FR-ui.experience.semantic-diff-review
-    path: specs/fun-req/REQ-FR-ui.experience.semantic-diff-review.yaml
+    id: REQ-FR-process.workflow.e2e-testing
+    path: specs/fun-req/REQ-FR-process.workflow.e2e-testing.yaml
   to:
-    id: ADR-DES.UI.merge-request-review-ui-strategy
-    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
-- type: decided-by
-  status: proposed
+    id: TC-editor.classes.full-cycle
+    path: specs/qa/TC-editor.classes.full-cycle.feature
+- type: verified-by
+  status: approved
   from:
-    id: REQ-FR-ui.experience.merge-request-detail
-    path: specs/fun-req/REQ-FR-ui.experience.merge-request-detail.yaml
+    id: REQ-FR-data.model.versioning
+    path: specs/fun-req/REQ-FR-data.model.versioning.yaml
   to:
-    id: ADR-DES.UI.merge-request-review-ui-strategy
-    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
-- type: decided-by
-  status: proposed
+    id: TC-git.branches.switch-rollback
+    path: specs/qa/TC-git.branches.switch-rollback.feature
+- type: verified-by
+  status: approved
   from:
-    id: REQ-FR-ui.experience.merge-request-checks
-    path: specs/fun-req/REQ-FR-ui.experience.merge-request-checks.yaml
+    id: REQ-FR-integration.boundary.collaboration
+    path: specs/fun-req/REQ-FR-integration.boundary.collaboration.yaml
   to:
-    id: ADR-DES.UI.merge-request-review-ui-strategy
-    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
-- type: decided-by
-  status: proposed
+    id: TC-team.comments.flow
+    path: specs/qa/TC-team.comments.flow.feature
+- type: verified-by
+  status: approved
   from:
-    id: REQ-FR-ui.experience.review-decisions
-    path: specs/fun-req/REQ-FR-ui.experience.review-decisions.yaml
+    id: REQ-FR-integration.boundary.collaboration
+    path: specs/fun-req/REQ-FR-integration.boundary.collaboration.yaml
   to:
-    id: ADR-DES.UI.merge-request-review-ui-strategy
-    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
-- type: decided-by
-  status: proposed
-  from:
-    id: REQ-FR-ui.experience.notification-inbox
-    path: specs/fun-req/REQ-FR-ui.experience.notification-inbox.yaml
-  to:
-    id: ADR-DES.UI.merge-request-review-ui-strategy
-    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
-- type: decided-by
-  status: proposed
-  from:
-    id: REQ-FR-ui.experience.command-palette
-    path: specs/fun-req/REQ-FR-ui.experience.command-palette.yaml
-  to:
-    id: ADR-DES.UI.merge-request-review-ui-strategy
-    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
-- type: decided-by
-  status: proposed
-  from:
-    id: REQ-FR-ui.experience.entity-history
-    path: specs/fun-req/REQ-FR-ui.experience.entity-history.yaml
-  to:
-    id: ADR-DES.UI.merge-request-review-ui-strategy
-    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
-- type: decided-by
-  status: proposed
-  from:
-    id: REQ-FR-ui.experience.ontology-overview
-    path: specs/fun-req/REQ-FR-ui.experience.ontology-overview.yaml
-  to:
-    id: ADR-DES.UI.merge-request-review-ui-strategy
-    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
-- type: decided-by
-  status: proposed
-  from:
-    id: REQ-FR-ui.experience.release-publishing
-    path: specs/fun-req/REQ-FR-ui.experience.release-publishing.yaml
-  to:
-    id: ADR-DES.UI.merge-request-review-ui-strategy
-    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
+    id: TC-team.comments.parallel
+    path: specs/qa/TC-team.comments.parallel.feature
 unresolved: []
 legacy:
   source: .ai-factory/traceability/traceability.ttl
@@ -4084,98 +4828,98 @@ legacy:
     verifiedBy: 117
   verifiedBy:
   - requirement: REQ-FR-api.contract.class-hierarchy-accuracy
-    test_path: src/services/ontology-service/tests/class_integration_test.rs
+    test_path: apps/services/ontology-service/tests/class_integration_test.rs
   - requirement: REQ-FR-api.contract.gradual-rollback
-    test_path: src/services/api-gateway/handlers/rollback_p0_test.go
+    test_path: apps/services/api-gateway/handlers/rollback_p0_test.go
   - requirement: REQ-FR-api.contract.llm-policy
-    test_path: src/services/api-gateway/middleware/deprecation_test.go
+    test_path: apps/services/api-gateway/middleware/deprecation_test.go
   - requirement: REQ-FR-api.contract.pre-save-validation
-    test_path: src/services/ontology-service/tests/validation_integration_test.rs
+    test_path: apps/services/ontology-service/tests/validation_integration_test.rs
   - requirement: REQ-FR-api.contract.suggestion-confidence-threshold
-    test_path: src/services/ai-orchestration-service/suggestion_p0_test.go
+    test_path: apps/services/ai-orchestration-service/suggestion_p0_test.go
   - requirement: REQ-FR-api.contract.validation-import
-    test_path: src/services/ontology-service/tests/validation_p0_test.rs
+    test_path: apps/services/ontology-service/tests/validation_p0_test.rs
   - requirement: REQ-FR-data.model.versioning
-    test_path: src/services/versioning-service/tests/delta_integration_test.rs
+    test_path: apps/services/versioning-service/tests/delta_integration_test.rs
   - requirement: REQ-FR-org.organization.group-crud
     test_path: apps/services/frontend/src/__tests__/CreateGroupPage.spec.ts
   - requirement: REQ-FR-org.organization.group-crud
     test_path: apps/services/frontend/src/__tests__/GroupDetailPage.spec.ts
   - requirement: REQ-FR-org.organization.group-crud
-    test_path: src/services/auth-service/org/org_grpc_test.go
+    test_path: apps/services/auth-service/org/org_grpc_test.go
   - requirement: REQ-FR-org.organization.group-crud
-    test_path: src/services/auth-service/org/org_hierarchy_test.go
+    test_path: apps/services/auth-service/org/org_hierarchy_test.go
   - requirement: REQ-FR-org.organization.group-crud
-    test_path: src/services/auth-service/org/org_roles_test.go
+    test_path: apps/services/auth-service/org/org_roles_test.go
   - requirement: REQ-FR-org.organization.group-crud
-    test_path: src/services/auth-service/org/org_test.go
+    test_path: apps/services/auth-service/org/org_test.go
   - requirement: REQ-FR-org.organization.group-crud
-    test_path: tests/e2e/playwright/pages/groups.page.ts
+    test_path: tests/e2e/pages/groups.page.ts
   - requirement: REQ-FR-org.organization.group-crud
-    test_path: tests/e2e/playwright/tests/graphql-fixtures.ts
+    test_path: tests/e2e/specs/graphql-fixtures.ts
   - requirement: REQ-FR-ui.experience.abox-editor
-    test_path: src/services/ontology-service/tests/individual_integration_test.rs
+    test_path: apps/services/ontology-service/tests/individual_integration_test.rs
   - requirement: REQ-FR-ui.experience.gui-implementation
     test_path: apps/services/frontend/src/__tests__/useI18n.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: src/services/frontend/src/__tests__/AnnotationDialog.spec.ts
+    test_path: apps/services/frontend/src/__tests__/AnnotationDialog.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: src/services/frontend/src/__tests__/CreateClassDialog.spec.ts
+    test_path: apps/services/frontend/src/__tests__/CreateClassDialog.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: src/services/frontend/src/__tests__/CreateIndividualDialog.spec.ts
+    test_path: apps/services/frontend/src/__tests__/CreateIndividualDialog.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: src/services/frontend/src/__tests__/CreatePropertyDialog.spec.ts
+    test_path: apps/services/frontend/src/__tests__/CreatePropertyDialog.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: src/services/frontend/src/__tests__/DashboardPage.spec.ts
+    test_path: apps/services/frontend/src/__tests__/DashboardPage.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: src/services/frontend/src/__tests__/DeploymentsPage.spec.ts
+    test_path: apps/services/frontend/src/__tests__/DeploymentsPage.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: src/services/frontend/src/__tests__/MergeRequestsPage.spec.ts
+    test_path: apps/services/frontend/src/__tests__/MergeRequestsPage.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: src/services/frontend/src/__tests__/MetricsPage.spec.ts
+    test_path: apps/services/frontend/src/__tests__/MetricsPage.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: src/services/frontend/src/__tests__/MfaChallengeDialog.spec.ts
+    test_path: apps/services/frontend/src/__tests__/MfaChallengeDialog.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: src/services/frontend/src/__tests__/Navigation.spec.ts
+    test_path: apps/services/frontend/src/__tests__/Navigation.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: src/services/frontend/src/__tests__/PublishSnapshotDialog.spec.ts
+    test_path: apps/services/frontend/src/__tests__/PublishSnapshotDialog.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: src/services/frontend/src/__tests__/ValidationPage.spec.ts
+    test_path: apps/services/frontend/src/__tests__/ValidationPage.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: tests/e2e/playwright/tests/api/rest/api-gateway-full.spec.ts
+    test_path: tests/e2e/specs/api/rest/api-gateway-full.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: tests/e2e/playwright/tests/gui/pages/dashboard-navigation.spec.ts
+    test_path: tests/e2e/specs/gui/smoke/dashboard-navigation.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: tests/e2e/playwright/tests/gui/pages/dashboard-wiring.spec.ts
+    test_path: tests/e2e/specs/gui/smoke/dashboard-wiring.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: tests/e2e/playwright/tests/gui/pages/deployments-page.spec.ts
+    test_path: tests/e2e/specs/gui/smoke/deployments-page.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: tests/e2e/playwright/tests/gui/pages/groups-page.spec.ts
+    test_path: tests/e2e/specs/gui/smoke/groups-page.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: tests/e2e/playwright/tests/gui/pages/members-page.spec.ts
+    test_path: tests/e2e/specs/gui/smoke/members-page.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: tests/e2e/playwright/tests/gui/pages/merge-requests-page.spec.ts
+    test_path: tests/e2e/specs/gui/smoke/merge-requests-page.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: tests/e2e/playwright/tests/gui/pages/metrics-page.spec.ts
+    test_path: tests/e2e/specs/gui/smoke/metrics-page.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: tests/e2e/playwright/tests/gui/pages/projects-page.spec.ts
+    test_path: tests/e2e/specs/gui/smoke/projects-page.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: tests/e2e/playwright/tests/gui/pages/sparql-gui.spec.ts
+    test_path: tests/e2e/specs/gui/smoke/sparql-gui.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: tests/e2e/playwright/tests/gui/pages/validation-page.spec.ts
+    test_path: tests/e2e/specs/gui/smoke/validation-page.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
-    test_path: tests/e2e/playwright/tests/gui/pages/versioning-tabs.spec.ts
+    test_path: tests/e2e/specs/gui/smoke/versioning-tabs.spec.ts
   - requirement: REQ-NFR-security.functional-suitability.incident-secret-rotation
-    test_path: src/cli/secret_rotation_test.go
+    test_path: apps/vedo-cli/secret_rotation_test.go
   - requirement: REQ-NFR-security.functional-suitability.organization-access-model
     test_path: apps/services/auth-service/org/org_visibility_test.go
   - requirement: REQ-NFR-security.reliability.emergency-policy-disable
-    test_path: src/cli/emergency_policy_disable_test.go
+    test_path: apps/vedo-cli/emergency_policy_disable_test.go
   - requirement: REQ-NFR-security.security.audit-access-audit
-    test_path: src/cli/internal/audit/audit_log_test.go
+    test_path: apps/vedo-cli/internal/audit/audit_log_test.go
   - requirement: REQ-NFR-security.security.audit-encryption
     test_path: tests/security/authorization/p0_security_placeholder_test.go
   - requirement: REQ-NFR-security.security.doc-extract-security
-    test_path: src/services/document-extractor/security_p0_test.py
+    test_path: apps/services/document-extractor/security_p0_test.py
   unresolvedValidates: 74
   reductionReason: TTL links code and test files that are not SDD artifacts; they are preserved in legacy.verifiedBy and not emitted as relations. SDD relations are generated from the corpus by build_traceability.py.

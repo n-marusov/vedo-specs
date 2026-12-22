@@ -84,9 +84,9 @@ gates:
     blocking: true
     checks:
       - name: e2e
-        command: "cd tests/e2e && pnpm exec playwright test"
+        command: "bash tests/e2e/scripts/run-ci.sh"
         target: "100% pass"
-        scope: "P0 сценарии"
+        scope: "активные API и GUI сценарии"
 
   - id: GATE-NFR
     stage: release

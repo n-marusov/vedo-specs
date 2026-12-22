@@ -2,7 +2,7 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 632,
+    "artifacts": 638,
     "contracts": 11,
     "registrations": 268,
     "ADR": 133,
@@ -14,8 +14,8 @@
     "NFR": 156,
     "TC": 7,
     "THREAT": 4,
-    "UC": 55,
-    "US": 92
+    "UC": 56,
+    "US": 97
   },
   "artifacts": [
     {
@@ -8100,6 +8100,26 @@
       ]
     },
     {
+      "id": "UC-io.ontology.generate-and-refine-ontology",
+      "type": "UC",
+      "path": "specs/use-cases/UC-io.ontology.generate-and-refine-ontology.puml",
+      "sha256": "fdc1a53d1ec8ceed8e181a2cca523108ded41f1c72da8a13a780f56e5dcdd6cf",
+      "title": "UC-io.ontology.generate-and-refine-ontology: Генерировать и уточнять онтологию с помощью LLM",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-io.ontology.generate-and-refine-ontology",
+        "US-io.ontology.ai-completion",
+        "US-io.ontology.ai-property-suggestions",
+        "US-io.ontology.create-nl-to-owl",
+        "US-io.ontology.iterative-refinement",
+        "VF14",
+        "VF14.1"
+      ]
+    },
+    {
       "id": "UC-io.publish.publish-ontology-snapshot",
       "type": "UC",
       "path": "specs/use-cases/UC-io.publish.publish-ontology-snapshot.puml",
@@ -8710,6 +8730,21 @@
       "path": "specs/user-stories/US-abox.individuals.create.feature",
       "sha256": "6f4010e132543124bab167c0a7011de81a7d5b66e863ee2ffe58d8dc7dd249cc",
       "title": "Создание индивида класса с заполнением свойств",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.manage-individual-lifecycle",
+        "VF4"
+      ]
+    },
+    {
+      "id": "US-abox.individuals.delete",
+      "type": "US",
+      "path": "specs/user-stories/US-abox.individuals.delete.feature",
+      "sha256": "c1c00d65d6aa2fabe20746385ba634cd5ef614b64237b54487fa64950163eac8",
+      "title": "Удаление индивида из онтологии",
       "status": null,
       "maturity": "to be",
       "priority": "P1",
@@ -9515,6 +9550,66 @@
       ]
     },
     {
+      "id": "US-io.ontology.ai-completion",
+      "type": "US",
+      "path": "specs/user-stories/US-io.ontology.ai-completion.feature",
+      "sha256": "6c4024176021c004f4e86c110b3043a956ef178f1dd417bc05d4d40ed015f2ba",
+      "title": "AI-подсказки классов",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-io.ontology.generate-and-refine-ontology",
+        "VF14.3"
+      ]
+    },
+    {
+      "id": "US-io.ontology.ai-property-suggestions",
+      "type": "US",
+      "path": "specs/user-stories/US-io.ontology.ai-property-suggestions.feature",
+      "sha256": "10f9901b5a3134a8d4405c9cd14baebce7ce7c18a19d36ed65cf35822e9fecbf",
+      "title": "AI-подсказки свойств",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-io.ontology.generate-and-refine-ontology",
+        "VF14.3"
+      ]
+    },
+    {
+      "id": "US-io.ontology.create-nl-to-owl",
+      "type": "US",
+      "path": "specs/user-stories/US-io.ontology.create-nl-to-owl.feature",
+      "sha256": "59ed6a05d809f785f4088074c85da1a7499cb8e36633fa2c0cd0401b123b5d3b",
+      "title": "Генерация онтологии из NL-описания",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-io.ontology.generate-and-refine-ontology",
+        "VF14.1"
+      ]
+    },
+    {
+      "id": "US-io.ontology.iterative-refinement",
+      "type": "US",
+      "path": "specs/user-stories/US-io.ontology.iterative-refinement.feature",
+      "sha256": "88960ce0d256016a5f1538869dd9653ef3f60d3fe606a04812939aef6eacadf7",
+      "title": "Итеративное уточнение сгенерированной онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-io.ontology.generate-and-refine-ontology",
+        "VF14.2"
+      ]
+    },
+    {
       "id": "US-io.publish.snapshot",
       "type": "US",
       "path": "specs/user-stories/US-io.publish.snapshot.feature",
@@ -9875,7 +9970,7 @@
       "id": "gates",
       "type": "GATES",
       "path": "specs/qa/gates.yaml",
-      "sha256": "3b7a19a180900d021eba2cbd31d2ddb5fe8b9429745e310754c5bcc0f8caa2ff",
+      "sha256": "c57c8779770ed10bf64c7b3733b81916879ecb2fd4d7fa8ccfb187d6d9466efa",
       "title": null,
       "status": null,
       "maturity": null,

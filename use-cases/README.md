@@ -113,7 +113,7 @@ Markdown-карточки нет: метаданные и потоки фикс�
 | `diagnostics` | `VF9` | `trace` | Диагностика инцидентов по trace_id |
 | `editor` | `VF2` | `annotations`, `classes`, `properties`, `rules` | Редактор TBox: классы, свойства, аннотации, правила |
 | `git` | `VF3` | `branches`, `commits` | Версионирование: коммиты, ветки, diff, rollback |
-| `io` | `VF8` | `document`, `export`, `forms`, `import`, `publish`, `reports`, `xlsx` | Импорт/экспорт: документы, XLSX, Turtle, публикация, отчёты |
+| `io` | `VF8` | `document`, `export`, `forms`, `import`, `ontology`, `publish`, `reports`, `xlsx` | Импорт/экспорт: документы, XLSX, Turtle, публикация, отчёты, LLM-генерация |
 | `metrics` | `VF7` | `analytics` | Метрики и аналитика онтологии |
 | `ops` | `VF9` | `operations` | Эксплуатационные операции (резерв L1, пока нет US/UC) |
 | `org` | `VF17` | `groups`, `projects` | Организационная модель: группы и проекты |

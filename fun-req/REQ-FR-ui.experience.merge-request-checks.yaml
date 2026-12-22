@@ -1,0 +1,72 @@
+id: REQ-FR-ui.experience.merge-request-checks
+title: "Результаты валидации как Checks в Merge Request с блокировкой merge"
+status: proposed
+class: to be
+priority: P1
+function:
+- VF3.3
+- VF16.3
+channel: GUI
+summary: >
+  Валидация изменений отображается в MR как список Checks со статусами pass / fail / warn;
+  блокирующие ошибки запрещают merge, предупреждения не блокируют, история проверок
+  сохраняется в комментариях MR.
+topics: [ui, merge-request, validation, checks]
+keyFacts:
+- id: F1
+  fact: "Валидация запускается автоматически при создании MR, результаты отображаются в интерфейсе MR."
+  source: REQ-FR-api.contract.validation-pr
+- id: F2
+  fact: "Блокирующие ошибки блокируют merge; информационные предупреждения отображаются, но не блокируют."
+  source: REQ-FR-api.contract.validation-pr
+- id: F3
+  fact: "История валидации сохраняется в комментариях MR."
+  source: REQ-FR-api.contract.validation-pr
+- id: F4
+  fact: "Блокирующие ошибки и предупреждения разделены визуально и текстом; кнопка продолжения/merge недоступна при блокирующих ошибках."
+  source: REQ-FR-ui.experience.validation-feedback
+tbd: []
+source:
+  useCase:
+  - UC-team.reviews.review-merge-request
+  - UC-editor.classes.validate-ontology-with-shacl
+  userStory:
+  - US-team.reviews.approve
+  - US-editor.classes.validate-shacl
+  problems: []
+  businessRules:
+  - BR-action.merge-request-workflow
+events:
+- CommitCreated
+related:
+- REQ-FR-api.contract.validation-pr
+- REQ-FR-ui.experience.validation-feedback
+- REQ-FR-ui.experience.validation-fix
+- REQ-FR-ui.experience.merge-request-detail
+description: >
+  Результаты структурной и формальной валидации отображаются на вкладке Checks
+  страницы MR. Каждая проверка показывает статус pass / fail / warn с иконкой и
+  текстом. Блокирующие ошибки отключают Merge и объясняют причину, предупреждения
+  не блокируют слияние. Детали ведут в ValidationPage, история проверок сохраняется
+  в комментариях MR.
+acceptanceCriteria:
+- id: AC-1
+  given: "MR создан и валидация выполнена"
+  when: "открыта вкладка Checks"
+  then: "каждая проверка показывает статус pass / fail / warn, иконку и текст; детали ведут в ValidationPage"
+- id: AC-2
+  given: "есть блокирующая ошибка валидации"
+  when: "пользователь смотрит merge box"
+  then: "кнопка Merge disabled, причина блокировки показана текстом и связана с ошибкой в Checks"
+- id: AC-3
+  given: "есть только предупреждения валидации"
+  when: "открыт MR"
+  then: "предупреждения отображаются, но Merge не заблокирован"
+- id: AC-4
+  given: "открыта вкладка Checks"
+  when: "пользователь запускает повторную проверку"
+  then: "валидация выполняется повторно, статусы обновляются, событие появляется в истории/комментариях MR"
+- id: AC-5
+  given: "статус проверки меняется"
+  when: "пользователь работает со страницей MR"
+  then: "изменение объявляется через aria-live; управление проверками доступно с клавиатуры"

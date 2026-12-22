@@ -1,0 +1,69 @@
+id: REQ-FR-ui.experience.revision-context
+title: "Переключатель контекста ревизии (ветка, тег, коммит) и read-only снимок"
+status: proposed
+class: to be
+priority: P1
+function:
+- VF3.2
+- VF3.4
+channel: GUI
+summary: >
+  Переключатель ревизии в рабочей области показывает ветки, теги и коммиты с поиском;
+  выбор не-HEAD ревизии открывает read-only снимок с баннером и заблокированными
+  действиями редактирования, а выбранный ref синхронизируется с URL.
+topics: [ui, versioning, navigation]
+keyFacts:
+- id: F1
+  fact: "Переключатель содержит ветки, теги и коммиты с поиском по имени и SHA; выбранная ревизия отражается в URL параметром ref."
+  source: ADR-DES.UI.version-context-visibility-strategy
+- id: F2
+  fact: "Для не-HEAD ревизии включается read-only snapshot: баннер, disabled-контролы редактирования и отсутствие mutation-запросов; доступен возврат к рабочей ветке."
+  source: REQ-FR-data.model.versioning
+- id: F3
+  fact: "При несохранённых изменениях переключение контекста требует подтверждения «Commit or discard» и не выполняется до ответа пользователя."
+  source: US-git.branches.create-switch
+- id: F4
+  fact: "Контрол доступен с клавиатуры: listbox/option, стрелки, Enter, Esc, возврат фокуса на trigger; выбранная ревизия объявляется screen reader."
+  source: REQ-NFR-ui.usability.accessibility
+tbd: []
+source:
+  useCase:
+  - UC-git.branches.manage-branch-workflow
+  - UC-team.reviews.review-merge-request
+  userStory:
+  - US-git.branches.create-switch
+  - US-a11y.versioning.switch-branch
+  problems: []
+  businessRules:
+  - BR-integrity.branch-protection
+events: []
+related:
+- REQ-FR-ui.experience.gui-implementation
+- REQ-FR-api.contract.rest-gitlab-alignment
+description: >
+  В рабочей области онтологии пользователь выбирает ветку, тег или коммит через
+  searchable-переключатель. Выбор не-HEAD ревизии открывает read-only снимок:
+  редактирование, сохранение и публикация недоступны, показан баннер и действие
+  возврата к рабочей ветке. Выбранный ref сохраняется в URL для deep link и
+  восстановления контекста.
+acceptanceCriteria:
+- id: AC-1
+  given: "открыта рабочая область онтологии"
+  when: "пользователь открывает переключатель ревизии"
+  then: "список содержит ветки, теги и коммиты; поиск фильтрует элементы по имени и SHA без перезагрузки страницы"
+- id: AC-2
+  given: "выбрана не-HEAD ревизия"
+  when: "контекст загружен"
+  then: "отображён баннер read-only, контролы редактирования disabled с объяснением, mutation-запросы не отправляются, URL содержит ref"
+- id: AC-3
+  given: "открыт read-only снимок"
+  when: "пользователь выбирает возврат к рабочей ветке"
+  then: "редактирование снова доступно, read-only баннер скрыт, параметр ref удалён или обновлён"
+- id: AC-4
+  given: "есть несохранённые изменения"
+  when: "пользователь переключает ревизию"
+  then: "показан диалог подтверждения; контекст не меняется до выбора Commit или Discard"
+- id: AC-5
+  given: "переключатель доступен с клавиатуры"
+  when: "пользователь использует стрелки, Enter, Esc"
+  then: "работают роли listbox/option, фокус возвращается на trigger, screen reader объявляет выбранную ревизию"

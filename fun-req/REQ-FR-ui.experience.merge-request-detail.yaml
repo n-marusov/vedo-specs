@@ -1,0 +1,80 @@
+id: REQ-FR-ui.experience.merge-request-detail
+title: "Страница Merge Request: Conversation, Commits, Changes, Checks, метаданные и merge box"
+status: proposed
+class: to be
+priority: P1
+function:
+- VF3.3
+- VF5.1
+channel: GUI
+summary: >
+  Merge Request открывается на отдельной странице с состоянием, ветками source→target,
+  вкладками Conversation / Commits / Changes / Checks, правой колонкой метаданных,
+  timeline и merge box; конфликт ведёт в ConflictResolver.
+topics: [ui, merge-request, review, versioning]
+keyFacts:
+- id: F1
+  fact: "MR проходит состояния draft → open → approved → merged / closed и отображает source и target ветки."
+  source: ADR-DES.PROCESS.merge-request-strategy
+- id: F2
+  fact: "Страница MR содержит вкладки Conversation, Commits, Changes и Checks; Changes использует Semantic Diff."
+  source: UC-team.reviews.review-merge-request
+- id: F3
+  fact: "Комментарии, @mentions и треды в контексте MR отображаются в Conversation и timeline; решённые треды помечаются."
+  source: UC-team.comments.discuss-merge-request-changes
+- id: F4
+  fact: "Конфликт с целевой веткой отображается как блокирующее состояние и ведёт в ConflictResolver; merge недоступен до разрешения."
+  source: UC-team.reviews.review-merge-request
+tbd: []
+source:
+  useCase:
+  - UC-team.reviews.review-merge-request
+  - UC-team.comments.discuss-merge-request-changes
+  userStory:
+  - US-team.reviews.approve
+  - US-team.comments.mention
+  problems: []
+  businessRules:
+  - BR-action.merge-request-workflow
+events:
+- PullRequestCreated
+- CommentAdded
+- BranchMerged
+related:
+- ADR-DES.PROCESS.merge-request-strategy
+- ADR-DES.API.rest-gitlab-alignment
+- REQ-FR-ui.experience.semantic-diff-review
+- REQ-FR-ui.experience.merge-request-checks
+- REQ-FR-ui.experience.review-decisions
+- REQ-FR-ui.experience.gui-implementation
+description: >
+  Merge Request имеет отдельную страницу. В шапке отображаются заголовок, статус,
+  автор, ревьюеры и ветки source → target. Вкладки Conversation, Commits, Changes и
+  Checks покрывают обсуждение, историю коммитов, Semantic Diff и результаты проверок.
+  Правая колонка содержит метаданные и связанный контекст; внизу расположен merge box
+  с причиной блокировки и ссылкой на разрешение конфликтов.
+acceptanceCriteria:
+- id: AC-1
+  given: "существует Merge Request"
+  when: "пользователь открывает его из списка MR"
+  then: "открывается маршрут /project/:id/merge_requests/:iid; заголовок, state badge, автор, ревьюеры и source→target отображаются"
+- id: AC-2
+  given: "открыта страница MR"
+  when: "пользователь переключает вкладки Conversation, Commits, Changes, Checks"
+  then: "каждая вкладка показывает соответствующий контент; Changes использует Semantic Diff; Checks связан с результатами валидации"
+- id: AC-3
+  given: "открыт MR с комментариями"
+  when: "ревьюер добавляет комментарий с @mention"
+  then: "комментарий появляется в Conversation и timeline с автором и timestamp; упомянутый пользователь получает уведомление"
+- id: AC-4
+  given: "MR имеет конфликт с целевой веткой"
+  when: "открыта страница MR"
+  then: "показано блокирующее состояние конфликта со ссылкой на ConflictResolver; кнопка Merge недоступна"
+- id: AC-5
+  given: "правая колонка метаданных"
+  when: "заполнены assignees, reviewers, связанный тикет и статус валидации"
+  then: "значения отображаются и ведут на соответствующие сущности; при отсутствии данных показан empty state"
+- id: AC-6
+  given: "страница MR открыта с клавиатуры или на узком экране"
+  when: "пользователь переключает вкладки или прокручивает страницу"
+  then: "табы доступны с клавиатуры и имеют ARIA-роли; при ширине 320 px нет горизонтального скролла страницы"

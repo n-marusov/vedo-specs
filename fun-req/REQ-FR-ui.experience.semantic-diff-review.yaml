@@ -1,0 +1,76 @@
+id: REQ-FR-ui.experience.semantic-diff-review
+title: "Semantic Diff как основное представление изменений в Merge Request и сравнении ревизий"
+status: proposed
+class: to be
+priority: P1
+function:
+- VF3.5
+- VF5.1
+channel: GUI
+summary: >
+  Semantic Diff группирует изменения по классам, свойствам, индивидам и аксиомам,
+  показывает статистику и детали, поддерживает фильтры, swap base/target,
+  inline-комментарии, отметку Viewed и вторичный raw Turtle/OWL режим.
+topics: [ui, versioning, semantic-diff, review]
+keyFacts:
+- id: F1
+  fact: "Изменения группируются по категориям Classes / Properties / Individuals / Axioms со счётчиками added / removed / modified; выбор сущности показывает IRI, label и детали изменённых атрибутов/связей."
+  source: UC-git.commits.compare-ontology-versions
+- id: F2
+  fact: "Основной режим — семантический; сырой Turtle/OWL diff доступен как вторичный режим переключения."
+  source: ADR-DES.PROCESS.merge-request-strategy
+- id: F3
+  fact: "К изменению можно привязать inline-комментарий; тред поддерживает ответ, resolve и unresolve."
+  source: UC-team.comments.discuss-merge-request-changes
+- id: F4
+  fact: "Типы и связи в diff используют единый presentation metadata слой (иконки, подписи, семантика)."
+  source: REQ-FR-ui.experience.ontology-mental-model
+tbd: []
+source:
+  useCase:
+  - UC-git.commits.compare-ontology-versions
+  - UC-team.reviews.review-merge-request
+  - UC-team.comments.discuss-merge-request-changes
+  userStory:
+  - US-git.commits.compare
+  - US-team.reviews.approve
+  - US-team.comments.mention
+  problems: []
+  businessRules:
+  - BR-action.merge-request-workflow
+events:
+- CommentAdded
+related:
+- ADR-DES.PROCESS.merge-request-strategy
+- REQ-FR-ui.experience.ontology-mental-model
+- REQ-FR-ui.experience.gui-implementation
+description: >
+  Semantic Diff — основное представление изменений в Merge Request и при сравнении
+  ревизий. Изменения сгруппированы по сущностям онтологии, показывают статистику и
+  детали изменённых атрибутов и связей; доступны фильтры, переключение base/target,
+  вторичный raw Turtle/OWL diff, inline-обсуждение изменений и отметка Viewed.
+acceptanceCriteria:
+- id: AC-1
+  given: "выбраны две ревизии или открыт MR"
+  when: "Semantic Diff загружен"
+  then: "изменения сгруппированы по Classes / Properties / Individuals / Axioms; показаны счётчики added / removed / modified; выбор сущности показывает IRI, label и детали"
+- id: AC-2
+  given: "открыт Semantic Diff"
+  when: "пользователь меняет base/target местами или применяет фильтр"
+  then: "направление сравнения и список изменений обновляются; счётчики соответствуют отфильтрованному набору"
+- id: AC-3
+  given: "открыт Semantic Diff"
+  when: "пользователь переключает режим semantic ↔ raw"
+  then: "по умолчанию открыт semantic; raw показывает сериализованный Turtle/OWL diff как вторичное представление"
+- id: AC-4
+  given: "открыто изменение сущности"
+  when: "ревьюер добавляет inline-комментарий и затем помечает тред решённым"
+  then: "комментарий содержит автора и timestamp; тред сохраняется и меняет состояние resolved/unresolved"
+- id: AC-5
+  given: "открыт MR"
+  when: "пользователь отмечает сущность как Viewed"
+  then: "состояние Viewed сохраняется в рамках MR и восстанавливается при повторном открытии"
+- id: AC-6
+  given: "сравниваются две ветки"
+  when: "пользователь просматривает Semantic Diff"
+  then: "доступна кнопка Create merge request; дерево и вкладки управляются с клавиатуры, статусы не передаются только цветом"

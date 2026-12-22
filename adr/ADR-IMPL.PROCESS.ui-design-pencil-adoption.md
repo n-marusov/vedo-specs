@@ -1,7 +1,7 @@
 # ADR-IMPL.PROCESS.ui-design-pencil-adoption
 
 **Дата:** 2026-05-09
-**Статус:** ПРИНЯТО
+**Статус:** ЗАМЕНЕНО
 **Домен:** platform
 **Поддомен:** architecture
 **Область (AREA):** PROCESS
@@ -10,6 +10,8 @@
 ```text
 REQ-NFR-stack.maintainability.ui-design-tool
 ```
+
+**Заменено:** `ADR-DES.UI.design-system-contract`
 
 **Решение (кратко):** Принять Pencil.dev как единый инструмент для создания wireframes, прототипов и дизайн-спецификаций.
 **Ключевые ограничения:** Простой инструмент для командного проектирования; Экспорт в .pen формат; Интеграция с рабочим процессом HLV

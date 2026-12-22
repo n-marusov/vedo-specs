@@ -1,0 +1,66 @@
+id: REQ-FR-ui.experience.ontology-overview
+title: "Overview онтологии с метриками, активностью и onboarding-checklist"
+status: proposed
+class: to be
+priority: P1
+function:
+- VF17
+- VF1.3
+channel: GUI
+summary: >
+  Страница Overview показывает описание проекта, метрики онтологии, последнюю валидацию,
+  последние коммиты и MR, участников и onboarding-checklist с переходами к реальным действиям.
+topics: [ui, projects, overview, onboarding]
+keyFacts:
+- id: F1
+  fact: "После создания проекта пользователь попадает в workspace; Overview является точкой входа проекта с описанием и быстрыми действиями."
+  source: UC-org.projects.manage-project-lifecycle
+- id: F2
+  fact: "Метрики классов, свойств, индивидов и аксиом доступны в интерфейсе онтологии."
+  source: REQ-FR-ui.experience.gui-implementation
+- id: F3
+  fact: "Валидация отображается с разделением на блокирующие ошибки и предупреждения; результат доступен из Overview."
+  source: REQ-FR-ui.experience.validation-feedback
+- id: F4
+  fact: "Onboarding-checklist предлагает Import ontology, Create class, Validate, Invite members и Publish; шаги ведут на реальные действия и отмечают выполнение."
+  source: REQ-FR-ui.experience.gui-implementation
+tbd: []
+source:
+  useCase:
+  - UC-org.projects.manage-project-lifecycle
+  userStory:
+  - US-org.projects.create
+  problems: []
+  businessRules: []
+events: []
+related:
+- REQ-FR-ui.experience.gui-implementation
+- REQ-FR-ui.experience.usability-metrics
+- REQ-FR-ui.experience.validation-feedback
+description: >
+  Overview — обзорная страница проекта/онтологии: описание, метрики (classes, properties,
+  individuals, axioms), последняя валидация, последние коммиты и Merge Request, участники,
+  документация и onboarding-checklist. Пункты checklist ведут на реальные действия
+  (Import ontology, Create class, Validate, Invite members, Publish), отражают выполнение
+  и могут быть пропущены пользователем.
+acceptanceCriteria:
+- id: AC-1
+  given: "открыт проект онтологии"
+  when: "пользователь переходит на вкладку Overview"
+  then: "отображаются описание, метрики classes / properties / individuals / axioms, последняя валидация, последние коммиты и MR, участники"
+- id: AC-2
+  given: "онтология создана недавно"
+  when: "открыт Overview"
+  then: "onboarding-checklist показывает Import ontology / Create class / Validate / Invite members / Publish; каждый пункт ведёт на соответствующее действие"
+- id: AC-3
+  given: "пользователь выполнил действие из checklist или пропустил onboarding"
+  when: "он возвращается на Overview"
+  then: "выполненный пункт отмечен или checklist скрыт; пропуск не блокирует работу с онтологией"
+- id: AC-4
+  given: "данные загружаются или недоступны"
+  when: "открыт Overview"
+  then: "показаны loading / empty / error состояния; ошибка не скрывает доступные разделы"
+- id: AC-5
+  given: "Overview открыт на узком экране или с клавиатуры"
+  when: "пользователь навигирует по блокам"
+  then: "при ширине 320 px нет горизонтального скролла; интерактивные элементы доступны с клавиатуры и имеют доступные имена"

@@ -3788,8 +3788,8 @@ relations:
     id: REQ-NFR-stack.maintainability.ui-design-tool
     path: specs/nonfun-req/REQ-NFR-stack.maintainability.ui-design-tool.yaml
   to:
-    id: ADR-IMPL.PROCESS.ui-design-pencil-adoption
-    path: specs/adr/ADR-IMPL.PROCESS.ui-design-pencil-adoption.md
+    id: ADR-DES.UI.design-system-contract
+    path: specs/adr/ADR-DES.UI.design-system-contract.md
 - type: decided-by
   status: approved
   from:
@@ -3934,6 +3934,102 @@ relations:
   to:
     id: ADR-IMPL.SUP.ticket-operations-channels
     path: specs/adr/ADR-IMPL.SUP.ticket-operations-channels.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-FR-ui.experience.gui-implementation
+    path: specs/fun-req/REQ-FR-ui.experience.gui-implementation.yaml
+  to:
+    id: ADR-DES.UI.design-system-contract
+    path: specs/adr/ADR-DES.UI.design-system-contract.md
+- type: decided-by
+  status: proposed
+  from:
+    id: REQ-FR-ui.experience.revision-context
+    path: specs/fun-req/REQ-FR-ui.experience.revision-context.yaml
+  to:
+    id: ADR-DES.UI.merge-request-review-ui-strategy
+    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
+- type: decided-by
+  status: proposed
+  from:
+    id: REQ-FR-ui.experience.commit-propose-changes
+    path: specs/fun-req/REQ-FR-ui.experience.commit-propose-changes.yaml
+  to:
+    id: ADR-DES.UI.merge-request-review-ui-strategy
+    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
+- type: decided-by
+  status: proposed
+  from:
+    id: REQ-FR-ui.experience.semantic-diff-review
+    path: specs/fun-req/REQ-FR-ui.experience.semantic-diff-review.yaml
+  to:
+    id: ADR-DES.UI.merge-request-review-ui-strategy
+    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
+- type: decided-by
+  status: proposed
+  from:
+    id: REQ-FR-ui.experience.merge-request-detail
+    path: specs/fun-req/REQ-FR-ui.experience.merge-request-detail.yaml
+  to:
+    id: ADR-DES.UI.merge-request-review-ui-strategy
+    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
+- type: decided-by
+  status: proposed
+  from:
+    id: REQ-FR-ui.experience.merge-request-checks
+    path: specs/fun-req/REQ-FR-ui.experience.merge-request-checks.yaml
+  to:
+    id: ADR-DES.UI.merge-request-review-ui-strategy
+    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
+- type: decided-by
+  status: proposed
+  from:
+    id: REQ-FR-ui.experience.review-decisions
+    path: specs/fun-req/REQ-FR-ui.experience.review-decisions.yaml
+  to:
+    id: ADR-DES.UI.merge-request-review-ui-strategy
+    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
+- type: decided-by
+  status: proposed
+  from:
+    id: REQ-FR-ui.experience.notification-inbox
+    path: specs/fun-req/REQ-FR-ui.experience.notification-inbox.yaml
+  to:
+    id: ADR-DES.UI.merge-request-review-ui-strategy
+    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
+- type: decided-by
+  status: proposed
+  from:
+    id: REQ-FR-ui.experience.command-palette
+    path: specs/fun-req/REQ-FR-ui.experience.command-palette.yaml
+  to:
+    id: ADR-DES.UI.merge-request-review-ui-strategy
+    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
+- type: decided-by
+  status: proposed
+  from:
+    id: REQ-FR-ui.experience.entity-history
+    path: specs/fun-req/REQ-FR-ui.experience.entity-history.yaml
+  to:
+    id: ADR-DES.UI.merge-request-review-ui-strategy
+    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
+- type: decided-by
+  status: proposed
+  from:
+    id: REQ-FR-ui.experience.ontology-overview
+    path: specs/fun-req/REQ-FR-ui.experience.ontology-overview.yaml
+  to:
+    id: ADR-DES.UI.merge-request-review-ui-strategy
+    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
+- type: decided-by
+  status: proposed
+  from:
+    id: REQ-FR-ui.experience.release-publishing
+    path: specs/fun-req/REQ-FR-ui.experience.release-publishing.yaml
+  to:
+    id: ADR-DES.UI.merge-request-review-ui-strategy
+    path: specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md
 unresolved: []
 legacy:
   source: .ai-factory/traceability/traceability.ttl

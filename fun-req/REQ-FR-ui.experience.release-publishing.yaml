@@ -1,0 +1,66 @@
+id: REQ-FR-ui.experience.release-publishing
+title: "Опубликованные снимки как Releases с changelog, diff и неизменяемой публичной ссылкой"
+status: proposed
+class: to be
+priority: P1
+function:
+- VF11.2
+channel: GUI
+summary: >
+  Опубликованные снимки отображаются как Releases с тегом, датой и автором, changelog
+  из коммитов, ссылкой на diff от предыдущего релиза и неизменяемой публичной ссылкой.
+topics: [ui, publish, release, versioning]
+keyFacts:
+- id: F1
+  fact: "Публикация создаёт снимок асинхронно, отображает статус «Публикация выполняется...» и сохраняет предыдущие версии в истории."
+  source: UC-io.publish.publish-ontology-snapshot
+- id: F2
+  fact: "Опубликованный снимок доступен по публичной ссылке без авторизации в read-only режиме."
+  source: ADR-DES.INFRA.ontology-publishing
+- id: F3
+  fact: "API публикации использует project-scoped releases для опубликованных снимков."
+  source: REQ-FR-api.contract.rest-gitlab-alignment
+- id: F4
+  fact: "Публикацию выполняет роль Maintainer+; при ошибке пользователь получает уведомление и может повторить попытку."
+  source: ADR-DES.SECURITY.gitlab-like-organization-model
+tbd: []
+source:
+  useCase:
+  - UC-io.publish.publish-ontology-snapshot
+  userStory:
+  - US-io.publish.snapshot
+  problems: []
+  businessRules: []
+events:
+- OntologyPublished
+- SnapshotCreated
+related:
+- ADR-DES.INFRA.ontology-publishing
+- ADR-DES.INFRA.publishing-extension
+- REQ-FR-ui.experience.gui-implementation
+description: >
+  Опубликованные снимки представляются как Releases: список с тегом, датой, автором и
+  публичной ссылкой. Каждый релиз содержит changelog из коммитов с момента предыдущего
+  релиза и ссылку на Semantic Diff между релизами. Публикация выполняется асинхронно с
+  оптимистичным статусом; предыдущие релизы остаются доступными.
+acceptanceCriteria:
+- id: AC-1
+  given: "в онтологии есть опубликованные снимки"
+  when: "пользователь открывает раздел Releases"
+  then: "отображается список релизов с тегом/версией, датой, автором и публичной ссылкой"
+- id: AC-2
+  given: "существует предыдущий релиз"
+  when: "открыт новый релиз"
+  then: "показан changelog из коммитов между релизами и ссылка на Semantic Diff между ними"
+- id: AC-3
+  given: "пользователь имеет роль Maintainer+"
+  when: "он нажимает Опубликовать"
+  then: "сразу показан статус «Публикация выполняется...»; при успехе статус меняется на «Опубликовано», при ошибке показано уведомление и доступно повторение"
+- id: AC-4
+  given: "релиз опубликован"
+  when: "открыта его публичная ссылка без авторизации"
+  then: "открывается read-only снимок; предыдущие релизы остаются доступными по своим ссылкам"
+- id: AC-5
+  given: "пользователь не имеет роли Maintainer+"
+  when: "он открывает Releases"
+  then: "действие публикации недоступно с объяснением; просмотр истории релизов доступен согласно правам"

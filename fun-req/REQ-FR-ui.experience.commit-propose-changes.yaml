@@ -1,0 +1,74 @@
+id: REQ-FR-ui.experience.commit-propose-changes
+title: "Диалог фиксации изменений с сообщением коммита, сводкой Semantic Diff, выбором ветки и созданием Merge Request"
+status: proposed
+class: to be
+priority: P1
+function:
+- VF3.1
+- VF3.2
+channel: GUI
+summary: >
+  Сохранение изменений открывает диалог коммита с обязательным сообщением и сводкой
+  Semantic Diff; пользователь коммитит в рабочую ветку или создаёт proposal branch
+  с Merge Request, а прямой коммит в защищённую ветку запрещён.
+topics: [ui, versioning, commit, merge-request]
+keyFacts:
+- id: F1
+  fact: "Диалог показывает сводку Semantic Diff (добавлено/изменено/удалено) и не позволяет отправить коммит с пустым сообщением."
+  source: UC-git.commits.manage-commit-history
+- id: F2
+  fact: "Для защищённой ветки main прямой коммит недоступен: доступен только proposal branch с созданием Merge Request."
+  source: BR-action.merge-request-workflow
+- id: F3
+  fact: "Опция проверки перед коммитом: блокирующие ошибки отключают отправку, предупреждения отображаются и не блокируют."
+  source: REQ-FR-ui.experience.validation-feedback
+- id: F4
+  fact: "После успеха показывается Toast со ссылкой на коммит или MR; при ошибке введённые сообщение и выбор сохраняются."
+  source: UC-git.commits.manage-commit-history
+tbd: []
+source:
+  useCase:
+  - UC-git.commits.manage-commit-history
+  - UC-team.reviews.review-merge-request
+  userStory:
+  - US-git.commits.create
+  - US-git.branches.create-switch
+  problems: []
+  businessRules:
+  - BR-action.merge-request-workflow
+  - BR-integrity.branch-protection
+events:
+- CommitCreated
+- PullRequestCreated
+related:
+- REQ-FR-ui.experience.revision-context
+- REQ-FR-api.contract.validation-pr
+- ADR-DES.PROCESS.merge-request-strategy
+description: >
+  Кнопка Save в рабочей области открывает модальный диалог фиксации изменений.
+  Диалог показывает сводку добавленных, изменённых и удалённых сущностей/аксиом,
+  требует непустое сообщение коммита и предлагает коммит в текущую ветку либо
+  создание proposal branch с чекбоксом создания Merge Request. Для защищённой
+  ветки main прямой коммит запрещён. При ошибке диалог сохраняет введённые данные
+  и показывает доступное для screen reader сообщение.
+acceptanceCriteria:
+- id: AC-1
+  given: "в онтологии есть несохранённые изменения"
+  when: "пользователь нажимает Save"
+  then: "открывается диалог коммита со сводкой изменений; кнопка отправки disabled при пустом сообщении"
+- id: AC-2
+  given: "текущая ветка — защищённая main"
+  when: "открыт диалог коммита"
+  then: "вариант Commit to current branch недоступен; доступен только proposal branch с созданием Merge Request; прямой commit-запрос не отправляется"
+- id: AC-3
+  given: "текущая ветка не защищена"
+  when: "пользователь вводит сообщение и подтверждает коммит"
+  then: "создаётся коммит, показывается Toast со ссылкой на коммит; при включённом Open merge request создаётся MR"
+- id: AC-4
+  given: "включена проверка перед коммитом"
+  when: "валидация возвращает блокирующие ошибки либо только предупреждения"
+  then: "при блокирующих ошибках отправка запрещена; при только предупреждениях отправка доступна"
+- id: AC-5
+  given: "диалог открыт с клавиатуры"
+  when: "пользователь нажимает Esc или отправляет форму"
+  then: "фокус удерживается в диалоге, Esc закрывает без потери введённых данных, после закрытия фокус возвращается на Save"

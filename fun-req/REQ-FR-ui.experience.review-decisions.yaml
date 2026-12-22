@@ -1,0 +1,72 @@
+id: REQ-FR-ui.experience.review-decisions
+title: "Решения ревьюера Approve / Request changes / Comment и контроль обязательных одобрений"
+status: proposed
+class: to be
+priority: P1
+function:
+- VF3.3
+- VF5.1
+channel: GUI
+summary: >
+  Ревьюер с ролью Maintainer принимает решение Approve, Request changes или Comment;
+  без обязательных одобрений и пройденных Checks merge заблокирован, а новый коммит
+  сбрасывает устаревшие одобрения.
+topics: [ui, merge-request, review, approvals]
+keyFacts:
+- id: F1
+  fact: "Ревью и merge выполняет роль Maintainer; прямой push в защищённую ветку запрещён для всех ролей."
+  source: BR-action.merge-request-workflow
+- id: F2
+  fact: "Доступны решения Approve, Request changes и Comment; Request changes возвращает MR на доработку."
+  source: UC-team.reviews.review-merge-request
+- id: F3
+  fact: "Новый коммит после одобрения сбрасывает устаревшее одобрение и требует повторного ревью."
+  source: UC-team.reviews.review-merge-request
+- id: F4
+  fact: "Owner управляет членством и ролями; Editor и Viewer не могут выполнять merge."
+  source: ADR-DES.SECURITY.gitlab-like-organization-model
+tbd: []
+source:
+  useCase:
+  - UC-team.reviews.review-merge-request
+  userStory:
+  - US-team.reviews.approve
+  problems: []
+  businessRules:
+  - BR-action.merge-request-workflow
+  - BR-integrity.branch-protection
+events:
+- CommentAdded
+- BranchMerged
+related:
+- ADR-DES.SECURITY.gitlab-like-organization-model
+- ADR-DES.PROCESS.merge-request-strategy
+- REQ-FR-ui.experience.merge-request-detail
+- REQ-FR-ui.experience.merge-request-checks
+description: >
+  На странице MR ревьюер принимает одно из решений: Approve, Request changes или
+  Comment. Решение фиксируется в timeline с автором и временем. Merge доступен только
+  при выполненных обязательных approvals и пройденных Checks; новый коммит сбрасывает
+  устаревшие одобрения. Недостаток прав отображается понятным объяснением без
+  возможности выполнить действие.
+acceptanceCriteria:
+- id: AC-1
+  given: "пользователь имеет роль Maintainer"
+  when: "открыт MR"
+  then: "доступны действия Approve, Request changes, Comment; каждое действие записывается в timeline с автором и timestamp"
+- id: AC-2
+  given: "пользователь имеет роль Editor или Viewer"
+  when: "открыт MR"
+  then: "Approve и Merge недоступны или disabled с объяснением; Comment доступен согласно правам"
+- id: AC-3
+  given: "MR получил Approve"
+  when: "в ветку MR добавлен новый коммит"
+  then: "устаревшее одобрение сбрасывается и MR требует повторного Approve"
+- id: AC-4
+  given: "не хватает обязательного одобрения или есть блокирующая ошибка Checks"
+  when: "пользователь смотрит merge box"
+  then: "кнопка Merge disabled с текстовой причиной; после выполнения условия кнопка становится доступной"
+- id: AC-5
+  given: "ревьюер отправил Request changes"
+  when: "MR обновлён"
+  then: "MR остаётся открытым и помечен возвращённым на доработку до повторного одобрения"

@@ -1,0 +1,68 @@
+id: REQ-FR-ui.experience.notification-inbox
+title: "Персональный Inbox действий: ревью, упоминания, возвраты и ошибки валидации"
+status: proposed
+class: to be
+priority: P1
+function:
+- VF5.5
+channel: GUI
+summary: >
+  Inbox собирает адресованные пользователю действия с фильтрами Review requested /
+  Mentions / Returned / Failed validation / Waiting for me, поддерживает mark read/done
+  и переход к связанному MR, комментарию или проверке.
+topics: [ui, notifications, inbox]
+keyFacts:
+- id: F1
+  fact: "Упоминание @username в комментарии MR доставляет уведомление в центр уведомлений."
+  source: UC-team.comments.discuss-merge-request-changes
+- id: F2
+  fact: "Пользователь получает уведомления об ответах на комментарии и упоминаниях (@username)."
+  source: VF5.5
+- id: F3
+  fact: "Счётчики дашборда (Merge Requests, Reviews, Active Comments) отражают адресованные пользователю действия и ведут в отфильтрованный Inbox."
+  source: REQ-FR-ui.experience.gui-implementation
+- id: F4
+  fact: "Пункт Inbox открывает исходный контекст: MR, ветку, комментарий или результат валидации."
+  source: UC-team.comments.discuss-merge-request-changes
+tbd: []
+source:
+  useCase:
+  - UC-team.comments.discuss-merge-request-changes
+  - UC-team.reviews.review-merge-request
+  userStory:
+  - US-team.comments.mention
+  - US-team.reviews.approve
+  problems: []
+  businessRules: []
+events:
+- CommentAdded
+- PullRequestCreated
+related:
+- REQ-FR-ui.experience.gui-implementation
+- REQ-FR-ui.experience.merge-request-detail
+description: >
+  Inbox — персональная очередь действий пользователя. Элементы фильтруются по Review
+  requested, Mentions, Returned, Failed validation и Waiting for me. Пользователь может
+  отметить элемент прочитанным или выполненным, перейти в исходный MR, комментарий или
+  проверку. Счётчики в шапке и на дашборде синхронизированы с состоянием Inbox.
+acceptanceCriteria:
+- id: AC-1
+  given: "пользователю адресованы уведомления"
+  when: "пользователь открывает Inbox"
+  then: "отображаются элементы с фильтрами Review requested / Mentions / Returned / Failed validation / Waiting for me и непрочитанные выделены"
+- id: AC-2
+  given: "элемент находится в Inbox"
+  when: "пользователь выбирает mark read или mark done"
+  then: "состояние элемента и счётчик непрочитанных обновляются без перезагрузки страницы"
+- id: AC-3
+  given: "элемент относится к MR, комментарию или проверке"
+  when: "пользователь активирует элемент"
+  then: "открывается соответствующий MR, комментарий или результат валидации по deep link"
+- id: AC-4
+  given: "в Inbox нет элементов выбранного фильтра"
+  when: "список загружен"
+  then: "показан empty state с объяснением и безопасным действием; loading и error состояния также предусмотрены"
+- id: AC-5
+  given: "пользователь работает с клавиатуры"
+  when: "он использует j/k и Enter/Esc"
+  then: "фокус перемещается по элементам, Enter открывает контекст, Esc возвращает фокус; число результатов объявляется screen reader"

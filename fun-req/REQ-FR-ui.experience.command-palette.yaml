@@ -1,0 +1,68 @@
+id: REQ-FR-ui.experience.command-palette
+title: "Command palette (Ctrl+K / /) со scope-поиском и действиями"
+status: proposed
+class: to be
+priority: P1
+function:
+- VF1.4
+- VF2.6
+channel: GUI
+summary: >
+  Панель команд открывается по Ctrl+K или / и объединяет поиск по онтологиям, сущностям,
+  MR, коммитам и комментариям с быстрыми действиями New class, Run validation,
+  Open MR и Switch branch.
+topics: [ui, search, navigation, keyboard]
+keyFacts:
+- id: F1
+  fact: "Быстрый поиск классов, свойств и индивидов по названиям и идентификаторам показывает выпадающий список результатов."
+  source: UC-browse.search.search-ontology-elements
+- id: F2
+  fact: "Поиск доступен с клавиатуры; screen reader объявляет количество результатов."
+  source: US-a11y.search.fulltext-keyboard
+- id: F3
+  fact: "Панель поддерживает scope-вкладки Ontologies / Classes / Properties / Individuals / MRs / Commits / Comments и квалификаторы is:open, author:, branch:."
+  source: REQ-FR-ui.experience.gui-implementation
+- id: F4
+  fact: "Команды New class, Run validation, Open MR и Switch branch доступны из панели и выполняют соответствующее действие или навигацию."
+  source: REQ-FR-ui.experience.gui-implementation
+tbd: []
+source:
+  useCase:
+  - UC-browse.search.search-ontology-elements
+  userStory:
+  - US-a11y.search.fulltext-keyboard
+  - US-browse.search.fulltext
+  problems: []
+  businessRules: []
+events: []
+related:
+- ADR-DES.UI.navigation-state-strategy
+- REQ-FR-ui.experience.gui-implementation
+- US-a11y.search.fulltext-keyboard
+description: >
+  Command palette — единая точка навигации и быстрых действий. Открывается по Ctrl+K
+  или /, поддерживает scope-поиск по онтологиям, сущностям, Merge Request, коммитам и
+  комментариям, а также действия New class, Run validation, Open MR и Switch branch.
+  Результаты выбираются с клавиатуры; выбранная сущность открывает карточку, MR —
+  страницу MR, коммит — ревизию.
+acceptanceCriteria:
+- id: AC-1
+  given: "пользователь находится на любом экране приложения"
+  when: "он нажимает Ctrl+K или /"
+  then: "открывается command palette; Esc закрывает её и возвращает фокус на элемент, с которого она открыта"
+- id: AC-2
+  given: "command palette открыта"
+  when: "пользователь переключает scope или вводит квалификатор is:open / author: / branch:"
+  then: "список результатов фильтруется и показывает только соответствующие элементы; при отсутствии результатов показан empty state"
+- id: AC-3
+  given: "есть результаты поиска"
+  when: "пользователь использует стрелки и Enter"
+  then: "активный результат объявляется через aria-activedescendant; Enter открывает сущность, MR, коммит или комментарий"
+- id: AC-4
+  given: "command palette открыта"
+  when: "пользователь выбирает действие New class, Run validation, Open MR или Switch branch"
+  then: "выполняется соответствующее действие или переход; при недоступности действия показано объяснение"
+- id: AC-5
+  given: "результат является онтологической сущностью"
+  when: "элемент отображается в списке"
+  then: "показаны иконка типа, label и IRI сущности в единой визуальной семантике"

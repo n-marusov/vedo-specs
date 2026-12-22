@@ -2,14 +2,14 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 619,
+    "artifacts": 632,
     "contracts": 11,
     "registrations": 268,
-    "ADR": 131,
+    "ADR": 133,
     "BR": 14,
     "C4": 1,
     "DOMAIN": 5,
-    "FR": 153,
+    "FR": 164,
     "GATES": 1,
     "NFR": 156,
     "TC": 7,
@@ -1233,10 +1233,25 @@
       "sources": []
     },
     {
+      "id": "ADR-DES.UI.design-system-contract",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.design-system-contract.md",
+      "sha256": "e6df959f3b9944268c64c1ae5a1402739a8a2b2b589eb81ca5a9085f7ebb2abe",
+      "title": "Контрактная дизайн-система как источник истины UI-дизайна",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "REQ-FR-ui.experience.customization",
+        "REQ-FR-ui.experience.gui-implementation",
+        "REQ-NFR-stack.maintainability.ui-design-tool"
+      ]
+    },
+    {
       "id": "ADR-DES.UI.design-system-customization-strategy",
       "type": "ADR",
       "path": "specs/adr/ADR-DES.UI.design-system-customization-strategy.md",
-      "sha256": "3e9ab91aba0283af02074aad82ea3deef1f9a61bcedbb54e2c3666c9370cfb8e",
+      "sha256": "e8734462cb06b0465747bb43c026405cd0b1b0f7261944e864af3f0c616dafd6",
       "title": "# ADR-DES.UI.design-system-customization-strategy",
       "status": "ПРИНЯТО",
       "maturity": null,
@@ -1303,6 +1318,46 @@
       "sources": []
     },
     {
+      "id": "ADR-DES.UI.merge-request-review-ui-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.UI.merge-request-review-ui-strategy.md",
+      "sha256": "20f7a438ca7f67d112454da2c5ab3e8c31a4ee8237892e48a7fa9398d41a7acd",
+      "title": "UI-стратегия review-цикла Merge Request в стиле GitLab/GitHub",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "ADR-DES.API.rest-gitlab-alignment",
+        "ADR-DES.INFRA.ontology-publishing",
+        "ADR-DES.INFRA.publishing-extension",
+        "ADR-DES.PROCESS.merge-request-strategy",
+        "ADR-DES.SECURITY.gitlab-like-organization-model",
+        "ADR-DES.UI.design-system-contract",
+        "ADR-DES.UI.navigation-state-strategy",
+        "ADR-DES.UI.version-context-visibility-strategy",
+        "ADR-DES.UI.wcag-accessibility-strategy",
+        "BR-action.merge-request-workflow",
+        "BR-integrity.branch-protection",
+        "BR-integrity.write-path-invariant",
+        "REQ-FR-api.contract.validation-pr",
+        "REQ-FR-ui.experience.command-palette",
+        "REQ-FR-ui.experience.commit-propose-changes",
+        "REQ-FR-ui.experience.entity-history",
+        "REQ-FR-ui.experience.gui-implementation",
+        "REQ-FR-ui.experience.merge-request-checks",
+        "REQ-FR-ui.experience.merge-request-detail",
+        "REQ-FR-ui.experience.notification-inbox",
+        "REQ-FR-ui.experience.ontology-mental-model",
+        "REQ-FR-ui.experience.ontology-overview",
+        "REQ-FR-ui.experience.release-publishing",
+        "REQ-FR-ui.experience.review-decisions",
+        "REQ-FR-ui.experience.revision-context",
+        "REQ-FR-ui.experience.semantic-diff-review",
+        "REQ-NFR-ui.usability.accessibility",
+        "REQ-NFR-ui.usability.wcag-mvp-scenarios"
+      ]
+    },
+    {
       "id": "ADR-DES.UI.navigation-state-strategy",
       "type": "ADR",
       "path": "specs/adr/ADR-DES.UI.navigation-state-strategy.md",
@@ -1328,7 +1383,7 @@
       "id": "ADR-DES.UI.public-landing-architecture",
       "type": "ADR",
       "path": "specs/adr/ADR-DES.UI.public-landing-architecture.md",
-      "sha256": "6847875674cfa416ca7c0131df50354e1cf1d631f93a87cbd5db4aa00a60dee3",
+      "sha256": "450b7b0ca25cc255171cb7b381f28288fd70469e27d6a76440e759cc5b9c56f6",
       "title": "# ADR-DES.UI.public-landing-architecture",
       "status": "ПРЕДЛОЖЕНО",
       "maturity": null,
@@ -1470,9 +1525,9 @@
       "id": "ADR-IMPL.PROCESS.ui-design-pencil-adoption",
       "type": "ADR",
       "path": "specs/adr/ADR-IMPL.PROCESS.ui-design-pencil-adoption.md",
-      "sha256": "8b4376574800d9a2576e2ba7acc33c14b69f10163e021d640e8dfac0404c8a82",
+      "sha256": "10d8cc5dfa605df5606dc28800b5fcc3438d8f8bc2796a58f9f005e5abd28910",
       "title": "# ADR-IMPL.PROCESS.ui-design-pencil-adoption",
-      "status": "ПРИНЯТО",
+      "status": "ЗАМЕНЕНО",
       "maturity": null,
       "priority": null,
       "sources": []
@@ -3758,6 +3813,54 @@
       ]
     },
     {
+      "id": "REQ-FR-ui.experience.command-palette",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.command-palette.yaml",
+      "sha256": "b5f5d805f4c250c365f796a882deef2135a48fa493386f76a9add976f00b4adf",
+      "title": "Command palette (Ctrl+K / /) со scope-поиском и действиями",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "keyboard",
+        "navigation",
+        "search",
+        "ui"
+      ],
+      "sources": [
+        "ADR-DES.UI.navigation-state-strategy",
+        "REQ-FR-ui.experience.gui-implementation",
+        "US-a11y.search.fulltext-keyboard",
+        "VF1.4",
+        "VF2.6"
+      ]
+    },
+    {
+      "id": "REQ-FR-ui.experience.commit-propose-changes",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.commit-propose-changes.yaml",
+      "sha256": "d168b188e89a1a24b682038cdde650c276a160d66e17eef6be749d7bb44af315",
+      "title": "Диалог фиксации изменений с сообщением коммита, сводкой Semantic Diff, выбором ветки и созданием Merge Request",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "commit",
+        "merge-request",
+        "ui",
+        "versioning"
+      ],
+      "sources": [
+        "ADR-DES.PROCESS.merge-request-strategy",
+        "BR-action.merge-request-workflow",
+        "BR-integrity.branch-protection",
+        "REQ-FR-api.contract.validation-pr",
+        "REQ-FR-ui.experience.revision-context",
+        "VF3.1",
+        "VF3.2"
+      ]
+    },
+    {
       "id": "REQ-FR-ui.experience.confidence-indicator",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.confidence-indicator.yaml",
@@ -3899,6 +4002,29 @@
       ],
       "sources": [
         "VF1"
+      ]
+    },
+    {
+      "id": "REQ-FR-ui.experience.entity-history",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.entity-history.yaml",
+      "sha256": "6404634b091758a7e32aed4de9e15fe527ed1e64500bc86af7a134381ad98944",
+      "title": "История изменений сущности (History / Blame), постоянные ссылки и Copy IRI",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "entity",
+        "history",
+        "ui",
+        "versioning"
+      ],
+      "sources": [
+        "ADR-DES.UI.navigation-state-strategy",
+        "REQ-FR-ui.experience.revision-context",
+        "REQ-FR-ui.experience.semantic-diff-review",
+        "VF3.4",
+        "VF3.5"
       ]
     },
     {
@@ -4065,8 +4191,8 @@
       "id": "REQ-FR-ui.experience.gui-implementation",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.gui-implementation.yaml",
-      "sha256": "d010b5d5f4213afb397ac1b69da4a6d4701f0dee6086d918a7c021ad64c0eb47",
-      "title": "Реализация GUI согласно дизайну в design/frontend.pen и вызов методов API на клиенте.",
+      "sha256": "02950c7552fbe42d98a6b089626f013502b1743e4f27b389d2bb63fa4bb7be0a",
+      "title": "Реализация GUI согласно дизайну в design/tokens.json, design/manifest.json и design/gui-tree.yaml и вызов методов API на клиенте.",
       "status": "approved",
       "maturity": "as is",
       "priority": "P0",
@@ -4126,6 +4252,58 @@
       ]
     },
     {
+      "id": "REQ-FR-ui.experience.merge-request-checks",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.merge-request-checks.yaml",
+      "sha256": "0b31049ab041e558f6749444273f98c780cfba760e3236a37a5fc84457cbd7ac",
+      "title": "Результаты валидации как Checks в Merge Request с блокировкой merge",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "checks",
+        "merge-request",
+        "ui",
+        "validation"
+      ],
+      "sources": [
+        "BR-action.merge-request-workflow",
+        "REQ-FR-api.contract.validation-pr",
+        "REQ-FR-ui.experience.merge-request-detail",
+        "REQ-FR-ui.experience.validation-feedback",
+        "REQ-FR-ui.experience.validation-fix",
+        "VF16.3",
+        "VF3.3"
+      ]
+    },
+    {
+      "id": "REQ-FR-ui.experience.merge-request-detail",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.merge-request-detail.yaml",
+      "sha256": "6e7e0d0961c3e8a13c894e8cc26a3c116e815eadfea5022c95cd56da1df4086a",
+      "title": "Страница Merge Request: Conversation, Commits, Changes, Checks, метаданные и merge box",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "merge-request",
+        "review",
+        "ui",
+        "versioning"
+      ],
+      "sources": [
+        "ADR-DES.API.rest-gitlab-alignment",
+        "ADR-DES.PROCESS.merge-request-strategy",
+        "BR-action.merge-request-workflow",
+        "REQ-FR-ui.experience.gui-implementation",
+        "REQ-FR-ui.experience.merge-request-checks",
+        "REQ-FR-ui.experience.review-decisions",
+        "REQ-FR-ui.experience.semantic-diff-review",
+        "VF3.3",
+        "VF5.1"
+      ]
+    },
+    {
       "id": "REQ-FR-ui.experience.nl-language-support",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.nl-language-support.yaml",
@@ -4142,6 +4320,26 @@
       ]
     },
     {
+      "id": "REQ-FR-ui.experience.notification-inbox",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.notification-inbox.yaml",
+      "sha256": "848effb3068213e54faa7b93154aac5f11f353e6ab58c9ee41447f6bfec4ca15",
+      "title": "Персональный Inbox действий: ревью, упоминания, возвраты и ошибки валидации",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "inbox",
+        "notifications",
+        "ui"
+      ],
+      "sources": [
+        "REQ-FR-ui.experience.gui-implementation",
+        "REQ-FR-ui.experience.merge-request-detail",
+        "VF5.5"
+      ]
+    },
+    {
       "id": "REQ-FR-ui.experience.ontology-mental-model",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.ontology-mental-model.yaml",
@@ -4155,6 +4353,29 @@
       ],
       "sources": [
         "VF1"
+      ]
+    },
+    {
+      "id": "REQ-FR-ui.experience.ontology-overview",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.ontology-overview.yaml",
+      "sha256": "b10e884434addf56683a1a6a77b5f2316ae06cfab3c8602bf4f158e5d3ed68ce",
+      "title": "Overview онтологии с метриками, активностью и onboarding-checklist",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "onboarding",
+        "overview",
+        "projects",
+        "ui"
+      ],
+      "sources": [
+        "REQ-FR-ui.experience.gui-implementation",
+        "REQ-FR-ui.experience.usability-metrics",
+        "REQ-FR-ui.experience.validation-feedback",
+        "VF1.3",
+        "VF17"
       ]
     },
     {
@@ -4379,6 +4600,100 @@
       ],
       "sources": [
         "VF1"
+      ]
+    },
+    {
+      "id": "REQ-FR-ui.experience.release-publishing",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.release-publishing.yaml",
+      "sha256": "e0ba8247cbf8e0d4bcbcfd6edb5b64a107523c2b930f3b85dda15eeea8acea90",
+      "title": "Опубликованные снимки как Releases с changelog, diff и неизменяемой публичной ссылкой",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "publish",
+        "release",
+        "ui",
+        "versioning"
+      ],
+      "sources": [
+        "ADR-DES.INFRA.ontology-publishing",
+        "ADR-DES.INFRA.publishing-extension",
+        "REQ-FR-ui.experience.gui-implementation",
+        "VF11.2"
+      ]
+    },
+    {
+      "id": "REQ-FR-ui.experience.review-decisions",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.review-decisions.yaml",
+      "sha256": "16ef8274696822cb892432f488ca91bb6721eb742b41fa9837e83a510f7dd569",
+      "title": "Решения ревьюера Approve / Request changes / Comment и контроль обязательных одобрений",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "approvals",
+        "merge-request",
+        "review",
+        "ui"
+      ],
+      "sources": [
+        "ADR-DES.PROCESS.merge-request-strategy",
+        "ADR-DES.SECURITY.gitlab-like-organization-model",
+        "BR-action.merge-request-workflow",
+        "BR-integrity.branch-protection",
+        "REQ-FR-ui.experience.merge-request-checks",
+        "REQ-FR-ui.experience.merge-request-detail",
+        "VF3.3",
+        "VF5.1"
+      ]
+    },
+    {
+      "id": "REQ-FR-ui.experience.revision-context",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.revision-context.yaml",
+      "sha256": "526b43c08f026ec1606ab2d2e00c89adc55eed9e99a5163e4cb7b327f5ee826c",
+      "title": "Переключатель контекста ревизии (ветка, тег, коммит) и read-only снимок",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "navigation",
+        "ui",
+        "versioning"
+      ],
+      "sources": [
+        "BR-integrity.branch-protection",
+        "REQ-FR-api.contract.rest-gitlab-alignment",
+        "REQ-FR-ui.experience.gui-implementation",
+        "VF3.2",
+        "VF3.4"
+      ]
+    },
+    {
+      "id": "REQ-FR-ui.experience.semantic-diff-review",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.semantic-diff-review.yaml",
+      "sha256": "39f59fbc904eb5ac028b61a019fd4b378388d915ea4eb9de7635dd8d4dfbeba8",
+      "title": "Semantic Diff как основное представление изменений в Merge Request и сравнении ревизий",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "review",
+        "semantic-diff",
+        "ui",
+        "versioning"
+      ],
+      "sources": [
+        "ADR-DES.PROCESS.merge-request-strategy",
+        "BR-action.merge-request-workflow",
+        "REQ-FR-ui.experience.gui-implementation",
+        "REQ-FR-ui.experience.ontology-mental-model",
+        "VF3.5",
+        "VF5.1"
       ]
     },
     {

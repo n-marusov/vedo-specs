@@ -447,16 +447,16 @@ VEDO Hub — новый продукт в новой категории («со�
 
 4. **Граф (Vue Flow) — переиспользование из `OntologyWorkspace`, адаптированное под read-only.**
 
-   - Компонент `GraphVisualization` из `ui-kit.lib.pen` (Organism/GraphVisualization)
+   - Компонент `GraphVisualization` из `design/manifest.json` (Organism/GraphVisualization)
    - Vue Flow — уже в стеке, лицензия MIT, используется в `OntologyWorkspace`
    - Адаптация: только чтение, тёмная тема, публичный API данных
 
-5. **Дизайн — сначала Pencil, потом код (Design-first по RULES.md).**
+5. **Дизайн — сначала контракт, потом код (Contract-first по RULES.md).**
 
-   - Новый файл `design/pages/landing.pen`
-   - Импортирует `ui-kit.lib.pen` (алиас `B:`)
-   - Содержит фреймы: `landingHero`, `landingDemoCards`, `landingRoles`, `landingTrust`, `landingFooter`
-   - Размер страницы: 1920×1080 px (FullHD — стандарт всех страниц в `design/pages/`)
+   - Контракт лендинга фиксируется в `design/tokens.json`, `design/manifest.json` и `design/gui-tree.yaml`
+   - Компоненты и состояния используют токены и манифест; legacy-формат не является источником истины
+   - Содержит секции: `landingHero`, `landingDemoCards`, `landingRoles`, `landingTrust`, `landingFooter`
+   - Страница проектируется в 1920×1080 px (FullHD — ориентир для всех страниц)
 
 6. **Граница между M5 (лендинг) и M11 (Public Browse 1.0).**
 
@@ -531,7 +531,7 @@ VEDO Hub — новый продукт в новой категории («со�
 - **Производительность:** лёгкий nginx-фронт без Apollo/Keycloak — ≤ 200 KB, ≤ 10 запросов, Lighthouse ≥ 90
 - **Переиспользование:** `publish-browse-ui` уже существует (не новый сервис); Vue Flow — из того же стека; `public-browse-api` получает чёткую роль
 - **Готовность к M11:** `publish-browse-ui` становится полноценным Public Browse UI в 1.0; лендинг — его естественная точка входа
-- **Design-first:** `landing.pen` в Pencil до кода — соответствует ADR-IMPL.PROCESS.ui-design-pencil-adoption
+- **Contract-first:** дизайн лендинга фиксируется в `design/tokens.json`/`design/manifest.json`/`design/gui-tree.yaml` до кода — соответствует ADR-DES.UI.design-system-contract
 - **Снижение порога входа:** не-эксперт (P4) видит живой граф до регистрации — ключевой «wow-момент»
 
 **Отрицательные:**
@@ -548,7 +548,7 @@ VEDO Hub — новый продукт в новой категории («со�
 
 ## Связанные ADR
 
-- [ADR-IMPL.PROCESS.ui-design-pencil-adoption](ADR-IMPL.PROCESS.ui-design-pencil-adoption.md) — Pencil для дизайна (`landing.pen`)
+- [ADR-DES.UI.design-system-contract](ADR-DES.UI.design-system-contract.md) — contract-first дизайн-система; `ADR-IMPL.PROCESS.ui-design-pencil-adoption` заменён
 - [ADR-IMPL.STACK.frontend-vue-strategy](ADR-IMPL.STACK.frontend-vue-strategy.md) — Vue 3 как стек фронтенда
 - [ADR-DES.API.protocol-stack-strategy](ADR-DES.API.protocol-stack-strategy.md) — gRPC для внутренних вызовов, REST для внешних
 - [ADR-DES.INFRA.monolith-vs-microservices](ADR-DES.INFRA.monolith-vs-microservices.md) — микросервисная архитектура
@@ -556,7 +556,7 @@ VEDO Hub — новый продукт в новой категории («со�
 
 ## Чек-лист реализации
 
-- [ ] 1. Создать `design/pages/landing.pen` (Pencil): hero, карточки демо, роли, trust-секция, footer
+- [ ] 1. Зафиксировать контракт лендинга в `design/tokens.json`/`design/manifest.json`/`design/gui-tree.yaml`: hero, карточки демо, роли, trust-секция, footer
 - [ ] 2. Реализовать статический лендинг `/` в `publish-browse-ui` (Vue 3, ≤ 50 KB JS)
 - [ ] 3. Добавить в `public-browse-api`: `GET /api/v1/public/projects`, `GET /api/v1/public/projects/{slug}`, GraphQL endpoint for graph data
 - [ ] 4. Адаптировать Vue Flow-компонент из `OntologyWorkspace` для read-only публичного просмотра в `/public/{slug}`

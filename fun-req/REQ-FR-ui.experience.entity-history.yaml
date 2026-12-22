@@ -1,0 +1,70 @@
+id: REQ-FR-ui.experience.entity-history
+title: "История изменений сущности (History / Blame), постоянные ссылки и Copy IRI"
+status: proposed
+class: to be
+priority: P1
+function:
+- VF3.4
+- VF3.5
+channel: GUI
+summary: >
+  Для класса, свойства и индивида доступны вкладка History с коммитами и Semantic Diff,
+  указание последнего коммита для каждой аксиомы, deep link на сущность и ревизию,
+  Copy IRI и Permalink.
+topics: [ui, versioning, history, entity]
+keyFacts:
+- id: F1
+  fact: "История коммитов позволяет перейти к конкретному коммиту и увидеть изменение сущности."
+  source: UC-git.commits.manage-commit-history
+- id: F2
+  fact: "Semantic Diff выбранного коммита показывает добавленные, удалённые и изменённые атрибуты/связи сущности."
+  source: UC-git.commits.compare-ontology-versions
+- id: F3
+  fact: "Выбранная сущность и ревизия синхронизируются с URL для deep link и восстановления сессии."
+  source: ADR-DES.UI.navigation-state-strategy
+- id: F4
+  fact: "Действия Copy IRI и Permalink копируют IRI сущности и URL ревизии с сущностью."
+  source: ADR-DES.UI.navigation-state-strategy
+tbd: []
+source:
+  useCase:
+  - UC-git.commits.manage-commit-history
+  - UC-git.commits.compare-ontology-versions
+  userStory:
+  - US-a11y.versioning.commit-history
+  - US-git.commits.compare
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related:
+- ADR-DES.UI.navigation-state-strategy
+- REQ-FR-ui.experience.revision-context
+- REQ-FR-ui.experience.semantic-diff-review
+description: >
+  У класса, свойства и индивида доступна вкладка History: список коммитов с автором,
+  временем и сообщением; выбор коммита показывает Semantic Diff изменения сущности.
+  Для каждой аксиомы отображается последний коммит, который её изменил (аналог Blame).
+  Пользователь может скопировать IRI сущности и постоянную ссылку на ревизию с сущностью;
+  URL восстанавливает выбранный контекст.
+acceptanceCriteria:
+- id: AC-1
+  given: "открыта карточка класса, свойства или индивида"
+  when: "пользователь открывает вкладку History"
+  then: "показан список коммитов с автором, timestamp и сообщением; выбор коммита показывает Semantic Diff этой сущности"
+- id: AC-2
+  given: "у сущности есть аксиомы"
+  when: "открыт режим History / Blame"
+  then: "для каждой аксиомы указан последний изменивший её коммит и доступен переход к его diff"
+- id: AC-3
+  given: "открыта History сущности"
+  when: "пользователь выбирает Copy IRI или Permalink"
+  then: "в буфер обмена копируется IRI сущности либо URL с параметрами ревизии и сущности"
+- id: AC-4
+  given: "открыта постоянная ссылка вида ?ref=...&entity=..."
+  when: "страница загружается"
+  then: "выбранные ревизия и сущность восстанавливаются, история и diff соответствуют этим параметрам"
+- id: AC-5
+  given: "история сущности недоступна или пуста"
+  when: "вкладка открыта"
+  then: "показан явный empty/error state; элементы History доступны с клавиатуры и имеют доступные имена"

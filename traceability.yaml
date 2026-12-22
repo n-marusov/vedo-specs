@@ -1601,94 +1601,6 @@ relations:
 - type: decided-by
   status: approved
   from:
-    id: BR-fact.included-credits
-    path: specs/business-rules/BR-fact.included-credits.yaml
-  to:
-    id: ADR-BIZ.SUP.credit-billing-model
-    path: specs/adr/ADR-BIZ.SUP.credit-billing-model.md
-- type: decided-by
-  status: approved
-  from:
-    id: REQ-FR-integration.boundary.cost-calculation
-    path: specs/fun-req/REQ-FR-integration.boundary.cost-calculation.yaml
-  to:
-    id: ADR-BIZ.SUP.credit-billing-model
-    path: specs/adr/ADR-BIZ.SUP.credit-billing-model.md
-- type: decided-by
-  status: approved
-  from:
-    id: REQ-FR-integration.boundary.provider-rate-sync
-    path: specs/fun-req/REQ-FR-integration.boundary.provider-rate-sync.yaml
-  to:
-    id: ADR-BIZ.SUP.credit-billing-model
-    path: specs/adr/ADR-BIZ.SUP.credit-billing-model.md
-- type: decided-by
-  status: approved
-  from:
-    id: BR-fact.credit-consumption
-    path: specs/business-rules/BR-fact.credit-consumption.yaml
-  to:
-    id: ADR-BIZ.SUP.credit-billing-model
-    path: specs/adr/ADR-BIZ.SUP.credit-billing-model.md
-- type: decided-by
-  status: approved
-  from:
-    id: REQ-FR-ops.operations.credit-zero-block
-    path: specs/fun-req/REQ-FR-ops.operations.credit-zero-block.yaml
-  to:
-    id: ADR-BIZ.SUP.credit-billing-model
-    path: specs/adr/ADR-BIZ.SUP.credit-billing-model.md
-- type: decided-by
-  status: approved
-  from:
-    id: REQ-FR-integration.boundary.credit-top-up
-    path: specs/fun-req/REQ-FR-integration.boundary.credit-top-up.yaml
-  to:
-    id: ADR-BIZ.SUP.credit-billing-model
-    path: specs/adr/ADR-BIZ.SUP.credit-billing-model.md
-- type: decided-by
-  status: approved
-  from:
-    id: REQ-FR-ops.operations.organization-pool
-    path: specs/fun-req/REQ-FR-ops.operations.organization-pool.yaml
-  to:
-    id: ADR-BIZ.SUP.credit-billing-model
-    path: specs/adr/ADR-BIZ.SUP.credit-billing-model.md
-- type: decided-by
-  status: approved
-  from:
-    id: REQ-FR-ops.operations.provider-rate-config
-    path: specs/fun-req/REQ-FR-ops.operations.provider-rate-config.yaml
-  to:
-    id: ADR-BIZ.SUP.credit-billing-model
-    path: specs/adr/ADR-BIZ.SUP.credit-billing-model.md
-- type: decided-by
-  status: approved
-  from:
-    id: REQ-FR-ui.experience.cost-transparency
-    path: specs/fun-req/REQ-FR-ui.experience.cost-transparency.yaml
-  to:
-    id: ADR-BIZ.SUP.credit-billing-model
-    path: specs/adr/ADR-BIZ.SUP.credit-billing-model.md
-- type: decided-by
-  status: approved
-  from:
-    id: REQ-FR-ops.operations.auto-top-up
-    path: specs/fun-req/REQ-FR-ops.operations.auto-top-up.yaml
-  to:
-    id: ADR-BIZ.SUP.credit-billing-model
-    path: specs/adr/ADR-BIZ.SUP.credit-billing-model.md
-- type: decided-by
-  status: approved
-  from:
-    id: REQ-FR-ui.experience.model-cost-awareness
-    path: specs/fun-req/REQ-FR-ui.experience.model-cost-awareness.yaml
-  to:
-    id: ADR-BIZ.SUP.credit-billing-model
-    path: specs/adr/ADR-BIZ.SUP.credit-billing-model.md
-- type: decided-by
-  status: approved
-  from:
     id: REQ-NFR-api.functional-suitability.backward-compatibility
     path: specs/nonfun-req/REQ-NFR-api.functional-suitability.backward-compatibility.yaml
   to:
@@ -3547,14 +3459,6 @@ relations:
   from:
     id: REQ-NFR-security.security.suggestion-privacy
     path: specs/nonfun-req/REQ-NFR-security.security.suggestion-privacy.yaml
-  to:
-    id: ADR-DES.UI.ai-suggestion-ux-strategy
-    path: specs/adr/ADR-DES.UI.ai-suggestion-ux-strategy.md
-- type: decided-by
-  status: approved
-  from:
-    id: BR-fact.suggestion-cost
-    path: specs/business-rules/BR-fact.suggestion-cost.yaml
   to:
     id: ADR-DES.UI.ai-suggestion-ux-strategy
     path: specs/adr/ADR-DES.UI.ai-suggestion-ux-strategy.md

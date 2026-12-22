@@ -19,7 +19,6 @@ REQ-FR-ui.experience.suggestion-interaction
 REQ-FR-data.model.suggestion-history
 REQ-NFR-api.performance-efficiency.suggestion-latency
 REQ-NFR-security.security.suggestion-privacy
-BR-fact.suggestion-cost
 REQ-NFR-ops.maintainability.suggestion-analytics
 ```
 
@@ -61,7 +60,6 @@ VEDO Hub внедряет AI-подсказки связей (F14.3) — фун�
 - `REQ-FR-data.model.suggestion-history`
 - `REQ-NFR-api.performance-efficiency.suggestion-latency`
 - `REQ-NFR-security.security.suggestion-privacy`
-- `BR-fact.suggestion-cost`
 - `REQ-NFR-ops.maintainability.suggestion-analytics`
 
 ## Решение
@@ -299,7 +297,7 @@ ai_suggestions:
 1. **Сложность:** Дополнительный компонент (Suggestion Engine) требует разработки и поддержки.
 2. **Задержка:** Генерация подсказок добавляет время открытия сущности (≤ 7 сек p95).
 3. **Зависимость:** При недоступности LLM подсказки недоступны.
-4. **Стоимость:** Генерация подсказок расходует AI Credits.
+4. **Стоимость:** Генерация подсказок расходует бюджет LLM-провайдера, подключённого организацией (BYO LLM); VEDO не ведёт AI Credits.
 5. **Когнитивная нагрузка:** Пользователь должен оценивать подсказки (хотя и меньше, чем без фильтрации).
 
 **Меры снижения рисков:**
@@ -327,7 +325,7 @@ ai_suggestions:
 - `ADR-IMPL.INTEGRATION.commenting-service-architecture` — архитектура сервиса комментариев (аналогичный паттерн асинхронной загрузки)
 - `ADR-DES.UI.version-context-visibility-strategy` — видимость контекста версии (аналогичный паттерн работы с сущностями)
 - `ADR-DES.UI.ontology-mental-model-strategy` — ментальная модель онтологии (контекст для подсказок)
-- `ADR-BIZ.SUP.credit-billing-model` — модель биллинга AI Credits (для учёта стоимости подсказок)
+- `ADR-BIZ.INFRA.byo-llm-strategy` — BYO LLM: VEDO не ведёт AI Credits; подсказки используют подключённого провайдера
 
 ## Чек-лист реализации
 
@@ -338,7 +336,7 @@ ai_suggestions:
 - [ ] UI Suggestion Panel (список подсказок, индикаторы, кнопки Apply/Reject/Why?)
 - [ ] История подсказок (сохранение, отображение, фильтрация)
 - [ ] Аналитика качества (сбор метрик, дашборд)
-- [ ] Интеграция с биллингом (списание AI Credits за генерацию)
+- [ ] Интеграция с BYO LLM-провайдером (health-check, аудит вызовов)
 - [ ] Документация User Guide: работа с AI-подсказками
 - [ ] A/B тестирование UX (количество подсказок, порог confidence, расположение панели)
 

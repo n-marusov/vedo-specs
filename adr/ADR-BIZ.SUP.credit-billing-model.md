@@ -1,7 +1,7 @@
 # ADR-BIZ.SUP.credit-billing-model
 
 **Дата:** 2026-07-15
-**Статус:** ПРЕДЛОЖЕНО
+**Статус:** ЗАМЕНЕНО
 **Домен:** platform
 **Поддомен:** architecture
 **Область (AREA):** SUP
@@ -9,21 +9,12 @@
 
 ```text
 BR-fact.modular-billing
-BR-fact.included-credits
-REQ-FR-integration.boundary.cost-calculation
-REQ-FR-integration.boundary.provider-rate-sync
-BR-fact.credit-consumption
-REQ-FR-ops.operations.credit-zero-block
-REQ-FR-integration.boundary.credit-top-up
-REQ-FR-ops.operations.organization-pool
-REQ-FR-ops.operations.provider-rate-config
-REQ-FR-ui.experience.cost-transparency
-REQ-FR-ops.operations.auto-top-up
-REQ-FR-ui.experience.model-cost-awareness
 ```
 
 **Решение (кратко):** Внедрить AI Credits Billing System — компонент для управления биллингом AI Assistant, состоящий из следующих элементов:
 **Ключевые ограничения:** - **Смягчение:** Автоматическая синхронизация ежедневно + ручное обновление.; - **Смягчение:** Аудит всех транзакций, возможность ручной корректировки.; - **Смягчение:** Лимиты на пользователей, уведомления администратора.
+
+> **Заменено:** `ADR-BIZ.INFRA.byo-llm-strategy` (2026-12-22). AI Credits Billing System не внедряется; LLM-провайдер подключается по модели BYO.
 
 ## Контекст
 
@@ -64,17 +55,8 @@ VEDO Hub внедряет AI Assistant (M2) с функциями:
 ## Требование-источник
 
 - `BR-fact.modular-billing`
-- `BR-fact.included-credits`
-- `REQ-FR-integration.boundary.cost-calculation`
-- `REQ-FR-integration.boundary.provider-rate-sync`
-- `BR-fact.credit-consumption`
-- `REQ-FR-ops.operations.credit-zero-block`
-- `REQ-FR-integration.boundary.credit-top-up`
-- `REQ-FR-ops.operations.organization-pool`
-- `REQ-FR-ops.operations.provider-rate-config`
-- `REQ-FR-ui.experience.cost-transparency`
-- `REQ-FR-ops.operations.auto-top-up`
-- `REQ-FR-ui.experience.model-cost-awareness`
+
+> Требования, специфичные для AI Credits Billing System, удалены вместе с заменой ADR на `ADR-BIZ.INFRA.byo-llm-strategy`.
 
 ## Решение
 

@@ -1,0 +1,76 @@
+id: REQ-NFR-security.security.byo-llm-endpoint
+title: 'Ограничения безопасности пользовательского LLM endpoint (BYO)'
+status: approved
+class: to be
+priority: P0
+area: security
+function:
+- VF14
+domain: security
+summary: 'Пользовательский LLM endpoint — граница доверия: URL валидируется, секреты защищены, изменения и вызовы аудируются, SSRF-негативные тесты обязательны.'
+topics:
+- security
+- llm
+- infra
+normativeValues:
+- id: NV1
+  metric: audit-coverage
+  target: '100%'
+  phase: MVP
+  current: TBD
+  source: REQ-NFR-security.security.byo-llm-endpoint
+- id: NV2
+  metric: secret-leakage
+  target: '0'
+  phase: MVP
+  current: TBD
+  source: REQ-NFR-security.security.byo-llm-endpoint
+- id: NV3
+  metric: ssrf-negative-tests
+  target: '100% pass'
+  phase: MVP
+  current: TBD
+  source: REQ-NFR-security.security.byo-llm-endpoint
+tbd:
+- TBD-llm-byo-privacy
+- TBD-llm-provider-compat
+quality:
+  characteristic: security
+  subcharacteristic: confidentiality
+  metric: security-controls
+  target: '0 critical findings; 100% negative tests pass'
+  measurement: 'security review и автоматизированные негативные тесты'
+  conditions: 'SaaS и on-premise; профиль BYO LLM настроен администратором'
+source:
+  goals:
+  - G7
+  problems:
+  - P6
+  - P7
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules:
+  - BR-auth.byo-llm-provider-configuration
+related:
+- REQ-FR-infra.platform.byo-llm-provider
+- REQ-FR-api.contract.llm-policy
+description: 'Пользовательский endpoint URL — граница доверия. Система валидирует URL, по умолчанию запрещает обращение к loopback, link-local и частным сетям, если адрес не разрешён политикой egress; использует TLS для внешних endpoint; хранит ключи и секреты в защищённом хранилище и не выводит их в логи и аудит; изменения конфигурации и вызовы LLM аудируются; негативные тесты SSRF обязательны.'
+acceptanceCriteria:
+- id: AC-1
+  metric: audit-coverage
+  target: '100%'
+  verification: 'тест: изменение профиля и вызов LLM создают запись аудита с провайдером, моделью и инициатором'
+- id: AC-2
+  metric: secret-leakage
+  target: '0'
+  verification: 'проверка логов и аудита на наличие API-ключей и секретов'
+- id: AC-3
+  metric: ssrf-negative-tests
+  target: '100% pass'
+  verification: 'набор негативных тестов на loopback, link-local и частные сети'
+- id: AC-4
+  metric: tls-enforcement
+  target: '100% внешних endpoint'
+  verification: 'проверка конфигурации и отказ в сохранении внешнего endpoint без TLS'

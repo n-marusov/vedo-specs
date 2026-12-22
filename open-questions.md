@@ -30,6 +30,7 @@
 | Масштаб производительности | 1 | нет |
 | Маппинг реляционных данных | 1 | нет |
 | Порог пилота MVP | 1 | нет |
+| BYO LLM (провайдер, приватность, совместимость) | 3 | нет |
 
 ## 2. Реестр вопросов
 
@@ -83,6 +84,9 @@
 | `TBD-agent-draft-responsibility` | Кто отвечает за семантику черновика до принятия в рабочий Проект: владелец песочницы, запросивший пользователь или платформа? | [vision.md](vision.md) §2.2 (`VF18`) | `VF18`, `REQ-NFR-security.security.llm-write-human-approval`, `BR-integrity.agent-autonomy-boundary`, `REQ-FR-agent.sandbox.create-draft` | platform-owner | `open` |
 | `TBD-gate-policy-authority` | Кто вправе менять политику детерминированного гейта и как это ограничено: platform admin с аудитом, dual control/security или владелец песочницы? | [vision.md](vision.md) §2.2 (`VF18`) | `VF18`, `ADR-DES.API.write-path-invariant`, `ADR-DES.SECURITY.agent-autonomy-boundary`, `REQ-NFR-security.security.deterministic-gate` | platform-owner + security | `open` |
 | `TBD-agent-pilot-threshold` | Порог метрики пилота «автономный черновик»: фиксированная доля черновиков, принятых без переработки структуры, до пилота или оценка по итогам пилота? | [vision.md](vision.md) §2.2 (`VF18`) | `VF18`, `BR-integrity.agent-autonomy-boundary`, `REQ-FR-agent.sandbox.create-draft` | platform-owner | `open` |
+| `TBD-llm-byo-scope` | Кто настраивает LLM-провайдера (организация / проект / пользователь) и что делать пользователям без своего ключа: guided BYO, ограниченный demo-режим без биллинга или сужение `G5`? | [vision.md](vision.md) §1.5, §2.5, §2.10; `ADR-BIZ.INFRA.byo-llm-strategy` | `REQ-FR-infra.platform.byo-llm-provider`, `G5`, `VF14` | product-owner + platform-owner | `open` |
+| `TBD-llm-byo-privacy` | Как меняются consent, прозрачность и DPA, если LLM-провайдера выбирает пользователь/организация, а не VEDO? | [vision.md](vision.md) §1.7, §2.8 (`A2`); `REQ-FR-api.contract.llm-policy` | `REQ-FR-infra.platform.byo-llm-provider`, `REQ-NFR-security.security.byo-llm-endpoint`, `VF14`, `VF16` | security-lead + legal | `open` |
+| `TBD-llm-provider-compat` | Какие провайдеры и возможности обязательны для BYO: OpenAI-compatible `/v1/chat/completions`, Anthropic, tool calling, streaming, structured output? | [vision.md](vision.md) §2.5; `ADR-DES.API.llm-policy-router-strategy` | `REQ-FR-infra.platform.byo-llm-provider`, `VF14`, `VF16` | domain-architect + tech-lead | `open` |
 
 Правила:
 

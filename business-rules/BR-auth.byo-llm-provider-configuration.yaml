@@ -1,0 +1,23 @@
+id: BR-auth.byo-llm-provider-configuration
+type: auth
+domain: support
+priority: High
+summary: 'Подключать и изменять LLM-провайдера может только администратор организации; переопределение на уровне проекта или пользователя допускается только с его явного разрешения.'
+topics:
+- biz
+- security
+- llm
+parameters: []
+tbd: []
+statement: 'Только администратор организации (роль Owner/Admin) может подключать, изменять и отключать LLM-провайдера. Переопределение провайдера на уровне проекта или пользователя допускается только если это явно разрешено администратором организации; пользователь не может обойти запрет.'
+functions:
+- VF17
+goals:
+- G7
+- G9
+boundaries: 'Действует для SaaS и on-premise; в on-premise локальный endpoint задаётся администратором развёртывания.'
+source: 'Анализ владельца продукта 2026-12-22; vision.md §1.7, §2.10'
+status: approved
+related:
+- REQ-FR-infra.platform.byo-llm-provider
+- REQ-NFR-security.security.byo-llm-endpoint

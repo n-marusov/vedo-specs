@@ -2,16 +2,23 @@ id: BR-fact.modular-billing
 type: fact
 domain: support
 priority: High
-summary: Определить модульную модель биллинга VEDO Hub, разделяющую платформу и AI Assistant.
+summary: 'Биллинг VEDO Hub разделяет платформу и LLM: провайдера оплачивает пользователь или организация по модели BYO.'
 topics:
 - biz
 - sup
+- llm
 parameters: []
 tbd: []
-statement: 'VEDO Hub использует модульную модель биллинга по аналогии с GitHub:'
-functions: []
-goals: []
-boundaries: Действует для всех клиентов соответствующего тарифа.
-source: legacy:REQ-BIZ.SUP.modular-billing
-status: proposed
-related: []
+statement: 'Биллинг VEDO Hub разделяет платформу и LLM: пользователь или организация самостоятельно оплачивает выбранного LLM-провайдера (BYO LLM); VEDO не перепродаёт токены, не ведёт AI Credits и не выступает платёжным посредником.'
+functions:
+- VF14
+- VF16
+goals:
+- G4
+- G5
+boundaries: 'Действует для SaaS и on-premise; в on-premise локальный LLM-провайдер оплачивается и обслуживается заказчиком.'
+source: 'Анализ владельца продукта 2026-12-22; vision.md §2.10; ADR-BIZ.INFRA.byo-llm-strategy'
+status: approved
+related:
+- REQ-FR-infra.platform.byo-llm-provider
+- REQ-NFR-security.security.byo-llm-endpoint

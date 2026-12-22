@@ -2,22 +2,39 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 631,
+    "artifacts": 619,
     "contracts": 11,
-    "registrations": 265,
-    "ADR": 130,
-    "BR": 17,
+    "registrations": 261,
+    "ADR": 131,
+    "BR": 14,
     "C4": 1,
     "DOMAIN": 5,
-    "FR": 164,
+    "FR": 153,
     "GATES": 1,
-    "NFR": 155,
+    "NFR": 156,
     "TC": 7,
     "THREAT": 4,
     "UC": 55,
     "US": 92
   },
   "artifacts": [
+    {
+      "id": "ADR-BIZ.INFRA.byo-llm-strategy",
+      "type": "ADR",
+      "path": "specs/adr/ADR-BIZ.INFRA.byo-llm-strategy.md",
+      "sha256": "f5aece63fc35a895f7580a83d87f400b5ff1cc97fb5e813e0f2ab7f24c3cefd7",
+      "title": "BYO LLM вместо управления AI-кредитами",
+      "status": "ПРИНЯТО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "A2",
+        "BR-auth.byo-llm-provider-configuration",
+        "BR-fact.modular-billing",
+        "REQ-FR-infra.platform.byo-llm-provider",
+        "REQ-NFR-security.security.byo-llm-endpoint"
+      ]
+    },
     {
       "id": "ADR-BIZ.INFRA.saas-deployment-strategy",
       "type": "ADR",
@@ -55,24 +72,14 @@
       "id": "ADR-BIZ.SUP.credit-billing-model",
       "type": "ADR",
       "path": "specs/adr/ADR-BIZ.SUP.credit-billing-model.md",
-      "sha256": "91ba5ba7ed70fbcb40159aea3bcf8d324570f25b2c3bc04ca2118757d3d70ce9",
+      "sha256": "025043a0c24a3a498384b599762d482b366536ce378d094efa6481f73f021656",
       "title": "# ADR-BIZ.SUP.credit-billing-model",
-      "status": "ПРЕДЛОЖЕНО",
+      "status": "ЗАМЕНЕНО",
       "maturity": null,
       "priority": null,
       "sources": [
-        "BR-fact.credit-consumption",
-        "BR-fact.included-credits",
-        "BR-fact.modular-billing",
-        "REQ-FR-integration.boundary.cost-calculation",
-        "REQ-FR-integration.boundary.credit-top-up",
-        "REQ-FR-integration.boundary.provider-rate-sync",
-        "REQ-FR-ops.operations.auto-top-up",
-        "REQ-FR-ops.operations.credit-zero-block",
-        "REQ-FR-ops.operations.organization-pool",
-        "REQ-FR-ops.operations.provider-rate-config",
-        "REQ-FR-ui.experience.cost-transparency",
-        "REQ-FR-ui.experience.model-cost-awareness"
+        "ADR-BIZ.INFRA.byo-llm-strategy",
+        "BR-fact.modular-billing"
       ]
     },
     {
@@ -1172,13 +1179,12 @@
       "id": "ADR-DES.UI.ai-suggestion-ux-strategy",
       "type": "ADR",
       "path": "specs/adr/ADR-DES.UI.ai-suggestion-ux-strategy.md",
-      "sha256": "c726159f557103e28574dc698b856bf1f4d726a390d9d82fac0b8c3aaed232cf",
+      "sha256": "91d95614f58ad292bc295b11ac0cd55d6932f1635adce2aac2e1b2179d3d2ff8",
       "title": "# ADR-DES.UI.ai-suggestion-ux-strategy",
       "status": "ПРЕДЛОЖЕНО",
       "maturity": null,
       "priority": null,
       "sources": [
-        "BR-fact.suggestion-cost",
         "REQ-FR-api.contract.suggestion-confidence-threshold",
         "REQ-FR-api.contract.suggestion-recalculation",
         "REQ-FR-api.contract.suggestion-types",
@@ -1819,6 +1825,28 @@
       ]
     },
     {
+      "id": "BR-auth.byo-llm-provider-configuration",
+      "type": "BR",
+      "path": "specs/business-rules/BR-auth.byo-llm-provider-configuration.yaml",
+      "sha256": "fd937d4a8a72660862f8fb041156012a74573a0aa550a026ef08616c4390afe2",
+      "title": "Только администратор организации (роль Owner/Admin) может подключать, изменять и отключать LLM-провайдера.",
+      "status": "approved",
+      "maturity": null,
+      "priority": "High",
+      "topics": [
+        "biz",
+        "llm",
+        "security"
+      ],
+      "sources": [
+        "G7",
+        "G9",
+        "REQ-FR-infra.platform.byo-llm-provider",
+        "REQ-NFR-security.security.byo-llm-endpoint",
+        "VF17"
+      ]
+    },
+    {
       "id": "BR-auth.publish-visibility-gate",
       "type": "BR",
       "path": "specs/business-rules/BR-auth.publish-visibility-gate.yaml",
@@ -1862,36 +1890,6 @@
       ]
     },
     {
-      "id": "BR-fact.credit-consumption",
-      "type": "BR",
-      "path": "specs/business-rules/BR-fact.credit-consumption.yaml",
-      "sha256": "2e9c2aad9e886107a35fa76b390cd8f4c6715ddaaa432959c6385227fce222ea",
-      "title": "AI Credits расходуются на основе фактического использования токенов с учётом выбранного провайдера и модели.",
-      "status": "proposed",
-      "maturity": null,
-      "priority": "High",
-      "topics": [
-        "biz",
-        "sup"
-      ],
-      "sources": []
-    },
-    {
-      "id": "BR-fact.credit-reporting",
-      "type": "BR",
-      "path": "specs/business-rules/BR-fact.credit-reporting.yaml",
-      "sha256": "cbb80b21e66f6c09cc74b89fe298702b782c7794557273ee9d5c7b62cebf6c1b",
-      "title": "Система предоставляет отчётность по использованию AI Credits для финансового учёта.",
-      "status": "proposed",
-      "maturity": null,
-      "priority": "Medium",
-      "topics": [
-        "biz",
-        "sup"
-      ],
-      "sources": []
-    },
-    {
       "id": "BR-fact.enterprise-grace-period",
       "type": "BR",
       "path": "specs/business-rules/BR-fact.enterprise-grace-period.yaml",
@@ -1907,34 +1905,28 @@
       "sources": []
     },
     {
-      "id": "BR-fact.included-credits",
-      "type": "BR",
-      "path": "specs/business-rules/BR-fact.included-credits.yaml",
-      "sha256": "bb701c99202737f27ce1cacc1af05528aee5440f2001d7b16f9303c9128db556",
-      "title": "Каждый тарифный план платформы включает определённое количество AI Credits (1 Credit = $1 USD) для использования VEDO AI Assistant.",
-      "status": "proposed",
-      "maturity": null,
-      "priority": "High",
-      "topics": [
-        "biz",
-        "sup"
-      ],
-      "sources": []
-    },
-    {
       "id": "BR-fact.modular-billing",
       "type": "BR",
       "path": "specs/business-rules/BR-fact.modular-billing.yaml",
-      "sha256": "6ea7b646adbc917a1a530d590fa5d9b4eae1e9c03e7822c86afbab5cd0c15c05",
-      "title": "VEDO Hub использует модульную модель биллинга по аналогии с GitHub:",
-      "status": "proposed",
+      "sha256": "ae7c67b3baccb88fab9019a4e05aa21c5da2017b5496a954ce2b295199f4b18f",
+      "title": "Биллинг VEDO Hub разделяет платформу и LLM: пользователь или организация самостоятельно оплачивает выбранного LLM-провайдера (BYO LLM); VEDO не перепродаёт токены, не ведёт AI Cred",
+      "status": "approved",
       "maturity": null,
       "priority": "High",
       "topics": [
         "biz",
+        "llm",
         "sup"
       ],
-      "sources": []
+      "sources": [
+        "ADR-BIZ.INFRA.byo-llm-strategy",
+        "G4",
+        "G5",
+        "REQ-FR-infra.platform.byo-llm-provider",
+        "REQ-NFR-security.security.byo-llm-endpoint",
+        "VF14",
+        "VF16"
+      ]
     },
     {
       "id": "BR-fact.retention-policy",
@@ -1955,21 +1947,6 @@
         "TBD-infra6",
         "VF9"
       ]
-    },
-    {
-      "id": "BR-fact.suggestion-cost",
-      "type": "BR",
-      "path": "specs/business-rules/BR-fact.suggestion-cost.yaml",
-      "sha256": "f2a7dff874943afaa5c461d793329f90507cb8f1b7429452f6bbafa1970ee94b",
-      "title": "Генерация AI-подсказок расходует AI Credits так же, как и остальные AI-функции.",
-      "status": "proposed",
-      "maturity": null,
-      "priority": "Medium",
-      "topics": [
-        "biz",
-        "sup"
-      ],
-      "sources": []
     },
     {
       "id": "BR-fact.tier-data-transparency",
@@ -3178,6 +3155,33 @@
       ]
     },
     {
+      "id": "REQ-FR-infra.platform.byo-llm-provider",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-infra.platform.byo-llm-provider.yaml",
+      "sha256": "c2b674bd7e60ca60157d429b90c2509f27ba483bdbe75d5a01d27133858e62ff",
+      "title": "Подключение LLM-провайдера пользователем или организацией (BYO LLM)",
+      "status": "approved",
+      "maturity": "to be",
+      "priority": "P0",
+      "topics": [
+        "api",
+        "infra",
+        "llm"
+      ],
+      "sources": [
+        "BR-auth.byo-llm-provider-configuration",
+        "BR-fact.modular-billing",
+        "P12",
+        "P4",
+        "P7",
+        "REQ-FR-api.contract.llm-policy",
+        "REQ-FR-infra.platform.provider-priority-config",
+        "REQ-NFR-security.security.byo-llm-endpoint",
+        "VF14",
+        "VF16"
+      ]
+    },
+    {
       "id": "REQ-FR-infra.platform.cli-admin-tool",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-infra.platform.cli-admin-tool.yaml",
@@ -3354,38 +3358,6 @@
       ]
     },
     {
-      "id": "REQ-FR-integration.boundary.cost-calculation",
-      "type": "FR",
-      "path": "specs/fun-req/REQ-FR-integration.boundary.cost-calculation.yaml",
-      "sha256": "127506669d83040e430ee9e1eca82e1b08a9931ac1f6d9fbf147e128cd844cbd",
-      "title": "Определить формулу расчёта стоимости каждого AI-запроса на основе выбранного провайдера, модели и объёма токенов.",
-      "status": "proposed",
-      "maturity": "to be",
-      "priority": "P0",
-      "topics": [
-        "integration"
-      ],
-      "sources": [
-        "VF1"
-      ]
-    },
-    {
-      "id": "REQ-FR-integration.boundary.credit-top-up",
-      "type": "FR",
-      "path": "specs/fun-req/REQ-FR-integration.boundary.credit-top-up.yaml",
-      "sha256": "ee9abc2e2fdc7a1b414460fc512f641ee6f91bd8162ea1f3f028f4876d7bf621",
-      "title": "Предоставить администратору организации возможность пополнять общий пул AI Credits.",
-      "status": "proposed",
-      "maturity": "to be",
-      "priority": "P0",
-      "topics": [
-        "integration"
-      ],
-      "sources": [
-        "VF1"
-      ]
-    },
-    {
       "id": "REQ-FR-integration.boundary.full-response-storage",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-integration.boundary.full-response-storage.yaml",
@@ -3394,38 +3366,6 @@
       "status": "proposed",
       "maturity": "to be",
       "priority": "P0",
-      "topics": [
-        "integration"
-      ],
-      "sources": [
-        "VF1"
-      ]
-    },
-    {
-      "id": "REQ-FR-integration.boundary.provider-billing-integration",
-      "type": "FR",
-      "path": "specs/fun-req/REQ-FR-integration.boundary.provider-billing-integration.yaml",
-      "sha256": "b436987380c392aa2be1464977b31c53723fb7bb4d8ef6398a5746232646ee7d",
-      "title": "Обеспечить интеграцию с биллинговыми API LLM-провайдеров для получения точных данных о затратах на токены.",
-      "status": "proposed",
-      "maturity": "to be",
-      "priority": "P0",
-      "topics": [
-        "integration"
-      ],
-      "sources": [
-        "VF1"
-      ]
-    },
-    {
-      "id": "REQ-FR-integration.boundary.provider-rate-sync",
-      "type": "FR",
-      "path": "specs/fun-req/REQ-FR-integration.boundary.provider-rate-sync.yaml",
-      "sha256": "1e8ad66bb87432e52e334903b62de1d8c12513eb8ba3167980a6863c8ab3099e",
-      "title": "Обеспечить автоматическую синхронизацию тарифов LLM-провайдеров для поддержания актуальности цен.",
-      "status": "proposed",
-      "maturity": "to be",
-      "priority": "P1",
       "topics": [
         "integration"
       ],
@@ -3466,22 +3406,6 @@
       ]
     },
     {
-      "id": "REQ-FR-ops.operations.auto-top-up",
-      "type": "FR",
-      "path": "specs/fun-req/REQ-FR-ops.operations.auto-top-up.yaml",
-      "sha256": "1294e18bd7763bab6b646d094fe02557ccbaa41ee27b156de75bd21bbf41fd9a",
-      "title": "Предоставить администратору возможность настроить автоматическое пополнение AI Credits при достижении порогового значения.",
-      "status": "proposed",
-      "maturity": "to be",
-      "priority": "P1",
-      "topics": [
-        "ops"
-      ],
-      "sources": [
-        "VF9"
-      ]
-    },
-    {
       "id": "REQ-FR-ops.operations.circuit-breaker-config",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ops.operations.circuit-breaker-config.yaml",
@@ -3490,22 +3414,6 @@
       "status": "proposed",
       "maturity": "to be",
       "priority": "P1",
-      "topics": [
-        "ops"
-      ],
-      "sources": [
-        "VF9"
-      ]
-    },
-    {
-      "id": "REQ-FR-ops.operations.credit-zero-block",
-      "type": "FR",
-      "path": "specs/fun-req/REQ-FR-ops.operations.credit-zero-block.yaml",
-      "sha256": "4832771763326ec20eb88bf88fda3eccad99b5b08e32e4607b1a32cc41f8421b",
-      "title": "Определить поведение системы при исчерпании AI Credits — блокировка AI-функций при сохранении работоспособности платформы.",
-      "status": "proposed",
-      "maturity": "to be",
-      "priority": "P0",
       "topics": [
         "ops"
       ],
@@ -3530,22 +3438,6 @@
       ]
     },
     {
-      "id": "REQ-FR-ops.operations.organization-pool",
-      "type": "FR",
-      "path": "specs/fun-req/REQ-FR-ops.operations.organization-pool.yaml",
-      "sha256": "6bf7d7995622c41f2fef7c7336577695c74e06511ab65beb39c9e4c9f879e6a3",
-      "title": "Определить модель общего пула AI Credits для организации с возможностью установки лимитов на пользователей и группы.",
-      "status": "proposed",
-      "maturity": "to be",
-      "priority": "P1",
-      "topics": [
-        "ops"
-      ],
-      "sources": [
-        "VF9"
-      ]
-    },
-    {
       "id": "REQ-FR-ops.operations.prompt-blacklist-config",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ops.operations.prompt-blacklist-config.yaml",
@@ -3554,22 +3446,6 @@
       "status": "proposed",
       "maturity": "to be",
       "priority": "P1",
-      "topics": [
-        "ops"
-      ],
-      "sources": [
-        "VF9"
-      ]
-    },
-    {
-      "id": "REQ-FR-ops.operations.provider-rate-config",
-      "type": "FR",
-      "path": "specs/fun-req/REQ-FR-ops.operations.provider-rate-config.yaml",
-      "sha256": "35209461de10a0e4323f44f895bc81e1bb5bff3fb80dcad3b0735e491e8015cf",
-      "title": "Предоставить администратору возможность конфигурировать тарифы LLM-провайдеров для расчёта стоимости AI-запросов.",
-      "status": "proposed",
-      "maturity": "to be",
-      "priority": "P0",
       "topics": [
         "ops"
       ],
@@ -3914,54 +3790,6 @@
       ]
     },
     {
-      "id": "REQ-FR-ui.experience.cost-transparency",
-      "type": "FR",
-      "path": "specs/fun-req/REQ-FR-ui.experience.cost-transparency.yaml",
-      "sha256": "f1274a9b3788c8d59ae63094d834611ac823c93652136cf8b05af7d12a3fced0",
-      "title": "Обеспечить прозрачность стоимости AI-запросов для конечных пользователей.",
-      "status": "proposed",
-      "maturity": "to be",
-      "priority": "P1",
-      "topics": [
-        "ui"
-      ],
-      "sources": [
-        "VF1"
-      ]
-    },
-    {
-      "id": "REQ-FR-ui.experience.credits-dashboard",
-      "type": "FR",
-      "path": "specs/fun-req/REQ-FR-ui.experience.credits-dashboard.yaml",
-      "sha256": "50a7381ed124de0ee2ca63a26c7675638a090eea85dd25128f3c2b0bf970c9e9",
-      "title": "Предоставить администратору дашборд использования AI Credits с детализацией по провайдерам, моделям, пользователям и функциям.",
-      "status": "proposed",
-      "maturity": "to be",
-      "priority": "P0",
-      "topics": [
-        "ui"
-      ],
-      "sources": [
-        "VF1"
-      ]
-    },
-    {
-      "id": "REQ-FR-ui.experience.credits-notifications",
-      "type": "FR",
-      "path": "specs/fun-req/REQ-FR-ui.experience.credits-notifications.yaml",
-      "sha256": "a89c427cfd342cf70be78b869b14739657fbbb1a22a846096e900c6c70b99df0",
-      "title": "Определить систему уведомлений администратора о снижении баланса AI Credits.",
-      "status": "proposed",
-      "maturity": "to be",
-      "priority": "P0",
-      "topics": [
-        "ui"
-      ],
-      "sources": [
-        "VF1"
-      ]
-    },
-    {
       "id": "REQ-FR-ui.experience.critical-errors",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.critical-errors.yaml",
@@ -4290,22 +4118,6 @@
       "status": "proposed",
       "maturity": "to be",
       "priority": "P0",
-      "topics": [
-        "ui"
-      ],
-      "sources": [
-        "VF1"
-      ]
-    },
-    {
-      "id": "REQ-FR-ui.experience.model-cost-awareness",
-      "type": "FR",
-      "path": "specs/fun-req/REQ-FR-ui.experience.model-cost-awareness.yaml",
-      "sha256": "2d116025c4731b3f427e1b3cd36bdd3b36b4ac5499b0e5a405b0a0f8af694751",
-      "title": "Обеспечить информирование пользователя о стоимости различных LLM-моделей в селекторе для принятия осознанных решений.",
-      "status": "proposed",
-      "maturity": "to be",
-      "priority": "P1",
       "topics": [
         "ui"
       ],
@@ -5583,7 +5395,7 @@
       "id": "REQ-NFR-infra.functional-suitability.saas-llm-limitations",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-infra.functional-suitability.saas-llm-limitations.yaml",
-      "sha256": "ac17b3fe194a3dca78bcb67015afb6f9490299124f42cb17a60177a213ac8530",
+      "sha256": "c4fa714d5b23fa113f35483f7205d7063d481306de432a00fc1f53d84e6101ba",
       "title": "Зафиксировать жёсткие ограничения, накладываемые SaaS-развёртыванием VEDO на AI-функции.",
       "status": "proposed",
       "maturity": "to be",
@@ -5983,7 +5795,7 @@
       "id": "REQ-NFR-ops.maintainability.llm-agent-observability",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-ops.maintainability.llm-agent-observability.yaml",
-      "sha256": "24532556e413af2f0f624d0ec7c0d1ad4e0b2d673f343bce4a0b5d88c603204a",
+      "sha256": "1001c801618e6620acd9194d9375d81b14a3e6a1ab3bcaf68f9bc16faaa2b2ca",
       "title": "Стандартные технические метрики (HTTP 200 OK, latency p95, count) не показывают реальное состояние LLM-пайплайна и финансовых/качественных потерь.",
       "status": "proposed",
       "maturity": "to be",
@@ -6748,6 +6560,30 @@
       ],
       "sources": [
         "VF1"
+      ]
+    },
+    {
+      "id": "REQ-NFR-security.security.byo-llm-endpoint",
+      "type": "NFR",
+      "path": "specs/nonfun-req/REQ-NFR-security.security.byo-llm-endpoint.yaml",
+      "sha256": "7d59e8d643856c6c6e9006b4e0813104fa22e90e9259964a6b29d1e2c5c1d371",
+      "title": "Ограничения безопасности пользовательского LLM endpoint (BYO)",
+      "status": "approved",
+      "maturity": "to be",
+      "priority": "P0",
+      "topics": [
+        "infra",
+        "llm",
+        "security"
+      ],
+      "sources": [
+        "BR-auth.byo-llm-provider-configuration",
+        "G7",
+        "P6",
+        "P7",
+        "REQ-FR-api.contract.llm-policy",
+        "REQ-FR-infra.platform.byo-llm-provider",
+        "VF14"
       ]
     },
     {
@@ -10113,55 +9949,6 @@
       "status": null
     },
     {
-      "id": "KI-001",
-      "type": "KI",
-      "path": "specs/known-issues.md",
-      "title": "Публикация онтологий не реализована",
-      "status": "open"
-    },
-    {
-      "id": "KI-002",
-      "type": "KI",
-      "path": "specs/known-issues.md",
-      "title": "Нарушение инварианта пути записи",
-      "status": "open"
-    },
-    {
-      "id": "KI-003",
-      "type": "KI",
-      "path": "specs/known-issues.md",
-      "title": "Коммиты версионирования не применяют дельты к Neo4j",
-      "status": "open"
-    },
-    {
-      "id": "KI-004",
-      "type": "KI",
-      "path": "specs/known-issues.md",
-      "title": "Роли не соответствуют модели веток",
-      "status": "open"
-    },
-    {
-      "id": "KI-005",
-      "type": "KI",
-      "path": "specs/known-issues.md",
-      "title": "Битая ссылка на `requirements/branching-model.md`",
-      "status": "open"
-    },
-    {
-      "id": "KI-006",
-      "type": "KI",
-      "path": "specs/known-issues.md",
-      "title": "Инвариант пути записи покрыт требованиями частично",
-      "status": "open"
-    },
-    {
-      "id": "KI-007",
-      "type": "KI",
-      "path": "specs/known-issues.md",
-      "title": "Реестр прецедентов и матрица US→UC расходятся с файлами",
-      "status": "open"
-    },
-    {
       "id": "TBD-316973b9",
       "type": "TBD",
       "path": "specs/open-questions.md",
@@ -10439,6 +10226,27 @@
       "type": "TBD",
       "path": "specs/open-questions.md",
       "title": "Механизм загрузки serving-store: neosemantics или собственный mapper?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-llm-byo-privacy",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Как меняются consent, прозрачность и DPA, если LLM-провайдера выбирает пользователь/организация, а не VEDO?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-llm-byo-scope",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Кто настраивает LLM-провайдера (организация / проект / пользователь) и что делать пользователям без своего ключа: guided BYO, ограниченный demo-режим без биллинга или сужение `G5`?",
+      "status": "open"
+    },
+    {
+      "id": "TBD-llm-provider-compat",
+      "type": "TBD",
+      "path": "specs/open-questions.md",
+      "title": "Какие провайдеры и возможности обязательны для BYO: OpenAI-compatible `/v1/chat/completions`, Anthropic, tool calling, streaming, structured output?",
       "status": "open"
     },
     {

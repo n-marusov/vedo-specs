@@ -1,13 +1,15 @@
 openapi: 3.1.0
 info:
   title: VEDO Core REST API
-  description: "REST API for ontology management — classes, properties, individuals, versioning, and queries.\n\nBase URL:\
-    \ `/api/v1`\n\nAll endpoints require authentication via Bearer JWT token in the `Authorization` header.\n\n## Error format\n\
-    \nAll errors return:\n```json\n{\n  \"error\": {\n    \"code\": \"GATEWAY-ERROR-CODE\",\n    \"message\": \"Human-readable\
-    \ error description\"\n  }\n}\n```\n\n## Pagination\n\nList endpoints accept `page` and `per_page` query parameters and\
-    \ return:\n```json\n{\n  \"data\": [...],\n  \"meta\": {\n    \"page\": 1,\n    \"per_page\": 20,\n    \"total\": 42,\n\
-    \    \"total_pages\": 3\n  }\n}\n```"
-  version: 0.3.0
+  description: "REST API for ontology management — classes, properties, individuals,\
+    \ versioning, and queries.\n\nBase URL: `/api/v1`\n\nAll endpoints require authentication\
+    \ via Bearer JWT token in the `Authorization` header.\n\n## Error format\n\nAll\
+    \ errors return:\n```json\n{\n  \"error\": {\n    \"code\": \"GATEWAY-ERROR-CODE\"\
+    ,\n    \"message\": \"Human-readable error description\"\n  }\n}\n```\n\n## Pagination\n\
+    \nList endpoints accept `page` and `per_page` query parameters and return:\n```json\n\
+    {\n  \"data\": [...],\n  \"meta\": {\n    \"page\": 1,\n    \"per_page\": 20,\n\
+    \    \"total\": 42,\n    \"total_pages\": 3\n  }\n}\n```"
+  version: 0.4.0
   contact:
     name: VEDO Core Team
     url: https://vedo.dev
@@ -20,7 +22,8 @@ paths:
   /ontologies:
     get:
       summary: List ontologies
-      description: Returns a paginated list of ontologies the authenticated user has access to.
+      description: Returns a paginated list of ontologies the authenticated user has
+        access to.
       operationId: listOntologies
       tags:
       - Ontologies
@@ -49,8 +52,9 @@ paths:
                     $ref: '#/components/schemas/PaginationMeta'
     post:
       summary: Create ontology (deprecated)
-      description: 'Deprecated: under the 1:1 Project ↔ Ontology model, an Ontology is created implicitly when its Project
-        is created via POST /api/v1/projects. This endpoint is retained only for the legacy standalone-import flow and will
+      description: 'Deprecated: under the 1:1 Project ↔ Ontology model, an Ontology
+        is created implicitly when its Project is created via POST /api/v1/projects.
+        This endpoint is retained only for the legacy standalone-import flow and will
         be removed in a follow-up after the deprecation window.'
       operationId: createOntology
       tags:
@@ -87,7 +91,8 @@ paths:
   /ontologies/{id}:
     get:
       summary: Get ontology details
-      description: Returns full ontology details including counts of classes, properties, and individuals.
+      description: Returns full ontology details including counts of classes, properties,
+        and individuals.
       operationId: getOntology
       tags:
       - Ontologies
@@ -158,7 +163,8 @@ paths:
           $ref: '#/components/responses/429RateLimit'
     delete:
       summary: Delete ontology
-      description: Deletes an ontology and all associated classes, properties, and individuals.
+      description: Deletes an ontology and all associated classes, properties, and
+        individuals.
       operationId: deleteOntology
       tags:
       - Ontologies
@@ -186,7 +192,8 @@ paths:
   /ontologies/{id}/classes:
     get:
       summary: List classes
-      description: Returns a paginated list of classes in an ontology. Supports text search and parent filter.
+      description: Returns a paginated list of classes in an ontology. Supports text
+        search and parent filter.
       operationId: listClasses
       tags:
       - Classes
@@ -276,7 +283,8 @@ paths:
   /ontologies/{id}/classes/{classId}:
     get:
       summary: Get class details
-      description: Returns full class details including hierarchy breadcrumb, property count, and individual count.
+      description: Returns full class details including hierarchy breadcrumb, property
+        count, and individual count.
       operationId: getClass
       tags:
       - Classes
@@ -393,7 +401,8 @@ paths:
   /ontologies/{id}/properties:
     get:
       summary: List properties
-      description: Returns a paginated list of properties. Can be filtered by type (object or datatype).
+      description: Returns a paginated list of properties. Can be filtered by type
+        (object or datatype).
       operationId: listProperties
       tags:
       - Properties
@@ -564,7 +573,8 @@ paths:
   /sparql:
     post:
       summary: Execute SPARQL query
-      description: 'Execute a read-only SPARQL query against an ontology. Mutation queries (INSERT, DELETE) are rejected.
+      description: 'Execute a read-only SPARQL query against an ontology. Mutation
+        queries (INSERT, DELETE) are rejected.
 
 
         A mandatory LIMIT of 1000 is enforced if no LIMIT clause is present.'
@@ -612,7 +622,8 @@ paths:
   /cypher:
     post:
       summary: Execute CYPHER query
-      description: 'Execute a read-only CYPHER query against an ontology. Mutation queries are rejected.
+      description: 'Execute a read-only CYPHER query against an ontology. Mutation
+        queries are rejected.
 
 
         A mandatory LIMIT of 1000 is enforced if no LIMIT clause is present.'
@@ -657,6 +668,1751 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /projects/{id}/introspection:
+    get:
+      summary: Load ontology schema for query builder and agent fragments
+      description: Returns classes, properties, datatypes, labels, relationship types,
+        and branch/commit binding. Requires capability scope `read` and rejects foreign
+        projects/drafts and whole-ontology export. Cacheable for 5 minutes.
+      operationId: getProjectIntrospection
+      tags:
+      - Query
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: ref
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: branch
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Introspection fragment
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+        '429':
+          $ref: '#/components/responses/429RateLimit'
+  /projects/{id}/saved_queries:
+    get:
+      summary: List saved SPARQL queries for a project
+      operationId: listSavedQueries
+      tags:
+      - Query
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Saved queries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+    post:
+      summary: Create a saved SPARQL query
+      operationId: createSavedQuery
+      tags:
+      - Query
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - name
+              - query_text
+              properties:
+                name:
+                  type: string
+                dialect:
+                  type: string
+                  default: sparql
+                query_text:
+                  type: string
+                visibility:
+                  type: string
+                  enum:
+                  - private
+                  - project
+                tags:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '201':
+          description: Saved query created
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+  /projects/{id}/saved_queries/{queryId}:
+    get:
+      summary: Get a saved query
+      operationId: getSavedQuery
+      tags:
+      - Query
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: queryId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Saved query
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+    put:
+      summary: Update a saved query
+      operationId: updateSavedQuery
+      tags:
+      - Query
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: queryId
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                query_text:
+                  type: string
+                visibility:
+                  type: string
+                tags:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: Saved query updated
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+    delete:
+      summary: Delete a saved query
+      operationId: deleteSavedQuery
+      tags:
+      - Query
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: queryId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: Saved query deleted
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+  /user/queries/export:
+    post:
+      summary: Create a query export job for the current user
+      operationId: createQueryExport
+      tags:
+      - Query
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - project_id
+              - query_text
+              properties:
+                project_id:
+                  type: string
+                query_text:
+                  type: string
+                format:
+                  type: string
+                  enum:
+                  - sparql
+                  - cypher
+                  - csv
+                  - json
+                  - turtle
+      responses:
+        '202':
+          description: Export job accepted
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '429':
+          $ref: '#/components/responses/429RateLimit'
+  /user/queries/export/{jobId}:
+    get:
+      summary: Get query export job status
+      operationId: getQueryExport
+      tags:
+      - Query
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Export job status
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+  /user/queries/export/{jobId}/download:
+    get:
+      summary: Download query export archive
+      operationId: downloadQueryExport
+      tags:
+      - Query
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ZIP archive with manifest, query files, and checksums
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+        '409':
+          $ref: '#/components/responses/409Response'
+  /projects/{id}/abox/individuals:
+    get:
+      summary: List individuals for the project at a branch/commit
+      operationId: listAboxIndividuals
+      tags:
+      - ABox
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: ref
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: class_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: per_page
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Individuals
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+    post:
+      summary: Create an individual through the branch/commit write path
+      operationId: createAboxIndividual
+      tags:
+      - ABox
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: ref
+        in: query
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '201':
+          description: Individual created with commit id
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '409':
+          $ref: '#/components/responses/409Response'
+  /projects/{id}/abox/search:
+    get:
+      summary: Search individuals by id/label within an optional class
+      operationId: searchAboxIndividuals
+      tags:
+      - ABox
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: q
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: class_id
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+  /projects/{id}/abox/bulk_edit:
+    post:
+      summary: Bulk edit selected individuals
+      operationId: bulkEditAboxIndividuals
+      tags:
+      - ABox
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - individual_ids
+              - changes
+              properties:
+                individual_ids:
+                  type: array
+                  items:
+                    type: string
+                changes:
+                  type: object
+                ref:
+                  type: string
+      responses:
+        '200':
+          description: Bulk edit result with commit id
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '409':
+          $ref: '#/components/responses/409Response'
+  /projects/{id}/abox/bulk_delete:
+    post:
+      summary: Bulk delete selected individuals with dependency checks
+      operationId: bulkDeleteAboxIndividuals
+      tags:
+      - ABox
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - individual_ids
+              properties:
+                individual_ids:
+                  type: array
+                  items:
+                    type: string
+                cascade:
+                  type: boolean
+                  default: false
+                ref:
+                  type: string
+      responses:
+        '200':
+          description: Bulk delete result with commit id
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '409':
+          $ref: '#/components/responses/409Response'
+  /projects/{id}/abox/export_xlsx:
+    post:
+      summary: Export selected individuals to XLSX
+      operationId: exportAboxIndividualsXlsx
+      tags:
+      - ABox
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - individual_ids
+              - columns
+              properties:
+                individual_ids:
+                  type: array
+                  items:
+                    type: string
+                columns:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: XLSX workbook
+          content:
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+  /projects/{id}/abox/individuals/{individualId}:
+    get:
+      summary: Get an individual
+      operationId: getAboxIndividual
+      tags:
+      - ABox
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: individualId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: ref
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Individual with properties and links
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+    put:
+      summary: Update an individual through the branch/commit write path
+      operationId: updateAboxIndividual
+      tags:
+      - ABox
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: individualId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: ref
+        in: query
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Individual updated with commit id
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+        '409':
+          $ref: '#/components/responses/409Response'
+    delete:
+      summary: Delete an individual through the branch/commit write path
+      operationId: deleteAboxIndividual
+      tags:
+      - ABox
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: individualId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: ref
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: cascade
+        in: query
+        required: false
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Individual deleted with commit id
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+        '409':
+          $ref: '#/components/responses/409Response'
+  /projects/{id}/abox/individuals/{individualId}/links:
+    get:
+      summary: Read linked individuals for reference properties
+      operationId: listAboxIndividualLinks
+      tags:
+      - ABox
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: individualId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: ref
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Linked individuals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+  /projects/{id}/releases:
+    get:
+      summary: List project-scoped releases
+      operationId: listProjectReleases
+      tags:
+      - Publishing
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: per_page
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Releases
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+    post:
+      summary: Publish a project release (Maintainer+ gate)
+      operationId: createProjectRelease
+      tags:
+      - Publishing
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - tag_name
+              - commit_id
+              properties:
+                tag_name:
+                  type: string
+                name:
+                  type: string
+                description:
+                  type: string
+                commit_id:
+                  type: string
+                visibility:
+                  type: string
+                  enum:
+                  - public
+                  - private
+                changelog:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '201':
+          description: Release published
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '409':
+          $ref: '#/components/responses/409Response'
+  /projects/{id}/releases/{releaseId}:
+    get:
+      summary: Get a project release
+      operationId: getProjectRelease
+      tags:
+      - Publishing
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: releaseId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Release
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+  /projects/{id}/releases/{releaseId}/diff:
+    get:
+      summary: Diff a release against a previous release/tag
+      operationId: getProjectReleaseDiff
+      tags:
+      - Publishing
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: releaseId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: previous_tag
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Release diff
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+  /projects/{id}/releases/{releaseId}/doi:
+    post:
+      summary: Register a DOI for a published release
+      operationId: registerReleaseDoi
+      tags:
+      - Publishing
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: releaseId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: DOI attached to the published snapshot
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+        '409':
+          $ref: '#/components/responses/409Response'
+  /projects/{id}/releases/{releaseId}/citation:
+    get:
+      summary: Get release citation metadata including DOI
+      operationId: getReleaseCitation
+      tags:
+      - Publishing
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: releaseId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Citation metadata
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+  /projects/{id}/star:
+    get:
+      summary: Get star state and count for a project
+      operationId: getProjectStar
+      tags:
+      - Social
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Star state
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+    post:
+      summary: Star a project (idempotent, Viewer+)
+      operationId: starProject
+      tags:
+      - Social
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Star state
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+    delete:
+      summary: Unstar a project (idempotent, Viewer+)
+      operationId: unstarProject
+      tags:
+      - Social
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Star state
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+  /projects/{id}/issues:
+    get:
+      summary: List project issues
+      operationId: listProjectIssues
+      tags:
+      - Social
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Issues
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+    post:
+      summary: Create an issue (Viewer+)
+      operationId: createProjectIssue
+      tags:
+      - Social
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - title
+              properties:
+                title:
+                  type: string
+                body:
+                  type: string
+                template:
+                  type: string
+      responses:
+        '201':
+          description: Issue created
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+  /projects/{id}/issues/{issueId}:
+    get:
+      summary: Get a project issue
+      operationId: getProjectIssue
+      tags:
+      - Social
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: issueId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Issue
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+  /projects/{id}/issue_templates:
+    get:
+      summary: List issue templates for a project
+      operationId: listProjectIssueTemplates
+      tags:
+      - Social
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Issue templates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+  /public/profiles/{handle}:
+    get:
+      summary: Public author profile (no auth; private fields hidden)
+      operationId: getPublicProfile
+      tags:
+      - Social
+      security: []
+      parameters:
+      - name: handle
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Public profile
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          $ref: '#/components/responses/404Response'
+  /public/profiles/{handle}/ontologies:
+    get:
+      summary: Published ontologies by an author (no auth)
+      operationId: listPublicProfileOntologies
+      tags:
+      - Social
+      security: []
+      parameters:
+      - name: handle
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Published ontologies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '404':
+          $ref: '#/components/responses/404Response'
+  /authors/{handle}/sponsorship_tiers:
+    get:
+      summary: List sponsorship tiers for an author
+      operationId: listSponsorshipTiers
+      tags:
+      - Social
+      parameters:
+      - name: handle
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Sponsorship tiers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+  /authors/{handle}/sponsorships:
+    post:
+      summary: Sponsor an author
+      operationId: createSponsorship
+      tags:
+      - Social
+      parameters:
+      - name: handle
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - tier_id
+              properties:
+                tier_id:
+                  type: string
+      responses:
+        '201':
+          description: Sponsorship created
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+  /commissions:
+    get:
+      summary: List commissions for the current owner
+      operationId: listCommissions
+      tags:
+      - Social
+      responses:
+        '200':
+          description: Commissions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+  /commissions/{commissionId}/payout:
+    post:
+      summary: Request a commission payout (owner-scoped)
+      operationId: requestCommissionPayout
+      tags:
+      - Social
+      parameters:
+      - name: commissionId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Payout request state
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+        '409':
+          $ref: '#/components/responses/409Response'
+  /deployments:
+    get:
+      summary: List deployments for the current user
+      operationId: listDeployments
+      tags:
+      - Publishing
+      parameters:
+      - name: include_stopped
+        in: query
+        required: false
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Deployments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+  /deployments/{deploymentId}:
+    get:
+      summary: Get a deployment record
+      operationId: getDeployment
+      tags:
+      - Publishing
+      parameters:
+      - name: deploymentId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Deployment
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+  /projects/{id}/deployments:
+    get:
+      summary: List deployments for a project
+      operationId: listProjectDeployments
+      tags:
+      - Publishing
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: include_stopped
+        in: query
+        required: false
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Project deployments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+  /projects/{id}/agent/sandboxes:
+    get:
+      summary: List agent sandboxes for a project
+      operationId: listAgentSandboxes
+      tags:
+      - Agent
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Sandboxes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+    post:
+      summary: Create an agent sandbox (branch namespace branches/{client}/*)
+      operationId: createAgentSandbox
+      tags:
+      - Agent
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - name
+              properties:
+                name:
+                  type: string
+                client:
+                  type: string
+      responses:
+        '201':
+          description: Sandbox created
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+  /projects/{id}/agent/sandboxes/{sandboxId}:
+    get:
+      summary: Get agent sandbox detail with drafts
+      operationId: getAgentSandbox
+      tags:
+      - Agent
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: sandboxId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Sandbox detail
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+  /projects/{id}/agent/sandboxes/{sandboxId}/proposals:
+    post:
+      summary: Create a create-only draft proposal inside a sandbox
+      operationId: createAgentProposal
+      tags:
+      - Agent
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: sandboxId
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - entity_type
+              - payload
+              properties:
+                entity_type:
+                  type: string
+                  enum:
+                  - class
+                  - property
+                  - individual
+                  - annotation
+                payload:
+                  type: object
+      responses:
+        '201':
+          description: Proposal draft created
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+  /projects/{id}/agent/sandboxes/{sandboxId}/gate:
+    post:
+      summary: Run the deterministic gate inside a sandbox
+      operationId: runAgentDeterministicGate
+      tags:
+      - Agent
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: sandboxId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Gate decision with identity, policy version, base commit
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+        '409':
+          $ref: '#/components/responses/409Response'
+  /projects/{id}/agent/policy:
+    get:
+      summary: Get agent autonomy policy for a project
+      operationId: getAgentPolicy
+      tags:
+      - Agent
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Agent policy
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+    put:
+      summary: Update agent autonomy policy (owner/maintainer)
+      operationId: updateAgentPolicy
+      tags:
+      - Agent
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                allowed_scopes:
+                  type: array
+                  items:
+                    type: string
+                denied_scopes:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: Agent policy updated
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+  /projects/{id}/agent/audit:
+    get:
+      summary: List agent audit entries for a project
+      operationId: listAgentAudit
+      tags:
+      - Agent
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Agent audit entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+  /audit/mcp:
+    get:
+      summary: List MCP audit log entries (tenant admin only)
+      operationId: listMcpAudit
+      tags:
+      - Audit
+      parameters:
+      - name: date_from
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      - name: date_to
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      - name: user_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: tool_name
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: MCP audit entries
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+  /audit/mcp/{auditId}:
+    get:
+      summary: Get an MCP audit log entry (tenant admin only)
+      operationId: getMcpAuditEntry
+      tags:
+      - Audit
+      parameters:
+      - name: auditId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: MCP audit entry
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+  /audit/mcp/export:
+    post:
+      summary: Export MCP audit log entries (tenant admin only)
+      operationId: exportMcpAudit
+      tags:
+      - Audit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                date_from:
+                  type: string
+                date_to:
+                  type: string
+                format:
+                  type: string
+                  enum:
+                  - csv
+                  - json
+      responses:
+        '202':
+          description: Audit export accepted
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
   /openapi.json:
     get:
       summary: OpenAPI specification
@@ -820,7 +2576,8 @@ paths:
           $ref: '#/components/responses/429RateLimit'
     delete:
       summary: Delete group
-      description: Deletes a group. Fails if the group still contains projects or subgroups.
+      description: Deletes a group. Fails if the group still contains projects or
+        subgroups.
       operationId: deleteGroup
       tags:
       - Organization
@@ -966,7 +2723,8 @@ paths:
   /projects:
     get:
       summary: List projects
-      description: Returns a paginated list of projects the authenticated user has access to.
+      description: Returns a paginated list of projects the authenticated user has
+        access to.
       operationId: listProjects
       tags:
       - Organization
@@ -996,8 +2754,8 @@ paths:
                     $ref: '#/components/schemas/PaginationMeta'
     post:
       summary: Create project
-      description: Creates a new project within a group. Under the 1:1 Project ↔ Ontology model, this also creates the paired
-        Ontology atomically.
+      description: Creates a new project within a group. Under the 1:1 Project ↔ Ontology
+        model, this also creates the paired Ontology atomically.
       operationId: createProject
       tags:
       - Organization
@@ -1192,8 +2950,9 @@ paths:
   /projects/{id}/fork:
     post:
       summary: Fork a project
-      description: Creates a copy of the project (with its paired Ontology) in the user's workspace. The new project gets
-        an upstream_project_id link to the source. Fork is private by default; the caller becomes Owner.
+      description: Creates a copy of the project (with its paired Ontology) in the
+        user's workspace. The new project gets an upstream_project_id link to the
+        source. Fork is private by default; the caller becomes Owner.
       tags:
       - Organization
       security:
@@ -1213,7 +2972,8 @@ paths:
             schema:
               type: object
               properties: {}
-              description: Empty body — source ID is in the path. Use Idempotency-Key header.
+              description: Empty body — source ID is in the path. Use Idempotency-Key
+                header.
       responses:
         '201':
           description: Fork created successfully
@@ -1585,7 +3345,8 @@ paths:
   /ontologies/{id}/properties/{propertyId}:
     get:
       summary: Get property details
-      description: Returns full property details including domain, range, and functional flag.
+      description: Returns full property details including domain, range, and functional
+        flag.
       operationId: getProperty
       tags:
       - Properties
@@ -1620,7 +3381,8 @@ paths:
           $ref: '#/components/responses/404Response'
     put:
       summary: Update property
-      description: Updates an existing property's label, type, domain, range, or functional flag.
+      description: Updates an existing property's label, type, domain, range, or functional
+        flag.
       operationId: updateProperty
       tags:
       - Properties
@@ -1668,7 +3430,8 @@ paths:
           $ref: '#/components/responses/429RateLimit'
     delete:
       summary: Delete property
-      description: Deletes a property. Fails if the property is still in use by any individual.
+      description: Deletes a property. Fails if the property is still in use by any
+        individual.
       operationId: deleteProperty
       tags:
       - Properties
@@ -1702,7 +3465,8 @@ paths:
   /ontologies/{id}/individuals/{individualId}:
     get:
       summary: Get individual details
-      description: Returns full individual details including class, properties, and relations.
+      description: Returns full individual details including class, properties, and
+        relations.
       operationId: getIndividual
       tags:
       - Individuals
@@ -1819,7 +3583,8 @@ paths:
   /ontologies/{id}/export:
     get:
       summary: Export ontology
-      description: Exports an ontology in a specified format (RDF/XML, Turtle, JSON-LD, OWL/XML).
+      description: Exports an ontology in a specified format (RDF/XML, Turtle, JSON-LD,
+        OWL/XML).
       operationId: exportOntology
       tags:
       - Ontologies
@@ -1870,8 +3635,9 @@ paths:
   /ontologies/{id}/import:
     post:
       summary: Import ontology
-      description: Imports an ontology from a file in a supported format (RDF/XML, Turtle, JSON-LD, OWL/XML). Merges into
-        the existing ontology unless `replace=true`, which replaces all existing content.
+      description: Imports an ontology from a file in a supported format (RDF/XML,
+        Turtle, JSON-LD, OWL/XML). Merges into the existing ontology unless `replace=true`,
+        which replaces all existing content.
       operationId: importOntology
       tags:
       - Ontologies
@@ -1920,7 +3686,8 @@ paths:
   /versioning/commits:
     post:
       summary: Create commit
-      description: Creates a new commit in the versioning graph, capturing all uncommitted changes to the ontology.
+      description: Creates a new commit in the versioning graph, capturing all uncommitted
+        changes to the ontology.
       operationId: createCommit
       tags:
       - Versioning
@@ -1956,7 +3723,8 @@ paths:
           $ref: '#/components/responses/429RateLimit'
     get:
       summary: List commits
-      description: Returns a paginated list of commits for an ontology, optionally filtered by branch.
+      description: Returns a paginated list of commits for an ontology, optionally
+        filtered by branch.
       operationId: listCommits
       tags:
       - Versioning
@@ -2030,7 +3798,8 @@ paths:
   /versioning/commits/{id}/delta:
     get:
       summary: Get commit delta
-      description: Returns the changes introduced by a commit (added/modified/removed axioms).
+      description: Returns the changes introduced by a commit (added/modified/removed
+        axioms).
       operationId: getCommitDelta
       tags:
       - Versioning
@@ -2076,7 +3845,8 @@ paths:
   /versioning/commits/{id}/checkout:
     post:
       summary: Checkout commit
-      description: Sets the active workspace to the state at the specified commit. Uncommitted changes are stashed.
+      description: Sets the active workspace to the state at the specified commit.
+        Uncommitted changes are stashed.
       operationId: checkoutCommit
       tags:
       - Versioning
@@ -2111,8 +3881,8 @@ paths:
   /versioning/commits/{id}/rollback:
     post:
       summary: Rollback to commit
-      description: Creates a new commit that reverts the ontology to the state at the specified commit. Returns the new rollback
-        commit.
+      description: Creates a new commit that reverts the ontology to the state at
+        the specified commit. Returns the new rollback commit.
       operationId: rollbackToCommit
       tags:
       - Versioning
@@ -2322,7 +4092,8 @@ paths:
   /versioning/branches/merge:
     post:
       summary: Merge branches
-      description: Merges the source branch into the target branch, producing a merge commit on the target.
+      description: Merges the source branch into the target branch, producing a merge
+        commit on the target.
       operationId: mergeBranches
       tags:
       - Versioning
@@ -2348,7 +4119,8 @@ paths:
                     type: array
                     items:
                       type: object
-                    description: Conflicts encountered during merge (empty array for clean merges)
+                    description: Conflicts encountered during merge (empty array for
+                      clean merges)
         '400':
           $ref: '#/components/responses/400Response'
         '401':
@@ -2433,26 +4205,6 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
-    Error:
-      description: Единый формат ошибки API Gateway.
-      content:
-        application/json:
-          schema:
-            type: object
-            required:
-            - error
-            properties:
-              error:
-                type: object
-                required:
-                - code
-                - message
-                properties:
-                  code:
-                    type: string
-                    example: GATEWAY-ERROR-CODE
-                  message:
-                    type: string
   schemas:
     PaginationMeta:
       type: object
@@ -2744,15 +4496,16 @@ components:
       - Developer
       - Maintainer
       - Owner
-      description: 'Permission hierarchy: Guest (read-only) < Reporter (read + comment) < Developer (read/write) < Maintainer
-        (manage members) < Owner (full control)'
+      description: 'Permission hierarchy: Guest (read-only) < Reporter (read + comment)
+        < Developer (read/write) < Maintainer (manage members) < Owner (full control)'
     VisibilityLevel:
       type: string
       enum:
       - private
       - internal
       - public
-      description: 'private: only explicit members; internal: all org members; public: anyone'
+      description: 'private: only explicit members; internal: all org members; public:
+        anyone'
     PolicySummary:
       type: object
       properties:
@@ -2769,7 +4522,8 @@ components:
           type: array
           items:
             type: string
-          description: List of actions this policy applies to (e.g., view, edit, delete, manage)
+          description: List of actions this policy applies to (e.g., view, edit, delete,
+            manage)
         subjects:
           type: array
           items:
@@ -2786,13 +4540,15 @@ components:
           description: DEPRECATED. Use 'name' instead. Supported for backward compatibility.
         slug:
           type: string
-          description: Optional URL-friendly slug. Auto-generated from name if not provided.
+          description: Optional URL-friendly slug. Auto-generated from name if not
+            provided.
         description:
           type: string
           description: Optional group description
         visibility:
           $ref: '#/components/schemas/VisibilityLevel'
-          description: Optional visibility level. Defaults to 'private' for top-level, inherited from parent for subgroups.
+          description: Optional visibility level. Defaults to 'private' for top-level,
+            inherited from parent for subgroups.
         parent_id:
           type: string
           format: uuid
@@ -2821,7 +4577,8 @@ components:
           - Private
           - Internal
           - Public
-          description: 'Visibility level. Default: Private. Cannot exceed parent group visibility.'
+          description: 'Visibility level. Default: Private. Cannot exceed parent group
+            visibility.'
       required:
       - name
       - group_id
@@ -2879,8 +4636,9 @@ components:
       - subjects
     CreateOntologyRequest:
       type: object
-      description: 'Deprecated: under the 1:1 Project ↔ Ontology model, an Ontology is created implicitly when its Project
-        is created via POST /api/v1/projects. This request is retained only for the legacy standalone-import flow.'
+      description: 'Deprecated: under the 1:1 Project ↔ Ontology model, an Ontology
+        is created implicitly when its Project is created via POST /api/v1/projects.
+        This request is retained only for the legacy standalone-import flow.'
       properties:
         label:
           type: string
@@ -2941,7 +4699,8 @@ components:
           enum:
           - object
           - datatype
-          description: Object properties link individuals to individuals; datatype properties link individuals to literals
+          description: Object properties link individuals to individuals; datatype
+            properties link individuals to literals
         domain:
           type: string
           description: Domain class ID (for object properties)
@@ -3010,7 +4769,8 @@ components:
           description: Ontology content in the specified format
         replace:
           type: boolean
-          description: If true, replace all existing content; if false (default), merge
+          description: If true, replace all existing content; if false (default),
+            merge
       required:
       - format
       - content
@@ -3025,7 +4785,8 @@ components:
           description: Commit message
         parent_sha:
           type: string
-          description: Optional parent commit SHA; if omitted, uses current branch HEAD
+          description: Optional parent commit SHA; if omitted, uses current branch
+            HEAD
       required:
       - ontology_id
       - message

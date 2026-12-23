@@ -10763,7 +10763,7 @@
       "id": "contract-grpc-auth",
       "type": "CONTRACT",
       "path": "apps/shared/proto/auth/v1/auth.proto",
-      "sha256": "a7f24a1aaa4ad791706f91352b3d909e889021e446b8cde22a573f40461eae3c",
+      "sha256": "f0af5f95a13f7f8e62789f41c3c0069e424206ab9827028c6ff4059e119603ac",
       "title": "AuthService gRPC contract",
       "status": "implemented"
     },
@@ -10803,7 +10803,7 @@
       "id": "contract-grpc-publisher",
       "type": "CONTRACT",
       "path": "apps/shared/proto/publisher/v1/publisher.proto",
-      "sha256": "4b9dbc3473b7262f46c87d0fa03e28ded66e195fb93185c806320d9447e2ef65",
+      "sha256": "973049c5db445fe5bab26841e8dec96b1da0a66ff1d358791b1c5cc237c25712",
       "title": "PublisherService gRPC contract",
       "status": "implemented"
     },
@@ -10819,7 +10819,7 @@
       "id": "contract-vedo-rest",
       "type": "CONTRACT",
       "path": "specs/contracts/rest/vedo-api.openapi.yaml",
-      "sha256": "14eb07c2c2126e9866f379a94f7cd06c8a5d7725ac660bbd2fc6765c103e6c2b",
+      "sha256": "f1931134044bc5d9c050263beb55f4a40acaa593550d2158b79925a553e12724",
       "title": "VEDO Core REST API",
       "status": "implemented"
     }

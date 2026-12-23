@@ -205,13 +205,15 @@
   type: grpc
   format: proto
   version: 1.0.0
-  from: api-gateway
+  from: api-gateway, document-extractor
   to: ontology-service
   status: implemented
   spec_path: apps/shared/proto/ontology/v1/ontology.proto
   source_paths:
   - apps/shared/proto/ontology/v1/
-  requirements: []
+  requirements:
+  - REQ-FR-api.contract.protocol-stack
+  - REQ-FR-api.contract.grpc-protobuf-compatibility
   traceability:
   - VF2
 - id: contract-grpc-versioning
@@ -225,21 +227,25 @@
   spec_path: apps/shared/proto/versioning/v1/versioning.proto
   source_paths:
   - apps/shared/proto/versioning/v1/
-  requirements: []
+  requirements:
+  - REQ-FR-api.contract.protocol-stack
+  - REQ-FR-api.contract.grpc-protobuf-compatibility
   traceability:
   - VF3
 - id: contract-grpc-auth
   name: AuthService gRPC contract
   type: grpc
   format: proto
-  version: 1.0.0
+  version: 1.1.0
   from: api-gateway
   to: auth-service
   status: implemented
   spec_path: apps/shared/proto/auth/v1/auth.proto
   source_paths:
   - apps/shared/proto/auth/v1/
-  requirements: []
+  requirements:
+  - REQ-FR-api.contract.protocol-stack
+  - REQ-FR-api.contract.grpc-protobuf-compatibility
   traceability:
   - VF17
 - id: contract-grpc-org
@@ -253,7 +259,9 @@
   spec_path: apps/shared/proto/auth/v1/org.proto
   source_paths:
   - apps/shared/proto/auth/v1/
-  requirements: []
+  requirements:
+  - REQ-FR-api.contract.protocol-stack
+  - REQ-FR-api.contract.grpc-protobuf-compatibility
   traceability:
   - VF17
 - id: contract-grpc-commenting
@@ -267,7 +275,9 @@
   spec_path: apps/shared/proto/commenting/v1/commenting.proto
   source_paths:
   - apps/shared/proto/commenting/v1/
-  requirements: []
+  requirements:
+  - REQ-FR-api.contract.protocol-stack
+  - REQ-FR-api.contract.grpc-protobuf-compatibility
   traceability:
   - VF5
 - id: contract-grpc-ai-orchestration
@@ -275,27 +285,31 @@
   type: grpc
   format: proto
   version: 1.0.0
-  from: api-gateway
+  from: api-gateway, document-extractor
   to: ai-orchestration-service
   status: implemented
   spec_path: apps/shared/proto/ai-orchestration/v1/ai_orchestration.proto
   source_paths:
   - apps/shared/proto/ai-orchestration/v1/
-  requirements: []
+  requirements:
+  - REQ-FR-api.contract.protocol-stack
+  - REQ-FR-api.contract.grpc-protobuf-compatibility
   traceability:
   - VF14
 - id: contract-grpc-publisher
   name: PublisherService gRPC contract
   type: grpc
   format: proto
-  version: 1.0.0
+  version: 1.1.0
   from: api-gateway
   to: publisher-service
   status: implemented
   spec_path: apps/shared/proto/publisher/v1/publisher.proto
   source_paths:
   - apps/shared/proto/publisher/v1/
-  requirements: []
+  requirements:
+  - REQ-FR-api.contract.protocol-stack
+  - REQ-FR-api.contract.grpc-protobuf-compatibility
   traceability:
   - VF11
 - id: contract-grpc-public-browse
@@ -309,7 +323,9 @@
   spec_path: apps/shared/proto/public_browse/v1/public_browse.proto
   source_paths:
   - apps/shared/proto/public_browse/v1/
-  requirements: []
+  requirements:
+  - REQ-FR-api.contract.protocol-stack
+  - REQ-FR-api.contract.grpc-protobuf-compatibility
   traceability:
   - VF11
 - id: contract-events-vedo

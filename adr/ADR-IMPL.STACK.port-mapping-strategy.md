@@ -25,7 +25,7 @@ TBD-adr6
 - В `ADR-DES.API.protocol-stack-strategy` зафиксирован протокольный контракт: внутренний функциональный контур сервисов через gRPC, внешний контур через REST/GraphQL/WebSocket, API Gateway как единый фасад.
 - В `ADR-IMPL.INTEGRATION.commenting-service-architecture` зафиксирован внешний WebSocket endpoint комментариев `wss://<host>/ws/comments` и REST-доступ через API Gateway.
 - В `deploy/docker-compose.yml` уже используются публичные порты `3000` (frontend), `3002` (publish-browse-ui) и `8080` (API Gateway), а также dev-публикация инфраструктурных портов (`7474/7687`, `5432`, `6379`, `5672/15672`).
-- Внутренние сервисы (`versioning-service`, `auth-service`, `metrics-service`, `publisher-service`, `public-browse-api`, `commenting-service`, `ticket-api`, `ticket-classifier`, `ticket-telemetry-listener`, `ticket-notifier`, `document-extractor`) ранее публиковались на host через `ports`. В процессе имплементации ADR (2026-07-24) переведены на `expose` в рамках bridge-сети Docker.
+- Внутренние сервисы (`versioning-service`, `auth-service`, `metrics-service`, `publisher-service`, `public-browse-api`, `commenting-service`, `ticket-api`, `ticket-telemetry-listener`, `document-extractor`) ранее публиковались на host через `ports`. В процессе имплементации ADR (2026-07-24) переведены на `expose` в рамках bridge-сети Docker.
 - В `deploy/docker-compose.observability.yml` уже используются порты observability: `9090` (Prometheus), `3100` (Loki), `3200` (Tempo), `4317/4318` (OTLP), `8888/8889` (otel-collector); Grafana опубликована как `3001:3000` из-за занятости `3000` фронтендом.
 - В `deploy/README.md` зафиксированы пользовательские endpoints (`http://localhost:3000`, `http://localhost:8080/health`, `http://localhost:3001`, `http://localhost:9090`).
 - В `requirements/REQ-NFR-infra.portability.deployment-strategy.md` требования к конкретным номерам портов не найдены (документ про rollout-стратегии).
@@ -116,9 +116,7 @@ TBD-adr6
 | Commenting Service (gRPC) | 9004 | 19004 | 29004 |
 | Ticket API (REST) | 8088 | 18088 | 28088 |
 | Ticket API (gRPC) | 9010 | 19010 | 29010 |
-| Ticket Classifier | 8089 | 18089 | 28089 |
 | Ticket Telemetry Listener | 8090 | 18090 | 28090 |
-| Ticket Notifier | 8091 | 18091 | 28091 |
 | Document Extractor (gRPC) | 9013 | 19013 | 29013 |
 | AI Orchestration (health) | 8093 | 18093 | 28093 |
 | AI Orchestration (gRPC) | 9014 | 19014 | 29014 |

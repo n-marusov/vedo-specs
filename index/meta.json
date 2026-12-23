@@ -1,8 +1,8 @@
 {
   "contract_schema": 1,
-  "corpus_sha256": "f13cedc9924fdfc0560bdd51a5ef97b8a5fd8ac4e402fa5eb04c0c6f448a1c40",
+  "corpus_sha256": "2ccc52ec001459f7183e3d0ebc849c25efaf13bd62e533e4ca4d1e5b9d346585",
   "counts": {
-    "aliases": 266,
+    "aliases": 264,
     "artifacts": 680,
     "contract_operations": 428,
     "contracts": 11,
@@ -128,6 +128,6 @@
   "schema": 1,
   "tokens": {
     "max_fragment": 22268,
-    "total": 693015
+    "total": 692663
   }
 }

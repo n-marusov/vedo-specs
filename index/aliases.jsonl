@@ -137,8 +137,6 @@
 {"aliases":["TBox","TBox-аксиомы","Terminology Box"],"ids":["REQ-FR-ui.experience.tbox-editor"],"term":"TBox"}
 {"aliases":["Time-based One-Time Password","totp"],"ids":[],"term":"TOTP"}
 {"aliases":["ticket api"],"ids":[],"term":"Ticket API"}
-{"aliases":["ticket classifier"],"ids":[],"term":"Ticket Classifier"}
-{"aliases":["ticket notifier"],"ids":[],"term":"Ticket Notifier"}
 {"aliases":["ticket telemetry listener"],"ids":[],"term":"Ticket Telemetry Listener"}
 {"aliases":["topbraid composer"],"ids":[],"term":"TopBraid Composer"}
 {"aliases":["traceability"],"ids":[],"term":"Traceability"}

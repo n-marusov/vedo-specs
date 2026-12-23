@@ -101,10 +101,8 @@ description: Систематизированный перечень терми�
       - [Commenting Service](#commenting-service)
       - [Ticket API](#ticket-api)
       - [Ticket Telemetry Listener](#ticket-telemetry-listener)
-      - [Ticket Notifier](#ticket-notifier)
       - [Publisher Service](#publisher-service)
       - [Public Browse API](#public-browse-api)
-      - [Ticket Classifier](#ticket-classifier)
       - [Frontend](#frontend)
       - [Publish Browse UI](#publish-browse-ui)
       - [Document Extractor](#document-extractor)
@@ -802,12 +800,6 @@ Project ≠ Ontology. Project — это среда (workspace) для совм�
 
 Сервис-подписчик, который принимает телеметрию и сервисные события, влияющие на SLA/инциденты, и преобразует их в сигналы для тикетного контура. Нужен для автоматизации реакции на события эксплуатации.
 
-#### Ticket Notifier
-> aliases: ticket notifier
-`ticketNotifier`
-
-Сервис уведомлений тикетного контура. Рассылает изменения по тикетам (создание, эскалация, смена статуса, закрытие) в каналы оповещения и внешние интеграции.
-
 #### Publisher Service
 > aliases: publisher service
 `publisherService`
@@ -819,12 +811,6 @@ Project ≠ Ontology. Project — это среда (workspace) для совм�
 `publicBrowseApi`
 
 Публичный read-only API для просмотра опубликованных онтологий (releases) и связанных метаданных без доступа к операциям редактирования. Используется для сценариев внешнего поиска, навигации и чтения. Поддерживает бинарную модель доступа: **public** (без auth, базовая защита от DoS) / **restricted** (API key через `X-VEDO-API-Key`). Rate limiting per-IP и per-API-key. Visibility снэпшота декоррелирована от visibility Project. **Текущая реализация — in-memory stubs**.
-
-#### Ticket Classifier
-> aliases: ticket classifier
-`ticketClassifier`
-
-Сервис классификации тикетов, который автоматически определяет тип, приоритет и маршрутизацию обращения по входным данным и контексту. Поддерживает ускорение triage и снижение ручной нагрузки на поддержку.
 
 #### Frontend
 > aliases: frontend

@@ -1,21 +1,21 @@
 {
   "contract_schema": 1,
-  "corpus_sha256": "585e4d590897e2ee44b3b8e248ccaf9f09626d4ebed93354bac02760bdfa3ef4",
+  "corpus_sha256": "999195432e5e52febac5af9aab1d366975f29a3c4f1d648a7f9573db27d37e9e",
   "counts": {
     "aliases": 266,
-    "artifacts": 638,
+    "artifacts": 680,
     "contract_operations": 347,
     "contracts": 11,
-    "fragments": 6918,
+    "fragments": 7181,
     "gaps": 373,
-    "graph": 1605,
-    "records": 653,
+    "graph": 1703,
+    "records": 695,
     "root_docs": 4,
-    "slices": 56
+    "slices": 76
   },
   "coverage": {
     "by_kind": {
-      "background": 97,
+      "background": 119,
       "contract": 11,
       "criterion": 1342,
       "description": 320,
@@ -23,17 +23,17 @@
       "element": 33,
       "event": 32,
       "gate": 7,
-      "header": 640,
+      "header": 682,
       "heading": 983,
       "message": 206,
       "operation": 141,
       "refs": 1834,
-      "relationship": 129,
-      "scenario": 194,
-      "section": 214,
+      "relationship": 192,
+      "scenario": 254,
+      "section": 282,
       "statement": 14,
       "table": 11,
-      "table-row": 364,
+      "table-row": 372,
       "threat": 7,
       "view": 5
     },
@@ -115,8 +115,8 @@
       "TBD": 1,
       "TC": 7,
       "THREAT": 4,
-      "UC": 56,
-      "US": 97,
+      "UC": 76,
+      "US": 119,
       "VISION": 1
     },
     "fallback_files": 0
@@ -127,7 +127,7 @@
   "protocol": "specs/AGENTS.md",
   "schema": 1,
   "tokens": {
-    "max_fragment": 22086,
-    "total": 666550
+    "max_fragment": 22268,
+    "total": 680823
   }
 }

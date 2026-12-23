@@ -3,7 +3,7 @@
 # Ценность: Owner назначает пользователю роль Editor
 # Приоритет: P0
 # Канал: GUI
-# Ключевая функция: VF9
+# Ключевая функция: VF17.4
 # Анализ-UC: UC-admin.access.manage-membership-and-permissions
 # Класс: to be
 # События: не заданы

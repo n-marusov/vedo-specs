@@ -3,7 +3,7 @@
 # Ценность: Создание ObjectProperty с клавиатуры
 # Приоритет: P1
 # Канал: GUI
-# Ключевая функция: VF2
+# Ключевая функция: VF2.2
 # Анализ-UC: UC-editor.properties.manage-property-lifecycle
 # Класс: to be
 # События: не заданы

@@ -1,0 +1,2 @@
+{"fragment":"UC-social.cicd.deploy-on-push#header","id":"UC-social.cicd.deploy-on-push","lines":[1,22],"path":"specs/use-cases/UC-social.cicd.deploy-on-push.puml","role":"use-case","slice":"UC-social.cicd.deploy-on-push","tokens":199}
+{"fragment":"US-social.cicd.deploy-on-push#header","id":"US-social.cicd.deploy-on-push","lines":[1,14],"path":"specs/user-stories/US-social.cicd.deploy-on-push.feature","role":"user-story","slice":"UC-social.cicd.deploy-on-push","tokens":105}

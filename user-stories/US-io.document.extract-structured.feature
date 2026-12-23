@@ -3,7 +3,7 @@
 # Ценность: Извлечение онтологии из структурированных данных
 # Приоритет: P1
 # Канал: GUI
-# Ключевая функция: VF8
+# Ключевая функция: VF14.4
 # Анализ-UC: UC-io.import.import-structured-data
 # Класс: to be
 # События: OntologyExtractedFromDocument

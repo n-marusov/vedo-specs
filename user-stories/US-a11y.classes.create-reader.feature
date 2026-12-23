@@ -3,7 +3,7 @@
 # Ценность: Создание класса через screen reader
 # Приоритет: P0
 # Канал: GUI
-# Ключевая функция: VF2
+# Ключевая функция: VF2.1
 # Анализ-UC: UC-editor.classes.manage-class-lifecycle
 # Класс: to be
 # События: не заданы

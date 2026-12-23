@@ -1,0 +1,47 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-agent.authoring.propose-changes: Предлагать изменения онтологии через ветку и Merge Request
+' Актор: Внешний AI-агент, Инженер знаний
+' Приоритет: P1
+' Домен: agent
+' Поддомен: authoring
+' Ключевая функция: VF18.1
+' Канал: Mixed
+' Класс: to be
+' Источник: US-agent.authoring.propose-changes; VF18.1
+' Постусловия: Изменения агента оформлены как ветка, Коммит и Merge Request; прямых записей нет.
+' Краткий сценарий:
+'   1. Агент с capability scopes создаёт каркас или наполнение онтологии.
+'   2. Система сохраняет изменения в ветке агента и создаёт Коммит.
+'   3. Агент открывает Merge Request; merge выполняет человек.
+' Ключевые факты: Доступны только операции создания; удаление, перенос, переименование и ограничения вне scope.
+
+title UC-agent.authoring.propose-changes: Предлагать изменения онтологии через ветку и Merge Request
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== 1. Основной поток ==
+A -> S: Создание каркаса или наполнения онтологии
+S -> S: Проверка capability scopes и контракта мутаций
+S -> S: Создание ветки и Коммита
+S --> A: Идентификатор ветки и Коммита
+A -> S: Создание Merge Request
+S --> A: Merge Request создан, merge ожидает человека
+
+== Альтернативный поток A1 ==
+alt A1: Операция вне scope
+    S --> A: Отказ с описанием недопустимой операции
+else A1: Агент пытается выполнить merge
+    S --> A: Отказ, merge доступен только человеку
+end
+
+note over S
+    Класс UC: to be
+    Канал: Mixed
+    Источник: US-agent.authoring.propose-changes
+end note
+
+@enduml

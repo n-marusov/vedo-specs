@@ -1,0 +1,2 @@
+{"fragment":"UC-agent.sandbox.create-draft#header","id":"UC-agent.sandbox.create-draft","lines":[1,22],"path":"specs/use-cases/UC-agent.sandbox.create-draft.puml","role":"use-case","slice":"UC-agent.sandbox.create-draft","tokens":219}
+{"fragment":"US-agent.sandbox.create-draft#header","id":"US-agent.sandbox.create-draft","lines":[1,14],"path":"specs/user-stories/US-agent.sandbox.create-draft.feature","role":"user-story","slice":"UC-agent.sandbox.create-draft","tokens":110}

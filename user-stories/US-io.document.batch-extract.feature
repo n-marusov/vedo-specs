@@ -3,7 +3,7 @@
 # Ценность: Пакетное извлечение из нескольких документов
 # Приоритет: P2
 # Канал: GUI
-# Ключевая функция: VF8
+# Ключевая функция: VF14.7
 # Анализ-UC: UC-io.import.batch-extract-ontology
 # Класс: to be
 # События: OntologyExtractedFromDocument

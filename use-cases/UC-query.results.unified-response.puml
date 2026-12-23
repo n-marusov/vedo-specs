@@ -1,0 +1,45 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-query.results.unified-response: Отображать результаты запросов в едином формате
+' Актор: Инженер знаний
+' Приоритет: P1
+' Домен: query
+' Поддомен: results
+' Ключевая функция: VF10.7
+' Канал: GUI
+' Класс: to be
+' Источник: US-query.results.unified-response; VF10.7
+' Постусловия: Результаты SPARQL, CYPHER и NL-запросов отображены и доступны для экспорта.
+' Краткий сценарий:
+'   1. Пользователь выполняет запрос.
+'   2. Система отображает результаты в таблице или графе.
+'   3. Пользователь экспортирует результаты в CSV, JSON или Turtle.
+' Ключевые факты: Единый формат результатов не зависит от типа запроса.
+
+title UC-query.results.unified-response: Отображать результаты запросов в едином формате
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== 1. Основной поток ==
+A -> S: Выполнение SPARQL, CYPHER или NL-запроса
+S --> A: Результаты в единой таблице или графе
+A -> S: Выбор формата экспорта CSV, JSON или Turtle
+S --> A: Файл с результатами
+
+== Альтернативный поток A1 ==
+alt A1: Запрос не вернул результаты
+    S --> A: Пустой результат с пояснением
+else A1: Ошибка выполнения
+    S --> A: Структурированное сообщение об ошибке
+end
+
+note over S
+    Класс UC: to be
+    Канал: GUI
+    Источник: US-query.results.unified-response
+end note
+
+@enduml

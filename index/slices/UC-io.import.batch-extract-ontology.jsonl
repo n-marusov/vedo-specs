@@ -1,2 +1,2 @@
 {"fragment":"UC-io.import.batch-extract-ontology#header","id":"UC-io.import.batch-extract-ontology","lines":[1,22],"path":"specs/use-cases/UC-io.import.batch-extract-ontology.puml","role":"use-case","slice":"UC-io.import.batch-extract-ontology","tokens":275}
-{"fragment":"US-io.document.batch-extract#header","id":"US-io.document.batch-extract","lines":[1,14],"path":"specs/user-stories/US-io.document.batch-extract.feature","role":"user-story","slice":"UC-io.import.batch-extract-ontology","tokens":105}
+{"fragment":"US-io.document.batch-extract#header","id":"US-io.document.batch-extract","lines":[1,14],"path":"specs/user-stories/US-io.document.batch-extract.feature","role":"user-story","slice":"UC-io.import.batch-extract-ontology","tokens":106}

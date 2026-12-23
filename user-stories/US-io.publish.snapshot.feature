@@ -3,7 +3,7 @@
 # Ценность: Публикация снэпшота онтологии
 # Приоритет: P1
 # Канал: GUI
-# Ключевая функция: VF8
+# Ключевая функция: VF11.2
 # Анализ-UC: UC-io.publish.publish-ontology-snapshot
 # Класс: to be
 # События: OntologyPublished

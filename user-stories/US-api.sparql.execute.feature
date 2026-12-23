@@ -3,12 +3,12 @@
 # Ценность: Выполнение SPARQL SELECT запроса через API
 # Приоритет: P1
 # Канал: API
-# Ключевая функция: VF16
-# Анализ-UC: UC-browse.search.execute-sparql-query-through-gui
+# Ключевая функция: VF10.1, VF10.5, VF10.6
+# Анализ-UC: UC-api.integration.execute-graph-query
 # Класс: to be
 # События: не заданы
 
-@US-api.sparql.execute @UC-browse.search.execute-sparql-query-through-gui @P1 @api @sparql
+@US-api.sparql.execute @UC-api.integration.execute-graph-query @P1 @api @sparql
 
 Функция: US-api.sparql.execute Выполнение SPARQL SELECT запроса через API
 

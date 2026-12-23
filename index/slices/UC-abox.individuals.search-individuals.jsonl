@@ -1,0 +1,2 @@
+{"fragment":"UC-abox.individuals.search-individuals#header","id":"UC-abox.individuals.search-individuals","lines":[1,22],"path":"specs/use-cases/UC-abox.individuals.search-individuals.puml","role":"use-case","slice":"UC-abox.individuals.search-individuals","tokens":200}
+{"fragment":"US-abox.individuals.search#header","id":"US-abox.individuals.search","lines":[1,14],"path":"specs/user-stories/US-abox.individuals.search.feature","role":"user-story","slice":"UC-abox.individuals.search-individuals","tokens":101}

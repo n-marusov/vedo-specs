@@ -3,7 +3,7 @@
 # Ценность: Создание класса через REST API
 # Приоритет: P1
 # Канал: API
-# Ключевая функция: VF16
+# Ключевая функция: VF6.1
 # Анализ-UC: UC-api.integration.integrate-through-platform-apis
 # Класс: to be
 # События: не заданы

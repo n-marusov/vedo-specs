@@ -1,0 +1,49 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-api.integration.execute-graph-query: Выполнять read-only SPARQL и CYPHER запросы через API
+' Актор: Разработчик, API Gateway
+' Приоритет: P1
+' Домен: api
+' Поддомен: integration
+' Ключевая функция: VF10.1, VF10.2, VF10.5, VF10.6
+' Канал: API
+' Класс: to be
+' Источник: US-api.sparql.execute; US-api.cypher.execute; VF10.1; VF10.2; VF10.5; VF10.6
+' Постусловия: Клиент получил результат read-only запроса или структурированную ошибку.
+' Краткий сценарий:
+'   1. Клиент отправляет POST-запрос на /api/v1/sparql или /api/v1/cypher.
+'   2. API Gateway проверяет аутентификацию и read-only ограничения.
+'   3. Система выполняет запрос и возвращает результаты.
+' Ключевые факты: Оба endpoint read-only; мутации, некорректный синтаксис и запросы без аутентификации отклоняются.
+
+title UC-api.integration.execute-graph-query: Выполнять read-only SPARQL и CYPHER запросы через API
+
+autonumber
+
+participant "A" as A
+participant "G" as G
+participant "O" as O
+
+== 1. Основной поток ==
+A -> G: POST /api/v1/sparql или /api/v1/cypher с Bearer JWT
+G -> G: Проверка аутентификации и read-only ограничений
+G -> O: Выполнение запроса
+O --> G: Результаты выполнения
+G --> A: 200 OK с результатами и метриками
+
+== Альтернативный поток A1 ==
+alt A1: Модифицирующий запрос
+    G --> A: 400 Bad Request с кодом GATEWAY-QUERY-READONLY
+else A1: Некорректный синтаксис
+    G --> A: 400 Bad Request с кодом ошибки
+else A1: Запрос без аутентификации
+    G --> A: 401 Unauthorized
+end
+
+note over G
+    Класс UC: to be
+    Канал: API
+    Источник: US-api.sparql.execute; US-api.cypher.execute
+end note
+
+@enduml

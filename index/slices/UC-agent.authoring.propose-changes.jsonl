@@ -1,0 +1,2 @@
+{"fragment":"UC-agent.authoring.propose-changes#header","id":"UC-agent.authoring.propose-changes","lines":[1,22],"path":"specs/use-cases/UC-agent.authoring.propose-changes.puml","role":"use-case","slice":"UC-agent.authoring.propose-changes","tokens":238}
+{"fragment":"US-agent.authoring.propose-changes#header","id":"US-agent.authoring.propose-changes","lines":[1,14],"path":"specs/user-stories/US-agent.authoring.propose-changes.feature","role":"user-story","slice":"UC-agent.authoring.propose-changes","tokens":115}

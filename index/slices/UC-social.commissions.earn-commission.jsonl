@@ -1,0 +1,2 @@
+{"fragment":"UC-social.commissions.earn-commission#header","id":"UC-social.commissions.earn-commission","lines":[1,22],"path":"specs/use-cases/UC-social.commissions.earn-commission.puml","role":"use-case","slice":"UC-social.commissions.earn-commission","tokens":209}
+{"fragment":"US-social.commissions.earn-commission#header","id":"US-social.commissions.earn-commission","lines":[1,14],"path":"specs/user-stories/US-social.commissions.earn-commission.feature","role":"user-story","slice":"UC-social.commissions.earn-commission","tokens":116}

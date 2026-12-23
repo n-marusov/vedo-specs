@@ -5,10 +5,10 @@
 ' Приоритет: P0
 ' Домен: browse
 ' Поддомен: search
-' Ключевая функция: VF10.1
+' Ключевая функция: VF15.1, VF15.2
 ' Канал: GUI
-' Класс: as is
-' Источник: US-api.cypher.execute; VF10.1
+' Класс: to be
+' Источник: US-browse.search.construct-sparql-query; US-browse.search.execute-sparql-query; VF15.1; VF15.2
 ' Постусловия: Пользователь получил результат SPARQL-запроса или явное объяснение, почему запрос не выполнен.
 ' Краткий сценарий:
 '   1. Пользователь выбирает режим "Визуальный конструктор".
@@ -54,9 +54,9 @@ alt Альтернатива
 end
 
 note over S
-    Класс UC: as is
+    Класс UC: to be
     Канал: GUI
-    Источник: US-api.cypher.execute
+    Источник: US-browse.search.construct-sparql-query; US-browse.search.execute-sparql-query
 end note
 
 @enduml

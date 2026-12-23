@@ -1,0 +1,2 @@
+{"fragment":"UC-query.results.unified-response#header","id":"UC-query.results.unified-response","lines":[1,22],"path":"specs/use-cases/UC-query.results.unified-response.puml","role":"use-case","slice":"UC-query.results.unified-response","tokens":204}
+{"fragment":"US-query.results.unified-response#header","id":"US-query.results.unified-response","lines":[1,14],"path":"specs/user-stories/US-query.results.unified-response.feature","role":"user-story","slice":"UC-query.results.unified-response","tokens":107}

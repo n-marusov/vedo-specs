@@ -1,0 +1,2 @@
+{"fragment":"UC-agent.autonomy.define-boundaries#header","id":"UC-agent.autonomy.define-boundaries","lines":[1,22],"path":"specs/use-cases/UC-agent.autonomy.define-boundaries.puml","role":"use-case","slice":"UC-agent.autonomy.define-boundaries","tokens":234}
+{"fragment":"US-agent.autonomy.define-boundaries#header","id":"US-agent.autonomy.define-boundaries","lines":[1,14],"path":"specs/user-stories/US-agent.autonomy.define-boundaries.feature","role":"user-story","slice":"UC-agent.autonomy.define-boundaries","tokens":114}

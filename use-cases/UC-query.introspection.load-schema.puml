@@ -1,0 +1,48 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-query.introspection.load-schema: Получать introspection-схему онтологии
+' Актор: Разработчик, внешний AI-агент
+' Приоритет: P1
+' Домен: query
+' Поддомен: introspection
+' Ключевая функция: VF10.4
+' Канал: API
+' Класс: to be
+' Источник: US-query.introspection.load-schema; VF10.4
+' Постусловия: Клиент получил схему онтологии или разрешённый фрагмент с привязкой к версии.
+' Краткий сценарий:
+'   1. Клиент запрашивает introspection онтологии.
+'   2. Система возвращает классы, свойства, типы данных, метки и связи.
+'   3. Для внешнего агента выдача ограничена scope и привязана к ветке/Коммиту.
+' Ключевые факты: Онтология целиком внешнему агенту не передаётся; выдача аудируется.
+
+title UC-query.introspection.load-schema: Получать introspection-схему онтологии
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== 1. Основной поток ==
+A -> S: Запрос introspection онтологии
+S -> S: Формирование списка классов, свойств, типов, меток и связей
+S --> A: Схема онтологии
+
+== 2. Внешний агент ==
+A -> S: Запрос фрагмента модели с capability scope read
+S -> S: Проверка scope и формирование фрагмента
+S -> S: Фиксация выдачи в аудите
+S --> A: Фрагмент с привязкой к ветке и Коммиту
+
+== Альтернативный поток A1 ==
+alt A1: Запрос вне capability scope
+    S --> A: Отказ без раскрытия данных
+end
+
+note over S
+    Класс UC: to be
+    Канал: API
+    Источник: US-query.introspection.load-schema
+end note
+
+@enduml

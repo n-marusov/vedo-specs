@@ -107,6 +107,7 @@ Markdown-карточки нет: метаданные и потоки фикс�
 | `a11y` | `VF2` | `account`, `auth`, `classes`, `comments`, `editing`, `i18n`, `individuals`, `navigation`, `properties`, `publish`, `search`, `versioning` | Доступность: клавиатура, screen reader, i18n, контраст |
 | `abox` | `VF4` | `individuals` | Индивиды: создание, редактирование, навигация по связям |
 | `admin` | `VF9` | `access`, `airgap`, `backup`, `endpoints`, `migration`, `system` | Администрирование: доступ, backup/restore, миграции, air-gap |
+| `agent` | `VF18` | `authoring`, `autonomy`, `gate`, `read-model`, `sandbox` | Агентные возможности: предложения, песочница, гейт, границы автономии |
 | `api` | `VF16` | `auth`, `classes`, `cypher`, `docs`, `integration`, `ontologies`, `sparql`, `webhooks` | Публичный API: REST/GraphQL/gRPC, JWT, webhooks, OpenAPI |
 | `auth` | `VF17` | `login` | Аутентификация через Keycloak/OIDC |
 | `browse` | `VF1` | `graph`, `individuals`, `public`, `search`, `tree` | Просмотр и поиск: дерево, граф, публичный просмотр |
@@ -117,8 +118,10 @@ Markdown-карточки нет: метаданные и потоки фикс�
 | `metrics` | `VF7` | `analytics` | Метрики и аналитика онтологии |
 | `ops` | `VF9` | `operations` | Эксплуатационные операции (резерв L1, пока нет US/UC) |
 | `org` | `VF17` | `groups`, `projects` | Организационная модель: группы и проекты |
-| `platform` | `VF13` | `landing` | Публичная платформа: посадочная страница и вход |
+| `platform` | `VF11` | `landing` | Публичная посадочная страница и вход |
 | `projects` | `VF17` | `fork`, `lifecycle` | Жизненный цикл проекта и форки |
+| `query` | `VF10` | `cypher`, `introspection`, `mcp`, `results`, `sparql` | Гибкие запросы к графу: SPARQL, CYPHER, MCP, introspection, результаты |
+| `social` | `VF13` | `cicd`, `commissions`, `doi`, `forks`, `issues`, `profiles`, `pull-requests`, `sponsorship`, `stars` | Социальный хаб: звёзды, issues, профили, DOI, монетизация, CI/CD |
 | `support` | `VF12` | `community`, `feedback`, `knowledge`, `roadmap`, `status`, `telemetry`, `tickets` | Поддержка: тикеты, база знаний, feedback, roadmap, статус |
 | `team` | `VF5` | `comments`, `reviews` | Командная работа: комментарии и ревью Merge Request |
 
@@ -136,17 +139,23 @@ Markdown-карточки нет: метаданные и потоки фикс�
 | `VF3` | `git` |
 | `VF4` | `abox` |
 | `VF5` | `team` |
+| `VF6` | `api` |
 | `VF7` | `metrics` |
 | `VF8` | `io` |
 | `VF9` | `admin` |
 | `VF9` | `diagnostics` |
 | `VF9` | `ops` |
+| `VF10` | `query` |
+| `VF11` | `platform` |
 | `VF12` | `support` |
-| `VF13` | `platform` |
+| `VF13` | `social` |
+| `VF14` | `io` |
+| `VF15` | `browse` |
 | `VF16` | `api` |
 | `VF17` | `auth` |
 | `VF17` | `org` |
 | `VF17` | `projects` |
+| `VF18` | `agent` |
 
 ---
 

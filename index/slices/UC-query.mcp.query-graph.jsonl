@@ -1,0 +1,2 @@
+{"fragment":"UC-query.mcp.query-graph#header","id":"UC-query.mcp.query-graph","lines":[1,22],"path":"specs/use-cases/UC-query.mcp.query-graph.puml","role":"use-case","slice":"UC-query.mcp.query-graph","tokens":204}
+{"fragment":"US-query.mcp.query-graph#header","id":"US-query.mcp.query-graph","lines":[1,14],"path":"specs/user-stories/US-query.mcp.query-graph.feature","role":"user-story","slice":"UC-query.mcp.query-graph","tokens":94}

@@ -1,0 +1,2 @@
+{"fragment":"UC-social.profiles.view-author-profile#header","id":"UC-social.profiles.view-author-profile","lines":[1,22],"path":"specs/use-cases/UC-social.profiles.view-author-profile.puml","role":"use-case","slice":"UC-social.profiles.view-author-profile","tokens":199}
+{"fragment":"US-social.profiles.view-author-profile#header","id":"US-social.profiles.view-author-profile","lines":[1,14],"path":"specs/user-stories/US-social.profiles.view-author-profile.feature","role":"user-story","slice":"UC-social.profiles.view-author-profile","tokens":109}

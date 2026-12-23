@@ -1,0 +1,47 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-query.mcp.query-graph: Запрашивать граф знаний через MCP-сервер
+' Актор: LLM-клиент (Claude Desktop, Cursor и др.)
+' Приоритет: P1
+' Домен: query
+' Поддомен: mcp
+' Ключевая функция: VF10.3
+' Канал: API
+' Класс: to be
+' Источник: US-query.mcp.query-graph; VF10.3
+' Постусловия: Клиент получил результат read-only запроса или структурированную ошибку.
+' Краткий сценарий:
+'   1. LLM-клиент вызывает MCP-инструмент с NL-запросом.
+'   2. MCP-сервер преобразует запрос в SPARQL или CYPHER.
+'   3. Сервер выполняет запрос и возвращает результат.
+' Ключевые факты: Обработка выполняется на стороне VEDO без opt-in; запись запрещена.
+
+title UC-query.mcp.query-graph: Запрашивать граф знаний через MCP-сервер
+
+autonumber
+
+participant "A" as A
+participant "M" as M
+participant "S" as S
+
+== 1. Основной поток ==
+A -> M: Вызов инструмента запроса с NL-текстом
+M -> M: Преобразование NL в SPARQL или CYPHER
+M -> S: Read-only запрос к онтологии
+S --> M: Результаты запроса
+M --> A: Результат в согласованном формате
+
+== Альтернативный поток A1 ==
+alt A1: Запрос содержит операцию записи
+    M --> A: Структурированная ошибка read-only
+else A1: Запрос не может быть преобразован
+    M --> A: Ошибка с описанием проблемы
+end
+
+note over M
+    Класс UC: to be
+    Канал: API
+    Источник: US-query.mcp.query-graph
+end note
+
+@enduml

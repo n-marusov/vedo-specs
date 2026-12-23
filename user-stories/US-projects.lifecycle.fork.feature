@@ -3,7 +3,7 @@
 # Ценность: Fork demo project into user workspace
 # Приоритет: P0
 # Канал: GUI
-# Ключевая функция: VF17
+# Ключевая функция: VF13.1, VF14.5
 # Анализ-UC: UC-projects.lifecycle.fork
 # Класс: to be
 # События: ProjectCreated

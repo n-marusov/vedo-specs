@@ -3,12 +3,12 @@
 # Ценность: Выполнение CYPHER MATCH запроса через API
 # Приоритет: P1
 # Канал: API
-# Ключевая функция: VF16
-# Анализ-UC: UC-browse.search.execute-sparql-query-through-gui
+# Ключевая функция: VF10.2, VF10.5, VF10.6
+# Анализ-UC: UC-api.integration.execute-graph-query
 # Класс: to be
 # События: не заданы
 
-@US-api.cypher.execute @UC-browse.search.execute-sparql-query-through-gui @P1 @api @cypher
+@US-api.cypher.execute @UC-api.integration.execute-graph-query @P1 @api @cypher
 
 Функция: US-api.cypher.execute Выполнение CYPHER MATCH запроса через API
 

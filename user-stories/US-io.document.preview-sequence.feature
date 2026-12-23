@@ -3,7 +3,7 @@
 # Ценность: Предпросмотр и редактирование sequence перед импортом
 # Приоритет: P1
 # Канал: GUI
-# Ключевая функция: VF8
+# Ключевая функция: VF14.6
 # Анализ-UC: UC-io.import.extract-ontology-from-document
 # Класс: to be
 # События: OntologyExtractedFromDocument

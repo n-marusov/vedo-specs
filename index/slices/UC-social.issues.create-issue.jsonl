@@ -1,0 +1,2 @@
+{"fragment":"UC-social.issues.create-issue#header","id":"UC-social.issues.create-issue","lines":[1,22],"path":"specs/use-cases/UC-social.issues.create-issue.puml","role":"use-case","slice":"UC-social.issues.create-issue","tokens":182}
+{"fragment":"US-social.issues.create-issue#header","id":"US-social.issues.create-issue","lines":[1,14],"path":"specs/user-stories/US-social.issues.create-issue.feature","role":"user-story","slice":"UC-social.issues.create-issue","tokens":100}

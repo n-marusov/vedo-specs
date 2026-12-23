@@ -1,0 +1,2 @@
+{"fragment":"UC-query.introspection.load-schema#header","id":"UC-query.introspection.load-schema","lines":[1,22],"path":"specs/use-cases/UC-query.introspection.load-schema.puml","role":"use-case","slice":"UC-query.introspection.load-schema","tokens":220}
+{"fragment":"US-query.introspection.load-schema#header","id":"US-query.introspection.load-schema","lines":[1,14],"path":"specs/user-stories/US-query.introspection.load-schema.feature","role":"user-story","slice":"UC-query.introspection.load-schema","tokens":108}

@@ -3,8 +3,8 @@ source:
   generated_by: tools/sdd-migration/build_traceability.py
   legacy_ttl: .ai-factory/traceability/traceability.ttl (see Task 27)
   counts:
-    us: 97
-    uc: 56
+    us: 119
+    uc: 76
     requirements: 320
 relation_types:
 - derives
@@ -17,7 +17,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF17.4
     path: specs/vision.md
   to:
     id: US-a11y.account.close-confirm
@@ -33,7 +33,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF6.2
     path: specs/vision.md
   to:
     id: US-a11y.auth.authentication
@@ -49,7 +49,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF2.1
     path: specs/vision.md
   to:
     id: US-a11y.classes.create-reader
@@ -65,7 +65,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF2.1
     path: specs/vision.md
   to:
     id: US-a11y.classes.edit-validated
@@ -81,7 +81,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF2.1
     path: specs/vision.md
   to:
     id: US-a11y.classes.property-panel
@@ -97,7 +97,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF5.1
     path: specs/vision.md
   to:
     id: US-a11y.comments.add-keyboard
@@ -113,7 +113,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF5.1
     path: specs/vision.md
   to:
     id: US-a11y.comments.view-add
@@ -129,7 +129,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF2.1
     path: specs/vision.md
   to:
     id: US-a11y.editing.cancel
@@ -145,7 +145,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF9
     path: specs/vision.md
   to:
     id: US-a11y.i18n.switch-language
@@ -161,7 +161,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF4.2
     path: specs/vision.md
   to:
     id: US-a11y.individuals.edit-dynamic
@@ -177,7 +177,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF1.1
     path: specs/vision.md
   to:
     id: US-a11y.navigation.graph-fallback
@@ -193,7 +193,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF1.1
     path: specs/vision.md
   to:
     id: US-a11y.navigation.tree-reader
@@ -209,7 +209,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF2.2
     path: specs/vision.md
   to:
     id: US-a11y.properties.create-object
@@ -225,7 +225,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF11.2
     path: specs/vision.md
   to:
     id: US-a11y.publish.view-public
@@ -241,7 +241,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF1.4
     path: specs/vision.md
   to:
     id: US-a11y.search.fulltext-keyboard
@@ -257,7 +257,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF3.4
     path: specs/vision.md
   to:
     id: US-a11y.versioning.commit-history
@@ -273,7 +273,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF3.1
     path: specs/vision.md
   to:
     id: US-a11y.versioning.create-commit
@@ -289,7 +289,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF3.2
     path: specs/vision.md
   to:
     id: US-a11y.versioning.switch-branch
@@ -302,6 +302,38 @@ relations:
   to:
     id: UC-git.commits.manage-commit-history
     path: specs/use-cases/UC-git.commits.manage-commit-history.puml
+- type: derives
+  status: approved
+  from:
+    id: VF4.9
+    path: specs/vision.md
+  to:
+    id: US-abox.individuals.bulk-delete
+    path: specs/user-stories/US-abox.individuals.bulk-delete.feature
+- type: refines
+  status: approved
+  from:
+    id: US-abox.individuals.bulk-delete
+    path: specs/user-stories/US-abox.individuals.bulk-delete.feature
+  to:
+    id: UC-abox.individuals.manage-individuals-in-bulk
+    path: specs/use-cases/UC-abox.individuals.manage-individuals-in-bulk.puml
+- type: derives
+  status: approved
+  from:
+    id: VF4.8
+    path: specs/vision.md
+  to:
+    id: US-abox.individuals.bulk-edit
+    path: specs/user-stories/US-abox.individuals.bulk-edit.feature
+- type: refines
+  status: approved
+  from:
+    id: US-abox.individuals.bulk-edit
+    path: specs/user-stories/US-abox.individuals.bulk-edit.feature
+  to:
+    id: UC-abox.individuals.manage-individuals-in-bulk
+    path: specs/use-cases/UC-abox.individuals.manage-individuals-in-bulk.puml
 - type: derives
   status: approved
   from:
@@ -385,7 +417,23 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF9
+    id: VF4.7
+    path: specs/vision.md
+  to:
+    id: US-abox.individuals.search
+    path: specs/user-stories/US-abox.individuals.search.feature
+- type: refines
+  status: approved
+  from:
+    id: US-abox.individuals.search
+    path: specs/user-stories/US-abox.individuals.search.feature
+  to:
+    id: UC-abox.individuals.search-individuals
+    path: specs/use-cases/UC-abox.individuals.search-individuals.puml
+- type: derives
+  status: approved
+  from:
+    id: VF17.4
     path: specs/vision.md
   to:
     id: US-admin.access.assign-role
@@ -497,7 +545,87 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF16
+    id: VF18.1
+    path: specs/vision.md
+  to:
+    id: US-agent.authoring.propose-changes
+    path: specs/user-stories/US-agent.authoring.propose-changes.feature
+- type: refines
+  status: approved
+  from:
+    id: US-agent.authoring.propose-changes
+    path: specs/user-stories/US-agent.authoring.propose-changes.feature
+  to:
+    id: UC-agent.authoring.propose-changes
+    path: specs/use-cases/UC-agent.authoring.propose-changes.puml
+- type: derives
+  status: approved
+  from:
+    id: VF18.6
+    path: specs/vision.md
+  to:
+    id: US-agent.autonomy.define-boundaries
+    path: specs/user-stories/US-agent.autonomy.define-boundaries.feature
+- type: refines
+  status: approved
+  from:
+    id: US-agent.autonomy.define-boundaries
+    path: specs/user-stories/US-agent.autonomy.define-boundaries.feature
+  to:
+    id: UC-agent.autonomy.define-boundaries
+    path: specs/use-cases/UC-agent.autonomy.define-boundaries.puml
+- type: derives
+  status: approved
+  from:
+    id: VF18.5
+    path: specs/vision.md
+  to:
+    id: US-agent.gate.run-deterministic-gate
+    path: specs/user-stories/US-agent.gate.run-deterministic-gate.feature
+- type: refines
+  status: approved
+  from:
+    id: US-agent.gate.run-deterministic-gate
+    path: specs/user-stories/US-agent.gate.run-deterministic-gate.feature
+  to:
+    id: UC-agent.gate.run-deterministic-gate
+    path: specs/use-cases/UC-agent.gate.run-deterministic-gate.puml
+- type: derives
+  status: approved
+  from:
+    id: VF18.3
+    path: specs/vision.md
+  to:
+    id: US-agent.read-model.retrieve-model
+    path: specs/user-stories/US-agent.read-model.retrieve-model.feature
+- type: refines
+  status: approved
+  from:
+    id: US-agent.read-model.retrieve-model
+    path: specs/user-stories/US-agent.read-model.retrieve-model.feature
+  to:
+    id: UC-agent.read-model.retrieve-model
+    path: specs/use-cases/UC-agent.read-model.retrieve-model.puml
+- type: derives
+  status: approved
+  from:
+    id: VF18.4
+    path: specs/vision.md
+  to:
+    id: US-agent.sandbox.create-draft
+    path: specs/user-stories/US-agent.sandbox.create-draft.feature
+- type: refines
+  status: approved
+  from:
+    id: US-agent.sandbox.create-draft
+    path: specs/user-stories/US-agent.sandbox.create-draft.feature
+  to:
+    id: UC-agent.sandbox.create-draft
+    path: specs/use-cases/UC-agent.sandbox.create-draft.puml
+- type: derives
+  status: approved
+  from:
+    id: VF6.2
     path: specs/vision.md
   to:
     id: US-api.auth.jwt
@@ -513,7 +641,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF16
+    id: VF6.1
     path: specs/vision.md
   to:
     id: US-api.classes.create-rest
@@ -529,7 +657,23 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF16
+    id: VF10.2
+    path: specs/vision.md
+  to:
+    id: US-api.cypher.execute
+    path: specs/user-stories/US-api.cypher.execute.feature
+- type: derives
+  status: approved
+  from:
+    id: VF10.5
+    path: specs/vision.md
+  to:
+    id: US-api.cypher.execute
+    path: specs/user-stories/US-api.cypher.execute.feature
+- type: derives
+  status: approved
+  from:
+    id: VF10.6
     path: specs/vision.md
   to:
     id: US-api.cypher.execute
@@ -540,12 +684,12 @@ relations:
     id: US-api.cypher.execute
     path: specs/user-stories/US-api.cypher.execute.feature
   to:
-    id: UC-browse.search.execute-sparql-query-through-gui
-    path: specs/use-cases/UC-browse.search.execute-sparql-query-through-gui.puml
+    id: UC-api.integration.execute-graph-query
+    path: specs/use-cases/UC-api.integration.execute-graph-query.puml
 - type: derives
   status: approved
   from:
-    id: VF16
+    id: VF6.4
     path: specs/vision.md
   to:
     id: US-api.docs.openapi
@@ -561,7 +705,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF16
+    id: VF6.1
     path: specs/vision.md
   to:
     id: US-api.ontologies.read-rest
@@ -577,7 +721,23 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF16
+    id: VF10.1
+    path: specs/vision.md
+  to:
+    id: US-api.sparql.execute
+    path: specs/user-stories/US-api.sparql.execute.feature
+- type: derives
+  status: approved
+  from:
+    id: VF10.5
+    path: specs/vision.md
+  to:
+    id: US-api.sparql.execute
+    path: specs/user-stories/US-api.sparql.execute.feature
+- type: derives
+  status: approved
+  from:
+    id: VF10.6
     path: specs/vision.md
   to:
     id: US-api.sparql.execute
@@ -588,12 +748,12 @@ relations:
     id: US-api.sparql.execute
     path: specs/user-stories/US-api.sparql.execute.feature
   to:
-    id: UC-browse.search.execute-sparql-query-through-gui
-    path: specs/use-cases/UC-browse.search.execute-sparql-query-through-gui.puml
+    id: UC-api.integration.execute-graph-query
+    path: specs/use-cases/UC-api.integration.execute-graph-query.puml
 - type: derives
   status: approved
   from:
-    id: VF16
+    id: VF6.3
     path: specs/vision.md
   to:
     id: US-api.webhooks.manage
@@ -609,7 +769,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF17
+    id: VF6.2
     path: specs/vision.md
   to:
     id: US-auth.login.keycloak-login
@@ -673,7 +833,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF1
+    id: VF11.2
     path: specs/vision.md
   to:
     id: US-browse.public.view-accessible
@@ -689,7 +849,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF1
+    id: VF11.2
     path: specs/vision.md
   to:
     id: US-browse.public.view
@@ -702,6 +862,54 @@ relations:
   to:
     id: UC-browse.public.view-published-ontology
     path: specs/use-cases/UC-browse.public.view-published-ontology.puml
+- type: derives
+  status: approved
+  from:
+    id: VF15.1
+    path: specs/vision.md
+  to:
+    id: US-browse.search.construct-sparql-query
+    path: specs/user-stories/US-browse.search.construct-sparql-query.feature
+- type: refines
+  status: approved
+  from:
+    id: US-browse.search.construct-sparql-query
+    path: specs/user-stories/US-browse.search.construct-sparql-query.feature
+  to:
+    id: UC-browse.search.execute-sparql-query-through-gui
+    path: specs/use-cases/UC-browse.search.execute-sparql-query-through-gui.puml
+- type: derives
+  status: approved
+  from:
+    id: VF15.2
+    path: specs/vision.md
+  to:
+    id: US-browse.search.execute-sparql-query
+    path: specs/user-stories/US-browse.search.execute-sparql-query.feature
+- type: refines
+  status: approved
+  from:
+    id: US-browse.search.execute-sparql-query
+    path: specs/user-stories/US-browse.search.execute-sparql-query.feature
+  to:
+    id: UC-browse.search.execute-sparql-query-through-gui
+    path: specs/use-cases/UC-browse.search.execute-sparql-query-through-gui.puml
+- type: derives
+  status: approved
+  from:
+    id: VF15.4
+    path: specs/vision.md
+  to:
+    id: US-browse.search.export-sparql-results
+    path: specs/user-stories/US-browse.search.export-sparql-results.feature
+- type: refines
+  status: approved
+  from:
+    id: US-browse.search.export-sparql-results
+    path: specs/user-stories/US-browse.search.export-sparql-results.feature
+  to:
+    id: UC-browse.search.export-sparql-results
+    path: specs/use-cases/UC-browse.search.export-sparql-results.puml
 - type: derives
   status: approved
   from:
@@ -734,6 +942,22 @@ relations:
   to:
     id: UC-browse.search.search-ontology-elements
     path: specs/use-cases/UC-browse.search.search-ontology-elements.puml
+- type: derives
+  status: approved
+  from:
+    id: VF15.3
+    path: specs/vision.md
+  to:
+    id: US-browse.search.save-sparql-query
+    path: specs/user-stories/US-browse.search.save-sparql-query.feature
+- type: refines
+  status: approved
+  from:
+    id: US-browse.search.save-sparql-query
+    path: specs/user-stories/US-browse.search.save-sparql-query.feature
+  to:
+    id: UC-browse.search.save-sparql-query
+    path: specs/use-cases/UC-browse.search.save-sparql-query.puml
 - type: derives
   status: approved
   from:
@@ -929,7 +1153,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF18.2
     path: specs/vision.md
   to:
     id: US-editor.rules.create-visual
@@ -945,7 +1169,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF2
+    id: VF18.2
     path: specs/vision.md
   to:
     id: US-editor.rules.deduplicate
@@ -1041,7 +1265,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF8
+    id: VF14.7
     path: specs/vision.md
   to:
     id: US-io.document.batch-extract
@@ -1057,7 +1281,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF8
+    id: VF14.6
     path: specs/vision.md
   to:
     id: US-io.document.extract-md-txt
@@ -1073,7 +1297,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF8
+    id: VF14.6
     path: specs/vision.md
   to:
     id: US-io.document.extract-pdf-docx
@@ -1089,7 +1313,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF8
+    id: VF14.4
     path: specs/vision.md
   to:
     id: US-io.document.extract-structured
@@ -1105,7 +1329,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF8
+    id: VF14.6
     path: specs/vision.md
   to:
     id: US-io.document.preview-sequence
@@ -1249,7 +1473,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF8
+    id: VF11.2
     path: specs/vision.md
   to:
     id: US-io.publish.snapshot
@@ -1361,7 +1585,15 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF13
+    id: VF11.1
+    path: specs/vision.md
+  to:
+    id: US-platform.landing.first-visit
+    path: specs/user-stories/US-platform.landing.first-visit.feature
+- type: derives
+  status: approved
+  from:
+    id: VF14.5
     path: specs/vision.md
   to:
     id: US-platform.landing.first-visit
@@ -1377,7 +1609,15 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF17
+    id: VF13.1
+    path: specs/vision.md
+  to:
+    id: US-projects.lifecycle.fork
+    path: specs/user-stories/US-projects.lifecycle.fork.feature
+- type: derives
+  status: approved
+  from:
+    id: VF14.5
     path: specs/vision.md
   to:
     id: US-projects.lifecycle.fork
@@ -1390,6 +1630,166 @@ relations:
   to:
     id: UC-projects.lifecycle.fork
     path: specs/use-cases/UC-projects.lifecycle.fork.puml
+- type: derives
+  status: approved
+  from:
+    id: VF10.4
+    path: specs/vision.md
+  to:
+    id: US-query.introspection.load-schema
+    path: specs/user-stories/US-query.introspection.load-schema.feature
+- type: refines
+  status: approved
+  from:
+    id: US-query.introspection.load-schema
+    path: specs/user-stories/US-query.introspection.load-schema.feature
+  to:
+    id: UC-query.introspection.load-schema
+    path: specs/use-cases/UC-query.introspection.load-schema.puml
+- type: derives
+  status: approved
+  from:
+    id: VF10.3
+    path: specs/vision.md
+  to:
+    id: US-query.mcp.query-graph
+    path: specs/user-stories/US-query.mcp.query-graph.feature
+- type: refines
+  status: approved
+  from:
+    id: US-query.mcp.query-graph
+    path: specs/user-stories/US-query.mcp.query-graph.feature
+  to:
+    id: UC-query.mcp.query-graph
+    path: specs/use-cases/UC-query.mcp.query-graph.puml
+- type: derives
+  status: approved
+  from:
+    id: VF10.7
+    path: specs/vision.md
+  to:
+    id: US-query.results.unified-response
+    path: specs/user-stories/US-query.results.unified-response.feature
+- type: refines
+  status: approved
+  from:
+    id: US-query.results.unified-response
+    path: specs/user-stories/US-query.results.unified-response.feature
+  to:
+    id: UC-query.results.unified-response
+    path: specs/use-cases/UC-query.results.unified-response.puml
+- type: derives
+  status: approved
+  from:
+    id: VF13.9
+    path: specs/vision.md
+  to:
+    id: US-social.cicd.deploy-on-push
+    path: specs/user-stories/US-social.cicd.deploy-on-push.feature
+- type: refines
+  status: approved
+  from:
+    id: US-social.cicd.deploy-on-push
+    path: specs/user-stories/US-social.cicd.deploy-on-push.feature
+  to:
+    id: UC-social.cicd.deploy-on-push
+    path: specs/use-cases/UC-social.cicd.deploy-on-push.puml
+- type: derives
+  status: approved
+  from:
+    id: VF13.8
+    path: specs/vision.md
+  to:
+    id: US-social.commissions.earn-commission
+    path: specs/user-stories/US-social.commissions.earn-commission.feature
+- type: refines
+  status: approved
+  from:
+    id: US-social.commissions.earn-commission
+    path: specs/user-stories/US-social.commissions.earn-commission.feature
+  to:
+    id: UC-social.commissions.earn-commission
+    path: specs/use-cases/UC-social.commissions.earn-commission.puml
+- type: derives
+  status: approved
+  from:
+    id: VF13.6
+    path: specs/vision.md
+  to:
+    id: US-social.doi.register-doi
+    path: specs/user-stories/US-social.doi.register-doi.feature
+- type: refines
+  status: approved
+  from:
+    id: US-social.doi.register-doi
+    path: specs/user-stories/US-social.doi.register-doi.feature
+  to:
+    id: UC-social.doi.register-doi
+    path: specs/use-cases/UC-social.doi.register-doi.puml
+- type: derives
+  status: approved
+  from:
+    id: VF13.4
+    path: specs/vision.md
+  to:
+    id: US-social.issues.create-issue
+    path: specs/user-stories/US-social.issues.create-issue.feature
+- type: refines
+  status: approved
+  from:
+    id: US-social.issues.create-issue
+    path: specs/user-stories/US-social.issues.create-issue.feature
+  to:
+    id: UC-social.issues.create-issue
+    path: specs/use-cases/UC-social.issues.create-issue.puml
+- type: derives
+  status: approved
+  from:
+    id: VF13.5
+    path: specs/vision.md
+  to:
+    id: US-social.profiles.view-author-profile
+    path: specs/user-stories/US-social.profiles.view-author-profile.feature
+- type: refines
+  status: approved
+  from:
+    id: US-social.profiles.view-author-profile
+    path: specs/user-stories/US-social.profiles.view-author-profile.feature
+  to:
+    id: UC-social.profiles.view-author-profile
+    path: specs/use-cases/UC-social.profiles.view-author-profile.puml
+- type: derives
+  status: approved
+  from:
+    id: VF13.7
+    path: specs/vision.md
+  to:
+    id: US-social.sponsorship.sponsor-author
+    path: specs/user-stories/US-social.sponsorship.sponsor-author.feature
+- type: refines
+  status: approved
+  from:
+    id: US-social.sponsorship.sponsor-author
+    path: specs/user-stories/US-social.sponsorship.sponsor-author.feature
+  to:
+    id: UC-social.sponsorship.sponsor-author
+    path: specs/use-cases/UC-social.sponsorship.sponsor-author.puml
+- type: derives
+  status: approved
+  from:
+    id: VF13.3
+    path: specs/vision.md
+  to:
+    id: US-social.stars.mark-ontology
+    path: specs/user-stories/US-social.stars.mark-ontology.feature
+- type: refines
+  status: approved
+  from:
+    id: US-social.stars.mark-ontology
+    path: specs/user-stories/US-social.stars.mark-ontology.feature
+  to:
+    id: UC-social.stars.mark-ontology
+    path: specs/use-cases/UC-social.stars.mark-ontology.puml
 - type: derives
   status: approved
   from:
@@ -1553,7 +1953,15 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF5
+    id: VF13.2
+    path: specs/vision.md
+  to:
+    id: US-team.reviews.approve
+    path: specs/user-stories/US-team.reviews.approve.feature
+- type: derives
+  status: approved
+  from:
+    id: VF3.3
     path: specs/vision.md
   to:
     id: US-team.reviews.approve
@@ -4921,5 +5329,105 @@ legacy:
     test_path: tests/security/authorization/p0_security_placeholder_test.go
   - requirement: REQ-NFR-security.security.doc-extract-security
     test_path: apps/services/document-extractor/security_p0_test.py
+  - requirement: REQ-FR-api.contract.rest-gitlab-alignment
+    test_path: apps/services/frontend/src/__tests__/PublishSnapshotDialog.spec.ts
+  - requirement: REQ-FR-api.contract.rest-gitlab-alignment
+    test_path: apps/services/frontend/src/__tests__/api-clients.spec.ts
+  - requirement: REQ-FR-api.contract.rest-gitlab-alignment
+    test_path: apps/services/frontend/src/__tests__/api-errors.spec.ts
+  - requirement: REQ-FR-api.contract.validation-pr
+    test_path: apps/services/frontend/src/__tests__/ChecksList.spec.ts
+  - requirement: REQ-FR-ui.experience.command-palette
+    test_path: apps/services/frontend/src/__tests__/CommandPalette.spec.ts
+  - requirement: REQ-FR-ui.experience.commit-propose-changes
+    test_path: apps/services/frontend/src/__tests__/CommitChangesDialog.spec.ts
+  - requirement: REQ-FR-ui.experience.entity-history
+    test_path: apps/services/frontend/src/__tests__/EntityHistoryPanel.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/api-clients.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/specs/design/a11y.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/specs/design/pilot.spec.ts
+  - requirement: REQ-FR-ui.experience.merge-request-checks
+    test_path: apps/services/frontend/src/__tests__/ChecksList.spec.ts
+  - requirement: REQ-FR-ui.experience.merge-request-checks
+    test_path: apps/services/frontend/src/__tests__/MergeRequestDetailPage.spec.ts
+  - requirement: REQ-FR-ui.experience.merge-request-detail
+    test_path: apps/services/frontend/src/__tests__/MergeRequestDetailPage.spec.ts
+  - requirement: REQ-FR-ui.experience.notification-inbox
+    test_path: apps/services/frontend/src/__tests__/InboxPage.spec.ts
+  - requirement: REQ-FR-ui.experience.ontology-mental-model
+    test_path: apps/services/frontend/src/__tests__/SemanticDiffView.spec.ts
+  - requirement: REQ-FR-ui.experience.ontology-overview
+    test_path: apps/services/frontend/src/__tests__/OntologyOverviewPage.spec.ts
+  - requirement: REQ-FR-ui.experience.release-publishing
+    test_path: apps/services/frontend/src/__tests__/PublishSnapshotDialog.spec.ts
+  - requirement: REQ-FR-ui.experience.release-publishing
+    test_path: apps/services/frontend/src/__tests__/ReleasesPage.spec.ts
+  - requirement: REQ-FR-ui.experience.review-decisions
+    test_path: apps/services/frontend/src/__tests__/MergeRequestDetailPage.spec.ts
+  - requirement: REQ-FR-ui.experience.review-decisions
+    test_path: apps/services/frontend/src/__tests__/ReviewActions.spec.ts
+  - requirement: REQ-FR-ui.experience.revision-context
+    test_path: apps/services/frontend/src/__tests__/RevisionContextSwitcher.spec.ts
+  - requirement: REQ-FR-ui.experience.revision-context
+    test_path: apps/services/frontend/src/__tests__/useVersionContext.spec.ts
+  - requirement: REQ-FR-ui.experience.semantic-diff-review
+    test_path: apps/services/frontend/src/__tests__/SemanticDiffView.spec.ts
+  - requirement: REQ-FR-ui.experience.usability-metrics
+    test_path: apps/services/frontend/src/__tests__/OntologyOverviewPage.spec.ts
+  - requirement: REQ-NFR-ui.usability.accessibility
+    test_path: tests/e2e/specs/design/a11y.spec.ts
+  - requirement: REQ-NFR-ui.usability.accessibility
+    test_path: tests/e2e/specs/design/pilot.spec.ts
+  - requirement: REQ-NFR-ui.usability.wcag-mvp-scenarios
+    test_path: tests/e2e/specs/design/a11y.spec.ts
+  - requirement: ADR-DES.UI.error-feedback-strategy
+    test_path: apps/services/frontend/src/__tests__/api-errors.spec.ts
+  - requirement: ADR-DES.UI.error-feedback-strategy
+    test_path: apps/services/frontend/src/__tests__/structured-logger.spec.ts
+  - requirement: ADR-DES.UI.navigation-state-strategy
+    test_path: apps/services/frontend/src/__tests__/EntityHistoryPanel.spec.ts
+  - requirement: ADR-DES.UI.version-context-visibility-strategy
+    test_path: apps/services/frontend/src/__tests__/RevisionContextSwitcher.spec.ts
+  - requirement: ADR-DES.UI.version-context-visibility-strategy
+    test_path: apps/services/frontend/src/__tests__/useVersionContext.spec.ts
+  - requirement: BR-action.merge-request-workflow
+    test_path: apps/services/frontend/src/__tests__/CommitChangesDialog.spec.ts
+  - requirement: BR-action.merge-request-workflow
+    test_path: apps/services/frontend/src/__tests__/ReviewActions.spec.ts
+  - requirement: BR-integrity.branch-protection
+    test_path: apps/services/frontend/src/__tests__/CommitChangesDialog.spec.ts
+  - requirement: UC-io.publish.publish-ontology-snapshot
+    test_path: apps/services/frontend/src/__tests__/ReleasesPage.spec.ts
+  - requirement: US-a11y.search.fulltext-keyboard
+    test_path: apps/services/frontend/src/__tests__/CommandPalette.spec.ts
+  - requirement: US-team.comments.mention
+    test_path: apps/services/frontend/src/__tests__/InboxPage.spec.ts
+  - requirement: US-team.reviews.approve
+    test_path: tests/e2e/specs/gui/flows/review-workflow.spec.ts
+  - requirement: REQ-FR-ui.experience.command-palette
+    test_path: tests/e2e/specs/gui/flows/review-workflow.spec.ts
+  - requirement: REQ-FR-ui.experience.commit-propose-changes
+    test_path: tests/e2e/specs/gui/flows/review-workflow.spec.ts
+  - requirement: REQ-FR-ui.experience.entity-history
+    test_path: tests/e2e/specs/gui/flows/review-workflow.spec.ts
+  - requirement: REQ-FR-ui.experience.merge-request-checks
+    test_path: tests/e2e/specs/gui/flows/review-workflow.spec.ts
+  - requirement: REQ-FR-ui.experience.merge-request-detail
+    test_path: tests/e2e/specs/gui/flows/review-workflow.spec.ts
+  - requirement: REQ-FR-ui.experience.notification-inbox
+    test_path: tests/e2e/specs/gui/flows/review-workflow.spec.ts
+  - requirement: REQ-FR-ui.experience.ontology-overview
+    test_path: tests/e2e/specs/gui/flows/review-workflow.spec.ts
+  - requirement: REQ-FR-ui.experience.release-publishing
+    test_path: tests/e2e/specs/gui/flows/review-workflow.spec.ts
+  - requirement: REQ-FR-ui.experience.review-decisions
+    test_path: tests/e2e/specs/gui/flows/review-workflow.spec.ts
+  - requirement: REQ-FR-ui.experience.revision-context
+    test_path: tests/e2e/specs/gui/flows/review-workflow.spec.ts
+  - requirement: REQ-FR-ui.experience.semantic-diff-review
+    test_path: tests/e2e/specs/gui/flows/review-workflow.spec.ts
   unresolvedValidates: 74
   reductionReason: TTL links code and test files that are not SDD artifacts; they are preserved in legacy.verifiedBy and not emitted as relations. SDD relations are generated from the corpus by build_traceability.py.

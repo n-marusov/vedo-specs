@@ -3,7 +3,7 @@
 # Ценность: Навигация по графу через screen reader (fallback)
 # Приоритет: P0
 # Канал: GUI
-# Ключевая функция: VF2
+# Ключевая функция: VF1.1
 # Анализ-UC: UC-browse.tree.view-ontology-tree-and-graph
 # Класс: to be
 # События: не заданы

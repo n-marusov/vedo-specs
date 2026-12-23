@@ -1,0 +1,2 @@
+{"fragment":"UC-agent.read-model.retrieve-model#header","id":"UC-agent.read-model.retrieve-model","lines":[1,22],"path":"specs/use-cases/UC-agent.read-model.retrieve-model.puml","role":"use-case","slice":"UC-agent.read-model.retrieve-model","tokens":227}
+{"fragment":"US-agent.read-model.retrieve-model#header","id":"US-agent.read-model.retrieve-model","lines":[1,14],"path":"specs/user-stories/US-agent.read-model.retrieve-model.feature","role":"user-story","slice":"UC-agent.read-model.retrieve-model","tokens":111}

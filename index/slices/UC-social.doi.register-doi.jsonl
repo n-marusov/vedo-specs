@@ -1,0 +1,2 @@
+{"fragment":"UC-social.doi.register-doi#header","id":"UC-social.doi.register-doi","lines":[1,22],"path":"specs/use-cases/UC-social.doi.register-doi.puml","role":"use-case","slice":"UC-social.doi.register-doi","tokens":188}
+{"fragment":"US-social.doi.register-doi#header","id":"US-social.doi.register-doi","lines":[1,14],"path":"specs/user-stories/US-social.doi.register-doi.feature","role":"user-story","slice":"UC-social.doi.register-doi","tokens":98}

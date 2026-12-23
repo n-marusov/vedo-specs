@@ -1,0 +1,47 @@
+@startuml uc-sequence
+' Контракт: specs/use-cases/_contract.yaml; README: specs/use-cases/README.md.
+' UC-social.issues.create-issue: Создавать issue с шаблоном для онтологии
+' Актор: Инженер знаний
+' Приоритет: P1
+' Домен: social
+' Поддомен: issues
+' Ключевая функция: VF13.4
+' Канал: GUI
+' Класс: to be
+' Источник: US-social.issues.create-issue; VF13.4
+' Постусловия: Issue создан и отображается в списке.
+' Краткий сценарий:
+'   1. Пользователь открывает Issues онтологии.
+'   2. Пользователь выбирает шаблон и заполняет форму.
+'   3. Система создаёт issue.
+' Ключевые факты: Доступны шаблоны баг, предложение, вопрос и пустое issue.
+
+title UC-social.issues.create-issue: Создавать issue с шаблоном для онтологии
+
+autonumber
+
+participant "A" as A
+participant "S" as S
+
+== 1. Основной поток ==
+A -> S: Открытие раздела Issues онтологии
+A -> S: Нажатие «Новое issue» и выбор шаблона
+S --> A: Форма шаблона
+A -> S: Заполнение и отправка формы
+S -> S: Валидация и создание issue
+S --> A: Issue отображается в списке открытых
+
+== Альтернативный поток A1 ==
+alt A1: Пустое issue
+    S --> A: Форма содержит заголовок и описание
+else A1: Заголовок не заполнен
+    S --> A: Ошибка валидации, issue не создан
+end
+
+note over S
+    Класс UC: to be
+    Канал: GUI
+    Источник: US-social.issues.create-issue
+end note
+
+@enduml

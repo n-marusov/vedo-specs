@@ -3,7 +3,7 @@
 # Ценность: Закрытие аккаунта через typed confirmation с клавиатуры
 # Приоритет: P1
 # Канал: GUI
-# Ключевая функция: VF2
+# Ключевая функция: VF17.4
 # Анализ-UC: UC-admin.access.manage-membership-and-permissions
 # Класс: to be
 # События: не заданы

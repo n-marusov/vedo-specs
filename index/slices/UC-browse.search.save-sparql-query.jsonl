@@ -1,0 +1,2 @@
+{"fragment":"UC-browse.search.save-sparql-query#header","id":"UC-browse.search.save-sparql-query","lines":[1,22],"path":"specs/use-cases/UC-browse.search.save-sparql-query.puml","role":"use-case","slice":"UC-browse.search.save-sparql-query","tokens":226}
+{"fragment":"US-browse.search.save-sparql-query#header","id":"US-browse.search.save-sparql-query","lines":[1,14],"path":"specs/user-stories/US-browse.search.save-sparql-query.feature","role":"user-story","slice":"UC-browse.search.save-sparql-query","tokens":110}

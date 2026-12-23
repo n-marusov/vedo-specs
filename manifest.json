@@ -2,7 +2,7 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 638,
+    "artifacts": 680,
     "contracts": 11,
     "registrations": 268,
     "ADR": 133,
@@ -14,8 +14,8 @@
     "NFR": 156,
     "TC": 7,
     "THREAT": 4,
-    "UC": 56,
-    "US": 97
+    "UC": 76,
+    "US": 119
   },
   "artifacts": [
     {
@@ -7587,6 +7587,24 @@
       ]
     },
     {
+      "id": "UC-abox.individuals.manage-individuals-in-bulk",
+      "type": "UC",
+      "path": "specs/use-cases/UC-abox.individuals.manage-individuals-in-bulk.puml",
+      "sha256": "c5aae9a692b5095f9c33f45c749983f27af0ce53ee1d2cc0e4cf5e884d98b573",
+      "title": "UC-abox.individuals.manage-individuals-in-bulk: Выполнять групповое редактирование и удаление индивидов",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.manage-individuals-in-bulk",
+        "US-abox.individuals.bulk-delete",
+        "US-abox.individuals.bulk-edit",
+        "VF4.8",
+        "VF4.9"
+      ]
+    },
+    {
       "id": "UC-abox.individuals.navigate-linked-individuals",
       "type": "UC",
       "path": "specs/use-cases/UC-abox.individuals.navigate-linked-individuals.puml",
@@ -7603,10 +7621,26 @@
       ]
     },
     {
+      "id": "UC-abox.individuals.search-individuals",
+      "type": "UC",
+      "path": "specs/use-cases/UC-abox.individuals.search-individuals.puml",
+      "sha256": "07f4e33ec850ddd5c4b5a545efcde60e32714e2a7326a237905ba0ccd52e053d",
+      "title": "UC-abox.individuals.search-individuals: Искать индивидов по имени и идентификатору",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.search-individuals",
+        "US-abox.individuals.search",
+        "VF4.7"
+      ]
+    },
+    {
       "id": "UC-admin.access.manage-membership-and-permissions",
       "type": "UC",
       "path": "specs/use-cases/UC-admin.access.manage-membership-and-permissions.puml",
-      "sha256": "147df664119d1433d74687ab3ed16d9422e87b95a2e7028cdad85b74ea6e308f",
+      "sha256": "eb24520dc463fd642b55b2f07416611a9535afed6c6f025b37408d72cb674240",
       "title": "UC-admin.access.manage-membership-and-permissions: Настраивать доступ",
       "status": null,
       "maturity": "as is",
@@ -7615,7 +7649,7 @@
         "P0",
         "UC-admin.access.manage-membership-and-permissions",
         "US-admin.access.assign-role",
-        "VF6.2"
+        "VF17.4"
       ]
     },
     {
@@ -7686,7 +7720,7 @@
       "id": "UC-admin.system.manage-platform-configuration",
       "type": "UC",
       "path": "specs/use-cases/UC-admin.system.manage-platform-configuration.puml",
-      "sha256": "2f7719df2068b0366b8c74a38198f92f5d87cb8ca44c02a19ad4d7781d6f09e7",
+      "sha256": "b5548d2ba927a26182378721e5924df08a501dd05716938b04ff0a0e97b154b1",
       "title": "UC-admin.system.manage-platform-configuration: Управлять системой",
       "status": null,
       "maturity": "as is",
@@ -7695,7 +7729,87 @@
         "P1",
         "UC-admin.system.manage-platform-configuration",
         "US-admin.endpoints.create-bind",
-        "VF9.1"
+        "VF9"
+      ]
+    },
+    {
+      "id": "UC-agent.authoring.propose-changes",
+      "type": "UC",
+      "path": "specs/use-cases/UC-agent.authoring.propose-changes.puml",
+      "sha256": "7c0e5ebc3d6a3dde19b709125b896406c941aecb656c243f21e10c7faca66800",
+      "title": "UC-agent.authoring.propose-changes: Предлагать изменения онтологии через ветку и Merge Request",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-agent.authoring.propose-changes",
+        "US-agent.authoring.propose-changes",
+        "VF18.1"
+      ]
+    },
+    {
+      "id": "UC-agent.autonomy.define-boundaries",
+      "type": "UC",
+      "path": "specs/use-cases/UC-agent.autonomy.define-boundaries.puml",
+      "sha256": "655abec66c62d93d543b00dd6db65a1beae237f3b27ec0d9f7b8639707f6c1f7",
+      "title": "UC-agent.autonomy.define-boundaries: Определять границы автономии и ответственности агента",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-agent.autonomy.define-boundaries",
+        "US-agent.autonomy.define-boundaries",
+        "VF18.6"
+      ]
+    },
+    {
+      "id": "UC-agent.gate.run-deterministic-gate",
+      "type": "UC",
+      "path": "specs/use-cases/UC-agent.gate.run-deterministic-gate.puml",
+      "sha256": "3b6adf7862764a17bbdea0084b43ddcc9df1dd2122645ef1805a133adc670b03",
+      "title": "UC-agent.gate.run-deterministic-gate: Выполнять детерминированную структурную проверку Коммита",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-agent.gate.run-deterministic-gate",
+        "US-agent.gate.run-deterministic-gate",
+        "VF18.5"
+      ]
+    },
+    {
+      "id": "UC-agent.read-model.retrieve-model",
+      "type": "UC",
+      "path": "specs/use-cases/UC-agent.read-model.retrieve-model.puml",
+      "sha256": "725ad11370598669f1ec59ecac56f19c80e962bc81016a5a3e453fe38424e7a9",
+      "title": "UC-agent.read-model.retrieve-model: Получать read-only модель онтологии для внешнего агента",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-agent.read-model.retrieve-model",
+        "US-agent.read-model.retrieve-model",
+        "VF18.3"
+      ]
+    },
+    {
+      "id": "UC-agent.sandbox.create-draft",
+      "type": "UC",
+      "path": "specs/use-cases/UC-agent.sandbox.create-draft.puml",
+      "sha256": "435d12a5c8ace8fa7ee0eadf8b1b34110577470187664d4e39626c0c1525343a",
+      "title": "UC-agent.sandbox.create-draft: Создавать черновик онтологии в песочнице агента",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-agent.sandbox.create-draft",
+        "US-agent.sandbox.create-draft",
+        "VF18.4"
       ]
     },
     {
@@ -7728,6 +7842,26 @@
         "UC-api.docs.view-openapi-specification",
         "US-api.docs.openapi",
         "VF6.4"
+      ]
+    },
+    {
+      "id": "UC-api.integration.execute-graph-query",
+      "type": "UC",
+      "path": "specs/use-cases/UC-api.integration.execute-graph-query.puml",
+      "sha256": "18ede2ffad298360abdb69be4f45e4588bc38829c895cecfbe896e4f6f957a8e",
+      "title": "UC-api.integration.execute-graph-query: Выполнять read-only SPARQL и CYPHER запросы через API",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-api.integration.execute-graph-query",
+        "US-api.cypher.execute",
+        "US-api.sparql.execute",
+        "VF10.1",
+        "VF10.2",
+        "VF10.5",
+        "VF10.6"
       ]
     },
     {
@@ -7798,16 +7932,50 @@
       "id": "UC-browse.search.execute-sparql-query-through-gui",
       "type": "UC",
       "path": "specs/use-cases/UC-browse.search.execute-sparql-query-through-gui.puml",
-      "sha256": "3804d8ca6de76dceef676135203db61f5c15128ee98302634273e0fc012909ce",
+      "sha256": "c49c797c373ac461b7e91abc3be0c08f7f0b280c96ed3ae09ad643394a50ce58",
       "title": "UC-browse.search.execute-sparql-query-through-gui: Выполнить SPARQL-запрос через GUI",
       "status": null,
-      "maturity": "as is",
+      "maturity": "to be",
       "priority": "P0",
       "sources": [
         "P0",
         "UC-browse.search.execute-sparql-query-through-gui",
-        "US-api.cypher.execute",
-        "VF10.1"
+        "US-browse.search.construct-sparql-query",
+        "US-browse.search.execute-sparql-query",
+        "VF15.1",
+        "VF15.2"
+      ]
+    },
+    {
+      "id": "UC-browse.search.export-sparql-results",
+      "type": "UC",
+      "path": "specs/use-cases/UC-browse.search.export-sparql-results.puml",
+      "sha256": "52c99c1cfe9d1cce240d5b41ecc339c3fdc0752dde96394563182b2431218c66",
+      "title": "UC-browse.search.export-sparql-results: Экспортировать результаты SPARQL-запроса",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-browse.search.export-sparql-results",
+        "US-browse.search.export-sparql-results",
+        "VF15.4"
+      ]
+    },
+    {
+      "id": "UC-browse.search.save-sparql-query",
+      "type": "UC",
+      "path": "specs/use-cases/UC-browse.search.save-sparql-query.puml",
+      "sha256": "aeebf09784e9c0058aa6fd7413dcdd1d1f72db7da179af6b4becf4e5032c1b65",
+      "title": "UC-browse.search.save-sparql-query: Сохранять и повторно использовать SPARQL-запрос",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-browse.search.save-sparql-query",
+        "US-browse.search.save-sparql-query",
+        "VF15.3"
       ]
     },
     {
@@ -7879,16 +8047,17 @@
       "id": "UC-editor.classes.manage-data-quality-rules",
       "type": "UC",
       "path": "specs/use-cases/UC-editor.classes.manage-data-quality-rules.puml",
-      "sha256": "d557f619f6dcfea47734ff109504193d1d4e4d39a9a3cd6e03a87c9e3cd054eb",
+      "sha256": "73eed34094e2e66cec2841ba2601a618a5fd5a595f9a9947327424b9ea0324bc",
       "title": "UC-editor.classes.manage-data-quality-rules: Контролировать качество данных",
       "status": null,
-      "maturity": "as is",
+      "maturity": "to be",
       "priority": "P1",
       "sources": [
         "P1",
         "UC-editor.classes.manage-data-quality-rules",
         "US-editor.rules.create-visual",
-        "VF2"
+        "US-editor.rules.deduplicate",
+        "VF18.2"
       ]
     },
     {
@@ -8123,16 +8292,16 @@
       "id": "UC-io.publish.publish-ontology-snapshot",
       "type": "UC",
       "path": "specs/use-cases/UC-io.publish.publish-ontology-snapshot.puml",
-      "sha256": "b057a3424175d55e118cae13674f1b0d64e5ad59f047adee87a09dbae6e320ce",
+      "sha256": "fdaa6a0ebd9d8a2d327ba6490899db1becd402c42ace5ac4b455a6243dd39dc5",
       "title": "UC-io.publish.publish-ontology-snapshot: Публиковать снэпшот онтологии",
       "status": null,
-      "maturity": "as is",
+      "maturity": "to be",
       "priority": "P1",
       "sources": [
         "P1",
         "UC-io.publish.publish-ontology-snapshot",
         "US-io.publish.snapshot",
-        "VF11.1"
+        "VF11.2"
       ]
     },
     {
@@ -8219,31 +8388,194 @@
       "id": "UC-platform.landing.first-visit-and-signup",
       "type": "UC",
       "path": "specs/use-cases/UC-platform.landing.first-visit-and-signup.puml",
-      "sha256": "b195da0fe1fda13da84cc9ff50517116312da03488883dc63956078dd39fd41a",
+      "sha256": "d25074f93b2d51b025df3ba83ea85302b141df4beec12416f1fed9e6e7276061",
       "title": "UC-platform.landing.first-visit-and-signup: Первое знакомство с платформой и регистрация через посадочную страницу",
       "status": null,
-      "maturity": "as is",
+      "maturity": "to be",
       "priority": "P0",
       "sources": [
         "P0",
         "UC-platform.landing.first-visit-and-signup",
         "US-platform.landing.first-visit",
-        "VF0"
+        "VF11.1",
+        "VF14.5"
       ]
     },
     {
       "id": "UC-projects.lifecycle.fork",
       "type": "UC",
       "path": "specs/use-cases/UC-projects.lifecycle.fork.puml",
-      "sha256": "aa6b3fcf0e9e5dd3686328a60d959575564b56cf6e312e441893ba1e4f46dcfa",
+      "sha256": "74f3d40904d12b88c9857a0ca7411f9497d7c27dc8270528d6250e38ac434bb4",
       "title": "UC-projects.lifecycle.fork: Fork demo project into user workspace",
       "status": null,
-      "maturity": "as is",
+      "maturity": "to be",
       "priority": "P0",
       "sources": [
         "P0",
         "UC-projects.lifecycle.fork",
-        "VF17"
+        "US-projects.lifecycle.fork",
+        "VF13.1",
+        "VF14.5"
+      ]
+    },
+    {
+      "id": "UC-query.introspection.load-schema",
+      "type": "UC",
+      "path": "specs/use-cases/UC-query.introspection.load-schema.puml",
+      "sha256": "88ff6c02109bc020293b041a32afe0d8387510a6cff7b075d8ecf03bd658fbf6",
+      "title": "UC-query.introspection.load-schema: Получать introspection-схему онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-query.introspection.load-schema",
+        "US-query.introspection.load-schema",
+        "VF10.4"
+      ]
+    },
+    {
+      "id": "UC-query.mcp.query-graph",
+      "type": "UC",
+      "path": "specs/use-cases/UC-query.mcp.query-graph.puml",
+      "sha256": "4d1980e4b2c066fb092959da2ec436ea5484b7e895a62f8a81bebb12c6a4f6df",
+      "title": "UC-query.mcp.query-graph: Запрашивать граф знаний через MCP-сервер",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-query.mcp.query-graph",
+        "US-query.mcp.query-graph",
+        "VF10.3"
+      ]
+    },
+    {
+      "id": "UC-query.results.unified-response",
+      "type": "UC",
+      "path": "specs/use-cases/UC-query.results.unified-response.puml",
+      "sha256": "d7b34dbfeef44a3c363b6b7913a533d3f204a528f521352591a0f664184d4d07",
+      "title": "UC-query.results.unified-response: Отображать результаты запросов в едином формате",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-query.results.unified-response",
+        "US-query.results.unified-response",
+        "VF10.7"
+      ]
+    },
+    {
+      "id": "UC-social.cicd.deploy-on-push",
+      "type": "UC",
+      "path": "specs/use-cases/UC-social.cicd.deploy-on-push.puml",
+      "sha256": "164776e4b83e4092a7bc575b08c73142642e2f97f60f6c6b91df2d8faceb50c9",
+      "title": "UC-social.cicd.deploy-on-push: Автоматически деплоить онтологию при пуше",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-social.cicd.deploy-on-push",
+        "US-social.cicd.deploy-on-push",
+        "VF13.9"
+      ]
+    },
+    {
+      "id": "UC-social.commissions.earn-commission",
+      "type": "UC",
+      "path": "specs/use-cases/UC-social.commissions.earn-commission.puml",
+      "sha256": "3090c3456897251e0a6e935d95699fde877e8a9c84fa99ee7f28150fe061c637",
+      "title": "UC-social.commissions.earn-commission: Начислять партнёрскую комиссию автору онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-social.commissions.earn-commission",
+        "US-social.commissions.earn-commission",
+        "VF13.8"
+      ]
+    },
+    {
+      "id": "UC-social.doi.register-doi",
+      "type": "UC",
+      "path": "specs/use-cases/UC-social.doi.register-doi.puml",
+      "sha256": "770edb315089776966f57c3b18b2b58f3e1a4e8f4754f3d1d58a6371e7e812ae",
+      "title": "UC-social.doi.register-doi: Регистрировать DOI для опубликованной онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-social.doi.register-doi",
+        "US-social.doi.register-doi",
+        "VF13.6"
+      ]
+    },
+    {
+      "id": "UC-social.issues.create-issue",
+      "type": "UC",
+      "path": "specs/use-cases/UC-social.issues.create-issue.puml",
+      "sha256": "8f05efa4e9795d8064770096682f3aef5d5c9776ef298525d3847200d6f10942",
+      "title": "UC-social.issues.create-issue: Создавать issue с шаблоном для онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-social.issues.create-issue",
+        "US-social.issues.create-issue",
+        "VF13.4"
+      ]
+    },
+    {
+      "id": "UC-social.profiles.view-author-profile",
+      "type": "UC",
+      "path": "specs/use-cases/UC-social.profiles.view-author-profile.puml",
+      "sha256": "05fbaf244ab6fa9f0df6520e14bfac53ddd457367a2c85f38bbb2d3a97dd97bc",
+      "title": "UC-social.profiles.view-author-profile: Просматривать публичный профиль автора",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-social.profiles.view-author-profile",
+        "US-social.profiles.view-author-profile",
+        "VF13.5"
+      ]
+    },
+    {
+      "id": "UC-social.sponsorship.sponsor-author",
+      "type": "UC",
+      "path": "specs/use-cases/UC-social.sponsorship.sponsor-author.puml",
+      "sha256": "82c9a964a063a3c18fa3d9f03c504b72164b26b341e9537daa42e2c8ecb5942d",
+      "title": "UC-social.sponsorship.sponsor-author: Спонсировать автора онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-social.sponsorship.sponsor-author",
+        "US-social.sponsorship.sponsor-author",
+        "VF13.7"
+      ]
+    },
+    {
+      "id": "UC-social.stars.mark-ontology",
+      "type": "UC",
+      "path": "specs/use-cases/UC-social.stars.mark-ontology.puml",
+      "sha256": "fd6ea91d42cc10dc0e4e4a8782d8bce097c7d3047d5fe745695f19337bfa3d4e",
+      "title": "UC-social.stars.mark-ontology: Отмечать онтологию звёздами",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-social.stars.mark-ontology",
+        "US-social.stars.mark-ontology",
+        "VF13.3"
       ]
     },
     {
@@ -8442,15 +8774,16 @@
       "id": "UC-team.reviews.review-merge-request",
       "type": "UC",
       "path": "specs/use-cases/UC-team.reviews.review-merge-request.puml",
-      "sha256": "9c52b02ecab43cb8e2e61f5a11eb073dc7d97d1bf4c446f9ae58148839af3ed2",
+      "sha256": "02d40f1ab06394cd3bb3b583d283ed8096f958a7be679da060e45e68be8405d1",
       "title": "UC-team.reviews.review-merge-request: Проводить ревью Merge Request",
       "status": null,
-      "maturity": "as is",
+      "maturity": "to be",
       "priority": "P1",
       "sources": [
         "P1",
         "UC-team.reviews.review-merge-request",
         "US-team.reviews.approve",
+        "VF13.2",
         "VF3.3"
       ]
     },
@@ -8458,7 +8791,7 @@
       "id": "US-a11y.account.close-confirm",
       "type": "US",
       "path": "specs/user-stories/US-a11y.account.close-confirm.feature",
-      "sha256": "c98e5ec0724cb90bc3037f9ed7a919f5122567fa947003c1a47ec627a24a535b",
+      "sha256": "c5c51cb558c6e11b8d36029c9913b79dad2b7a2894fb50e8133186819e0e0b26",
       "title": "Закрытие аккаунта через typed confirmation с клавиатуры",
       "status": null,
       "maturity": "to be",
@@ -8466,14 +8799,14 @@
       "sources": [
         "P1",
         "UC-admin.access.manage-membership-and-permissions",
-        "VF2"
+        "VF17.4"
       ]
     },
     {
       "id": "US-a11y.auth.authentication",
       "type": "US",
       "path": "specs/user-stories/US-a11y.auth.authentication.feature",
-      "sha256": "5290e570b28b123272540151b8f985c50b02891c93dd57743579f85a928a23ef",
+      "sha256": "c39a4281d26367542e33f531a9ee8ce12b8d652eaacb1226680d0f828b0dd768",
       "title": "Прохождение аутентификации с клавиатуры",
       "status": null,
       "maturity": "to be",
@@ -8481,14 +8814,14 @@
       "sources": [
         "P0",
         "UC-api.auth.issue-and-validate-jwt-tokens",
-        "VF2"
+        "VF6.2"
       ]
     },
     {
       "id": "US-a11y.classes.create-reader",
       "type": "US",
       "path": "specs/user-stories/US-a11y.classes.create-reader.feature",
-      "sha256": "217739c4d38f898b6f6f2796af03f58766fa15c226efaef6845defb5e5f34e52",
+      "sha256": "16495c4b16ca00b6fcdcc23349b3038727f0545c8eea0011ca21a04402d94124",
       "title": "Создание класса через screen reader",
       "status": null,
       "maturity": "to be",
@@ -8496,14 +8829,14 @@
       "sources": [
         "P0",
         "UC-editor.classes.manage-class-lifecycle",
-        "VF2"
+        "VF2.1"
       ]
     },
     {
       "id": "US-a11y.classes.edit-validated",
       "type": "US",
       "path": "specs/user-stories/US-a11y.classes.edit-validated.feature",
-      "sha256": "21601fa5a0b261507f37f46b0841973e06098a0d1988106185415ef6dbc088b8",
+      "sha256": "6f31540d2189da8ffeb853adbe1b1b6f325f006b270f39fd80379248f0226ac3",
       "title": "Редактирование класса с доступной валидацией",
       "status": null,
       "maturity": "to be",
@@ -8511,14 +8844,14 @@
       "sources": [
         "P1",
         "UC-editor.classes.manage-class-lifecycle",
-        "VF2"
+        "VF2.1"
       ]
     },
     {
       "id": "US-a11y.classes.property-panel",
       "type": "US",
       "path": "specs/user-stories/US-a11y.classes.property-panel.feature",
-      "sha256": "0c8c7e5fba97b22d2ad07bc2f6808a6144f48f86592363bfb97b253e7258515b",
+      "sha256": "cf3994e447d16aa2b6ea8da4c9934b101ab8a1f41ec8015d3e8a6547eb3ad023",
       "title": "Просмотр панели свойств класса с клавиатуры",
       "status": null,
       "maturity": "to be",
@@ -8526,14 +8859,14 @@
       "sources": [
         "P1",
         "UC-editor.classes.manage-class-lifecycle",
-        "VF2"
+        "VF2.1"
       ]
     },
     {
       "id": "US-a11y.comments.add-keyboard",
       "type": "US",
       "path": "specs/user-stories/US-a11y.comments.add-keyboard.feature",
-      "sha256": "afc72cf43e34dd922508f04fe70a60472f9d5a2ba3309c517b9f84da4a5bef5b",
+      "sha256": "2aff765c558507683ac3190b714d0e74b8c85d11283f42ce981eb1137c8d19d2",
       "title": "Добавление комментария с клавиатуры",
       "status": null,
       "maturity": "to be",
@@ -8541,14 +8874,14 @@
       "sources": [
         "P1",
         "UC-team.comments.discuss-merge-request-changes",
-        "VF2"
+        "VF5.1"
       ]
     },
     {
       "id": "US-a11y.comments.view-add",
       "type": "US",
       "path": "specs/user-stories/US-a11y.comments.view-add.feature",
-      "sha256": "b606364e4b274a1373e4c6319a39da75f5983f612ba7d60f200cc7475ad9a47b",
+      "sha256": "c64cd2d691ffc5f06833663057d0efbd1f875b165c5bac1908ab371b26bc805f",
       "title": "Просмотр и добавление комментариев с клавиатуры",
       "status": null,
       "maturity": "to be",
@@ -8556,14 +8889,14 @@
       "sources": [
         "P1",
         "UC-team.comments.discuss-merge-request-changes",
-        "VF2"
+        "VF5.1"
       ]
     },
     {
       "id": "US-a11y.editing.cancel",
       "type": "US",
       "path": "specs/user-stories/US-a11y.editing.cancel.feature",
-      "sha256": "3a674f452c704ccac2fc20233402910037e293111691d0045e51c8c858692478",
+      "sha256": "50e90539a5f0ebc1bdbb8a5f0d1ef59d43573b0f0608b9108fb8b64137acdaa4",
       "title": "Отмена редактирования без сохранения",
       "status": null,
       "maturity": "to be",
@@ -8571,14 +8904,14 @@
       "sources": [
         "P2",
         "UC-editor.classes.manage-class-lifecycle",
-        "VF2"
+        "VF2.1"
       ]
     },
     {
       "id": "US-a11y.i18n.switch-language",
       "type": "US",
       "path": "specs/user-stories/US-a11y.i18n.switch-language.feature",
-      "sha256": "fd46b37027318c23a041b78d87ab629f0f640541aeaa9338c2391342c5e000c2",
+      "sha256": "26e97ec64427c01a527f177edf0b8a563ef3ecbc18eaa5473b2818e9589b6c70",
       "title": "Переключение языка интерфейса с сохранением контекста",
       "status": null,
       "maturity": "to be",
@@ -8586,14 +8919,14 @@
       "sources": [
         "P1",
         "UC-admin.system.manage-platform-configuration",
-        "VF2"
+        "VF9"
       ]
     },
     {
       "id": "US-a11y.individuals.edit-dynamic",
       "type": "US",
       "path": "specs/user-stories/US-a11y.individuals.edit-dynamic.feature",
-      "sha256": "a00b90b4c83e7ea49004f65b80eb864fad9da3ae3b57cfbc9ff2442c9fc294eb",
+      "sha256": "9ae307669e2a8c9dd9b256e15b2d7dc91d5ba75d4f53561fe238c469bfe916e6",
       "title": "Редактирование индивида с динамическими полями",
       "status": null,
       "maturity": "to be",
@@ -8601,14 +8934,14 @@
       "sources": [
         "P1",
         "UC-abox.individuals.manage-individual-lifecycle",
-        "VF2"
+        "VF4.2"
       ]
     },
     {
       "id": "US-a11y.navigation.graph-fallback",
       "type": "US",
       "path": "specs/user-stories/US-a11y.navigation.graph-fallback.feature",
-      "sha256": "9cf0da161dc82faf3b181a944b68e9c4f6741434f09038e98cb38ac90707e47f",
+      "sha256": "860ef6abc102f262e599a967638a1df04e5eae47a384e5527b70fe7e62c811ad",
       "title": "Навигация по графу через screen reader (fallback)",
       "status": null,
       "maturity": "to be",
@@ -8616,14 +8949,14 @@
       "sources": [
         "P0",
         "UC-browse.tree.view-ontology-tree-and-graph",
-        "VF2"
+        "VF1.1"
       ]
     },
     {
       "id": "US-a11y.navigation.tree-reader",
       "type": "US",
       "path": "specs/user-stories/US-a11y.navigation.tree-reader.feature",
-      "sha256": "4d7d4131f80c2c077884783e471789ba61d6c715603a6611c2642896d2bd6335",
+      "sha256": "7086ac234fb93ed0dd44c4707afa5a9e2ad810658ce30cdd10345e09d93d778c",
       "title": "Навигация по дереву классов через screen reader",
       "status": null,
       "maturity": "to be",
@@ -8631,14 +8964,14 @@
       "sources": [
         "P0",
         "UC-browse.tree.view-ontology-tree-and-graph",
-        "VF2"
+        "VF1.1"
       ]
     },
     {
       "id": "US-a11y.properties.create-object",
       "type": "US",
       "path": "specs/user-stories/US-a11y.properties.create-object.feature",
-      "sha256": "2534575df4e158920b98b9129ebfb42f85a57bb314f46ceace43817458763ac5",
+      "sha256": "3ce3ceadb9c78e165b22ad1557eb8407a5d1183a7eda4e732f3172cd256c08f5",
       "title": "Создание ObjectProperty с клавиатуры",
       "status": null,
       "maturity": "to be",
@@ -8646,14 +8979,14 @@
       "sources": [
         "P1",
         "UC-editor.properties.manage-property-lifecycle",
-        "VF2"
+        "VF2.2"
       ]
     },
     {
       "id": "US-a11y.publish.view-public",
       "type": "US",
       "path": "specs/user-stories/US-a11y.publish.view-public.feature",
-      "sha256": "eb88ab57d8c54afd40f2cf019447ca9785904a42af3e030b580625663476918b",
+      "sha256": "e86e580cba1e79a77ac0bf36aa23453b4982d084f27d93d82835793957d83b82",
       "title": "Открытие публичной ссылки на онтологию",
       "status": null,
       "maturity": "to be",
@@ -8661,14 +8994,14 @@
       "sources": [
         "P1",
         "UC-browse.public.view-published-ontology",
-        "VF2"
+        "VF11.2"
       ]
     },
     {
       "id": "US-a11y.search.fulltext-keyboard",
       "type": "US",
       "path": "specs/user-stories/US-a11y.search.fulltext-keyboard.feature",
-      "sha256": "ad15048a30f01ba607c64ee041e810f042fcd3201bbad6c632e96f0695d227ce",
+      "sha256": "33ad2d2d49aeb648e5fb86df3484fe96ac9b96a1907514e358ed7a89f614b96e",
       "title": "Полнотекстовый поиск с клавиатуры",
       "status": null,
       "maturity": "to be",
@@ -8676,14 +9009,14 @@
       "sources": [
         "P0",
         "UC-browse.search.search-ontology-elements",
-        "VF2"
+        "VF1.4"
       ]
     },
     {
       "id": "US-a11y.versioning.commit-history",
       "type": "US",
       "path": "specs/user-stories/US-a11y.versioning.commit-history.feature",
-      "sha256": "5d6aff19e6456e8a1dd307c0918847605be68d6c623a0381f207622e136bc7e2",
+      "sha256": "6c2a4f4e0e2f4a184f1c7af50c2953f2bd304f3f621a7e96c5998aa148c20010",
       "title": "Просмотр истории коммитов и diff с клавиатуры",
       "status": null,
       "maturity": "to be",
@@ -8691,14 +9024,14 @@
       "sources": [
         "P1",
         "UC-git.commits.manage-commit-history",
-        "VF2"
+        "VF3.4"
       ]
     },
     {
       "id": "US-a11y.versioning.create-commit",
       "type": "US",
       "path": "specs/user-stories/US-a11y.versioning.create-commit.feature",
-      "sha256": "4a5889146292aca40a86913c702c9551a5a6ff47616e57ff856dad292ad3a35e",
+      "sha256": "8e1107370c18b83cb2b3d8e099c4a9c815ece02f6f612b6f18c0a0c1e930b8ee",
       "title": "Создание коммита с клавиатуры",
       "status": null,
       "maturity": "to be",
@@ -8706,14 +9039,14 @@
       "sources": [
         "P1",
         "UC-git.commits.manage-commit-history",
-        "VF2"
+        "VF3.1"
       ]
     },
     {
       "id": "US-a11y.versioning.switch-branch",
       "type": "US",
       "path": "specs/user-stories/US-a11y.versioning.switch-branch.feature",
-      "sha256": "cf30eca47cda5b18e46a47b02a08b31d49468d7b91094dc1c36649ac646c7d03",
+      "sha256": "5a60f84e3db925b40aa1c8f3f716d6ea967d580e41d8ce0a945de15bf2e9ceec",
       "title": "Переключение веток с клавиатуры",
       "status": null,
       "maturity": "to be",
@@ -8721,7 +9054,37 @@
       "sources": [
         "P1",
         "UC-git.commits.manage-commit-history",
-        "VF2"
+        "VF3.2"
+      ]
+    },
+    {
+      "id": "US-abox.individuals.bulk-delete",
+      "type": "US",
+      "path": "specs/user-stories/US-abox.individuals.bulk-delete.feature",
+      "sha256": "ab71cf42ff4439a15114b4d8d432458a43c257cc58eb7d2d25aae4ff57f43d42",
+      "title": "Групповое удаление индивидов",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.manage-individuals-in-bulk",
+        "VF4.9"
+      ]
+    },
+    {
+      "id": "US-abox.individuals.bulk-edit",
+      "type": "US",
+      "path": "specs/user-stories/US-abox.individuals.bulk-edit.feature",
+      "sha256": "a5d1ecf70ca5f69644a5c21e8acc6c7d770db298eedbbe37aba9b792cf08e8f2",
+      "title": "Групповое редактирование индивидов",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.manage-individuals-in-bulk",
+        "VF4.8"
       ]
     },
     {
@@ -8800,10 +9163,25 @@
       ]
     },
     {
+      "id": "US-abox.individuals.search",
+      "type": "US",
+      "path": "specs/user-stories/US-abox.individuals.search.feature",
+      "sha256": "57a90ce10d4d3a986f9f80c4b1260a05ebb9449d886158807663afa90ae281a5",
+      "title": "Поиск индивидов с автодополнением",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-abox.individuals.search-individuals",
+        "VF4.7"
+      ]
+    },
+    {
       "id": "US-admin.access.assign-role",
       "type": "US",
       "path": "specs/user-stories/US-admin.access.assign-role.feature",
-      "sha256": "e43ec8b325135c91605062469a5754eee96ddfd29d776f1209baf2255b61e408",
+      "sha256": "7838304517e197a8d52d48e31aa74feb4d79a3da82939175dbea1ad0498af72d",
       "title": "Owner назначает пользователю роль Editor",
       "status": null,
       "maturity": "to be",
@@ -8811,7 +9189,7 @@
       "sources": [
         "P0",
         "UC-admin.access.manage-membership-and-permissions",
-        "VF9"
+        "VF17.4"
       ]
     },
     {
@@ -8905,10 +9283,85 @@
       ]
     },
     {
+      "id": "US-agent.authoring.propose-changes",
+      "type": "US",
+      "path": "specs/user-stories/US-agent.authoring.propose-changes.feature",
+      "sha256": "09fb3ac5746c98aea2fee02739a151fe1100ffb8139a26cea0cbfd928cb1ec1e",
+      "title": "Предложение агентом каркаса и наполнения онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-agent.authoring.propose-changes",
+        "VF18.1"
+      ]
+    },
+    {
+      "id": "US-agent.autonomy.define-boundaries",
+      "type": "US",
+      "path": "specs/user-stories/US-agent.autonomy.define-boundaries.feature",
+      "sha256": "cff08822a531b4917cb6e70cbdfc600b17157dc66d718b95a813173f5251b8fb",
+      "title": "Определение границ автономии агента и ответственности",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-agent.autonomy.define-boundaries",
+        "VF18.6"
+      ]
+    },
+    {
+      "id": "US-agent.gate.run-deterministic-gate",
+      "type": "US",
+      "path": "specs/user-stories/US-agent.gate.run-deterministic-gate.feature",
+      "sha256": "e121091bee60cd0a012f22547dcc26d6d227051143a9c84e90024fe2f4c4b870",
+      "title": "Запуск детерминированного структурного гейта",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "UC-agent.gate.run-deterministic-gate",
+        "VF18.5"
+      ]
+    },
+    {
+      "id": "US-agent.read-model.retrieve-model",
+      "type": "US",
+      "path": "specs/user-stories/US-agent.read-model.retrieve-model.feature",
+      "sha256": "83742aa492c04b06bc8a3001ab2520e75699d53cd71f5f4fe6e0018bb68e44a5",
+      "title": "Получение внешним агентом read-only модели онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-agent.read-model.retrieve-model",
+        "VF18.3"
+      ]
+    },
+    {
+      "id": "US-agent.sandbox.create-draft",
+      "type": "US",
+      "path": "specs/user-stories/US-agent.sandbox.create-draft.feature",
+      "sha256": "c91d0be8b3b288ab7443080e0ece0708d151d245690a91c5a9e139f033ecaff2",
+      "title": "Создание агентом черновика онтологии в песочнице",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-agent.sandbox.create-draft",
+        "VF18.4"
+      ]
+    },
+    {
       "id": "US-api.auth.jwt",
       "type": "US",
       "path": "specs/user-stories/US-api.auth.jwt.feature",
-      "sha256": "ddd9fa2b1ee4fee8f22af6208983220652a4eb306ba543f05726e40013beeed7",
+      "sha256": "39a5bd3e0e6a47eb11f0583560130cd823868b3a9ea1c09f95f9aae58c0642fc",
       "title": "Получение и проверка JWT для вызова API",
       "status": null,
       "maturity": "to be",
@@ -8916,14 +9369,14 @@
       "sources": [
         "P0",
         "UC-api.auth.issue-and-validate-jwt-tokens",
-        "VF16"
+        "VF6.2"
       ]
     },
     {
       "id": "US-api.classes.create-rest",
       "type": "US",
       "path": "specs/user-stories/US-api.classes.create-rest.feature",
-      "sha256": "561e9665738e517d72dbd735e2cb3972fd3f6061d087b4ccf93a55ce248d293f",
+      "sha256": "dd2eca366dadb38e5dda5e80b59487a99fdb24971bced6b19ef1f3ed97251711",
       "title": "Создание класса через REST API",
       "status": null,
       "maturity": "to be",
@@ -8931,29 +9384,31 @@
       "sources": [
         "P1",
         "UC-api.integration.integrate-through-platform-apis",
-        "VF16"
+        "VF6.1"
       ]
     },
     {
       "id": "US-api.cypher.execute",
       "type": "US",
       "path": "specs/user-stories/US-api.cypher.execute.feature",
-      "sha256": "6202163e4c9ae211e3ec2b63dd2b744c0395aeae9647014f18b53babd632b54a",
+      "sha256": "4dfdb229ab94afac1bf5f5636550b3a089af04cf3028034732008ac0519e8246",
       "title": "Выполнение CYPHER MATCH запроса через API",
       "status": null,
       "maturity": "to be",
       "priority": "P1",
       "sources": [
         "P1",
-        "UC-browse.search.execute-sparql-query-through-gui",
-        "VF16"
+        "UC-api.integration.execute-graph-query",
+        "VF10.2",
+        "VF10.5",
+        "VF10.6"
       ]
     },
     {
       "id": "US-api.docs.openapi",
       "type": "US",
       "path": "specs/user-stories/US-api.docs.openapi.feature",
-      "sha256": "d3c4f6cf6619ace4c360a2e14bd9ae8b1d283098fdac2a2fda0e84bdc0155cc6",
+      "sha256": "7a1b577d246a59b0509de1a750474d40f7df2da905676c8ee29df265af35535d",
       "title": "Использование OpenAPI/Swagger для тестирования API",
       "status": null,
       "maturity": "to be",
@@ -8961,14 +9416,14 @@
       "sources": [
         "P0",
         "UC-api.docs.view-openapi-specification",
-        "VF16"
+        "VF6.4"
       ]
     },
     {
       "id": "US-api.ontologies.read-rest",
       "type": "US",
       "path": "specs/user-stories/US-api.ontologies.read-rest.feature",
-      "sha256": "146496ea51cd93beae8c7d32ae076bbb336739b62abcbd3465f08f75e23ff781",
+      "sha256": "6fc3c6360bb5cd00d67680582d5fe404b7f2de4be5c6303a56ce1e77653a42a7",
       "title": "Чтение списка онтологий, классов, свойств и индивидов через REST API",
       "status": null,
       "maturity": "to be",
@@ -8976,29 +9431,31 @@
       "sources": [
         "P1",
         "UC-api.integration.integrate-through-platform-apis",
-        "VF16"
+        "VF6.1"
       ]
     },
     {
       "id": "US-api.sparql.execute",
       "type": "US",
       "path": "specs/user-stories/US-api.sparql.execute.feature",
-      "sha256": "d0b4d863afc41318b4c8313953921394496f72d0ae34b27153540439be6bf045",
+      "sha256": "a3642d30c4341475d2ca87c4daabe947ba17b46b61ce13a88147f43445c1d5e7",
       "title": "Выполнение SPARQL SELECT запроса через API",
       "status": null,
       "maturity": "to be",
       "priority": "P1",
       "sources": [
         "P1",
-        "UC-browse.search.execute-sparql-query-through-gui",
-        "VF16"
+        "UC-api.integration.execute-graph-query",
+        "VF10.1",
+        "VF10.5",
+        "VF10.6"
       ]
     },
     {
       "id": "US-api.webhooks.manage",
       "type": "US",
       "path": "specs/user-stories/US-api.webhooks.manage.feature",
-      "sha256": "db8e35dfd20839b68b6be20f143f3b36a55192c797c429f9a0654fa8404f6142",
+      "sha256": "b8a38bfd338e09d1883ce5006316a8f3c431a835f9577bf9564bc0a5a55250a6",
       "title": "Управление webhook-подписками и доставка событий",
       "status": null,
       "maturity": "to be",
@@ -9006,14 +9463,14 @@
       "sources": [
         "P1",
         "UC-api.webhooks.manage-subscriptions-and-delivery",
-        "VF16"
+        "VF6.3"
       ]
     },
     {
       "id": "US-auth.login.keycloak-login",
       "type": "US",
       "path": "specs/user-stories/US-auth.login.keycloak-login.feature",
-      "sha256": "9fac5d417be9b694e9dba2f838cf59e769637f4a5a1cc39c66c54d1a981b02a3",
+      "sha256": "b93e3bfdca8c8a87d73afb9f0126d59e3d94b12428c4278f450b7ececcde32b6",
       "title": "Аутентификация через Keycloak по логину и паролю",
       "status": null,
       "maturity": "to be",
@@ -9021,7 +9478,7 @@
       "sources": [
         "P0",
         "UC-api.auth.issue-and-validate-jwt-tokens",
-        "VF17"
+        "VF6.2"
       ]
     },
     {
@@ -9073,7 +9530,7 @@
       "id": "US-browse.public.view",
       "type": "US",
       "path": "specs/user-stories/US-browse.public.view.feature",
-      "sha256": "c6dfed5ff48387cf65d9746776a1ad36c05a8cd39b94470c26568430180cbae8",
+      "sha256": "a6fb9cd88efda774d2e14a2111e9d35066c281c0831a71bee8c6da6d2c02b2da",
       "title": "Просмотр опубликованной онтологии без авторизации",
       "status": null,
       "maturity": "to be",
@@ -9081,14 +9538,14 @@
       "sources": [
         "P1",
         "UC-browse.public.view-published-ontology",
-        "VF1"
+        "VF11.2"
       ]
     },
     {
       "id": "US-browse.public.view-accessible",
       "type": "US",
       "path": "specs/user-stories/US-browse.public.view-accessible.feature",
-      "sha256": "27d38f1462d6ac76e1f647d1ec446d318a1f4bd14a4ba0119dadb21ad40af752",
+      "sha256": "040b02e7c46f79b7cc813e82df6376113e52f08d9d18340fb3ed6d3028c3a16b",
       "title": "Просмотр опубликованной онтологии без авторизации (accessible)",
       "status": null,
       "maturity": "to be",
@@ -9096,7 +9553,52 @@
       "sources": [
         "P0",
         "UC-browse.public.view-published-ontology",
-        "VF1"
+        "VF11.2"
+      ]
+    },
+    {
+      "id": "US-browse.search.construct-sparql-query",
+      "type": "US",
+      "path": "specs/user-stories/US-browse.search.construct-sparql-query.feature",
+      "sha256": "02ed3c84a16873feaf45f8e064f7fb682355daebb0481214eea7d66f9f994399",
+      "title": "Конструирование SPARQL-запроса через drag-n-drop построитель",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-browse.search.execute-sparql-query-through-gui",
+        "VF15.1"
+      ]
+    },
+    {
+      "id": "US-browse.search.execute-sparql-query",
+      "type": "US",
+      "path": "specs/user-stories/US-browse.search.execute-sparql-query.feature",
+      "sha256": "d94394de47f0dfa0668da3139ce00636ad41f1c60191965395f67ceae50b14f9",
+      "title": "Выполнение SPARQL-запроса из построителя и отображение результатов",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-browse.search.execute-sparql-query-through-gui",
+        "VF15.2"
+      ]
+    },
+    {
+      "id": "US-browse.search.export-sparql-results",
+      "type": "US",
+      "path": "specs/user-stories/US-browse.search.export-sparql-results.feature",
+      "sha256": "b05f4f04e7f8fb629e25954075626c8cdfb474c0cb143a29ac02c9a539295901",
+      "title": "Экспорт результатов SPARQL-запроса",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-browse.search.export-sparql-results",
+        "VF15.4"
       ]
     },
     {
@@ -9127,6 +9629,21 @@
         "P0",
         "UC-browse.search.search-ontology-elements",
         "VF1"
+      ]
+    },
+    {
+      "id": "US-browse.search.save-sparql-query",
+      "type": "US",
+      "path": "specs/user-stories/US-browse.search.save-sparql-query.feature",
+      "sha256": "7906c60eeeec50928b86ea1d14866e3fb811165c1d8c437dbd0a97720a8f7975",
+      "title": "Сохранение и повторное использование SPARQL-запроса",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-browse.search.save-sparql-query",
+        "VF15.3"
       ]
     },
     {
@@ -9313,7 +9830,7 @@
       "id": "US-editor.rules.create-visual",
       "type": "US",
       "path": "specs/user-stories/US-editor.rules.create-visual.feature",
-      "sha256": "6a26534eab20705acd4da6c45681a64c4fe794e3f03ce769ef1e532375723da1",
+      "sha256": "86773558208aeaf25df3885d232fb6f86959c2671b8d398cbcc86e4d5ec621c0",
       "title": "Настройка правила контроля качества данных через визуальный конструктор",
       "status": null,
       "maturity": "to be",
@@ -9321,14 +9838,14 @@
       "sources": [
         "P1",
         "UC-editor.classes.manage-data-quality-rules",
-        "VF2"
+        "VF18.2"
       ]
     },
     {
       "id": "US-editor.rules.deduplicate",
       "type": "US",
       "path": "specs/user-stories/US-editor.rules.deduplicate.feature",
-      "sha256": "a00e6606a7fe4b4d59bfa69d06aed7bfae4c9314f4b737345000060d1f90cb33",
+      "sha256": "9542abd324f523c3a5db8b9cb17164e97015cfa71b0dae3b1531f28b63b9233b",
       "title": "Поиск и объединение дубликатов индивидов по ИНН",
       "status": null,
       "maturity": "to be",
@@ -9336,7 +9853,7 @@
       "sources": [
         "P1",
         "UC-editor.classes.manage-data-quality-rules",
-        "VF2"
+        "VF18.2"
       ]
     },
     {
@@ -9418,7 +9935,7 @@
       "id": "US-io.document.batch-extract",
       "type": "US",
       "path": "specs/user-stories/US-io.document.batch-extract.feature",
-      "sha256": "430605936514e4d7f521b71e7eb7c2cc23e63631d08469bdf3160e7c6b8d18bc",
+      "sha256": "46530dab5b149f25837c8e13646e9df4760f12d989401075d96c8ffce28479ee",
       "title": "Пакетное извлечение из нескольких документов",
       "status": null,
       "maturity": "to be",
@@ -9426,14 +9943,14 @@
       "sources": [
         "P2",
         "UC-io.import.batch-extract-ontology",
-        "VF8"
+        "VF14.7"
       ]
     },
     {
       "id": "US-io.document.extract-md-txt",
       "type": "US",
       "path": "specs/user-stories/US-io.document.extract-md-txt.feature",
-      "sha256": "816cf69793dff1db57c6226854b88be4d33afb9120497907ade1821e233b87b9",
+      "sha256": "8c3c96fe3b7329ef3b870731b0e228953a2cae717c14fda6d64ab8c62283393e",
       "title": "Извлечение онтологии из текстовых файлов",
       "status": null,
       "maturity": "to be",
@@ -9441,14 +9958,14 @@
       "sources": [
         "P1",
         "UC-io.import.extract-ontology-from-document",
-        "VF8"
+        "VF14.6"
       ]
     },
     {
       "id": "US-io.document.extract-pdf-docx",
       "type": "US",
       "path": "specs/user-stories/US-io.document.extract-pdf-docx.feature",
-      "sha256": "95050730912eae6af72081aa62c43790152b73feb0348f752469ffa46c72538d",
+      "sha256": "d67ecb5e152dc59e3a4cfa4ce4d1b83693c3498064166de92c7275c112f63b45",
       "title": "Извлечение онтологии из PDF и DOCX",
       "status": null,
       "maturity": "to be",
@@ -9456,14 +9973,14 @@
       "sources": [
         "P1",
         "UC-io.import.extract-ontology-from-document",
-        "VF8"
+        "VF14.6"
       ]
     },
     {
       "id": "US-io.document.extract-structured",
       "type": "US",
       "path": "specs/user-stories/US-io.document.extract-structured.feature",
-      "sha256": "b06554036ced6bc903cf1e68217eb15b02b59c90dd350532e0ffb8f503cee27e",
+      "sha256": "f34e62053f955ac287cb5f91292c46731fe1715343afff9be5cc1e5d690fd969",
       "title": "Извлечение онтологии из структурированных данных",
       "status": null,
       "maturity": "to be",
@@ -9471,14 +9988,14 @@
       "sources": [
         "P1",
         "UC-io.import.import-structured-data",
-        "VF8"
+        "VF14.4"
       ]
     },
     {
       "id": "US-io.document.preview-sequence",
       "type": "US",
       "path": "specs/user-stories/US-io.document.preview-sequence.feature",
-      "sha256": "694ee9635553ede901473469f1504d757ff6a48d6c44b68c252791ee2c4665fb",
+      "sha256": "5c8601f3ab9723a3930c89a80e086dfa04b6b7300ae7de49ac39f2130205ddb8",
       "title": "Предпросмотр и редактирование sequence перед импортом",
       "status": null,
       "maturity": "to be",
@@ -9486,7 +10003,7 @@
       "sources": [
         "P1",
         "UC-io.import.extract-ontology-from-document",
-        "VF8"
+        "VF14.6"
       ]
     },
     {
@@ -9613,7 +10130,7 @@
       "id": "US-io.publish.snapshot",
       "type": "US",
       "path": "specs/user-stories/US-io.publish.snapshot.feature",
-      "sha256": "9a6165e6b7a79a800e367116786e9f2faa28a6b44a8fcb0a6e86793f853f1052",
+      "sha256": "71e17c802d97c1b39fa54f32a20481a3e5174fe0df40a0e60e39a63a169dc413",
       "title": "Публикация снэпшота онтологии",
       "status": null,
       "maturity": "to be",
@@ -9621,7 +10138,7 @@
       "sources": [
         "P1",
         "UC-io.publish.publish-ontology-snapshot",
-        "VF8"
+        "VF11.2"
       ]
     },
     {
@@ -9718,7 +10235,7 @@
       "id": "US-platform.landing.first-visit",
       "type": "US",
       "path": "specs/user-stories/US-platform.landing.first-visit.feature",
-      "sha256": "b1d5dd8bc38615cd63e3b48b51fbe90a79c9e673bee8b09ff74511350f075925",
+      "sha256": "479bcb05cea425b54cb4334d3aef91c43a2f72d5f223beaf04d37f64ea0ac5c9",
       "title": "Первое знакомство с платформой и регистрация",
       "status": null,
       "maturity": "to be",
@@ -9726,14 +10243,15 @@
       "sources": [
         "P0",
         "UC-platform.landing.first-visit-and-signup",
-        "VF13"
+        "VF11.1",
+        "VF14.5"
       ]
     },
     {
       "id": "US-projects.lifecycle.fork",
       "type": "US",
       "path": "specs/user-stories/US-projects.lifecycle.fork.feature",
-      "sha256": "de9f46266e6c77540e14df12f4a1daf780d57a5bf7512e4c1344902fbdbb6fb6",
+      "sha256": "dc0efddbcdd6ed053e365b76e2865897433025396fd500f2e38fbabdf2c2d07c",
       "title": "Fork demo project into user workspace",
       "status": null,
       "maturity": "to be",
@@ -9741,7 +10259,158 @@
       "sources": [
         "P0",
         "UC-projects.lifecycle.fork",
-        "VF17"
+        "VF13.1",
+        "VF14.5"
+      ]
+    },
+    {
+      "id": "US-query.introspection.load-schema",
+      "type": "US",
+      "path": "specs/user-stories/US-query.introspection.load-schema.feature",
+      "sha256": "261286ac8e5f49ffd3415cf094fb834a0afed98cecd0207e86606f23b54e8599",
+      "title": "Получение introspection-схемы онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-query.introspection.load-schema",
+        "VF10.4"
+      ]
+    },
+    {
+      "id": "US-query.mcp.query-graph",
+      "type": "US",
+      "path": "specs/user-stories/US-query.mcp.query-graph.feature",
+      "sha256": "52256f9e1d1a93cf8c061e5d7ec6627abddc4f52decb30386371b327a31c5439",
+      "title": "Запрос к графу знаний через MCP-сервер",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-query.mcp.query-graph",
+        "VF10.3"
+      ]
+    },
+    {
+      "id": "US-query.results.unified-response",
+      "type": "US",
+      "path": "specs/user-stories/US-query.results.unified-response.feature",
+      "sha256": "982ec452538088f8f9a731e9bbb01e186fbb4c02f6ac3f96c12019e924825861",
+      "title": "Единый формат отображения результатов запросов",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-query.results.unified-response",
+        "VF10.7"
+      ]
+    },
+    {
+      "id": "US-social.cicd.deploy-on-push",
+      "type": "US",
+      "path": "specs/user-stories/US-social.cicd.deploy-on-push.feature",
+      "sha256": "8d390007665b8145a53cbb762385b85eaff60aec17f11843fa1bc9ea6c5586c8",
+      "title": "Автоматический деплой онтологии при пуше в целевую ветку",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-social.cicd.deploy-on-push",
+        "VF13.9"
+      ]
+    },
+    {
+      "id": "US-social.commissions.earn-commission",
+      "type": "US",
+      "path": "specs/user-stories/US-social.commissions.earn-commission.feature",
+      "sha256": "90e20806d2d83abae39ebdb65cfc666744d8246f8d79ee4a56da8181324ff360",
+      "title": "Начисление партнёрской комиссии автору онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-social.commissions.earn-commission",
+        "VF13.8"
+      ]
+    },
+    {
+      "id": "US-social.doi.register-doi",
+      "type": "US",
+      "path": "specs/user-stories/US-social.doi.register-doi.feature",
+      "sha256": "5969757cc78948b7f3faedb070292db85ab5e19954e035eee12dc573fa7538c0",
+      "title": "Регистрация DOI для опубликованной онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-social.doi.register-doi",
+        "VF13.6"
+      ]
+    },
+    {
+      "id": "US-social.issues.create-issue",
+      "type": "US",
+      "path": "specs/user-stories/US-social.issues.create-issue.feature",
+      "sha256": "d8334f289ac42d80122aaa06004cdfc89c5997b8bc9ab77eafa30a6ec1e5f21b",
+      "title": "Создание issue с шаблоном для онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-social.issues.create-issue",
+        "VF13.4"
+      ]
+    },
+    {
+      "id": "US-social.profiles.view-author-profile",
+      "type": "US",
+      "path": "specs/user-stories/US-social.profiles.view-author-profile.feature",
+      "sha256": "137a519bf736b60ead610b873b63773938834e6100a4cdf5baa8612fde8ab6e2",
+      "title": "Просмотр публичного профиля автора онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-social.profiles.view-author-profile",
+        "VF13.5"
+      ]
+    },
+    {
+      "id": "US-social.sponsorship.sponsor-author",
+      "type": "US",
+      "path": "specs/user-stories/US-social.sponsorship.sponsor-author.feature",
+      "sha256": "8f23668ac46dc2e387b186e609dd1f8ac453c6c5534bac02d4bc835f4c1f4436",
+      "title": "Спонсорство автора онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-social.sponsorship.sponsor-author",
+        "VF13.7"
+      ]
+    },
+    {
+      "id": "US-social.stars.mark-ontology",
+      "type": "US",
+      "path": "specs/user-stories/US-social.stars.mark-ontology.feature",
+      "sha256": "83e8d1d7b5a432b66a92fe06e60936a5b7b74d8ad0499d00c8cee86d519b46f3",
+      "title": "Отметка онтологии звёздами",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-social.stars.mark-ontology",
+        "VF13.3"
       ]
     },
     {
@@ -9898,7 +10567,7 @@
       "id": "US-team.reviews.approve",
       "type": "US",
       "path": "specs/user-stories/US-team.reviews.approve.feature",
-      "sha256": "20162067ce19e693a8ff17a5c0fb4e35c241572885a5ca541ac5e1f93dfc85a8",
+      "sha256": "6e045638ed732656114d56fd2b8fd75fcbf789ba6b74ea57119d8ff934ac6663",
       "title": "Ревью Merge Request перед слиянием",
       "status": null,
       "maturity": "to be",
@@ -9906,7 +10575,8 @@
       "sources": [
         "P1",
         "UC-team.reviews.review-merge-request",
-        "VF5"
+        "VF13.2",
+        "VF3.3"
       ]
     },
     {
@@ -11930,14 +12600,14 @@
       "id": "VF7.1",
       "type": "VISION",
       "path": "specs/vision.md",
-      "title": null,
+      "title": "Счётчики элементов",
       "status": null
     },
     {
       "id": "VF7.2",
       "type": "VISION",
       "path": "specs/vision.md",
-      "title": null,
+      "title": "Графики сложности",
       "status": null
     },
     {
@@ -11951,42 +12621,42 @@
       "id": "VF8.1",
       "type": "VISION",
       "path": "specs/vision.md",
-      "title": null,
+      "title": "Импорт/экспорт xlsx",
       "status": null
     },
     {
       "id": "VF8.2",
       "type": "VISION",
       "path": "specs/vision.md",
-      "title": null,
+      "title": "Экспорт docx",
       "status": null
     },
     {
       "id": "VF8.3",
       "type": "VISION",
       "path": "specs/vision.md",
-      "title": null,
+      "title": "Импорт/экспорт OWL",
       "status": null
     },
     {
       "id": "VF8.4",
       "type": "VISION",
       "path": "specs/vision.md",
-      "title": null,
+      "title": "Импорт/экспорт XML",
       "status": null
     },
     {
       "id": "VF8.5",
       "type": "VISION",
       "path": "specs/vision.md",
-      "title": null,
+      "title": "Конструктор форм",
       "status": null
     },
     {
       "id": "VF8.6",
       "type": "VISION",
       "path": "specs/vision.md",
-      "title": null,
+      "title": "Отчёты",
       "status": null
     },
     {

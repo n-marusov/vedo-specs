@@ -7377,14 +7377,15 @@
       "id": "REQ-NFR-ui.usability.design-system-consistency",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-ui.usability.design-system-consistency.yaml",
-      "sha256": "812cba5bc4476bad9957874afdee6a9fa89a204a44b3c3e6eedac1518024fc51",
-      "title": "Единая дизайн-система Lattice v3 и типографика элементов управления во всех интерфейсах.",
+      "sha256": "6a5c1b956869156d16d515cbba75128daebc6474813d0332a21ae63d5fac1ca0",
+      "title": "Единая дизайн-система Lattice v3, типографика и эргономика страниц во всех интерфейсах.",
       "status": "approved",
       "maturity": "as is",
       "priority": "P1",
       "topics": [
         "accessibility",
         "design-system",
+        "ergonomics",
         "typography",
         "ui"
       ],

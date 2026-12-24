@@ -1,5 +1,5 @@
 id: REQ-NFR-ui.usability.design-system-consistency
-title: Единая дизайн-система Lattice v3 и типографика элементов управления во всех интерфейсах.
+title: Единая дизайн-система Lattice v3, типографика и эргономика страниц во всех интерфейсах.
 status: approved
 class: as is
 priority: P1
@@ -11,12 +11,15 @@ summary: >
   Интерфейс использует только семантические токены Lattice v3 и единый контракт
   элементов управления: Inter для UI, JetBrains Mono только для кода и идентификаторов,
   высоты контролов 32/40/44 px, контраст текста ≥ 4.5:1 и границ/focus ≥ 3.0:1,
-  поддержка dark/light, focus-visible и prefers-reduced-motion.
+  поддержка dark/light, focus-visible и prefers-reduced-motion. Все страницы оболочки
+  используют единый каркас PageShell/PageHeader с хлебными крошками, пиктограммой
+  заголовка, пояснениями через (i)-подсказки и едиными карточками состояний.
 topics:
 - ui
 - design-system
 - typography
 - accessibility
+- ergonomics
 normativeValues:
 - id: NV1
   metric: Покрытие дизайн-токенами
@@ -54,14 +57,32 @@ normativeValues:
   phase: as is
   current: "UI-кит и страницы реализуют состояния; reduced-motion покрывает transition/animation/spinner"
   source: REQ-NFR-ui.usability.accessibility
+- id: NV7
+  metric: Единый каркас страницы
+  target: "Все страницы оболочки используют PageShell (padding clamp(20px, 2.6vw, 32px), gap 24 px, левый край как у Главной) и PageHeader с Breadcrumbs, пиктограммой 22 px, заголовком 24 px semibold и слотом действий; хлебные крошки — единый компонент с ChevronRight, gap 4 px и ссылками высотой ≥ 24 px"
+  phase: as is
+  current: "PageShell, PageHeader, Breadcrumbs и InfoHint внедрены на всех страницах shell; группы, проекты и формы выровнены по левому краю контента"
+  source: ADR-DES.UI.design-system-contract
+- id: NV8
+  metric: Пояснения через (i)-подсказки
+  target: "Длинные пояснения страниц не занимают постоянное место в шапке, а открываются через доступный бейдж (i): hover/focus/click, Escape, aria-expanded, aria-controls, role=tooltip; подсказка есть у каждой страницы со сложным контекстом"
+  phase: as is
+  current: "InfoHint подключён в PageHeader и на страницах списков/деталей; Inbox, создание группы/проекта и др. используют hint вместо subtitle"
+  source: REQ-FR-ui.experience.gui-implementation
+- id: NV9
+  metric: Единые состояния списков и эргономика Inbox
+  target: "Empty/error панели списков используют общую карточку page-state-card с EmptyState/ErrorState; фильтры Inbox показывают счётчики и пояснение, карточки уведомлений — иконку типа, unread-индикатор и контекстные действия"
+  phase: as is
+  current: "Groups и Projects используют page-state-card и общие EmptyState/ErrorState; Inbox получил описание, фильтры со счётчиками, refresh и контекстные действия"
+  source: REQ-FR-ui.experience.gui-implementation
 tbd: []
 quality:
   characteristic: usability
   subcharacteristic: user-interface-aesthetics
   metric: design-system-consistency
-  target: "100% UI-элементов на токенах Lattice v3; 0 нарушений token-lint"
-  measurement: "pnpm design:validate: token-contrast 56/56, token-lint ok, manifest:check, gui-tree:validate"
-  conditions: "dark и light темы; ширины 320–1440 px; prefers-reduced-motion; prefers-contrast: high"
+  target: "100% UI-элементов на токенах Lattice v3; единый PageShell/PageHeader/Breadcrumbs/InfoHint; 0 нарушений token-lint"
+  measurement: "pnpm design:validate: token-contrast 56/56, token-lint ok, manifest:check, gui-tree:validate; аудит страниц: PageShell/PageHeader/icon/hint и page-state-card"
+  conditions: "dark и light темы; ширины 320–1440 px; prefers-reduced-motion; prefers-contrast: high; клавиатурная навигация"
 source:
   goals: []
   problems: []
@@ -82,7 +103,11 @@ description: >
   hover/focus-visible/disabled и типографику. Темы dark/light переключаются без
   перезагрузки и без вспышки темы; нативные select/checkbox/radio согласованы с темой.
   Сырые hex/rgba и захардкоженные семейства шрифтов в UI-компонентах не допускаются;
-  отступы, радиусы, цвета и motion берутся из канонических дизайн-токенов.
+  отступы, радиусы, цвета и motion берутся из канонических дизайн-токенов. Страницы
+  оболочки имеют единый каркас: одинаковые внешние отступы и вертикальный ритм,
+  хлебные крошки, пиктограмму и заголовок, слот действий; длинные пояснения скрыты
+  под доступным бейджем (i), а пустые/ошибочные состояния списков оформлены общей
+  карточкой page-state-card.
 acceptanceCriteria:
 - id: AC-1
   metric: token-coverage
@@ -104,3 +129,15 @@ acceptanceCriteria:
   metric: theme-and-motion
   target: "dark/light без вспышки; сохранение выбора; reduced-motion отключает анимации"
   verification: "ручная проверка переключения темы и prefers-reduced-motion; Playwright/axe гейт"
+- id: AC-6
+  metric: page-frame
+  target: "100% страниц оболочки используют PageShell/PageHeader/Breadcrumbs; левый край контента и вертикальный ритм совпадают с Главной; у каждой шапки есть пиктограмма 22 px"
+  verification: "аудит шаблонов страниц и визуальная проверка на 1440/768/375 px"
+- id: AC-7
+  metric: info-hints
+  target: "Пояснения страниц доступны через (i): открываются hover/focus/click, закрываются Escape/кликом вне, имеют aria-expanded и role=tooltip; подсказки есть у страниц списков и деталей"
+  verification: "клавиатурный smoke-тест InfoHint и проверка наличия hint на страницах"
+- id: AC-8
+  metric: list-states
+  target: "Empty/error панели Groups и Projects визуально идентичны (page-state-card + EmptyState/ErrorState); Inbox показывает счётчики фильтров, пояснение и действия уведомлений"
+  verification: "визуальная проверка Groups/Projects/Inbox в dark/light и тесты страниц"

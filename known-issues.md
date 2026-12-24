@@ -28,19 +28,19 @@
 | [`KI-005`](#ki-005) | Битая ссылка на `requirements/branching-model.md` | Minor | ADR процесса, документация | `open` | specs-maintainer |
 | [`KI-006`](#ki-006) | Инвариант пути записи покрыт требованиями частично | Major | `VF3`, `REQ-FR-*`, `BR-*` | `open` | specs-maintainer |
 | [`KI-007`](#ki-007) | Реестр прецедентов и матрица US→UC расходятся с файлами | Minor | `specs/use-cases/README.md`, traceability | `open` | qa-lead |
-| [`KI-008`](#ki-008) | Dashboard/Inbox API отсутствуют в gateway | Critical | Dashboard, Inbox, shell counters, CommandPalette | `open` | platform-owner |
-| [`KI-009`](#ki-009) | Проект из списка не открывается в Workspace/Overview | Critical | Projects, Workspace, Overview | `open` | domain-architect |
-| [`KI-010`](#ki-010) | Публичный просмотр онтологии возвращает 401 | Major | PublicOntologyPage, public-browse-api | `open` | platform-owner |
-| [`KI-011`](#ki-011) | Маршрут `/metrics` перехвачен Prometheus-заглушкой nginx | Major | MetricsPage, nginx.conf | `open` | platform-owner |
-| [`KI-012`](#ki-012) | Versioning/MR/Validation API-заглушки и отсутствие обратной связи | Major | Versioning, Merge Requests, Validation, Comments | `open` | platform-owner |
-| [`KI-013`](#ki-013) | Мёртвые и не соответствующие контракту элементы управления | Major | Shell, Dashboard, Projects, Workspace | `open` | ux-owner |
-| [`KI-014`](#ki-014) | Кнопка «Справка» ведёт на 404 | Minor | AppShell, router | `open` | ux-owner |
-| [`KI-015`](#ki-015) | Тестовый стек: `SKIP_AUTH=true` без `DEV_JWT_TOKEN` | Major | docker-compose.test.yml, frontend config | `open` | platform-owner |
+| [`KI-008`](#ki-008) | Dashboard/Inbox API отсутствуют в gateway | Critical | Dashboard, Inbox, shell counters, CommandPalette | `fixed` | platform-owner |
+| [`KI-009`](#ki-009) | Проект из списка не открывается в Workspace/Overview | Critical | Projects, Workspace, Overview | `fixed` | domain-architect |
+| [`KI-010`](#ki-010) | Публичный просмотр онтологии возвращает 401 | Major | PublicOntologyPage, public-browse-api | `fixed` | platform-owner |
+| [`KI-011`](#ki-011) | Маршрут `/metrics` перехвачен Prometheus-заглушкой nginx | Major | MetricsPage, nginx.conf | `fixed` | platform-owner |
+| [`KI-012`](#ki-012) | Versioning/MR/Validation API-заглушки и отсутствие обратной связи | Major | Versioning, Merge Requests, Validation, Comments | `fixed` | platform-owner |
+| [`KI-013`](#ki-013) | Мёртвые и не соответствующие контракту элементы управления | Major | Shell, Dashboard, Projects, Workspace | `fixed` | ux-owner |
+| [`KI-014`](#ki-014) | Кнопка «Справка» ведёт на 404 | Minor | AppShell, router | `fixed` | ux-owner |
+| [`KI-015`](#ki-015) | Тестовый стек: `SKIP_AUTH=true` без `DEV_JWT_TOKEN` | Major | docker-compose.test.yml, frontend config | `fixed` | platform-owner |
 | [`KI-016`](#ki-016) | Контраст `.branch-badge` в dark (axe serious) | Minor | VersioningPage | `fixed` | ux-owner |
 | [`KI-017`](#ki-017) | Runtime-загрузка Google Fonts в `index.html` | Major | frontend index.html | `fixed` | ux-owner |
 | [`KI-018`](#ki-018) | Shell запрашивает счётчики на standalone-страницах | Minor | AppShell | `fixed` | ux-owner |
 | [`KI-019`](#ki-019) | Горизонтальный overflow публичного лендинга | Minor | publish-browse-ui LandingPage, base.css | `fixed` | ux-owner |
-| [`KI-020`](#ki-020) | Отключённые OAuth-провайдеры без пояснения | Minor | LoginPage | `open` | ux-owner |
+| [`KI-020`](#ki-020) | Отключённые OAuth-провайдеры без пояснения | Minor | LoginPage | `fixed` | ux-owner |
 
 ## KI-001
 
@@ -201,6 +201,10 @@ Phase 5 добавляет `BR-integrity.*` и явное требование.
 
 ## KI-008
 
+### Исправление
+
+Статус: `fixed`. Регрессионное покрытие: `handlers/dashboard_inbox_search_test.go`, `review_routes_test.go`, `src/__tests__/DashboardPage.spec.ts`, `InboxPage.spec.ts`, `RemediationRoutes.spec.ts`.
+
 ### Суть проблемы
 
 API Gateway в тестовом стенде не реализует REST-эндпоинты, которые вызывает
@@ -226,6 +230,12 @@ Dashboard показывает `Failed to load dashboard`, счётчики в �
 `AppShell.vue`, `REQ-FR-ui.experience.gui-implementation`.
 
 ## KI-009
+
+### Исправление
+
+Статус: `fixed`. Регрессионное покрытие: `handlers/project_resolver_test.go`, `review_routes_test.go`, `src/__tests__/ProjectsPage.spec.ts`, `OntologyOverviewPage.spec.ts`, `tests/e2e/specs/design/remediation.spec.ts`.
+
+Slug, UUID проекта и paired `ontology_id` резолвятся в gateway; frontend передаёт канонический `project.id` в project-scoped вызовы.
 
 ### Суть проблемы
 
@@ -255,6 +265,10 @@ Overview» не работает; 404 на `repository/branches`/`commits` ус�
 
 ## KI-010
 
+### Исправление
+
+Статус: `fixed`. Регрессионное покрытие: `public_routes_test.go`, `src/__tests__/PublicOntology.spec.ts`, `tests/e2e/specs/design/remediation.spec.ts`.
+
 ### Суть проблемы
 
 Публичный просмотр `GET /api/v1/ontologies/{id}` возвращает `401 Unauthorized`,
@@ -280,6 +294,12 @@ Overview» не работает; 404 на `repository/branches`/`commits` ус�
 
 ## KI-011
 
+### Исправление
+
+Статус: `fixed`. Регрессионное покрытие: `src/__tests__/RemediationRoutes.spec.ts`, `tests/e2e/specs/design/remediation.spec.ts`; scrape path `/internal/metrics` in `deploy/observability/prometheus/prometheus.yml`.
+
+`/metrics` обслуживает SPA, Prometheus скрейпит `/internal/metrics`.
+
 ### Суть проблемы
 
 Nginx-конфиг фронтенда обслуживает `location = /metrics` файлом
@@ -302,6 +322,12 @@ Prometheus-текст. Prometheus scrape и UI-маршрут конфликту
 `pages/MetricsPage.vue`, `router/index.ts`, `deploy/observability/prometheus/prometheus.yml`.
 
 ## KI-012
+
+### Исправление
+
+Статус: `fixed`. Регрессионное покрытие: `handlers/validation_handler_test.go`, `review_routes_test.go`, `src/__tests__/ValidationPage.spec.ts`, `MergeRequestsPage.spec.ts`, `CommentsPage.spec.ts`, `VersioningPage.spec.ts`, `MergeRequestDetailPage.spec.ts`.
+
+MR-эндпоинты остаются явными `501 + x-vedo-status: planned` по ADR (M10); UI показывает planned-состояние вместо тихой ошибки.
 
 ### Суть проблемы
 
@@ -332,6 +358,10 @@ Retry, «Отправить» в комментариях) не показыва
 `REQ-FR-ui.experience.semantic-diff-review`, `REQ-FR-ui.experience.merge-request-detail`.
 
 ## KI-013
+
+### Исправление
+
+Статус: `fixed`. Регрессионное покрытие: `src/__tests__/DropdownMenu.spec.ts`, `ShellMenus.spec.ts`, `DashboardPage.spec.ts`, `ProjectsPage.spec.ts`, `tests/e2e/specs/design/remediation.spec.ts`.
 
 ### Суть проблемы
 
@@ -364,6 +394,10 @@ Retry, «Отправить» в комментариях) не показыва
 
 ## KI-014
 
+### Исправление
+
+Статус: `fixed`. Регрессионное покрытие: `src/__tests__/RemediationRoutes.spec.ts`, `tests/e2e/specs/design/remediation.spec.ts`.
+
 ### Суть проблемы
 
 Кнопка «Справка» в topbar и сайдбаре выполняет `router.push('/help')`, но
@@ -382,6 +416,12 @@ Retry, «Отправить» в комментариях) не показыва
 `src/layouts/AppShell.vue`, `src/router/index.ts`, `src/locales/ru.json`.
 
 ## KI-015
+
+### Исправление
+
+Статус: `fixed`. Регрессионное покрытие: `deploy/docker-compose.test.yml`, `Makefile` (ENV=test mints `VEDO_DEV_JWT_TOKEN`), verified by `docker compose config` and `deploy/dev-jwt/gen-dev-jwt.js`.
+
+`make docker-up ENV=test` минтит dev JWT и передаёт его frontend-контейнеру.
 
 ### Суть проблемы
 
@@ -496,6 +536,10 @@ border-box` и сброса `body`; секции с `width: 100%` и padding в�
 `src/pages/LandingPage.vue` (адаптивный хедер), `design/UI-ACCEPTANCE.md`.
 
 ## KI-020
+
+### Исправление
+
+Статус: `fixed`. Регрессионное покрытие: `src/__tests__/LoginPage.spec.ts`.
 
 ### Суть проблемы
 

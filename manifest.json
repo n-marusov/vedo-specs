@@ -10819,7 +10819,7 @@
       "id": "contract-vedo-rest",
       "type": "CONTRACT",
       "path": "specs/contracts/rest/vedo-api.openapi.yaml",
-      "sha256": "f427c51c7c4f6c9aa79b5d880c7a5545fc2cefc40afaf35130399ea4ec20de0b",
+      "sha256": "019e41657efaf12649262af51d32798a7ce90711f5cf129664ab9cabcc56b597",
       "title": "VEDO Core REST API",
       "status": "implemented"
     }
@@ -11082,56 +11082,56 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Dashboard/Inbox API отсутствуют в gateway",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-009",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Проект из списка не открывается в Workspace/Overview",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-010",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Публичный просмотр онтологии возвращает 401",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-011",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Маршрут `/metrics` перехвачен Prometheus-заглушкой nginx",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-012",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Versioning/MR/Validation API-заглушки и отсутствие обратной связи",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-013",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Мёртвые и не соответствующие контракту элементы управления",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-014",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Кнопка «Справка» ведёт на 404",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-015",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Тестовый стек: `SKIP_AUTH=true` без `DEV_JWT_TOKEN`",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-016",
@@ -11166,7 +11166,7 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Отключённые OAuth-провайдеры без пояснения",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "TBD-316973b9",

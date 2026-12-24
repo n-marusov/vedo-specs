@@ -5208,7 +5208,7 @@ legacy:
     Specification: 3
     TestContract: 17
     TestFixture: 1
-    TestSuite: 297
+    TestSuite: 308
     TraceabilityOntology: 1
     UseCase: 55
     UserStory: 92
@@ -5435,5 +5435,73 @@ legacy:
     test_path: tests/e2e/specs/gui/flows/review-workflow.spec.ts
   - requirement: REQ-FR-ui.experience.semantic-diff-review
     test_path: tests/e2e/specs/gui/flows/review-workflow.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/api-gateway/handlers/dashboard_inbox_search_test.go
+  - requirement: REQ-FR-ui.experience.notification-inbox
+    test_path: apps/services/api-gateway/handlers/dashboard_inbox_search_test.go
+  - requirement: REQ-FR-ui.experience.command-palette
+    test_path: apps/services/api-gateway/handlers/dashboard_inbox_search_test.go
+  - requirement: REQ-NFR-ui.usability.error-feedback
+    test_path: apps/services/api-gateway/handlers/dashboard_inbox_search_test.go
+  - requirement: ADR-DES.API.organization-rest-endpoints
+    test_path: apps/services/api-gateway/handlers/project_resolver_test.go
+  - requirement: ADR-DES.API.rest-gitlab-alignment
+    test_path: apps/services/api-gateway/handlers/project_resolver_test.go
+  - requirement: ADR-DES.INFRA.ontology-publishing
+    test_path: apps/services/api-gateway/public_routes_test.go
+  - requirement: REQ-FR-ui.experience.public-landing
+    test_path: apps/services/api-gateway/public_routes_test.go
+  - requirement: REQ-NFR-ui.usability.wcag-mvp-scenarios
+    test_path: apps/services/api-gateway/public_routes_test.go
+  - requirement: REQ-FR-ui.experience.merge-request-checks
+    test_path: apps/services/api-gateway/handlers/validation_handler_test.go
+  - requirement: REQ-NFR-ui.usability.error-feedback
+    test_path: apps/services/api-gateway/handlers/validation_handler_test.go
+  - requirement: REQ-FR-ui.experience.semantic-diff-review
+    test_path: apps/services/api-gateway/review_routes_test.go
+  - requirement: REQ-FR-ui.experience.merge-request-detail
+    test_path: apps/services/api-gateway/review_routes_test.go
+  - requirement: REQ-FR-ui.experience.merge-request-checks
+    test_path: apps/services/api-gateway/review_routes_test.go
+  - requirement: REQ-NFR-ui.usability.error-feedback
+    test_path: apps/services/api-gateway/review_routes_test.go
+  - requirement: ADR-DES.API.organization-rest-endpoints
+    test_path: apps/services/api-gateway/review_routes_test.go
+  - requirement: REQ-NFR-ui.usability.wcag-mvp-scenarios
+    test_path: apps/services/frontend/src/__tests__/DropdownMenu.spec.ts
+  - requirement: REQ-NFR-ui.usability.accessibility
+    test_path: apps/services/frontend/src/__tests__/DropdownMenu.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/ShellMenus.spec.ts
+  - requirement: REQ-NFR-ui.usability.wcag-mvp-scenarios
+    test_path: apps/services/frontend/src/__tests__/ShellMenus.spec.ts
+  - requirement: REQ-NFR-ui.usability.error-feedback
+    test_path: apps/services/frontend/src/__tests__/ShellMenus.spec.ts
+  - requirement: REQ-NFR-ui.usability.wcag-mvp-scenarios
+    test_path: apps/services/frontend/src/__tests__/RemediationRoutes.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/RemediationRoutes.spec.ts
+  - requirement: REQ-NFR-ui.usability.wcag-mvp-scenarios
+    test_path: apps/services/frontend/src/__tests__/LoginPage.spec.ts
+  - requirement: REQ-NFR-ui.usability.accessibility
+    test_path: apps/services/frontend/src/__tests__/LoginPage.spec.ts
+  - requirement: REQ-NFR-ui.usability.error-feedback
+    test_path: apps/services/frontend/src/__tests__/LoginPage.spec.ts
+  - requirement: REQ-FR-ui.experience.public-landing
+    test_path: apps/services/frontend/src/__tests__/PublicOntology.spec.ts
+  - requirement: ADR-DES.INFRA.ontology-publishing
+    test_path: apps/services/frontend/src/__tests__/PublicOntology.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/specs/design/remediation.spec.ts
+  - requirement: REQ-NFR-ui.usability.wcag-mvp-scenarios
+    test_path: tests/e2e/specs/design/remediation.spec.ts
+  - requirement: REQ-FR-ui.experience.public-landing
+    test_path: tests/e2e/specs/design/remediation.spec.ts
+  - requirement: REQ-NFR-ui.usability.error-feedback
+    test_path: tests/e2e/specs/design/remediation.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/CommentsPage.spec.ts
+  - requirement: REQ-NFR-ui.usability.error-feedback
+    test_path: apps/services/frontend/src/__tests__/CommentsPage.spec.ts
   unresolvedValidates: 74
   reductionReason: TTL links code and test files that are not SDD artifacts; they are preserved in legacy.verifiedBy and not emitted as relations. SDD relations are generated from the corpus by build_traceability.py.

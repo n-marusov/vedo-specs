@@ -9,7 +9,7 @@ info:
     \nList endpoints accept `page` and `per_page` query parameters and return:\n```json\n\
     {\n  \"data\": [...],\n  \"meta\": {\n    \"page\": 1,\n    \"per_page\": 20,\n\
     \    \"total\": 42,\n    \"total_pages\": 3\n  }\n}\n```"
-  version: 0.4.0
+  version: 0.6.0
   contact:
     name: VEDO Core Team
     url: https://vedo.dev
@@ -4207,6 +4207,112 @@ paths:
           $ref: '#/components/responses/409Response'
         '429':
           $ref: '#/components/responses/429RateLimit'
+  /dashboard:
+    get:
+      summary: Aggregate dashboard data
+      tags:
+      - Workspace
+      responses:
+        '200':
+          description: OK
+  /inbox:
+    get:
+      summary: List inbox items
+      tags:
+      - Workspace
+      responses:
+        '200':
+          description: OK
+  /inbox/counters:
+    get:
+      summary: Inbox aggregate counters
+      tags:
+      - Workspace
+      responses:
+        '200':
+          description: OK
+  /inbox/{id}/read:
+    put:
+      summary: Mark inbox item read
+      tags:
+      - Workspace
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+  /inbox/{id}/done:
+    put:
+      summary: Mark inbox item done
+      tags:
+      - Workspace
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+  /search:
+    get:
+      summary: Authenticated search scoped to visible projects and groups
+      tags:
+      - Workspace
+      responses:
+        '200':
+          description: OK
+  /projects/{id}/repository/validate:
+    post:
+      summary: Run SHACL validation for a project
+      tags:
+      - Validation
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Validation report
+  /projects/{id}/repository/validation/checks:
+    get:
+      summary: List project validation checks
+      tags:
+      - Validation
+      responses:
+        '200':
+          description: OK
+  /projects/{id}/repository/validation/checks/rerun:
+    post:
+      summary: Rerun project validation checks
+      tags:
+      - Validation
+      responses:
+        '200':
+          description: OK
+  /projects/{id}/repository/validation/history:
+    get:
+      summary: Project validation history
+      tags:
+      - Validation
+      responses:
+        '200':
+          description: OK
+  /versioning/tags:
+    get:
+      summary: List tags
+      tags:
+      - Versioning
+      responses:
+        '200':
+          description: OK
 components:
   parameters:
     Page:

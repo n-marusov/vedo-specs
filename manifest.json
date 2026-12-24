@@ -4,7 +4,7 @@
   "counts": {
     "artifacts": 681,
     "contracts": 11,
-    "registrations": 281,
+    "registrations": 304,
     "ADR": 133,
     "BR": 14,
     "C4": 1,
@@ -10821,7 +10821,7 @@
       "id": "contract-grpc-org",
       "type": "CONTRACT",
       "path": "apps/shared/proto/auth/v1/org.proto",
-      "sha256": "5d566619f8113bd2b1c9e0067a89627b4747883711b470d3266090d5cbdb6c5d",
+      "sha256": "71c615fc168b5e46152c96ee1ddefb2761e5754664f5d812850975ad693f2b01",
       "title": "OrgService gRPC contract",
       "status": "implemented"
     },
@@ -11201,6 +11201,167 @@
       "path": "specs/known-issues.md",
       "title": "Отключённые OAuth-провайдеры без пояснения",
       "status": "fixed"
+    },
+    {
+      "id": "KI-021",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "`/metrics` падает и ломает RouterView",
+      "status": "open"
+    },
+    {
+      "id": "KI-022",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Layout Workspace: гигантская активная вкладка и обрезанные панели",
+      "status": "open"
+    },
+    {
+      "id": "KI-023",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Горизонтальный overflow на 375px в Dashboard и Workspace",
+      "status": "open"
+    },
+    {
+      "id": "KI-024",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "UUID проекта вместо имени в заголовках и хлебных крошках",
+      "status": "open"
+    },
+    {
+      "id": "KI-025",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Members: чужое имя онтологии и битые данные участников",
+      "status": "open"
+    },
+    {
+      "id": "KI-026",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Непереведённые ключи и англоязычные блоки в ru-локали",
+      "status": "open"
+    },
+    {
+      "id": "KI-027",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Сырые технические ошибки вместо пользовательских состояний",
+      "status": "open"
+    },
+    {
+      "id": "KI-028",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Поиск в шапке не работает, `/search` — пустая инструкция",
+      "status": "open"
+    },
+    {
+      "id": "KI-029",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Нативные `<select>` ломают dark-тему и состояние placeholder",
+      "status": "open"
+    },
+    {
+      "id": "KI-030",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Валидация создания проекта не показывает ошибку в зоне видимости",
+      "status": "open"
+    },
+    {
+      "id": "KI-031",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Дублирующиеся действия и заголовки на Issues и других страницах",
+      "status": "open"
+    },
+    {
+      "id": "KI-032",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Releases: лишний «Повторить», ISO-время и дубли карточек",
+      "status": "open"
+    },
+    {
+      "id": "KI-033",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "SPARQL: поле «Значение» выходит за карточку и перекрывает редактор",
+      "status": "open"
+    },
+    {
+      "id": "KI-034",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Disabled-кнопки выглядят активными, текст низкоконтрастный",
+      "status": "open"
+    },
+    {
+      "id": "KI-035",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Scrim палитры и drawer не перекрывает верхнюю панель",
+      "status": "open"
+    },
+    {
+      "id": "KI-036",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Сессия: долгий callback и 5-минутный токен без refresh",
+      "status": "open"
+    },
+    {
+      "id": "KI-037",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Переходы между страницами 3–5 с без индикатора загрузки",
+      "status": "open"
+    },
+    {
+      "id": "KI-038",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Публичные страницы: склейка текста, нативные radio, shell",
+      "status": "open"
+    },
+    {
+      "id": "KI-039",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Навигация: обрезанные подписи, нет активного пункта и меню проекта",
+      "status": "open"
+    },
+    {
+      "id": "KI-040",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Group detail и Validation: пустые страницы без состояния",
+      "status": "open"
+    },
+    {
+      "id": "KI-041",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Viewer видит активные действия создания",
+      "status": "open"
+    },
+    {
+      "id": "KI-042",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Доступные имена и цели: «0 0 0», звёзды, иконки действий",
+      "status": "open"
+    },
+    {
+      "id": "KI-043",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Versioning: UUID в колонке «Ветка», активный CTA при пустых base/target",
+      "status": "open"
     },
     {
       "id": "TBD-316973b9",

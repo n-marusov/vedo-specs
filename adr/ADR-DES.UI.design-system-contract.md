@@ -4,6 +4,7 @@
 
 **Статус:** ПРИНЯТО
 **Дата:** 2026-12-22
+**Обновлено:** 2026-12-24 — зафиксирован фактический baseline Lattice v3: control-height 32/40/44, Inter для UI и JetBrains Mono только для технических значений, theme persistence, color-scheme/accent-color, UI-ACCEPTANCE gates.
 **Домен:** platform
 **Поддомен:** architecture
 **Область (AREA):** UI
@@ -51,6 +52,15 @@
    - проверку отсутствия живых `.pen`-ссылок вне архива и исторических записей.
 5. **Порядок миграции:** выполняется по плану `.ai-factory/plans/pen-to-design-system-contract-migration.md`; он опирается на задачи `feature-ui-design-system-contract.md` и задаёт gating для архивирования `.pen`.
 6. **Замена решения:** `ADR-IMPL.PROCESS.ui-design-pencil-adoption` получает статус `ЗАМЕНЕНО`. Ссылки на `design/frontend.pen` в `ADR-DES.UI.design-system-customization-strategy` и требованиях обновляются в рамках миграции.
+
+## Фактический baseline Lattice v3 (2026-12-24)
+
+- **Токены:** семантические роли dark/light и `--control-height-sm/md/lg` (32/40/44 px); радиусы `radius-sm/md/lg/xl/full`; единая шкала отступов `--space-*` без legacy-алиасов `--spacing-*`.
+- **Типографика:** Inter для всего UI (headings, labels, buttons, inputs, select); JetBrains Mono только для кода, ID, SHA, IRI, SPARQL, SHACL, diff и `kbd`; оба шрифта self-hosted WOFF2, runtime font CDN и hardcoded font stacks запрещены. `input/select/textarea/button` наследуют UI-шрифт.
+- **Элементы управления:** ui-kit и формы используют единый масштаб `sm 32 px / md 40 px / lg 44 px`, фон `surface-sunken`, hover `primary-border`, focus-visible 2 px, disabled/loading и touch target ≥ 44×44 px.
+- **Темы:** dark/light через `data-theme`, сохранение выбора, системная тема до первого рендера без вспышки, `color-scheme` и `accent-color` для нативных контролов.
+- **Состояния:** loading/empty/error/disabled для экранов и контролов; `prefers-reduced-motion` отключает transitions, animations и spinner; dialog/palette удерживают фокус, закрываются по Esc и возвращают фокус.
+- **Гейты:** `tokens:check`, `token-contrast` (56/56), `token-lint`, `manifest:check`, `gui-tree:validate`, `design:refs`, `typecheck`, `build`, Playwright visual/axe.
 
 ## Рассмотренные альтернативы
 

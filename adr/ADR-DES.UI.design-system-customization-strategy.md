@@ -14,6 +14,7 @@ REQ-FR-ui.experience.customization
 **Обновлено:** 2026-05-18 — добавлен конкретный перечень CSS-переменных, палитра по умолчанию и артефакт-справочник
 **Обновлено:** 2026-12-22 — источник дизайн-токенов перенесён на `design/tokens.json` (см. `ADR-DES.UI.design-system-contract`); ссылки на legacy-файл дизайна удалены
 **Обновлено:** 2026-12-23 — палитра, типографика, motion и layout приведены к Lattice v3 (`design/tokens.json`, `design/direction/ADHERENCE.md`); убраны Tailwind-ссылки и устаревшая палитра
+**Обновлено:** 2026-12-24 — добавлены control-height токены 32/40/44, единая типографика UI/код, color-scheme/accent-color и политика self-hosted шрифтов без runtime CDN
 
 Зафиксировано изменение статуса (исходный статус: Изменено).
 
@@ -47,15 +48,17 @@ SaaS MVP остаётся простым и дешёвым в поддержке
 
 **2. Типографика:** семейства шрифтов (`--font-family-sans`, `--font-family-mono`, `--font-family-heading`), размеры (`--font-size-xs`…`--font-size-3xl`), высота строки (`--line-height-tight/normal/relaxed`), насыщенность (`--font-weight-normal/medium/semibold/bold`).
 
-**3. Отступы:** `--space-0/1/2/3/4/6/8/12/16` на ритме 4/8px; legacy-алиасы `--spacing-*` сохраняются на время миграции.
+**3. Отступы:** `--space-0/1/2/3/4/6/8/12/16` на ритме 4/8px; legacy-алиасы `--spacing-*` удалены, единый неймспейс — `--space-*`.
 
-**4. Скругления:** `--radius-sm/md/lg/xl/full` (6 / 10 / 14 / 20 / 9999 px).
+**4. Элементы управления:** `--control-height-sm/md/lg` = 32/40/44 px; ui-kit и формы используют md 40 px, sm 32 px, lg 44 px; touch target ≥ 44×44 px; радиус md 10 px; focus-visible 2 px; нативные select/checkbox/radio следуют теме через `color-scheme` и `accent-color`.
 
-**5. Анимации:** `--motion-fast/normal/slow` (120 / 150 / 180 ms), `--motion-easing: cubic-bezier(0.2, 0, 0, 1)`, `--transition-fast/normal/slow`.
+**5. Скругления:** `--radius-sm/md/lg/xl/full` (6 / 10 / 14 / 20 / 9999 px).
 
-**6. Z-index:** `--z-dropdown` 100, `--z-sticky` 200, `--z-overlay` 300, `--z-modal` 400, `--z-toast` 500.
+**6. Анимации:** `--motion-fast/normal/slow` (120 / 150 / 180 ms), `--motion-easing: cubic-bezier(0.2, 0, 0, 1)`, `--transition-fast/normal/slow`.
 
-**7. Layout:** `--sidebar-width` 240px, `--sidebar-compact-width` 64px, `--header-height` 56px, `--workspace-tree-width` 280px, `--workspace-inspector-width` 340px, `--workspace-bottom-height` 220px, `--drawer-breakpoint` 1024px, `--touch-target` 44px.
+**7. Z-index:** `--z-dropdown` 100, `--z-sticky` 200, `--z-overlay` 300, `--z-modal` 400, `--z-toast` 500.
+
+**8. Layout:** `--sidebar-width` 240px, `--sidebar-compact-width` 64px, `--header-height` 56px, `--workspace-tree-width` 280px, `--workspace-inspector-width` 340px, `--workspace-bottom-height` 220px, `--drawer-breakpoint` 1024px, `--touch-target` 44px.
 
 ### Default Color Palette (Lattice v3)
 
@@ -83,11 +86,12 @@ SaaS MVP остаётся простым и дешёвым в поддержке
 
 Подробный перечень всех переменных — в `design/customization-variables.md`; источник истины — `design/tokens.json` (contract-first, см. `ADR-DES.UI.design-system-contract`). Краткая сводка:
 
-- UI/headings: `Inter` (`--font-family-sans`, `--font-family-heading`); код/ID/SPARQL/SHACL/diff: `JetBrains Mono` (`--font-family-mono`); оба шрифта self-hosted WOFF2 (Latin + Cyrillic), `font-display: swap`.
+- UI/headings: `Inter` (`--font-family-sans`, `--font-family-heading`); код/ID/SHA/IRI/SPARQL/SHACL/diff/kbd: `JetBrains Mono` (`--font-family-mono`); оба шрифта self-hosted WOFF2 (Latin + Cyrillic), `font-display: swap`; runtime font CDN и hardcoded font stacks запрещены; input/select/textarea/button наследуют UI-шрифт.
 - Размеры шрифта: `--font-size-xs` 12px … `--font-size-3xl` 30px (base 14px).
 - Базовый ритм отступов: 4/8px (`--space-1` 4px, `--space-2` 8px).
 - Скругления: sm 6px, md 10px, lg 14px, xl 20px, full 9999px.
-- Длительности переходов: 120ms (fast), 150ms (normal), 180ms (slow); `prefers-reduced-motion` обнуляет длительности.
+- Длительности переходов: 120ms (fast), 150ms (normal), 180ms (slow); `prefers-reduced-motion` отключает transitions, animations и spinner.
+- Контролы: sm 32 px, md 40 px, lg 44 px; touch target ≥ 44×44 px; radius md 10 px.
 - Z-index: dropdown 100, sticky 200, overlay 300, modal 400, toast 500.
 
 Тематизация выполняется только CSS custom properties (Vue 3 + CSS, без Tailwind). Значения по умолчанию генерируются командой `pnpm tokens:generate`.

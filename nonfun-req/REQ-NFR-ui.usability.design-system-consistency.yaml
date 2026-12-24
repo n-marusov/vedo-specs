@@ -1,0 +1,106 @@
+id: REQ-NFR-ui.usability.design-system-consistency
+title: Единая дизайн-система Lattice v3 и типографика элементов управления во всех интерфейсах.
+status: approved
+class: as is
+priority: P1
+area: ui
+function:
+- VF1
+domain: ui
+summary: >
+  Интерфейс использует только семантические токены Lattice v3 и единый контракт
+  элементов управления: Inter для UI, JetBrains Mono только для кода и идентификаторов,
+  высоты контролов 32/40/44 px, контраст текста ≥ 4.5:1 и границ/focus ≥ 3.0:1,
+  поддержка dark/light, focus-visible и prefers-reduced-motion.
+topics:
+- ui
+- design-system
+- typography
+- accessibility
+normativeValues:
+- id: NV1
+  metric: Покрытие дизайн-токенами
+  target: "100% цветов, типографики, радиусов, отступов и размеров контролов"
+  phase: as is
+  current: "Lattice v3; 0 hardcoded font stacks; raw hex/rgba в UI-компонентах отсутствуют"
+  source: ADR-DES.UI.design-system-contract
+- id: NV2
+  metric: Типографика
+  target: "Inter для UI; JetBrains Mono только для кода, ID, SHA, IRI, SPARQL, SHACL, diff и kbd; self-hosted WOFF2; 0 runtime CDN"
+  phase: as is
+  current: "Inter + JetBrains Mono self-hosted; единый font-family у input/select/textarea/button"
+  source: REQ-FR-ui.experience.customization
+- id: NV3
+  metric: Размеры элементов управления
+  target: "sm 32 px, md 40 px, lg 44 px; touch target ≥ 44×44 px; радиус md 10 px"
+  phase: as is
+  current: "control-height-sm/md/lg = 32/40/44 px; ui-kit и формы используют единый масштаб"
+  source: ADR-DES.UI.design-system-contract
+- id: NV4
+  metric: Контрастность
+  target: "текст ≥ 4.5:1; границы и focus ≥ 3.0:1 в dark и light"
+  phase: as is
+  current: "56/56 пар токенов проходят token-contrast"
+  source: REQ-NFR-ui.usability.accessibility
+- id: NV5
+  metric: Темы и нативные контролы
+  target: "dark/light через data-theme; сохранение выбора; учёт системной темы до первого рендера; color-scheme и accent-color"
+  phase: as is
+  current: "Реализовано в shell и глобальных стилях; переключение сохраняется в localStorage"
+  source: ADR-DES.UI.design-system-customization-strategy
+- id: NV6
+  metric: Состояния и motion
+  target: "focus-visible ≥ 2 px; loading/empty/error/disabled для контролов и экранов; prefers-reduced-motion отключает анимации"
+  phase: as is
+  current: "UI-кит и страницы реализуют состояния; reduced-motion покрывает transition/animation/spinner"
+  source: REQ-NFR-ui.usability.accessibility
+tbd: []
+quality:
+  characteristic: usability
+  subcharacteristic: user-interface-aesthetics
+  metric: design-system-consistency
+  target: "100% UI-элементов на токенах Lattice v3; 0 нарушений token-lint"
+  measurement: "pnpm design:validate: token-contrast 56/56, token-lint ok, manifest:check, gui-tree:validate"
+  conditions: "dark и light темы; ширины 320–1440 px; prefers-reduced-motion; prefers-contrast: high"
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related:
+- REQ-FR-ui.experience.customization
+- REQ-FR-ui.experience.gui-implementation
+- REQ-NFR-ui.usability.accessibility
+description: >
+  Все экраны и элементы управления используют единый визуальный язык Lattice v3:
+  семантические цветовые роли, Inter для интерфейсного текста и JetBrains Mono
+  только для технических значений. Кнопки, поля ввода, select, вкладки, сегментированные
+  переключатели и фильтры имеют единые высоты 32/40/44 px, радиусы, состояния
+  hover/focus-visible/disabled и типографику. Темы dark/light переключаются без
+  перезагрузки и без вспышки темы; нативные select/checkbox/radio согласованы с темой.
+  Сырые hex/rgba и захардкоженные семейства шрифтов в UI-компонентах не допускаются;
+  отступы, радиусы, цвета и motion берутся из канонических дизайн-токенов.
+acceptanceCriteria:
+- id: AC-1
+  metric: token-coverage
+  target: "100% UI-цветов, радиусов, отступов и типографики — из дизайн-токенов; 0 hardcoded font stacks"
+  verification: "pnpm design:validate: token-lint ok, hardcodedFont=0; проверка отсутствия raw hex/rgba в UI-компонентах"
+- id: AC-2
+  metric: typography-consistency
+  target: "Inter у всех подписей, кнопок, полей, select и текста; JetBrains Mono только у кода/ID/SHA/IRI/SPARQL/SHACL/diff/kbd"
+  verification: "ревью стилей и grep-гейт: font-family: var(--font-family-mono) только в разрешённых code/ID-селекторах"
+- id: AC-3
+  metric: control-consistency
+  target: "sm 32 px, md 40 px, lg 44 px; touch target ≥ 44 px; единые radius-md, surface-sunken и focus-visible"
+  verification: "pnpm design:validate: manifest:check и gui-tree:validate; визуальная проверка форм и ui-kit в dark/light"
+- id: AC-4
+  metric: contrast
+  target: "текст ≥ 4.5:1; границы/focus ≥ 3.0:1; 56/56 пар"
+  verification: "pnpm token-contrast: 56/56 pass"
+- id: AC-5
+  metric: theme-and-motion
+  target: "dark/light без вспышки; сохранение выбора; reduced-motion отключает анимации"
+  verification: "ручная проверка переключения темы и prefers-reduced-motion; Playwright/axe гейт"

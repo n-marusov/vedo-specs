@@ -1,15 +1,15 @@
 {
   "contract_schema": 1,
-  "corpus_sha256": "1835a9f410b72056c549445c65a4287f5f7ad67085db5cf84823d9073529d331",
+  "corpus_sha256": "eb59f202bd5fa994c0a3d817abe4a4e5562f028b6ce7740798d05c42627f652a",
   "counts": {
     "aliases": 264,
-    "artifacts": 680,
+    "artifacts": 681,
     "contract_operations": 439,
     "contracts": 11,
-    "fragments": 7360,
-    "gaps": 386,
-    "graph": 1726,
-    "records": 695,
+    "fragments": 7392,
+    "gaps": 387,
+    "graph": 1739,
+    "records": 696,
     "root_docs": 4,
     "slices": 76
   },
@@ -17,17 +17,17 @@
     "by_kind": {
       "background": 119,
       "contract": 11,
-      "criterion": 1342,
-      "description": 320,
-      "document": 334,
+      "criterion": 1365,
+      "description": 321,
+      "document": 335,
       "element": 33,
       "event": 32,
       "gate": 7,
-      "header": 682,
-      "heading": 1057,
+      "header": 683,
+      "heading": 1058,
       "message": 225,
       "operation": 214,
-      "refs": 1834,
+      "refs": 1839,
       "relationship": 192,
       "scenario": 254,
       "section": 282,
@@ -38,6 +38,7 @@
       "view": 5
     },
     "by_topic": {
+      "accessibility": 1,
       "agent": 11,
       "api": 86,
       "api-key": 1,
@@ -51,7 +52,9 @@
       "commit": 1,
       "con": 1,
       "cross": 3,
+      "customization": 1,
       "data": 39,
+      "design-system": 3,
       "doc": 5,
       "docs": 5,
       "entity": 1,
@@ -68,7 +71,7 @@
       "mcp": 1,
       "membership": 1,
       "merge-request": 6,
-      "navigation": 2,
+      "navigation": 3,
       "negative": 1,
       "notifications": 1,
       "onboarding": 1,
@@ -96,7 +99,8 @@
       "sup": 3,
       "support": 1,
       "tests": 1,
-      "ui": 73,
+      "typography": 2,
+      "ui": 74,
       "validation": 3,
       "versioning": 11,
       "visibility": 1
@@ -111,7 +115,7 @@
       "GATES": 1,
       "GLOSSARY": 1,
       "KI": 1,
-      "NFR": 156,
+      "NFR": 157,
       "TBD": 1,
       "TC": 7,
       "THREAT": 4,
@@ -128,6 +132,6 @@
   "schema": 1,
   "tokens": {
     "max_fragment": 22268,
-    "total": 700558
+    "total": 704401
   }
 }

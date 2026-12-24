@@ -813,6 +813,10 @@
 {"derived":false,"from":"REQ-FR-ui.experience.consent-withdrawal","status":"approved","to":"ADR-DES.SECURITY.data-transparency-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.critical-errors","status":"approved","to":"ADR-DES.UI.usability-release-gates-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.customization","status":"approved","to":"ADR-DES.UI.design-system-customization-strategy","type":"decided-by"}
+{"derived":true,"from":"REQ-FR-ui.experience.customization","status":"derived","to":"ADR-DES.UI.design-system-contract","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.customization","status":"derived","to":"ADR-DES.UI.design-system-customization-strategy","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.customization","status":"derived","to":"REQ-FR-ui.experience.gui-implementation","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.customization","status":"derived","to":"REQ-NFR-ui.usability.design-system-consistency","type":"references"}
 {"derived":false,"from":"REQ-FR-ui.experience.dangerous-actions-recovery","status":"approved","to":"ADR-DES.UI.dangerous-actions-recovery-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.decommission-usability","status":"approved","to":"ADR-DES.PROCESS.decommission-drill-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.degraded-mode-ux","status":"approved","to":"ADR-DES.UI.degraded-mode-ux-strategy","type":"decided-by"}
@@ -837,6 +841,10 @@
 {"derived":false,"from":"REQ-FR-ui.experience.graph-navigation","status":"approved","to":"ADR-DES.UI.navigation-state-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.graph-navigation","status":"approved","to":"ADR-DES.UI.ux-delight-implementation-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.graph-navigation","status":"approved","to":"TC-browse.graph.view","type":"verified-by"}
+{"derived":true,"from":"REQ-FR-ui.experience.gui-implementation","status":"derived","to":"ADR-DES.UI.design-system-contract","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.gui-implementation","status":"derived","to":"REQ-FR-ui.experience.customization","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.gui-implementation","status":"derived","to":"REQ-NFR-ui.usability.accessibility","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.gui-implementation","status":"derived","to":"REQ-NFR-ui.usability.design-system-consistency","type":"references"}
 {"derived":false,"from":"REQ-FR-ui.experience.import-export","status":"approved","to":"ADR-DES.UI.import-export-safety-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.max-suggestions","status":"approved","to":"ADR-DES.UI.ai-suggestion-ux-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.merge-request-checks","status":"approved","to":"BR-action.merge-request-workflow","type":"constrained-by"}
@@ -1143,6 +1151,11 @@
 {"derived":false,"from":"REQ-NFR-ui.reliability.data-loss-prevention","status":"approved","to":"ADR-DES.UI.data-loss-prevention-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-NFR-ui.usability.accessibility","status":"approved","to":"ADR-DES.UI.accessibility-manual-testing-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-NFR-ui.usability.accessibility","status":"approved","to":"ADR-DES.UI.wcag-accessibility-strategy","type":"decided-by"}
+{"derived":true,"from":"REQ-NFR-ui.usability.design-system-consistency","status":"derived","to":"ADR-DES.UI.design-system-contract","type":"references"}
+{"derived":true,"from":"REQ-NFR-ui.usability.design-system-consistency","status":"derived","to":"ADR-DES.UI.design-system-customization-strategy","type":"references"}
+{"derived":true,"from":"REQ-NFR-ui.usability.design-system-consistency","status":"derived","to":"REQ-FR-ui.experience.customization","type":"references"}
+{"derived":true,"from":"REQ-NFR-ui.usability.design-system-consistency","status":"derived","to":"REQ-FR-ui.experience.gui-implementation","type":"references"}
+{"derived":true,"from":"REQ-NFR-ui.usability.design-system-consistency","status":"derived","to":"REQ-NFR-ui.usability.accessibility","type":"references"}
 {"derived":false,"from":"REQ-NFR-ui.usability.error-feedback","status":"approved","to":"ADR-DES.UI.error-feedback-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-NFR-ui.usability.error-feedback","status":"approved","to":"ADR-DES.UI.ux-delight-implementation-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-NFR-ui.usability.incident-communication-sla","status":"approved","to":"ADR-DES.UI.incident-communication-sla-strategy","type":"decided-by"}

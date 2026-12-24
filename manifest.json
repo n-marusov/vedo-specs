@@ -2,7 +2,7 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 680,
+    "artifacts": 681,
     "contracts": 11,
     "registrations": 281,
     "ADR": 133,
@@ -11,7 +11,7 @@
     "DOMAIN": 5,
     "FR": 164,
     "GATES": 1,
-    "NFR": 156,
+    "NFR": 157,
     "TC": 7,
     "THREAT": 4,
     "UC": 76,
@@ -1236,7 +1236,7 @@
       "id": "ADR-DES.UI.design-system-contract",
       "type": "ADR",
       "path": "specs/adr/ADR-DES.UI.design-system-contract.md",
-      "sha256": "e6df959f3b9944268c64c1ae5a1402739a8a2b2b589eb81ca5a9085f7ebb2abe",
+      "sha256": "5536d961a957575a5aac89f30a4762cad0461a04d8a5f0ec29f8daf17d4a7d03",
       "title": "Контрактная дизайн-система как источник истины UI-дизайна",
       "status": "ПРИНЯТО",
       "maturity": null,
@@ -1251,7 +1251,7 @@
       "id": "ADR-DES.UI.design-system-customization-strategy",
       "type": "ADR",
       "path": "specs/adr/ADR-DES.UI.design-system-customization-strategy.md",
-      "sha256": "739b7ed3968dad940bd245d51d11e035db24f682f0723bf22038e31347023597",
+      "sha256": "6f703725fdf08ce7678edccbcd6eaf97c0c3b0718e32a5fcc7f8390f24294199",
       "title": "# ADR-DES.UI.design-system-customization-strategy",
       "status": "ПРИНЯТО",
       "maturity": null,
@@ -3912,15 +3912,21 @@
       "id": "REQ-FR-ui.experience.customization",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.customization.yaml",
-      "sha256": "9be39bebdd82c49c0f8c6419f809b668f93ed550c1d0217551ff315ebc012bd8",
-      "title": "Политика корпоративных стандартов UI и адаптации интерфейса для разных моделей развёртывания.",
+      "sha256": "c0d7144025c07232ed43c7d36573ecd453046c86f8c903552d0fbb7de45e2d3b",
+      "title": "Кастомизация UI и применение дизайн-системы Lattice v3 для разных моделей развёртывания.",
       "status": "approved",
       "maturity": "as is",
       "priority": "P2",
       "topics": [
+        "customization",
+        "design-system",
+        "typography",
         "ui"
       ],
       "sources": [
+        "ADR-DES.UI.design-system-customization-strategy",
+        "REQ-FR-ui.experience.gui-implementation",
+        "REQ-NFR-ui.usability.design-system-consistency",
         "VF1"
       ]
     },
@@ -4191,15 +4197,20 @@
       "id": "REQ-FR-ui.experience.gui-implementation",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.gui-implementation.yaml",
-      "sha256": "b669f575bbeb8da5514acfa2e8c51701d81c936c4f5a29ce96eb0a4d604e1686",
-      "title": "Реализация GUI согласно дизайну в design/tokens.json, design/manifest.json и design/gui-tree.yaml и вызов методов API на клиенте.",
+      "sha256": "ad0bba567f50f2a2d3b020ed7d42254fb615ddb149178ac544e866fcb09c4b1c",
+      "title": "Реализация GUI на основе дизайн-системы Lattice v3: экраны gui-tree, ui-kit и вызовы API.",
       "status": "approved",
       "maturity": "as is",
       "priority": "P0",
       "topics": [
+        "design-system",
+        "navigation",
         "ui"
       ],
       "sources": [
+        "ADR-DES.UI.design-system-contract",
+        "REQ-FR-ui.experience.customization",
+        "REQ-NFR-ui.usability.design-system-consistency",
         "VF1"
       ]
     },
@@ -7359,6 +7370,28 @@
         "ui"
       ],
       "sources": [
+        "VF1"
+      ]
+    },
+    {
+      "id": "REQ-NFR-ui.usability.design-system-consistency",
+      "type": "NFR",
+      "path": "specs/nonfun-req/REQ-NFR-ui.usability.design-system-consistency.yaml",
+      "sha256": "812cba5bc4476bad9957874afdee6a9fa89a204a44b3c3e6eedac1518024fc51",
+      "title": "Единая дизайн-система Lattice v3 и типографика элементов управления во всех интерфейсах.",
+      "status": "approved",
+      "maturity": "as is",
+      "priority": "P1",
+      "topics": [
+        "accessibility",
+        "design-system",
+        "typography",
+        "ui"
+      ],
+      "sources": [
+        "REQ-FR-ui.experience.customization",
+        "REQ-FR-ui.experience.gui-implementation",
+        "REQ-NFR-ui.usability.accessibility",
         "VF1"
       ]
     },

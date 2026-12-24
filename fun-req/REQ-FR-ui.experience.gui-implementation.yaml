@@ -1,18 +1,35 @@
 id: REQ-FR-ui.experience.gui-implementation
-title: Реализация GUI согласно дизайну в design/tokens.json, design/manifest.json и design/gui-tree.yaml и вызов методов API на клиенте. На стороне бэкенда допускаются заглушки (stubs) для API-вызовов.
+title: "Реализация GUI на основе дизайн-системы Lattice v3: экраны gui-tree, ui-kit и вызовы API."
 status: approved
 class: as is
 priority: P0
 function:
 - VF1
 channel: GUI
-summary: GUI Implementation
+summary: >
+  Frontend реализует экраны и маршруты из gui-tree на Vue 3 и ui-kit Lattice v3,
+  использует единые токены, типографику и элементы управления, вызывает типизированные
+  API и показывает явные состояния недоступности при отсутствии backend-метода.
 topics:
 - ui
+- design-system
+- navigation
 keyFacts:
 - id: F1
-  fact: GUI Implementation
+  fact: "Shell содержит topbar (поиск, счётчики MR/комментариев, меню создания, тема, язык), сайдбар 240/64 px, мобильный drawer <1024 px, skip-link, Command Palette Ctrl+K / / и переключатель темы; маршруты покрывают Login, Dashboard, Projects, Groups, Members, Ontology Workspace, Versioning/Commits, Merge Requests, Inbox, Comments, SPARQL, SHACL, Validation, Metrics, Releases, Deployments и Public Ontology."
   source: REQ-USR.UI.gui-implementation
+- id: F2
+  fact: "Все экраны используют токены Lattice v3 (semantic colors, surfaces, status/diff/graph роли), Inter для UI и JetBrains Mono только для кода/ID/SHA/IRI/SPARQL/SHACL/diff/kbd; поля, select, кнопки, tabs и фильтры используют control-height 32/40/44 px и единые focus/disabled/loading состояния."
+  source: REQ-NFR-ui.usability.design-system-consistency
+- id: F3
+  fact: "Ontology Workspace включает переключатель ревизий, AI Import Panel (Document Uploader, Batch Uploader, NL→OWL, Sequence Preview, Apply Progress/Conflict Resolver), панели классов/графа/свойств и bulk-операции ABox."
+  source: REQ-FR-ui.experience.gui-implementation
+- id: F4
+  fact: "Клиент вызывает типизированные REST/GraphQL API; при отсутствии серверного метода отображается явное состояние недоступности или ошибка с retry, без постоянных фейковых данных."
+  source: REQ-FR-ui.experience.gui-implementation
+- id: F5
+  fact: "Обязательны состояния loading/empty/error/disabled/focus-visible, focus trap и возврат фокуса в диалогах, touch target ≥ 44×44 px, prefers-reduced-motion, dark/light темы и отсутствие горизонтального скролла на 320 px."
+  source: REQ-NFR-ui.usability.accessibility
 tbd:
 - TBD-process3
 - TBD-trace
@@ -23,12 +40,41 @@ source:
   businessRules: []
 events:
 - CommentAdded
-related: []
-description: 'GUI Implementation | Атрибут | Значение | |---------|----------| | **ID** | REQ-USR.UI.gui-implementation | | **Уровень** | USR | | **Атрибут качества** | Usability | | **Приоритет** | P0 | | **Статус** | УТВЕРЖДЕНО | | **Источник** | — | | **Критерии приёмки** | — | What It Does Реализация GUI согласно дизайну в design/tokens.json, design/manifest.json и design/gui-tree.yaml и вызов методов API на клиенте. На стороне бэкенда допускаются заглушки (stubs) для API-вызовов. Scope Milestone покрывает следующие экраны из design/tokens.json, design/manifest.json и design/gui-tree.yaml: Auth 1. **Login Page** (loginP, responsive Lattice layout) — страница входа через OAuth провайдеров: VK ID, Yandex ID, Mail.ru, Google, Corporate SSO (SAML/OIDC). Карточка с логотипом VEDO и 5 кнопками OAuth. Main Application (Header + Sidebar layout) 2. **Dashboard** (dashB, responsive Lattice layout) — главная панель с приветствием (аватар, имя, роль, статус), коллаборационными виджетами (Merge Requests, Reviews, Work Items) с счётчиками и временем последней активности. 3. **Ontology Workspace** (ontoWs, responsive Lattice layout)
-  — 3-панельный редактор: Organism/ClassTree (слева, var(--workspace-tree-width) 280px), Organism/GraphVisualization (центр), Organism/PropertyPanel (справа, var(--workspace-inspector-width) 340px). Верхняя панель: Organism/OntologyToolbar (хлебные крошки, Save/Undo/Redo/Validate). Боковая панель: Organism/GroupSidebar. Поддерживает переключение между GroupSidebar и SidebarCompact. 4. **SPARQL Query Builder** (spqBld, responsive Lattice layout) — редактор SPARQL-запросов: Organism/SPARQLQueryEditor с синтаксической подсветкой, кнопками Run/Fmt, таблицей результатов. 5. **Metrics Dashboard** (metDas, responsive Lattice layout, layout: none) — метрики и аналитика: Organism/MetricsDashboard с графиками онтологии (классы, свойства, индивиды, аксиомы, тренды). 6. **Public Ontology View** (pubOnt, responsive Lattice layout) — публичный read-only просмотр онтологии. Custom publicHeader (без поиска, урезанный), Organism/ClassTree (без кнопки создания), Organism/GraphVisualization, Organism/PropertyPanel (все вкладки disabled). Бейдж "Read-only queries only". Members & Administration 7. **Members Panel**
-  (memPan,'
+related:
+- REQ-FR-ui.experience.customization
+- REQ-NFR-ui.usability.design-system-consistency
+- ADR-DES.UI.design-system-contract
+description: >
+  GUI реализует маршруты и страницы, зафиксированные в gui-tree, на Vue 3 + TypeScript.
+  Визуальная основа — Lattice v3: семантические токены, self-hosted Inter для интерфейса,
+  JetBrains Mono только для технических значений, единые высоты элементов управления
+  32/40/44 px и общие состояния hover/focus-visible/disabled/loading. Оболочка включает
+  topbar, сайдбар, мобильный drawer, Command Palette и переключатель темы; рабочая область
+  онтологии — дерево классов, граф, инспектор свойств, переключатель ревизий и AI Import
+  Panel. Остальные поверхности — Dashboard, Projects, Groups, Members, Versioning/Commits,
+  Merge Requests, Inbox, Comments, SPARQL, SHACL, Validation, Metrics, Releases,
+  Deployments и публичный просмотр онтологии. Клиентские вызовы используют типизированные
+  API; отсутствие backend-метода отражается явным состоянием недоступности, а не
+  постоянными заглушками. Обязательны состояния loading/empty/error/disabled, focus trap
+  и возврат фокуса, touch target ≥ 44×44 px, поддержка dark/light и prefers-reduced-motion.
 acceptanceCriteria:
 - id: AC-1
-  given: система доступна и настроена согласно vision.md §2.7
-  when: GUI Implementation
-  then: критерий выполнен и подтверждён проверкой
+  given: открыто приложение
+  when: пользователь переходит по маршрутам
+  then: доступные страницы и маршруты соответствуют design/gui-tree.yaml, включая Login, Dashboard, Projects, Groups, Members, Ontology Workspace, Versioning/Commits, Merge Requests, Inbox, Comments, SPARQL, SHACL, Validation, Metrics, Releases, Deployments и Public Ontology
+- id: AC-2
+  given: отображается любой экран или диалог
+  when: проверяются стили и элементы управления
+  then: используются токены Lattice v3, Inter/JetBrains Mono по контракту, control-height 32/40/44 px, единые focus-visible/disabled/loading состояния; token-lint, manifest:check и gui-tree:validate проходят
+- id: AC-3
+  given: пользователь выполняет действие, требующее API
+  when: backend-метод доступен или отсутствует
+  then: при доступности используется типизированный API; при отсутствии показывается явное состояние недоступности или ошибка с retry, данные не подменяются постоянными фейками
+- id: AC-4
+  given: пользователь работает с клавиатуры, screen reader или touch
+  when: открываются диалоги, меню и экраны
+  then: focus trap и возврат фокуса работают, touch targets ≥ 44×44 px, skip-link ведёт к основному содержимому, состояние объявляется assistive technologies
+- id: AC-5
+  given: пользователь открывает приложение в dark/light теме и на 320 px
+  when: тема переключается или окно сужается
+  then: тема применяется без вспышки и сохраняется, нет горизонтального скролла вне внутренних таблиц/diff-контейнеров, loading/empty/error состояния отображаются корректно

@@ -5290,6 +5290,12 @@ legacy:
   - requirement: REQ-FR-ui.experience.gui-implementation
     test_path: apps/services/frontend/src/__tests__/Navigation.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/LatticePrimitives.spec.ts
+  - requirement: REQ-NFR-ui.usability.wcag-mvp-scenarios
+    test_path: apps/services/frontend/src/__tests__/LatticePrimitives.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/publish-browse-ui/src/__tests__/LandingPage.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
     test_path: apps/services/frontend/src/__tests__/PublishSnapshotDialog.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
     test_path: apps/services/frontend/src/__tests__/ValidationPage.spec.ts

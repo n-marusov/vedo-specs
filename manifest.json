@@ -4,7 +4,7 @@
   "counts": {
     "artifacts": 680,
     "contracts": 11,
-    "registrations": 268,
+    "registrations": 281,
     "ADR": 133,
     "BR": 14,
     "C4": 1,
@@ -1251,7 +1251,7 @@
       "id": "ADR-DES.UI.design-system-customization-strategy",
       "type": "ADR",
       "path": "specs/adr/ADR-DES.UI.design-system-customization-strategy.md",
-      "sha256": "e8734462cb06b0465747bb43c026405cd0b1b0f7261944e864af3f0c616dafd6",
+      "sha256": "739b7ed3968dad940bd245d51d11e035db24f682f0723bf22038e31347023597",
       "title": "# ADR-DES.UI.design-system-customization-strategy",
       "status": "ПРИНЯТО",
       "maturity": null,
@@ -3912,7 +3912,7 @@
       "id": "REQ-FR-ui.experience.customization",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.customization.yaml",
-      "sha256": "eb38ba4b57c88b85319b23a96301f48bdeb95fd5f3ac1e8d07ebd7cc52d85d88",
+      "sha256": "9be39bebdd82c49c0f8c6419f809b668f93ed550c1d0217551ff315ebc012bd8",
       "title": "Политика корпоративных стандартов UI и адаптации интерфейса для разных моделей развёртывания.",
       "status": "approved",
       "maturity": "as is",
@@ -4191,7 +4191,7 @@
       "id": "REQ-FR-ui.experience.gui-implementation",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.gui-implementation.yaml",
-      "sha256": "02950c7552fbe42d98a6b089626f013502b1743e4f27b389d2bb63fa4bb7be0a",
+      "sha256": "b669f575bbeb8da5514acfa2e8c51701d81c936c4f5a29ce96eb0a4d604e1686",
       "title": "Реализация GUI согласно дизайну в design/tokens.json, design/manifest.json и design/gui-tree.yaml и вызов методов API на клиенте.",
       "status": "approved",
       "maturity": "as is",
@@ -11075,6 +11075,97 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Реестр прецедентов и матрица US→UC расходятся с файлами",
+      "status": "open"
+    },
+    {
+      "id": "KI-008",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Dashboard/Inbox API отсутствуют в gateway",
+      "status": "open"
+    },
+    {
+      "id": "KI-009",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Проект из списка не открывается в Workspace/Overview",
+      "status": "open"
+    },
+    {
+      "id": "KI-010",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Публичный просмотр онтологии возвращает 401",
+      "status": "open"
+    },
+    {
+      "id": "KI-011",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Маршрут `/metrics` перехвачен Prometheus-заглушкой nginx",
+      "status": "open"
+    },
+    {
+      "id": "KI-012",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Versioning/MR/Validation API-заглушки и отсутствие обратной связи",
+      "status": "open"
+    },
+    {
+      "id": "KI-013",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Мёртвые и не соответствующие контракту элементы управления",
+      "status": "open"
+    },
+    {
+      "id": "KI-014",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Кнопка «Справка» ведёт на 404",
+      "status": "open"
+    },
+    {
+      "id": "KI-015",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Тестовый стек: `SKIP_AUTH=true` без `DEV_JWT_TOKEN`",
+      "status": "open"
+    },
+    {
+      "id": "KI-016",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Контраст `.branch-badge` в dark (axe serious)",
+      "status": "fixed"
+    },
+    {
+      "id": "KI-017",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Runtime-загрузка Google Fonts в `index.html`",
+      "status": "fixed"
+    },
+    {
+      "id": "KI-018",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Shell запрашивает счётчики на standalone-страницах",
+      "status": "fixed"
+    },
+    {
+      "id": "KI-019",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Горизонтальный overflow публичного лендинга",
+      "status": "fixed"
+    },
+    {
+      "id": "KI-020",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Отключённые OAuth-провайдеры без пояснения",
       "status": "open"
     },
     {

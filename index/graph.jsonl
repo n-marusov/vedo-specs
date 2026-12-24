@@ -1679,7 +1679,14 @@
 {"derived":true,"from":"known-issues","status":"derived","to":"ADR-DES.API.write-path-invariant","type":"references"}
 {"derived":true,"from":"known-issues","status":"derived","to":"ADR-DES.INFRA.ontology-publishing","type":"references"}
 {"derived":true,"from":"known-issues","status":"derived","to":"ADR-DES.PROCESS.merge-request-strategy","type":"references"}
+{"derived":true,"from":"known-issues","status":"derived","to":"ADR-DES.UI.public-landing-architecture","type":"references"}
 {"derived":true,"from":"known-issues","status":"derived","to":"BR-action.merge-request-workflow","type":"references"}
+{"derived":true,"from":"known-issues","status":"derived","to":"REQ-FR-ui.experience.customization","type":"references"}
+{"derived":true,"from":"known-issues","status":"derived","to":"REQ-FR-ui.experience.gui-implementation","type":"references"}
+{"derived":true,"from":"known-issues","status":"derived","to":"REQ-FR-ui.experience.merge-request-detail","type":"references"}
+{"derived":true,"from":"known-issues","status":"derived","to":"REQ-FR-ui.experience.semantic-diff-review","type":"references"}
+{"derived":true,"from":"known-issues","status":"derived","to":"REQ-NFR-ui.usability.error-feedback","type":"references"}
+{"derived":true,"from":"known-issues","status":"derived","to":"REQ-NFR-ui.usability.wcag-mvp-scenarios","type":"references"}
 {"derived":true,"from":"llm-agency.threat-model","status":"derived","to":"REQ-NFR-security.security.llm-excessive-agency-control","type":"references"}
 {"derived":true,"from":"llm-agency.threat-model","status":"derived","to":"REQ-NFR-security.security.llm-write-human-approval","type":"references"}
 {"derived":true,"from":"open-questions","status":"derived","to":"ADR-BIZ.INFRA.byo-llm-strategy","type":"references"}

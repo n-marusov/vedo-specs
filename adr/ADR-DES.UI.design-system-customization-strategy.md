@@ -13,6 +13,7 @@ REQ-FR-ui.experience.customization
 
 **Обновлено:** 2026-05-18 — добавлен конкретный перечень CSS-переменных, палитра по умолчанию и артефакт-справочник
 **Обновлено:** 2026-12-22 — источник дизайн-токенов перенесён на `design/tokens.json` (см. `ADR-DES.UI.design-system-contract`); ссылки на legacy-файл дизайна удалены
+**Обновлено:** 2026-12-23 — палитра, типографика, motion и layout приведены к Lattice v3 (`design/tokens.json`, `design/direction/ADHERENCE.md`); убраны Tailwind-ссылки и устаревшая палитра
 
 Зафиксировано изменение статуса (исходный статус: Изменено).
 
@@ -40,56 +41,56 @@ SaaS MVP остаётся простым и дешёвым в поддержке
 
 ### Exposed CSS Variables
 
-Для переопределения доступны CSS-переменные по следующим категориям (полный перечень с описанием — в `customization-variables.md`):
+Для переопределения доступны CSS-переменные, генерируемые из `design/tokens.json` в `apps/services/frontend/src/styles/tokens.css` (полный перечень с описанием — в производном `design/customization-variables.md`):
 
-**1. Цветовая схема (18 переменных):** фон, текст (primary/secondary/tertiary), брендовые цвета (primary/secondary с состояниями hover/active), семантические цвета (success/warning/error/info), границы (border, border-focus).
+**1. Цветовая схема:** семантические роли `--background`, `--foreground`, `--card`, `--card-foreground`, `--popover`, `--muted`, `--muted-foreground`, `--accent`, `--primary`, `--primary-foreground`, `--primary-text`, `--primary-hover`, `--primary-muted`, `--secondary`, `--destructive`, `--destructive-foreground`, `--destructive-text`, `--border`, `--input`, `--ring`, `--surface-raised`, `--surface-sunken`, `--surface-overlay`; статусные и семантические семейства `--success`, `--warning`, `--info`, `--agent`, `--tool`, `--status-*`, `--diff-*-bg`, `--diff-*-text`, `--graph-*`.
 
-**2. Типографика (14 переменных):** семейства шрифтов (sans, mono), размеры (xs–3xl), высота строки (tight/normal/relaxed), насыщенность (normal–bold).
+**2. Типографика:** семейства шрифтов (`--font-family-sans`, `--font-family-mono`, `--font-family-heading`), размеры (`--font-size-xs`…`--font-size-3xl`), высота строки (`--line-height-tight/normal/relaxed`), насыщенность (`--font-weight-normal/medium/semibold/bold`).
 
-**3. Отступы (11 переменных):** `--spacing-0/1/2/3/4/5/6/8/10/12/16` на базовом модуле 4px.
+**3. Отступы:** `--space-0/1/2/3/4/6/8/12/16` на ритме 4/8px; legacy-алиасы `--spacing-*` сохраняются на время миграции.
 
-**4. Скругления (6 переменных):** `--radius-none/sm/md/lg/xl/full`.
+**4. Скругления:** `--radius-sm/md/lg/xl/full` (6 / 10 / 14 / 20 / 9999 px).
 
-**5. Анимации (3 переменных):** `--transition-fast/base/slow` (150ms / 250ms / 400ms).
+**5. Анимации:** `--motion-fast/normal/slow` (120 / 150 / 180 ms), `--motion-easing: cubic-bezier(0.2, 0, 0, 1)`, `--transition-fast/normal/slow`.
 
-**6. Z-index (4 переменных):** `--z-dropdown/modal/tooltip/toast`.
+**6. Z-index:** `--z-dropdown` 100, `--z-sticky` 200, `--z-overlay` 300, `--z-modal` 400, `--z-toast` 500.
 
-### Default Color Palette
+**7. Layout:** `--sidebar-width` 240px, `--sidebar-compact-width` 64px, `--header-height` 56px, `--workspace-tree-width` 280px, `--workspace-inspector-width` 340px, `--workspace-bottom-height` 220px, `--drawer-breakpoint` 1024px, `--touch-target` 44px.
 
-Палитра по умолчанию (MVP). Используется в SaaS и как fallback для on-premise.
+### Default Color Palette (Lattice v3)
 
-| Переменная | Значение (HEX) | Tailwind-класс |
-|------------|----------------|----------------|
-| `--color-primary` | `#3B82F6` | Blue-500 |
-| `--color-primary-hover` | `#2563EB` | Blue-600 |
-| `--color-primary-active` | `#1D4ED8` | Blue-700 |
-| `--color-secondary` | `#8B5CF6` | Violet-500 |
-| `--color-success` | `#10B981` | Emerald-500 |
-| `--color-warning` | `#F59E0B` | Amber-500 |
-| `--color-error` | `#EF4444` | Red-500 |
-| `--color-info` | `#06B6D4` | Cyan-500 |
-| `--color-text-primary` | `#111827` | Gray-900 |
-| `--color-text-secondary` | `#4B5563` | Gray-600 |
-| `--color-text-tertiary` | `#9CA3AF` | Gray-400 |
-| `--color-text-on-primary` | `#FFFFFF` | White |
-| `--color-background-primary` | `#FFFFFF` | White |
-| `--color-background-secondary` | `#F3F4F6` | Gray-100 |
-| `--color-background-tertiary` | `#E5E7EB` | Gray-200 |
-| `--color-border` | `#E5E7EB` | Gray-200 |
-| `--color-border-focus` | `#3B82F6` | Blue-500 |
+Палитра по умолчанию (MVP, `design/tokens.json` version 3.0.0). Используется в SaaS и как fallback для on-premise; CSS-переменные генерируются из токенов, а не задаются вручную.
+
+| Переменная | Dark (primitive) | Light (primitive) | Назначение |
+|------------|------------------|-------------------|------------|
+| `--background` | `graphite-950` | `porcelain-50` | Canvas |
+| `--card` | `graphite-900` | `white` | Поверхность карточек |
+| `--primary` | `cobalt-500` | `cobalt-700` | Cobalt action fill |
+| `--primary-foreground` | `white` | `white` | Текст на primary |
+| `--primary-text` | cobalt light tint | `cobalt-700` | Текст-ссылки/акценты |
+| `--foreground` | graphite light tint | graphite-950 | Основной текст |
+| `--muted-foreground` | `slate-400` | graphite muted | Второстепенный текст |
+| `--border` | graphite border | slate border | Границы (≥ 3:1) |
+| `--ring` | cobalt light tint | `cobalt-700` | Focus ring |
+| `--destructive` | `rose-400` dark variant | `rose-400` light variant | Опасное действие |
+| `--success` | `emerald-400` | emerald dark variant | Успех |
+| `--warning` | `amber-400` | amber dark variant | Предупреждение |
+| `--info` | info cobalt tint | info cobalt dark | Информация |
+
+Точные hex-значения и семантические семейства cyan (`--graph-individual`, `--tool`), violet (`--graph-property`, `--agent`), amber (`--graph-relation`, `--warning`), emerald (`--status-done`, `--success`), rose (`--status-failed`, `--destructive`) — в `design/tokens.json` и производном `design/customization-variables.md`; CSS-переменные генерируются командой `pnpm tokens:generate`.
 
 ### Typography, Spacing, and Other Tokens
 
-Подробный перечень всех переменных типографики, отступов, скруглений, анимаций и z-index с их значениями по умолчанию — в `customization-variables.md`. Краткая сводка:
+Подробный перечень всех переменных — в `design/customization-variables.md`; источник истины — `design/tokens.json` (contract-first, см. `ADR-DES.UI.design-system-contract`). Краткая сводка:
 
-- Шрифт по умолчанию: `Inter, system-ui, -apple-system, sans-serif` (sans); `'JetBrains Mono', 'Fira Code', monospace` (mono).
-- Размеры шрифта: от `0.75rem` (xs) до `1.875rem` (3xl).
-- Базовый модуль отступов: 4px (`--spacing-1`).
-- Скругления: от `0px` (none) до `9999px` (full).
-- Длительности переходов: 150ms (fast), 250ms (base), 400ms (slow).
-- Z-index: dropdown 100, modal 200, tooltip 300, toast 400.
+- UI/headings: `Inter` (`--font-family-sans`, `--font-family-heading`); код/ID/SPARQL/SHACL/diff: `JetBrains Mono` (`--font-family-mono`); оба шрифта self-hosted WOFF2 (Latin + Cyrillic), `font-display: swap`.
+- Размеры шрифта: `--font-size-xs` 12px … `--font-size-3xl` 30px (base 14px).
+- Базовый ритм отступов: 4/8px (`--space-1` 4px, `--space-2` 8px).
+- Скругления: sm 6px, md 10px, lg 14px, xl 20px, full 9999px.
+- Длительности переходов: 120ms (fast), 150ms (normal), 180ms (slow); `prefers-reduced-motion` обнуляет длительности.
+- Z-index: dropdown 100, sticky 200, overlay 300, modal 400, toast 500.
 
-Значения соответствуют атомарным классам Tailwind CSS для упрощения разработки. Источник дизайн-токенов — `design/tokens.json` (contract-first, см. `ADR-DES.UI.design-system-contract`).
+Тематизация выполняется только CSS custom properties (Vue 3 + CSS, без Tailwind). Значения по умолчанию генерируются командой `pnpm tokens:generate`.
 
 ## Рассмотренные альтернативы
 

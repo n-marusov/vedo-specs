@@ -10854,7 +10854,7 @@
       "id": "contract-vedo-rest",
       "type": "CONTRACT",
       "path": "specs/contracts/rest/vedo-api.openapi.yaml",
-      "sha256": "a85c4446b0ca9b8399c31abd7e080b40f943111bda39c8062a9d15edfa479cd3",
+      "sha256": "2324294b987e45a9c27c00112b107d5aeae8b08db27beda7e6ad6a95c9ed7290",
       "title": "VEDO Core REST API",
       "status": "implemented"
     }

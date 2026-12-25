@@ -4,7 +4,7 @@
   "counts": {
     "artifacts": 681,
     "contracts": 11,
-    "registrations": 274,
+    "registrations": 293,
     "ADR": 133,
     "BR": 14,
     "C4": 1,
@@ -10797,7 +10797,7 @@
       "id": "contract-grpc-auth",
       "type": "CONTRACT",
       "path": "apps/shared/proto/auth/v1/auth.proto",
-      "sha256": "f0af5f95a13f7f8e62789f41c3c0069e424206ab9827028c6ff4059e119603ac",
+      "sha256": "2f8b3036342cd8863814dc41a8492d10b29242dbeb4a149d92b45dba82555872",
       "title": "AuthService gRPC contract",
       "status": "implemented"
     },
@@ -10821,7 +10821,7 @@
       "id": "contract-grpc-org",
       "type": "CONTRACT",
       "path": "apps/shared/proto/auth/v1/org.proto",
-      "sha256": "71c615fc168b5e46152c96ee1ddefb2761e5754664f5d812850975ad693f2b01",
+      "sha256": "47f0391633e1ffa8879869407051ce8c3144ff54fe1d033200d4c39615760948",
       "title": "OrgService gRPC contract",
       "status": "implemented"
     },
@@ -10837,7 +10837,7 @@
       "id": "contract-grpc-publisher",
       "type": "CONTRACT",
       "path": "apps/shared/proto/publisher/v1/publisher.proto",
-      "sha256": "973049c5db445fe5bab26841e8dec96b1da0a66ff1d358791b1c5cc237c25712",
+      "sha256": "713a2e1c7637ae6dcf43cdba6e4747923955163c4665126053dc4281050943c2",
       "title": "PublisherService gRPC contract",
       "status": "implemented"
     },
@@ -10853,7 +10853,7 @@
       "id": "contract-vedo-rest",
       "type": "CONTRACT",
       "path": "specs/contracts/rest/vedo-api.openapi.yaml",
-      "sha256": "019e41657efaf12649262af51d32798a7ce90711f5cf129664ab9cabcc56b597",
+      "sha256": "a85c4446b0ca9b8399c31abd7e080b40f943111bda39c8062a9d15edfa479cd3",
       "title": "VEDO Core REST API",
       "status": "implemented"
     }
@@ -11151,6 +11151,139 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Профили авторов ссылаются на несуществующие demo-онтологии",
+      "status": "open"
+    },
+    {
+      "id": "KI-050",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Workspace и Overview показывают UUID проекта вместо имени",
+      "status": "open"
+    },
+    {
+      "id": "KI-051",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Хлебные крошки Members и Merge requests без уровня проекта",
+      "status": "open"
+    },
+    {
+      "id": "KI-052",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Синие поверхности графа с низкоконтрастным текстом",
+      "status": "open"
+    },
+    {
+      "id": "KI-053",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Hover активной вкладки вида снижает контраст текста до 2.77:1",
+      "status": "open"
+    },
+    {
+      "id": "KI-054",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Тулбар и контролы графа: «Таблица», дублированный зум, доступность",
+      "status": "open"
+    },
+    {
+      "id": "KI-055",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Правая панель свойств: вложенная прокрутка и обрезание контента",
+      "status": "open"
+    },
+    {
+      "id": "KI-056",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "ABox bulk toolbar обрезает кнопки массовых действий",
+      "status": "open"
+    },
+    {
+      "id": "KI-057",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Инспектор свойств недоступен на ширине 1024–1280px",
+      "status": "open"
+    },
+    {
+      "id": "KI-058",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Workspace на 375px: дубль «Иерархия классов», тесный тулбар графа",
+      "status": "open"
+    },
+    {
+      "id": "KI-059",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Диалоги создания сущностей: подписи не связаны с текстовыми полями",
+      "status": "open"
+    },
+    {
+      "id": "KI-060",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Вкладка «История» дублирует заголовок и вкладки сущности",
+      "status": "open"
+    },
+    {
+      "id": "KI-061",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Endpoint истории сущности 404, панель показывает сырую ошибку",
+      "status": "open"
+    },
+    {
+      "id": "KI-062",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Список ревизий показывает сырые UUID коммитов",
+      "status": "open"
+    },
+    {
+      "id": "KI-063",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Даты, статусы и типы в сыром/английском формате",
+      "status": "open"
+    },
+    {
+      "id": "KI-064",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Overview противоречит страницам Validation и Merge requests",
+      "status": "open"
+    },
+    {
+      "id": "KI-065",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Боковая навигация: переносы, дубли и активный пункт вне экрана",
+      "status": "open"
+    },
+    {
+      "id": "KI-066",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Центральная панель иерархии пуста, карточка класса прижата к краю",
+      "status": "open"
+    },
+    {
+      "id": "KI-067",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Мелкие цели: чекбокс индивида 12×12 и ссылки высотой 18px",
+      "status": "open"
+    },
+    {
+      "id": "KI-068",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Validation: дублируется CTA «Запустить валидацию»",
       "status": "open"
     },
     {

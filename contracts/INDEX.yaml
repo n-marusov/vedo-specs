@@ -3,7 +3,7 @@
   name: VEDO Core REST API
   type: rest
   format: openapi-3.1
-  version: 0.3.0
+  version: 0.7.0
   from: frontend / external integrators
   to: api-gateway
   status: implemented
@@ -60,6 +60,168 @@
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment
   - name: POST /cypher
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/introspection
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/saved_queries
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/saved_queries
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/saved_queries/{queryId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /projects/{id}/saved_queries/{queryId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: DELETE /projects/{id}/saved_queries/{queryId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /user/queries/export
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /user/queries/export/{jobId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /user/queries/export/{jobId}/download
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/abox/individuals
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/abox/individuals
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/abox/search
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/abox/bulk_edit
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/abox/bulk_delete
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/abox/export_xlsx
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/abox/individuals/{individualId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /projects/{id}/abox/individuals/{individualId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: DELETE /projects/{id}/abox/individuals/{individualId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/abox/individuals/{individualId}/links
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/releases
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/releases
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/releases/{releaseId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/releases/{releaseId}/diff
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/releases/{releaseId}/doi
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/releases/{releaseId}/citation
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/star
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/star
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: DELETE /projects/{id}/star
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/issues
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/issues
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/issues/{issueId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/issue_templates
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /public/profiles/{handle}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /public/profiles/{handle}/ontologies
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /authors/{handle}/sponsorship_tiers
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /authors/{handle}/sponsorships
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /commissions
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /commissions/{commissionId}/payout
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /deployments
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /deployments/{deploymentId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/deployments
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/deployments
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/agent/sandboxes
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/agent/sandboxes
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/agent/sandboxes/{sandboxId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/agent/sandboxes/{sandboxId}/proposals
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/agent/sandboxes/{sandboxId}/proposals/{proposalId}/accept
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/agent/sandboxes/{sandboxId}/gate
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/agent/policy
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /projects/{id}/agent/policy
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/agent/audit
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /audit/mcp
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /audit/mcp/{auditId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /audit/mcp/export
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment
   - name: GET /openapi.json
@@ -195,6 +357,162 @@
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment
   - name: POST /versioning/branches/merge
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /dashboard
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /inbox
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /inbox/counters
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /inbox/{id}/read
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /inbox/{id}/done
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /search
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/repository/validate
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/repository/validation/checks
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/repository/validation/checks/rerun
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/repository/validation/history
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /versioning/tags
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/repository/branches
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/repository/branches
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/repository/branches/{name}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: DELETE /projects/{id}/repository/branches/{name}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/repository/commits
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/repository/commits
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/repository/commits/{sha}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/repository/commits/{sha}/diff
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/merge_requests
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/merge_requests
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/merge_requests/{iid}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /projects/{id}/merge_requests/{iid}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /projects/{id}/merge_requests/{iid}/merge
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/merge_requests/{iid}/diffs
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/merge_requests/{iid}/checks
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/merge_requests/{iid}/checks/rerun
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/merge_requests/{iid}/approvals
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/merge_requests/{iid}/approve
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/merge_requests/{iid}/reviews
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/merge_requests/{iid}/notes
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/merge_requests/{iid}/notes
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies/{id}/annotations
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies/{id}/generate-from-text
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies/{id}/documents/extract
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies/{id}/documents/extract/batch
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies/{id}/ai/suggest-classes
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies/{id}/ai/suggest-properties
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies/{id}/ai/suggest-relationships
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies/{id}/ai/complete
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies/{id}/ai/refine
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /ontologies/{id}/comments
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies/{id}/comments
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /comments/count
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /ontologies/{id}/validate
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /ontologies/{id}/draft
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /health
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /ready
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/protected_branches
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/protected_branches
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/repository/branches/merge
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /merge_requests
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment
   traceability:

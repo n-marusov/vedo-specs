@@ -5503,5 +5503,111 @@ legacy:
     test_path: apps/services/frontend/src/__tests__/CommentsPage.spec.ts
   - requirement: REQ-NFR-ui.usability.error-feedback
     test_path: apps/services/frontend/src/__tests__/CommentsPage.spec.ts
+  - requirement: REQ-FR-agent.assist.propose-changes
+    test_path: apps/services/mcp-server/proposal_tools_test.go
+  - requirement: REQ-FR-agent.model.retrieve
+    test_path: apps/services/mcp-server/proposal_tools_test.go
+  - requirement: REQ-FR-integration.boundary.audit-log-content
+    test_path: apps/services/mcp-server/proposal_tools_test.go
+  - requirement: ADR-DES.DATA.mcp-audit-strategy
+    test_path: apps/services/mcp-server/proposal_tools_test.go
+  - requirement: ADR-DES.SECURITY.agent-autonomy-boundary
+    test_path: apps/services/mcp-server/proposal_tools_test.go
+  - requirement: REQ-FR-agent.model.retrieve
+    test_path: apps/services/mcp-server/server_test.go
+  - requirement: US-query.mcp.query-graph
+    test_path: apps/services/mcp-server/server_test.go
+  - requirement: US-agent.autonomy.define-boundaries
+    test_path: apps/services/api-gateway/auth/capability_test.go
+  - requirement: ADR-DES.SECURITY.agent-autonomy-boundary
+    test_path: apps/services/api-gateway/auth/capability_test.go
+  - requirement: ADR-DES.API.write-path-invariant
+    test_path: apps/services/api-gateway/handlers/agent_mr_guard_test.go
+  - requirement: ADR-DES.SECURITY.agent-autonomy-boundary
+    test_path: apps/services/api-gateway/handlers/agent_mr_guard_test.go
+  - requirement: BR-integrity.agent-autonomy-boundary
+    test_path: apps/services/api-gateway/handlers/agent_mr_guard_test.go
+  - requirement: REQ-FR-agent.assist.propose-changes
+    test_path: apps/services/api-gateway/handlers/agent_mr_guard_test.go
+  - requirement: ADR-DES.API.write-path-invariant
+    test_path: apps/services/api-gateway/handlers/agent_proposal_pipeline_test.go
+  - requirement: ADR-DES.SECURITY.agent-autonomy-boundary
+    test_path: apps/services/api-gateway/handlers/agent_proposal_pipeline_test.go
+  - requirement: REQ-FR-agent.assist.propose-changes
+    test_path: apps/services/api-gateway/handlers/agent_proposal_pipeline_test.go
+  - requirement: US-agent.sandbox.create-draft
+    test_path: apps/services/api-gateway/handlers/agent_handler_test.go
+  - requirement: US-agent.authoring.propose-changes
+    test_path: apps/services/api-gateway/handlers/agent_handler_test.go
+  - requirement: US-agent.gate.run-deterministic-gate
+    test_path: apps/services/api-gateway/handlers/agent_handler_test.go
+  - requirement: US-agent.autonomy.define-boundaries
+    test_path: apps/services/api-gateway/handlers/agent_handler_test.go
+  - requirement: REQ-FR-api.contract.rest-gitlab-alignment
+    test_path: apps/services/api-gateway/openapi_contract_test.go
+  - requirement: US-api.docs.openapi
+    test_path: apps/services/api-gateway/openapi_contract_test.go
+  - requirement: ADR-DES.API.rest-gitlab-alignment
+    test_path: apps/services/api-gateway/openapi_contract_test.go
+  - requirement: ADR-DES.SECURITY.agent-autonomy-boundary
+    test_path: apps/services/api-gateway/openapi_contract_test.go
+  - requirement: ADR-DES.API.write-path-invariant
+    test_path: tests/security/authorization/mcp_proposal_boundaries_test.go
+  - requirement: ADR-DES.SECURITY.agent-autonomy-boundary
+    test_path: tests/security/authorization/mcp_proposal_boundaries_test.go
+  - requirement: BR-integrity.write-path-invariant
+    test_path: tests/security/authorization/mcp_proposal_boundaries_test.go
+  - requirement: BR-integrity.agent-autonomy-boundary
+    test_path: tests/security/authorization/mcp_proposal_boundaries_test.go
+  - requirement: BR-action.hitl-approval
+    test_path: tests/security/authorization/mcp_proposal_boundaries_test.go
+  - requirement: US-agent.autonomy.define-boundaries
+    test_path: tests/security/authorization/mcp_proposal_boundaries_test.go
+  - requirement: REQ-FR-agent.assist.propose-changes
+    test_path: tests/security/authorization/mcp_proposal_boundaries_test.go
+  - requirement: REQ-FR-agent.assist.propose-changes
+    test_path: tests/e2e/specs/api/rest/mcp-proposal-flow.spec.ts
+  - requirement: US-agent.authoring.propose-changes
+    test_path: tests/e2e/specs/api/rest/mcp-proposal-flow.spec.ts
+  - requirement: ADR-DES.INTEGRATION.mcp-server-query-adoption
+    test_path: tests/e2e/specs/api/rest/mcp-proposal-flow.spec.ts
+  - requirement: US-query.mcp.query-graph
+    test_path: tests/e2e/specs/api/rest/mcp-proposal-flow.spec.ts
+  - requirement: ADR-DES.API.rest-gitlab-alignment
+    test_path: apps/services/versioning-service/tests/merge_request_validation_test.rs
+  - requirement: ADR-DES.API.write-path-invariant
+    test_path: apps/services/versioning-service/tests/merge_request_validation_test.rs
+  - requirement: REQ-FR-agent.assist.propose-changes
+    test_path: apps/services/versioning-service/tests/merge_request_validation_test.rs
+  - requirement: REQ-FR-agent.assist.propose-changes
+    test_path: apps/services/ontology-service/tests/branch_reference_validation_test.rs
+  - requirement: ADR-DES.API.write-path-invariant
+    test_path: apps/services/ontology-service/tests/branch_reference_validation_test.rs
+  - requirement: ADR-DES.SECURITY.agent-autonomy-boundary
+    test_path: apps/services/ontology-service/tests/branch_reference_validation_test.rs
+  - requirement: BR-integrity.agent-autonomy-boundary
+    test_path: apps/services/ontology-service/tests/branch_reference_validation_test.rs
+  - requirement: REQ-FR-agent.assist.propose-changes
+    test_path: apps/services/ontology-service/tests/annotation_endpoint_test.rs
+  - requirement: ADR-DES.API.write-path-invariant
+    test_path: apps/services/ontology-service/tests/annotation_endpoint_test.rs
+  - requirement: ADR-DES.SECURITY.agent-autonomy-boundary
+    test_path: apps/services/ontology-service/tests/annotation_endpoint_test.rs
+  - requirement: ADR-DES.API.write-path-invariant
+    test_path: apps/services/ontology-service/src/versioning_client.rs
+  - requirement: ADR-DES.SECURITY.agent-autonomy-boundary
+    test_path: apps/services/ontology-service/src/versioning_client.rs
+  - requirement: REQ-FR-agent.assist.propose-changes
+    test_path: apps/services/ontology-service/src/versioning_client.rs
+  - requirement: ADR-DES.API.write-path-invariant
+    test_path: apps/services/ontology-service/src/mutations.rs
+  - requirement: REQ-FR-agent.assist.propose-changes
+    test_path: apps/services/ontology-service/src/mutations.rs
+  - requirement: REQ-FR-agent.assist.propose-changes
+    test_path: apps/services/ontology-service/src/annotations.rs
+  - requirement: ADR-DES.API.write-path-invariant
+    test_path: apps/services/ontology-service/src/annotations.rs
+  - requirement: ADR-DES.SECURITY.agent-autonomy-boundary
+    test_path: apps/services/ontology-service/src/annotations.rs
   unresolvedValidates: 74
   reductionReason: TTL links code and test files that are not SDD artifacts; they are preserved in legacy.verifiedBy and not emitted as relations. SDD relations are generated from the corpus by build_traceability.py.

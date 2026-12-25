@@ -11,7 +11,7 @@
 TBD-adr6
 ```
 
-Дата уточнена по источнику: 2026-05-19 (amended 2026-07-20, implemented 2026-07-24).
+Дата уточнена по источнику: 2026-05-19 (amended 2026-07-20, implemented 2026-07-24, docs via Gateway 2026-12-25).
 
 **Решение (кратко):** Принять единую стратегию портов для Docker Compose контуров (local dev, CI, staging): - host port равен container port по умолчанию; - исключение допускается только при документированном конфликте (как для Grafana 3001:3000); - внешне пу…
 **Ключевые ограничения:** Предсказуемый запуск локального окружения и CI/staging без ручного подбора портов; Консистентность с API-архитектурой: внешний трафик через API Gateway, внутренний через internal-only порты; Упрощение диагностики и документации окружения
@@ -47,6 +47,7 @@ TBD-adr6
 | API Gateway | 8080 | HTTP (REST/GraphQL/SPARQL) | По `ADR-DES.API.protocol-stack-strategy` внешний фасад системы; уже используется в `deploy/docker-compose.yml` |
 | Public Browse API | 8080 (через API Gateway) | HTTP/GraphQL | По `ADR-DES.API.protocol-stack-strategy` внешний API проходит через Gateway; отдельный host-порт не назначается |
 | Commenting WebSocket | 8080 (через API Gateway, путь `/ws/comments`) | WebSocket | По `ADR-IMPL.INTEGRATION.commenting-service-architecture` внешний WS endpoint и по `ADR-DES.API.protocol-stack-strategy` внешний контур через Gateway |
+| Antora Documentation | 8080 (через API Gateway, путь `/api/v1/documentation/`) | HTTP (static) | Публичный read-only сайт документации; `docs-antora` остаётся внутренним сервисом, отдельные host-порты не назначаются |
 
 **Внутренние сервисы (НЕ публикуются на хост, только `expose`):**
 
@@ -60,6 +61,7 @@ TBD-adr6
 | Ticket Service | 9010 | HTTP | По `ADR-IMPL.OPS.ticket-management-system-architecture` Ticket API реализован как REST, в Compose-контуре остаётся internal-only |
 | Public Browse Service | 9011 | gRPC | Публичный доступ через Gateway, внутренний read-only контур через gRPC |
 | Metrics Service | 9012 | HTTP | По `ADR-IMPL.STACK.metrics-python-strategy` и текущему HTTP профилю FastAPI; внешняя публикация не требуется |
+| Antora Docs (`docs-antora`) | 8080 | HTTP | Внутренний статический сервер документации; наружу доступен только через API Gateway по `/api/v1/documentation/` |
 
 Примечание: management surface (`/health`, `/ready`) внутренних сервисов остаётся локальным для контейнера/сети Compose и не открывается на host.
 
@@ -154,14 +156,11 @@ TBD-adr6
 |--------|-----|---------------|-------------------|
 | Ollama | 11434 | 21434 | 31434 |
 
-### Documentation (profile: `documentation`)
+### Documentation (internal, via API Gateway)
 
-| Сервис | Dev | Test (+10000) | Staging (+20000) |
-|--------|-----|---------------|-------------------|
-| User Guide | 5000 | 15000 | 25000 |
-| Developer Guide | 5001 | 15001 | 25001 |
-| Admin Guide | 5002 | 15002 | 25002 |
-| Integrator Guide | 5003 | 15003 | 25003 |
+Контейнер `docs-antora` (включён в основной compose-стек через `docker-compose.docs.yaml`) не публикует host-порт: он слушает внутренний порт `8080` (`expose`) и доступен только по bridge-сети. Наружный доступ идёт через API Gateway как единый фасад по `/api/v1/documentation/`; frontend проксирует `/api/v1/*` на Gateway, поэтому ссылки HelpPage используют same-origin путь `/api/v1/documentation/`. Переменная `DOCS_ANTORA_URL` задаёт upstream (по умолчанию `http://docs-antora:8080`), `VEDO_DOCS_URL` — базу ссылок для UI (по умолчанию `/api/v1/documentation/`).
+
+Отдельные host-порты документации `5000–5003` и profile `documentation` удалены: схема соответствует принципу «внешний трафик только через API Gateway» из этого ADR и `ADR-DES.API.protocol-stack-strategy`.
 
 ## Рассмотренные альтернативы
 

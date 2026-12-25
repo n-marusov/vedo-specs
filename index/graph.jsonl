@@ -1141,6 +1141,7 @@
 {"derived":false,"from":"REQ-NFR-stack.maintainability.backend-service-stack","status":"approved","to":"ADR-IMPL.STACK.ticketing-language-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-NFR-stack.maintainability.backend-service-stack","status":"approved","to":"ADR-IMPL.STACK.version-control-rust-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-NFR-stack.maintainability.documentation-tool","status":"approved","to":"ADR-IMPL.STACK.antora-docs-adoption","type":"decided-by"}
+{"derived":true,"from":"REQ-NFR-stack.maintainability.documentation-tool","status":"derived","to":"ADR-IMPL.STACK.antora-docs-adoption","type":"references"}
 {"derived":false,"from":"REQ-NFR-stack.maintainability.frontend-stack","status":"approved","to":"ADR-IMPL.STACK.frontend-vue-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-NFR-stack.maintainability.ui-design-tool","status":"approved","to":"ADR-IMPL.PROCESS.ui-design-pencil-adoption","type":"decided-by"}
 {"derived":false,"from":"REQ-NFR-stack.maintainability.version-support-policy","status":"approved","to":"ADR-DES.PROCESS.major-version-migration-strategy","type":"decided-by"}

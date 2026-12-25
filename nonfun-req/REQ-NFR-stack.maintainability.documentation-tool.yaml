@@ -1,5 +1,5 @@
 id: REQ-NFR-stack.maintainability.documentation-tool
-title: Определить инструмент для генерации и управления документацией VEDO Core.
+title: Определить инструмент, сборку и способ доставки документации VEDO Core.
 status: approved
 class: as is
 priority: P0
@@ -7,19 +7,17 @@ area: stack
 function:
 - VF1
 domain: stack
-summary: Определить инструмент для генерации и управления документацией VEDO Core.
+summary: Использовать Antora для единого сайта документации из пяти компонентов с доставкой через API Gateway и темой Lattice.
 topics:
 - stack
 normativeValues: []
-tbd:
-- TBD-process3
-- TBD-covstack1
+tbd: []
 quality:
   characteristic: maintainability
   subcharacteristic: maintainability
-  metric: TBD-process3
-  target: TBD-process3
-  measurement: TBD-process3
+  metric: Успешная сборка Antora и доступность сайта документации через API Gateway
+  target: 0 ошибок сборки; HTTP 200 для /api/v1/documentation/user-guide/ и /api/v1/documentation/developer-guide/
+  measurement: CI (npx antora antora-playbook.yml, tests/gates/test_antora_setup.sh, gateway docs proxy tests) и docker compose healthcheck docs-antora
   conditions: production-подобный профиль нагрузки, см. vision.md §2.7
 source:
   goals: []
@@ -29,11 +27,40 @@ source:
   assumptions:
   - vision.md §2.8
   businessRules: []
-related: []
-description: 'VEDO Core требует несколько классов документации: пользовательские инструкции, административные и on-premise runbooks, руководства по развёртыванию в изолированном контуре, API-документацию, архитектурные справочники, ADR, release notes и LTS-документацию для корпоративных клиентов. Инструмент документации должен обеспечивать: Отдельный сайт для каждого типа документации** — каждый класс собирается как самостоятельный статический сайт и запускается в отдельном сервисе docker-compose. Это необходимо для: Разграничения доступа**: пользовательский сайт доступен без аутентификации, административные и операционные runbooks требуют входа, API-документация доступна по роли Developer. Единый сайт не позволяет гибко применять разные политики доступа к разным разделам. Эргономики пользователей**: администратору не нужно пролистывать пользовательские инструкции, а разработчику — операционные runbooks. Раздельные сайты сокращают время поиска и уменьшают когнитивную нагрузку. Версионирование
-  документации по релизам Cross-references между модулями и между сайтами Сборку в CI Offline-поставку для air-gapped environments Поддержку AsciiDoc или аналогичного формата для больших технических документов'
+related:
+- ADR-IMPL.STACK.antora-docs-adoption
+description: >-
+  VEDO Core требует несколько классов документации: пользовательские инструкции,
+  административные и on-premise runbooks, руководства по развёртыванию в
+  изолированном контуре, API-документацию, архитектурные справочники, ADR,
+  release notes и LTS-документацию для корпоративных клиентов. Инструмент
+  документации должен обеспечивать: Единый сайт Antora из пяти компонентов
+  (user-guide, developer-guide, admin-guide, integrator-guide,
+  ontology-editor) — каждый класс ведётся отдельным Antora-компонентом, но
+  публикуется одним статическим сайтом. Доставку через API Gateway как единый
+  фасад — контейнер docs-antora собирает сайт (Dockerfile.antora) и доступен
+  только во внутренней сети на порту 8080; публичный read-only доступ к
+  /api/v1/documentation/ идёт через API Gateway, отдельные host-порты для
+  документации не публикуются. Стилизацию в дизайн-системе Lattice — кастомный
+  UI bundle в docs/antora/ui с токенами основного приложения, тёмной и светлой
+  темой, адаптивной навигацией и доступностью. Интеграцию со страницей помощи —
+  ссылки HelpPage используют runtime-конфиг VEDO_DOCS_URL со значением по
+  умолчанию /api/v1/documentation/ и открываются через same-origin прокси
+  frontend nginx. Версионирование документации по релизам и LTS/on-premise
+  версиям. Cross-references между модулями. Сборку в CI и в контейнере.
+  Offline-поставку для air-gapped environments. Компилируемые страницы
+  (docs/antora/build/) — артефакт сборки и не коммитятся (.gitignore). Поддержку
+  AsciiDoc или аналогичного формата для больших технических документов.
 acceptanceCriteria:
 - id: AC-1
-  metric: TBD-process3
-  target: TBD-process3
-  verification: TBD-process3
+  metric: Сборка и доступность единого Antora-сайта
+  target: Сборка antora-playbook.yml завершается без ошибок; docs-antora healthy; GET /api/v1/documentation/user-guide/ и /api/v1/documentation/developer-guide/ возвращают HTTP 200 через API Gateway
+  verification: CI-сборка Antora, тесты gateway docs proxy и smoke-check контейнера docs-antora
+- id: AC-2
+  metric: Единый фасад и отсутствие прямых host-портов документации
+  target: docs-antora использует только expose 8080; входящий трафик к документации идёт через API Gateway по /api/v1/documentation/; HelpPage ссылки ведут на /api/v1/documentation/{user,developer}-guide/
+  verification: docker compose config, HelpPage unit/e2e проверки, gateway-тест проксирования документации
+- id: AC-3
+  metric: Визуальная целостность и чистота репозитория
+  target: Antora UI использует токены Lattice и поддерживает тёмную/светлую тему; docs/antora/build/ отсутствует в git-индексе и игнорируется .gitignore
+  verification: визуальная проверка страниц документации, проверка токенов/контраста, git check-ignore

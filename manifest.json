@@ -11308,35 +11308,35 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Создание класса/свойства/индивида в Workspace падает с 422",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-070",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Ошибки useErrorPresentation не отображаются в интерфейсе",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-071",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Сохранение черновика Workspace: PUT /draft возвращает 404",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-072",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Редактирование и удаление классов/свойств и значений индивидов отсутствуют в GUI",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-073",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Drag-and-drop иерархии классов не сохраняется",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-074",
@@ -11350,7 +11350,7 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "SPARQL endpoint игнорирует ontologyId и смешивает данные онтологий",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-076",
@@ -11364,7 +11364,7 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Форк демо-проекта недоступен: пустой quick start и 404",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-078",
@@ -11399,14 +11399,14 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Group detail: проектная навигация с groupId, группа недостижима из списка",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-083",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Участники: нельзя добавить участника; роли Maintainer/Developer показаны как «Наблюдатель»",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-084",
@@ -11441,14 +11441,14 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Необратимые действия выполняются без подтверждения",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-089",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Deployments: дублированный фильтр и строки с UUID/user-123",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-090",
@@ -11476,21 +11476,21 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Overview: чек-лист «Создайте первый класс» не учитывает классы",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-094",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Неполная локализация оболочки: английские подписи в русском UI и наоборот",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-095",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Неверная плюрализация счётчика во Входящих («элемент(ов)»)",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-096",

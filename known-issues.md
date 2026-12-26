@@ -53,33 +53,33 @@
 | [`KI-066`](#ki-066) | Центральная панель иерархии пуста, карточка класса прижата к краю | Minor | OntologyWorkspace, detail-panel | `fixed` | ux-owner |
 | [`KI-067`](#ki-067) | Мелкие цели: чекбокс индивида 12×12 и ссылки высотой 18px | Minor | OntologyWorkspace, Overview, Releases | `fixed` | ux-owner |
 | [`KI-068`](#ki-068) | Validation: дублируется CTA «Запустить валидацию» | Minor | ValidationPage | `fixed` | ux-owner |
-| [`KI-069`](#ki-069) | Создание класса/свойства/индивида в Workspace падает с 422 | Critical | CreateClassDialog, CreatePropertyDialog, CreateIndividualDialog, api/ontology | `open` | platform-owner |
-| [`KI-070`](#ki-070) | Ошибки useErrorPresentation не отображаются в интерфейсе | Major | useErrorPresentation, Workspace, Publish, SPARQL, SHACL, AI | `open` | ux-owner |
-| [`KI-071`](#ki-071) | Сохранение черновика Workspace: PUT /draft возвращает 404 | Major | useDraftState, OntologyWorkspace, api-gateway | `open` | platform-owner |
-| [`KI-072`](#ki-072) | Редактирование и удаление классов/свойств и значений индивидов отсутствуют в GUI | Major | OntologyWorkspace, PropertyPanel, api/ontology | `open` | ux-owner |
-| [`KI-073`](#ki-073) | Drag-and-drop иерархии классов не сохраняется | Major | ClassTree, OntologyWorkspace, US-editor.classes.hierarchy-drag-drop | `open` | ux-owner |
+| [`KI-069`](#ki-069) | Создание класса/свойства/индивида в Workspace падает с 422 | Critical | CreateClassDialog, CreatePropertyDialog, CreateIndividualDialog, api/ontology | `fixed` | platform-owner |
+| [`KI-070`](#ki-070) | Ошибки useErrorPresentation не отображаются в интерфейсе | Major | useErrorPresentation, Workspace, Publish, SPARQL, SHACL, AI | `fixed` | ux-owner |
+| [`KI-071`](#ki-071) | Сохранение черновика Workspace: PUT /draft возвращает 404 | Major | useDraftState, OntologyWorkspace, api-gateway | `fixed` | platform-owner |
+| [`KI-072`](#ki-072) | Редактирование и удаление классов/свойств и значений индивидов отсутствуют в GUI | Major | OntologyWorkspace, PropertyPanel, api/ontology | `fixed` | ux-owner |
+| [`KI-073`](#ki-073) | Drag-and-drop иерархии классов не сохраняется | Major | ClassTree, OntologyWorkspace, US-editor.classes.hierarchy-drag-drop | `fixed` | ux-owner |
 | [`KI-074`](#ki-074) | CreateClassDialog: родитель ограничен owl:Thing / none | Major | CreateClassDialog, US-editor.classes.create-parents | `fixed` | ux-owner |
-| [`KI-075`](#ki-075) | SPARQL endpoint игнорирует ontologyId и смешивает данные онтологий | Critical | api-gateway, ontology-service, SPARQLPage | `open` | platform-owner |
+| [`KI-075`](#ki-075) | SPARQL endpoint игнорирует ontologyId и смешивает данные онтологий | Critical | api-gateway, ontology-service, SPARQLPage | `fixed` | platform-owner |
 | [`KI-076`](#ki-076) | Штатные SPARQL-запросы отклоняются, ошибка неинформативна | Major | SPARQLPage, api/sparql, api-gateway, ontology-service | `open` | platform-owner |
-| [`KI-077`](#ki-077) | Форк демо-проекта недоступен: пустой quick start и 404 | Major | DashboardPage, ForkQuickStart, fork.ts, api-gateway | `open` | platform-owner |
+| [`KI-077`](#ki-077) | Форк демо-проекта недоступен: пустой quick start и 404 | Major | DashboardPage, ForkQuickStart, fork.ts, api-gateway | `fixed` | platform-owner |
 | [`KI-078`](#ki-078) | Палитра команд не фильтрует результаты поиска | Major | CommandPalette, SearchPage, useCommandPalette | `open` | ux-owner |
 | [`KI-079`](#ki-079) | Проектные команды палитры доступны без контекста проекта | Minor | CommandPalette, useCommandPalette | `open` | ux-owner |
 | [`KI-080`](#ki-080) | Входящие: пункты не ведут к целевым объектам | Major | InboxPage, dev_seed.go, inbox_handler | `open` | platform-owner |
 | [`KI-081`](#ki-081) | Страница комментариев недоступна без query-параметра проекта | Major | CommentsPage, router, InboxPage | `open` | ux-owner |
-| [`KI-082`](#ki-082) | Group detail: проектная навигация с groupId, группа недостижима из списка | Major | GroupDetailPage, GroupsPage, WorkspaceSidebar | `open` | ux-owner |
-| [`KI-083`](#ki-083) | Участники: нельзя добавить участника; роли Maintainer/Developer показаны как «Наблюдатель» | Major | MembersPage, api/org, OntologyOverviewPage | `open` | ux-owner |
+| [`KI-082`](#ki-082) | Group detail: проектная навигация с groupId, группа недостижима из списка | Major | GroupDetailPage, GroupsPage, WorkspaceSidebar | `fixed` | ux-owner |
+| [`KI-083`](#ki-083) | Участники: нельзя добавить участника; роли Maintainer/Developer показаны как «Наблюдатель» | Major | MembersPage, api/org, OntologyOverviewPage | `fixed` | ux-owner |
 | [`KI-084`](#ki-084) | Ветки: нет создания/переключения, все ветки «default», вкладка «Активные» пуста | Major | VersioningPage, BranchList, versioning-service | `open` | domain-architect |
 | [`KI-085`](#ki-085) | Сравнение ревизий: нельзя выбрать базу и цель | Major | VersioningPage, SemanticDiffView | `open` | ux-owner |
 | [`KI-086`](#ki-086) | Граф репозитория: endpoint 404 | Major | VersioningPage, RepositoryGraph, api-gateway | `open` | platform-owner |
 | [`KI-087`](#ki-087) | В таблице коммитов Versioning автор виден только как инициалы | Minor | CommitHistory, VersioningPage | `open` | ux-owner |
-| [`KI-088`](#ki-088) | Необратимые действия выполняются без подтверждения | Major | MergeRequestDetailPage, DeploymentsPage | `open` | ux-owner |
-| [`KI-089`](#ki-089) | Deployments: дублированный фильтр и строки с UUID/user-123 | Minor | DeploymentsPage | `open` | ux-owner |
+| [`KI-088`](#ki-088) | Необратимые действия выполняются без подтверждения | Major | MergeRequestDetailPage, DeploymentsPage | `fixed` | ux-owner |
+| [`KI-089`](#ki-089) | Deployments: дублированный фильтр и строки с UUID/user-123 | Minor | DeploymentsPage | `fixed` | ux-owner |
 | [`KI-090`](#ki-090) | Merge requests: вкладка «Поиск» не ищет, фильтр не соответствует содержимому | Major | MergeRequestsPage, MergeRequests, ru.json | `open` | ux-owner |
 | [`KI-091`](#ki-091) | Лента коммитов /commits — статическая заглушка без фильтров и сравнения | Major | RecentCommits, RecentCommitsPage | `open` | ux-owner |
 | [`KI-092`](#ki-092) | SHACL Rule Builder: тупиковое пустое состояние и нет точки входа | Major | ShaclPage, SHACLRuleBuilder | `open` | ux-owner |
-| [`KI-093`](#ki-093) | Overview: чек-лист «Создайте первый класс» не учитывает классы | Minor | OntologyOverviewPage | `open` | ux-owner |
-| [`KI-094`](#ki-094) | Неполная локализация оболочки: английские подписи в русском UI и наоборот | Minor | DashboardPage, IssuesPage, AppShell, locales | `open` | ux-owner |
-| [`KI-095`](#ki-095) | Неверная плюрализация счётчика во Входящих («элемент(ов)») | Minor | InboxPage, locales/ru.json | `open` | ux-owner |
+| [`KI-093`](#ki-093) | Overview: чек-лист «Создайте первый класс» не учитывает классы | Minor | OntologyOverviewPage | `fixed` | ux-owner |
+| [`KI-094`](#ki-094) | Неполная локализация оболочки: английские подписи в русском UI и наоборот | Minor | DashboardPage, IssuesPage, AppShell, locales | `fixed` | ux-owner |
+| [`KI-095`](#ki-095) | Неверная плюрализация счётчика во Входящих («элемент(ов)») | Minor | InboxPage, locales/ru.json | `fixed` | ux-owner |
 | [`KI-096`](#ki-096) | Публичный просмотр демо-онтологии статичен, «All demos» на английском | Major | publish-browse-ui, DemoOntologyView | `open` | ux-owner |
 | [`KI-097`](#ki-097) | Профиль автора: онтологии не кликабельны, заголовок и описание слиты | Minor | AuthorProfilePage | `open` | ux-owner |
 | [`KI-098`](#ki-098) | Отсутствуют GUI-экраны для части US (support, admin, account, annotations) | Major | router, AppShell, AnnotationDialog, ticket components | `open` | specs-maintainer |
@@ -1956,7 +1956,60 @@ browse.public.view/tree/graph); единственный интерактивн�
 [AnnotationDialog.vue](../apps/services/frontend/src/components/ontology/AnnotationDialog.vue),
 `apps/services/frontend/src/components/ticket`.
 
+### Решение KI-069–KI-073, KI-075, KI-077, KI-082, KI-083, KI-088, KI-089, KI-093–KI-095 (2026-12-26)
+
+- KI-069/072: REST-контракты создания и редактирования классов, свойств и
+  индивидов выровнены в `api/ontology.ts`/`api/abox.ts`; Workspace и
+  `PropertyPanel` выполняют edit/delete с ConfirmDialog и обновляют значения
+  индивидов; покрытие: `OntologyApiContract.spec.ts`, `PropertyPanel.spec.ts`,
+  `CreatePropertyDialog.spec.ts`.
+- KI-071: `PUT /ontologies/:id/draft` реализован в API Gateway с таблицей
+  `ontology_drafts`, Idempotency-Key и Sunset; `useDraftState` сохраняет
+  dirty-state и регистрирует ошибку; покрытие: `draft_handler_test.go`,
+  `persistence_integration_test.go`, `useDraftState.spec.ts`.
+- KI-073: `PUT /classes/:id` поддерживает `?precheck=true`, `confirm=true`,
+  проверку циклов и потерю наследуемых свойств (`ONT-CLASS-CYCLE`,
+  `ONT-CLASS-INHERITED-PROPERTIES-LOST`); UI показывает статус перемещения и
+  подтверждение; покрытие: `classes.rs` unit tests, `ClassTreeMove.spec.ts`,
+  `class-hierarchy-move.spec.ts`.
+- KI-075: `/sparql` и `/cypher` требуют `ontologyId`, gateway проверяет доступ
+  к проекту/онтологии, ontology-service ограничивает SPARQL/Cypher и пишет
+  `ontology_id` в аудит; покрытие: `query_handler_test.go`, `query_handler.rs`,
+  `query_integration_test.rs`.
+- KI-077: `/dashboard` возвращает типизированные `demoProjects` с id,
+  `ForkQuickStart` форкает и переходит в проект, `/groups/:id/projects`
+  отдаёт проекты; покрытие: `dashboard_handler_test.go`, `org_handler_test.go`,
+  `ForkQuickStart.spec.ts`, `GroupDetailPage.spec.ts`.
+- KI-082: строки групп ведут на `/dashboard/groups/:id`, GroupDetailPage
+  загружает проекты и участников, AppShell различает групповую и проектную
+  навигацию; покрытие: `GroupsPage.spec.ts`, `GroupDetailPage.spec.ts`.
+- KI-083: добавлен `addMember`, форма добавления и полный набор ролей
+  Owner/Maintainer/Developer/Reporter/Guest с legacy-алиасами; покрытие:
+  `MembersPageContext.spec.ts`.
+- KI-088/089: подтверждения MR merge и deployment delete покрыты
+  `MergeRequestDetailPage.spec.ts` и `DeploymentsPage.spec.ts`; Deployments
+  имеет один фильтр `page-deployments-show-stopped`, читаемые имя/автор и
+  статус один раз; publisher сохраняет `ontology_name`, gateway передаёт
+  `X-User-Name`; покрытие: `storage.rs`, `auth`/`proxy` tests,
+  `DeploymentsPage.spec.ts`.
+- KI-093: Overview берёт количество классов из метрик или fallback-списка
+  классов; покрытие: `OntologyOverviewPage.spec.ts`.
+- KI-094/095: Dashboard KPI локализуются по `DashboardWidget.id`, шаблоны
+  Issues и сортировка Projects по стабильным ключам, добавлен `tp` с
+  русскими формами 1/2/5 и en-формами; покрытие:
+  `LocalizationPlural.spec.ts`, `DashboardPage.spec.ts`, `InboxPage.spec.ts`.
+
+### Частичное решение KI-098 (annotation part, 2026-12-26)
+
+`AnnotationDialog` подключён к Workspace/`PropertyPanel` и вызывает реальный
+`POST /ontologies/:id/annotations` (`target_id`, `property_iri`, `value`);
+покрытие: `AnnotationDialog.spec.ts`, `OntologyApiContract.spec.ts`.
+Запись остаётся `open` для support/admin/account частей, запланированных на
+M13/M14.
+
 ## KI-099
+Note: operation 1 replaced only part of line 1962; the rest of that line is unchanged.
+Show/hide truncated section [ 42 lines of 105 lines elided; read the next line of output if not confident?]
 
 ### Суть проблемы
 

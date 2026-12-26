@@ -58,7 +58,7 @@
 | [`KI-071`](#ki-071) | Сохранение черновика Workspace: PUT /draft возвращает 404 | Major | useDraftState, OntologyWorkspace, api-gateway | `open` | platform-owner |
 | [`KI-072`](#ki-072) | Редактирование и удаление классов/свойств и значений индивидов отсутствуют в GUI | Major | OntologyWorkspace, PropertyPanel, api/ontology | `open` | ux-owner |
 | [`KI-073`](#ki-073) | Drag-and-drop иерархии классов не сохраняется | Major | ClassTree, OntologyWorkspace, US-editor.classes.hierarchy-drag-drop | `open` | ux-owner |
-| [`KI-074`](#ki-074) | CreateClassDialog: родитель ограничен owl:Thing / none | Major | CreateClassDialog, US-editor.classes.create-parents | `open` | ux-owner |
+| [`KI-074`](#ki-074) | CreateClassDialog: родитель ограничен owl:Thing / none | Major | CreateClassDialog, US-editor.classes.create-parents | `fixed` | ux-owner |
 | [`KI-075`](#ki-075) | SPARQL endpoint игнорирует ontologyId и смешивает данные онтологий | Critical | api-gateway, ontology-service, SPARQLPage | `open` | platform-owner |
 | [`KI-076`](#ki-076) | Штатные SPARQL-запросы отклоняются, ошибка неинформативна | Major | SPARQLPage, api/sparql, api-gateway, ontology-service | `open` | platform-owner |
 | [`KI-077`](#ki-077) | Форк демо-проекта недоступен: пустой quick start и 404 | Major | DashboardPage, ForkQuickStart, fork.ts, api-gateway | `open` | platform-owner |
@@ -1280,6 +1280,16 @@ Workspace → «Создать» → «Класс» → раскрыть select 
 
 [CreateClassDialog.vue](../apps/services/frontend/src/components/ontology/CreateClassDialog.vue)
 (`parentClass`, `:options`).
+
+### Решение KI-074 (2026-12-26)
+
+`CreateClassDialog` получает `availableClasses` из `OntologyWorkspace`
+(`flatClasses`) и показывает мультивыбор родителей: `owl:Thing` плюс все
+классы текущей онтологии. REST-клиент `createClass` приведён к контракту
+`POST /ontologies/:id/classes` (`id`, `label`, `comment`, `parents`), а
+`ontology-lifecycle.spec.ts` проверяет создание класса `Cat` с родителями
+`Animal` и `Pet`; unit-тест `CreateClassDialog.spec.ts` проверяет отправку
+массива `parents`.
 
 ## KI-075
 

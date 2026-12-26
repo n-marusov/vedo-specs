@@ -11343,7 +11343,7 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "CreateClassDialog: родитель ограничен owl:Thing / none",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-075",

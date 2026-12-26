@@ -239,6 +239,9 @@
   - name: GET /groups/{id}
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /groups/{id}/projects
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
   - name: PUT /groups/{id}
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment

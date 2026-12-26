@@ -164,6 +164,9 @@
   - name: GET /public/profiles/{handle}/ontologies
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: PUT /authors/{handle}/ontologies
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
   - name: GET /authors/{handle}/sponsorship_tiers
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment
@@ -416,6 +419,12 @@
   - name: GET /projects/{id}/repository/commits/{sha}/diff
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/repository/entities/{entityId}/history
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/repository/entities/{entityId}/blame
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
   - name: GET /projects/{id}/merge_requests
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment
@@ -488,6 +497,12 @@
   - name: POST /ontologies/{id}/comments
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/comments
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/comments
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
   - name: GET /comments/count
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment
@@ -495,6 +510,18 @@
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment
   - name: PUT /ontologies/{id}/draft
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /documents/extract
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /documents/apply
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /documents/validate
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /branches/{id}
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment
   - name: GET /health

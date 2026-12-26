@@ -1,21 +1,21 @@
 {
   "contract_schema": 1,
-  "corpus_sha256": "f065e553259b6fe5549da1620320f0ea456e736535a64db8f71596aa8f4c4b15",
+  "corpus_sha256": "ec2da278865511a5c58f6709c27ea8eae61467a3578a7d1ad89e6717398dec7d",
   "counts": {
     "aliases": 264,
-    "artifacts": 681,
-    "contract_operations": 480,
+    "artifacts": 682,
+    "contract_operations": 489,
     "contracts": 11,
-    "fragments": 7505,
-    "gaps": 399,
-    "graph": 1733,
-    "records": 696,
+    "fragments": 7709,
+    "gaps": 430,
+    "graph": 1770,
+    "records": 697,
     "root_docs": 4,
     "slices": 76
   },
   "coverage": {
     "by_kind": {
-      "background": 119,
+      "background": 120,
       "contract": 11,
       "criterion": 1373,
       "description": 321,
@@ -23,17 +23,17 @@
       "element": 34,
       "event": 32,
       "gate": 7,
-      "header": 683,
-      "heading": 1109,
+      "header": 684,
+      "heading": 1269,
       "message": 225,
-      "operation": 255,
+      "operation": 264,
       "refs": 1839,
       "relationship": 192,
-      "scenario": 254,
+      "scenario": 256,
       "section": 282,
       "statement": 14,
       "table": 11,
-      "table-row": 397,
+      "table-row": 428,
       "threat": 7,
       "view": 5
     },
@@ -118,7 +118,7 @@
       "KI": 1,
       "NFR": 157,
       "TBD": 1,
-      "TC": 7,
+      "TC": 8,
       "THREAT": 4,
       "UC": 76,
       "US": 119,
@@ -133,6 +133,6 @@
   "schema": 1,
   "tokens": {
     "max_fragment": 22268,
-    "total": 733981
+    "total": 757559
   }
 }

@@ -30,6 +30,7 @@ normativeValues:
     source: BR-integrity.agent-autonomy-boundary
 tbd:
 - TBD-gate-policy-authority
+- TBD-covsecurity1
 quality:
   characteristic: security
   subcharacteristic: security

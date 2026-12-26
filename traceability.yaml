@@ -5,7 +5,7 @@ source:
   counts:
     us: 119
     uc: 76
-    requirements: 320
+    requirements: 321
 relation_types:
 - derives
 - refines
@@ -5166,6 +5166,14 @@ relations:
   to:
     id: TC-git.branches.switch-rollback
     path: specs/qa/TC-git.branches.switch-rollback.feature
+- type: verified-by
+  status: approved
+  from:
+    id: REQ-FR-process.workflow.e2e-testing
+    path: specs/fun-req/REQ-FR-process.workflow.e2e-testing.yaml
+  to:
+    id: TC-platform.mvp.demo-chain
+    path: specs/qa/TC-platform.mvp.demo-chain.feature
 - type: verified-by
   status: approved
   from:

@@ -990,9 +990,16 @@ paths:
         required: true
         schema:
           type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
       responses:
         '204':
           description: Saved query deleted
+        '400':
+          $ref: '#/components/responses/400Response'
         '401':
           $ref: '#/components/responses/401Response'
         '403':
@@ -2019,9 +2026,64 @@ paths:
               schema:
                 type: array
                 items:
-                  type: object
+                  $ref: '#/components/schemas/PublishedOntology'
         '404':
           $ref: '#/components/responses/404Response'
+  /authors/{handle}/ontologies:
+    put:
+      summary: Register an author profile ontology link (Maintainer+)
+      operationId: upsertAuthorOntology
+      tags:
+      - Social
+      parameters:
+      - name: handle
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - project_id
+              - ontology_id
+              - name
+              properties:
+                project_id:
+                  type: string
+                ontology_id:
+                  type: string
+                name:
+                  type: string
+                description:
+                  type: string
+                visibility:
+                  type: string
+                  enum:
+                  - public
+                  - private
+                release_count:
+                  type: integer
+      responses:
+        '200':
+          description: Author ontology link
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublishedOntology'
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+      security:
+      - bearerAuth: []
   /authors/{handle}/sponsorship_tiers:
     get:
       summary: List sponsorship tiers for an author
@@ -4608,6 +4670,8 @@ paths:
       responses:
         '204':
           description: Branch deleted
+        '400':
+          $ref: '#/components/responses/400Response'
         '401':
           $ref: '#/components/responses/401Response'
         '403':
@@ -5046,6 +5110,11 @@ paths:
         required: true
         schema:
           type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
       requestBody:
         required: true
         content:
@@ -5058,6 +5127,8 @@ paths:
       responses:
         '204':
           description: Branch deleted
+        '400':
+          $ref: '#/components/responses/400Response'
         '401':
           $ref: '#/components/responses/401Response'
         '403':
@@ -5232,6 +5303,133 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/ModifiedTriple'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+      security:
+      - bearerAuth: []
+  /projects/{id}/repository/entities/{entityId}/history:
+    get:
+      summary: Get entity history
+      operationId: getProjectEntityHistory
+      tags:
+      - Versioning
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: entityId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: ref
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Entity history entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    commitId:
+                      type: string
+                    authorName:
+                      type: string
+                    message:
+                      type: string
+                    createdAt:
+                      type: string
+                      format: date-time
+                    changeType:
+                      type: string
+                    changes:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          entityId:
+                            type: string
+                          entityType:
+                            type: string
+                          entityLabel:
+                            type: string
+                          changeType:
+                            type: string
+                          field:
+                            type: string
+                          oldValue:
+                            type:
+                            - string
+                            - 'null'
+                          newValue:
+                            type:
+                            - string
+                            - 'null'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+      security:
+      - bearerAuth: []
+  /projects/{id}/repository/entities/{entityId}/blame:
+    get:
+      summary: Get entity blame
+      operationId: getProjectEntityBlame
+      tags:
+      - Versioning
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: entityId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: ref
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Entity blame entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    entityId:
+                      type: string
+                    axiomId:
+                      type: string
+                    commitId:
+                      type: string
+                    authorName:
+                      type: string
+                    message:
+                      type: string
+                    createdAt:
+                      type: string
+                      format: date-time
         '401':
           $ref: '#/components/responses/401Response'
         '403':
@@ -5451,7 +5649,7 @@ paths:
       operationId: mergeMergeRequest
       tags:
       - Merge Requests
-      description: Merges the merge request. Machine principals are always denied (merge:self is forbidden); human Maintainer+ approval is required.
+      description: Merges the merge request. Machine principals are always denied (merge:self is forbidden); human Maintainer+ approval is required. Requires Idempotency-Key; approvals >= required_approvals and checks_status=passed are enforced server-side.
       parameters:
       - name: id
         in: path
@@ -5460,6 +5658,11 @@ paths:
           type: string
       - name: iid
         in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
         required: true
         schema:
           type: string
@@ -5476,8 +5679,10 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MergeRequest'
+        '400':
+          $ref: '#/components/responses/400Response'
         '409':
-          description: Merge conflict (VER-MERGE-CONFLICT)
+          description: Merge conflict (VER-MERGE-CONFLICT) or precondition failed (VER-MERGE-PRECONDITION-FAILED)
           content:
             application/json:
               schema:
@@ -5924,6 +6129,141 @@ paths:
       x-vedo-deprecation-headers:
         Deprecation: 'true'
         Sunset: Sat, 01 Aug 2026 00:00:00 GMT
+  /documents/extract:
+    post:
+      summary: Extract ontology candidates from an uploaded document
+      operationId: extractDocumentViaDocuments
+      tags:
+      - AI
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                ontology_id:
+                  type: string
+              required:
+              - file
+      responses:
+        '200':
+          description: Extraction preview
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+      security:
+      - bearerAuth: []
+  /documents/apply:
+    post:
+      summary: Apply a validated extraction sequence
+      operationId: applyExtractionSequence
+      tags:
+      - AI
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ontology_id:
+                  type: string
+                branch_id:
+                  type: string
+                steps:
+                  type: array
+                  items:
+                    type: object
+                commit_message:
+                  type: string
+              required:
+              - ontology_id
+              - steps
+      responses:
+        '200':
+          description: Apply result
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+      security:
+      - bearerAuth: []
+  /documents/validate:
+    post:
+      summary: Validate an extraction sequence without applying it
+      operationId: validateExtractionSequence
+      tags:
+      - AI
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                sequence_json:
+                  type: string
+              required:
+              - sequence_json
+      responses:
+        '200':
+          description: Validation result
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+      security:
+      - bearerAuth: []
+  /branches/{id}:
+    get:
+      summary: Get a branch by object id
+      operationId: getBranchObject
+      tags:
+      - Versioning
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Branch
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+      security:
+      - bearerAuth: []
   /ontologies/{id}/documents/extract:
     post:
       summary: Extract ontology candidates from a document
@@ -6273,29 +6613,49 @@ paths:
       operationId: listOntologyComments
       tags:
       - Comments
+      description: 'Accepts a project id, paired ontology id or slug and resolves it to the canonical ontology id so each logical thread is returned once. Deprecated legacy surface: responses carry `Deprecation: true` and `Sunset: Sat, 01 Aug 2026 00:00:00 GMT` headers; migrate to `/projects/{id}/comments`.'
       parameters:
       - name: id
         in: path
         required: true
         schema:
           type: string
+      - name: entity_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
       responses:
         '200':
           description: Comments
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  type: object
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
         '401':
           $ref: '#/components/responses/401Response'
         '403':
           $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
       security:
       - bearerAuth: []
       deprecated: true
-      description: 'Deprecated legacy surface: responses carry `Deprecation: true` and `Sunset: Sat, 01 Aug 2026 00:00:00 GMT` headers; migrate to `/projects/{id}/repository/*`.'
       x-vedo-deprecation-headers:
         Deprecation: 'true'
         Sunset: Sat, 01 Aug 2026 00:00:00 GMT
@@ -6304,6 +6664,7 @@ paths:
       operationId: createOntologyComment
       tags:
       - Comments
+      description: 'Accepts a project id, paired ontology id or slug and stores the comment under the canonical ontology id. Deprecated legacy surface: responses carry `Deprecation: true` and `Sunset: Sat, 01 Aug 2026 00:00:00 GMT` headers; migrate to `/projects/{id}/comments`.'
       parameters:
       - name: id
         in: path
@@ -6317,13 +6678,21 @@ paths:
             schema:
               type: object
               properties:
-                body:
-                  type: string
                 entity_id:
+                  type: string
+                entity_type:
+                  type: string
+                  enum:
+                  - class
+                  - property
+                  - individual
+                body:
                   type: string
                 parent_id:
                   type: string
               required:
+              - entity_id
+              - entity_type
               - body
       responses:
         '201':
@@ -6338,19 +6707,121 @@ paths:
           $ref: '#/components/responses/401Response'
         '403':
           $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
       security:
       - bearerAuth: []
       deprecated: true
-      description: 'Deprecated legacy surface: responses carry `Deprecation: true` and `Sunset: Sat, 01 Aug 2026 00:00:00 GMT` headers; migrate to `/projects/{id}/repository/*`.'
       x-vedo-deprecation-headers:
         Deprecation: 'true'
         Sunset: Sat, 01 Aug 2026 00:00:00 GMT
+  /projects/{id}/comments:
+    get:
+      summary: List project comments
+      operationId: listProjectComments
+      tags:
+      - Comments
+      description: 'Project-scoped comment listing. Accepts a project id or its paired ontology id and resolves to the canonical ontology id so each logical thread is returned once.'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: entity_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Comments
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+      security:
+      - bearerAuth: []
+    post:
+      summary: Create project comment
+      operationId: createProjectComment
+      tags:
+      - Comments
+      description: 'Creates a comment under the canonical ontology id paired with the project.'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                entity_id:
+                  type: string
+                entity_type:
+                  type: string
+                  enum:
+                  - class
+                  - property
+                  - individual
+                body:
+                  type: string
+                parent_id:
+                  type: string
+              required:
+              - entity_id
+              - entity_type
+              - body
+      responses:
+        '201':
+          description: Comment created
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/400Response'
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+      security:
+      - bearerAuth: []
   /comments/count:
     get:
       summary: Count comments
       operationId: countComments
       tags:
       - Comments
+      description: 'When ontology_id is supplied it accepts a project id or paired ontology id and resolves to the canonical ontology id, so project and ontology queries return the same count.'
       parameters:
       - name: ontology_id
         in: query
@@ -6373,6 +6844,8 @@ paths:
           $ref: '#/components/responses/401Response'
         '403':
           $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
       security:
       - bearerAuth: []
   /ontologies/{id}/validate:
@@ -7819,6 +8292,33 @@ components:
         trace_id:
           type: string
         duration_ms:
+          type: integer
+    PublishedOntology:
+      type: object
+      required:
+      - id
+      - project_id
+      - ontology_id
+      - name
+      - visibility
+      properties:
+        id:
+          type: string
+          description: Project identifier (mirrors project_id for compatibility)
+        project_id:
+          type: string
+        ontology_id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        visibility:
+          type: string
+          enum:
+          - public
+          - private
+        release_count:
           type: integer
   securitySchemes:
     bearerAuth:

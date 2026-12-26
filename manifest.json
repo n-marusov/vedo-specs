@@ -2,9 +2,9 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 681,
+    "artifacts": 682,
     "contracts": 11,
-    "registrations": 293,
+    "registrations": 324,
     "ADR": 133,
     "BR": 14,
     "C4": 1,
@@ -12,7 +12,7 @@
     "FR": 164,
     "GATES": 1,
     "NFR": 157,
-    "TC": 7,
+    "TC": 8,
     "THREAT": 4,
     "UC": 76,
     "US": 119
@@ -3213,7 +3213,7 @@
       "id": "REQ-FR-infra.platform.byo-llm-provider",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-infra.platform.byo-llm-provider.yaml",
-      "sha256": "c2b674bd7e60ca60157d429b90c2509f27ba483bdbe75d5a01d27133858e62ff",
+      "sha256": "c0088d6df707571b8a2c7be85cbeb2d653d21f67805c0ccf515565b20792c1de",
       "title": "Подключение LLM-провайдера пользователем или организацией (BYO LLM)",
       "status": "approved",
       "maturity": "to be",
@@ -6892,7 +6892,7 @@
       "id": "REQ-NFR-security.security.byo-llm-endpoint",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-security.security.byo-llm-endpoint.yaml",
-      "sha256": "7d59e8d643856c6c6e9006b4e0813104fa22e90e9259964a6b29d1e2c5c1d371",
+      "sha256": "b5c4ddb1318be5596cee91781eca1dcecd6226e12f669df127a3f645cf42d187",
       "title": "Ограничения безопасности пользовательского LLM endpoint (BYO)",
       "status": "approved",
       "maturity": "to be",
@@ -6916,7 +6916,7 @@
       "id": "REQ-NFR-security.security.deterministic-gate",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-security.security.deterministic-gate.yaml",
-      "sha256": "682bde4e762cbeeb4a5419e5011998bf70c086dfd3e80f17b5d2609a97ba6056",
+      "sha256": "d077e823b284b7dda35c31aba0f6b8994d59474591db936588947ab5a4cb6de3",
       "title": "Детерминированный гейт выполняет только структурную проверку и фиксирует отдельную identity в аудите",
       "status": "proposed",
       "maturity": "to be",
@@ -7264,7 +7264,7 @@
       "id": "REQ-NFR-stack.maintainability.documentation-tool",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-stack.maintainability.documentation-tool.yaml",
-      "sha256": "e90a5f23c629261680fd2bec3edfc18d02deef3f096a7fece00c04d49e4dd9df",
+      "sha256": "8288d6cf674bd30b319a2baf67458d9bb471fcb5baba5c665fc1664166c4401d",
       "title": "Определить инструмент, сборку и способ доставки документации VEDO Core.",
       "status": "approved",
       "maturity": "as is",
@@ -7555,6 +7555,22 @@
         "REQ-FR-data.model.versioning",
         "US-git.branches.create-switch",
         "VF1"
+      ]
+    },
+    {
+      "id": "TC-platform.mvp.demo-chain",
+      "type": "TC",
+      "path": "specs/qa/TC-platform.mvp.demo-chain.feature",
+      "sha256": "f6e452103aaebb55e3a566d802c3b2e2439ed1045862c88ee64f19307b1a4fdd",
+      "title": "Сквозная демо-цепочка MVP на реальном стеке",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P0",
+      "sources": [
+        "P0",
+        "REQ-FR-process.workflow.e2e-testing",
+        "US-io.document.preview-sequence",
+        "US-projects.lifecycle.fork"
       ]
     },
     {
@@ -10854,7 +10870,7 @@
       "id": "contract-vedo-rest",
       "type": "CONTRACT",
       "path": "specs/contracts/rest/vedo-api.openapi.yaml",
-      "sha256": "2324294b987e45a9c27c00112b107d5aeae8b08db27beda7e6ad6a95c9ed7290",
+      "sha256": "514618c2c7dd87382ced641e8df96d5cf8a3f0a43611de803952a3bc3dd9ee95",
       "title": "VEDO Core REST API",
       "status": "implemented"
     }
@@ -11110,14 +11126,14 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Реестр прецедентов и матрица US→UC расходятся с файлами",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-044",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Данные dev-окружения в in-memory хранилищах теряются при рестарте",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-045",
@@ -11145,146 +11161,363 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Комментарии дублируются под project.id и ontology_id",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-049",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Профили авторов ссылаются на несуществующие demo-онтологии",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-050",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Workspace и Overview показывают UUID проекта вместо имени",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-051",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Хлебные крошки Members и Merge requests без уровня проекта",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-052",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Синие поверхности графа с низкоконтрастным текстом",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-053",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Hover активной вкладки вида снижает контраст текста до 2.77:1",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-054",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Тулбар и контролы графа: «Таблица», дублированный зум, доступность",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-055",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Правая панель свойств: вложенная прокрутка и обрезание контента",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-056",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "ABox bulk toolbar обрезает кнопки массовых действий",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-057",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Инспектор свойств недоступен на ширине 1024–1280px",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-058",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Workspace на 375px: дубль «Иерархия классов», тесный тулбар графа",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-059",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Диалоги создания сущностей: подписи не связаны с текстовыми полями",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-060",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Вкладка «История» дублирует заголовок и вкладки сущности",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-061",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Endpoint истории сущности 404, панель показывает сырую ошибку",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-062",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Список ревизий показывает сырые UUID коммитов",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-063",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Даты, статусы и типы в сыром/английском формате",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-064",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Overview противоречит страницам Validation и Merge requests",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-065",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Боковая навигация: переносы, дубли и активный пункт вне экрана",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-066",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Центральная панель иерархии пуста, карточка класса прижата к краю",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-067",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Мелкие цели: чекбокс индивида 12×12 и ссылки высотой 18px",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-068",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Validation: дублируется CTA «Запустить валидацию»",
+      "status": "fixed"
+    },
+    {
+      "id": "KI-069",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Создание класса/свойства/индивида в Workspace падает с 422",
+      "status": "open"
+    },
+    {
+      "id": "KI-070",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Ошибки useErrorPresentation не отображаются в интерфейсе",
+      "status": "open"
+    },
+    {
+      "id": "KI-071",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Сохранение черновика Workspace: PUT /draft возвращает 404",
+      "status": "open"
+    },
+    {
+      "id": "KI-072",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Редактирование и удаление классов/свойств и значений индивидов отсутствуют в GUI",
+      "status": "open"
+    },
+    {
+      "id": "KI-073",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Drag-and-drop иерархии классов не сохраняется",
+      "status": "open"
+    },
+    {
+      "id": "KI-074",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "CreateClassDialog: родитель ограничен owl:Thing / none",
+      "status": "open"
+    },
+    {
+      "id": "KI-075",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "SPARQL endpoint игнорирует ontologyId и смешивает данные онтологий",
+      "status": "open"
+    },
+    {
+      "id": "KI-076",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Штатные SPARQL-запросы отклоняются, ошибка неинформативна",
+      "status": "open"
+    },
+    {
+      "id": "KI-077",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Форк демо-проекта недоступен: пустой quick start и 404",
+      "status": "open"
+    },
+    {
+      "id": "KI-078",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Палитра команд не фильтрует результаты поиска",
+      "status": "open"
+    },
+    {
+      "id": "KI-079",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Проектные команды палитры доступны без контекста проекта",
+      "status": "open"
+    },
+    {
+      "id": "KI-080",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Входящие: пункты не ведут к целевым объектам",
+      "status": "open"
+    },
+    {
+      "id": "KI-081",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Страница комментариев недоступна без query-параметра проекта",
+      "status": "open"
+    },
+    {
+      "id": "KI-082",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Group detail: проектная навигация с groupId, группа недостижима из списка",
+      "status": "open"
+    },
+    {
+      "id": "KI-083",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Участники: нельзя добавить участника; роли Maintainer/Developer показаны как «Наблюдатель»",
+      "status": "open"
+    },
+    {
+      "id": "KI-084",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Ветки: нет создания/переключения, все ветки «default», вкладка «Активные» пуста",
+      "status": "open"
+    },
+    {
+      "id": "KI-085",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Сравнение ревизий: нельзя выбрать базу и цель",
+      "status": "open"
+    },
+    {
+      "id": "KI-086",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Граф репозитория: endpoint 404",
+      "status": "open"
+    },
+    {
+      "id": "KI-087",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "В таблице коммитов Versioning автор виден только как инициалы",
+      "status": "open"
+    },
+    {
+      "id": "KI-088",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Необратимые действия выполняются без подтверждения",
+      "status": "open"
+    },
+    {
+      "id": "KI-089",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Deployments: дублированный фильтр и строки с UUID/user-123",
+      "status": "open"
+    },
+    {
+      "id": "KI-090",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Merge requests: вкладка «Поиск» не ищет, фильтр не соответствует содержимому",
+      "status": "open"
+    },
+    {
+      "id": "KI-091",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Лента коммитов /commits — статическая заглушка без фильтров и сравнения",
+      "status": "open"
+    },
+    {
+      "id": "KI-092",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "SHACL Rule Builder: тупиковое пустое состояние и нет точки входа",
+      "status": "open"
+    },
+    {
+      "id": "KI-093",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Overview: чек-лист «Создайте первый класс» не учитывает классы",
+      "status": "open"
+    },
+    {
+      "id": "KI-094",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Неполная локализация оболочки: английские подписи в русском UI и наоборот",
+      "status": "open"
+    },
+    {
+      "id": "KI-095",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Неверная плюрализация счётчика во Входящих («элемент(ов)»)",
+      "status": "open"
+    },
+    {
+      "id": "KI-096",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Публичный просмотр демо-онтологии статичен, «All demos» на английском",
+      "status": "open"
+    },
+    {
+      "id": "KI-097",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Профиль автора: онтологии не кликабельны, заголовок и описание слиты",
+      "status": "open"
+    },
+    {
+      "id": "KI-098",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Отсутствуют GUI-экраны для части US (support, admin, account, annotations)",
+      "status": "open"
+    },
+    {
+      "id": "KI-099",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Releases: один релиз показан двумя карточками и техническим сообщением",
       "status": "open"
     },
     {

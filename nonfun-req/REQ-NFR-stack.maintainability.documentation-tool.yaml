@@ -11,7 +11,8 @@ summary: Использовать Antora для единого сайта док
 topics:
 - stack
 normativeValues: []
-tbd: []
+tbd:
+- TBD-covstack1
 quality:
   characteristic: maintainability
   subcharacteristic: maintainability

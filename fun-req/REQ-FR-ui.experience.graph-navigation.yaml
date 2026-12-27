@@ -22,6 +22,12 @@ keyFacts:
 - id: F4
   fact: '| 2D | < 1000 nodes | 60 |'
   source: REQ-USR.UI.graph-navigation
+- id: F5
+  fact: 'Граф TBox отображает связи subClassOf (сплошная линия --primary) и object properties domain → range (пунктирная линия --status-warning); граф ABox отображает связи rdf:type и referenceValues индивидов.'
+  source: REQ-USR.UI.graph-navigation
+- id: F6
+  fact: 'Рёбра графа используют семантические токены с контрастом к фону в светлой и тёмной темах; связь отображается только если оба её конца видимы после фильтрации по типу и глубине, а статус-бар показывает visible/total для узлов и связей.'
+  source: REQ-USR.UI.graph-navigation
 tbd:
 - TBD-process3
 - TBD-trace
@@ -52,3 +58,11 @@ acceptanceCriteria:
   given: система доступна и настроена согласно vision.md §2.7
   when: '| 2D | < 1000 nodes | 60 |'
   then: критерий выполнен и подтверждён проверкой
+- id: AC-5
+  given: онтология содержит подкласс, object property domain → range и индивида со ссылкой referenceValues
+  when: пользователь открывает вкладки "Граф TBox" и "Граф ABox"
+  then: отображаются связи subClassOf, object property, rdf:type и referenceValues, а статус-бар показывает visible/total узлов и связей
+- id: AC-6
+  given: открыт граф онтологии в светлой и тёмной теме
+  when: пользователь применяет фильтр по типу или глубине
+  then: рёбра остаются контрастными к фону, а связи со скрытым концом не отображаются

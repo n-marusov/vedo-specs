@@ -2340,6 +2340,14 @@ relations:
     id: UC-org.projects.manage-project-lifecycle
     path: specs/use-cases/UC-org.projects.manage-project-lifecycle.puml
   to:
+    id: REQ-FR-ui.experience.project-breadcrumb-origin
+    path: specs/fun-req/REQ-FR-ui.experience.project-breadcrumb-origin.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-org.projects.manage-project-lifecycle
+    path: specs/use-cases/UC-org.projects.manage-project-lifecycle.puml
+  to:
     id: REQ-FR-ui.experience.ontology-overview
     path: specs/fun-req/REQ-FR-ui.experience.ontology-overview.yaml
 - type: refines
@@ -5275,6 +5283,8 @@ legacy:
     validates: 453
     verifiedBy: 117
   verifiedBy:
+  - requirement: REQ-FR-ui.experience.project-breadcrumb-origin
+    test_path: apps/services/frontend/src/__tests__/ProjectContext.spec.ts
   - requirement: REQ-FR-api.contract.class-hierarchy-accuracy
     test_path: apps/services/ontology-service/tests/class_integration_test.rs
   - requirement: REQ-FR-api.contract.gradual-rollback

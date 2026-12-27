@@ -2,14 +2,14 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 686,
+    "artifacts": 687,
     "contracts": 11,
     "registrations": 324,
     "ADR": 133,
     "BR": 14,
     "C4": 1,
     "DOMAIN": 5,
-    "FR": 166,
+    "FR": 167,
     "GATES": 1,
     "NFR": 158,
     "TC": 8,
@@ -4219,7 +4219,7 @@
       "id": "REQ-FR-ui.experience.graph-navigation",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.graph-navigation.yaml",
-      "sha256": "3ab10001bb5017cd4e3c6c1959cd2cafe7e709b15f379ac1de31337e8d982df1",
+      "sha256": "0c672cabe41654e72cbb9eba747cb28299ee0aba4dd6398fe9d05f0543b3fdb4",
       "title": "Визуализация и навигация по онтологии: интерактивное дерево классов, поиск, фильтрация, просмотр связей и графа.",
       "status": "approved",
       "maturity": "as is",
@@ -4424,6 +4424,26 @@
         "REQ-FR-ui.experience.usability-metrics",
         "REQ-FR-ui.experience.validation-feedback",
         "VF1.3",
+        "VF17"
+      ]
+    },
+    {
+      "id": "REQ-FR-ui.experience.project-breadcrumb-origin",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.project-breadcrumb-origin.yaml",
+      "sha256": "b652074db404cd1781d47223a550555c40d8a30f7f9dafed707ce586169c71be",
+      "title": "Хлебные крошки проекта отражают фактический путь пользователя к проекту: из группы — Рабочее пространство → Группы → группа → проект, из списка проектов — Рабочее пространство → Пр",
+      "status": "approved",
+      "maturity": "as is",
+      "priority": "P1",
+      "topics": [
+        "navigation",
+        "projects",
+        "ui"
+      ],
+      "sources": [
+        "REQ-FR-org.organization.group-dashboard-navigation",
+        "REQ-FR-ui.experience.ontology-overview",
         "VF17"
       ]
     },
@@ -7503,7 +7523,7 @@
       "id": "REQ-NFR-ui.usability.style-unification",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-ui.usability.style-unification.yaml",
-      "sha256": "a16b15f11daca68c527e7b2c71a7dcd6bdd5a64bc8f874212dd157f4144ee097",
+      "sha256": "cb3a183145415ab45149479cf09783748c856ebad4845c769747ea28250d8c21",
       "title": "Единый стиль всех страниц и форм через общие UI-примитивы и дизайн-токены.",
       "status": "approved",
       "maturity": "as is",
@@ -7573,7 +7593,7 @@
       "id": "TC-browse.graph.view",
       "type": "TC",
       "path": "specs/qa/TC-browse.graph.view.feature",
-      "sha256": "ff8b4497b990bc9c529cde2c768b6db7694969c5d5b01d854716a7e56b4ce7b5",
+      "sha256": "8b8d12b8f939857996e3eb13bc53317501a3010c65954d9e2c6c94b01ed26061",
       "title": "Визуализация графа онтологии",
       "status": null,
       "maturity": "as is",
@@ -8109,7 +8129,7 @@
       "id": "UC-browse.tree.view-ontology-tree-and-graph",
       "type": "UC",
       "path": "specs/use-cases/UC-browse.tree.view-ontology-tree-and-graph.puml",
-      "sha256": "41c0046e3e444c9d08c0815785d739f8c809f65d39a0a3b8ad667cf99739c1b3",
+      "sha256": "21a816b75c611dea6371d8e8b18fcf63d07eca5168b806e569ccf49597a651cb",
       "title": "UC-browse.tree.view-ontology-tree-and-graph: Просматривать онтологию",
       "status": null,
       "maturity": "as is",
@@ -9762,7 +9782,7 @@
       "id": "US-browse.tree.graph-view",
       "type": "US",
       "path": "specs/user-stories/US-browse.tree.graph-view.feature",
-      "sha256": "06df11a03e28149f86a1ab41ac73c39a3736e2b8d82cd6e65d91a93afc659764",
+      "sha256": "94f1d4d1e2486073e30b11c252aa9880342c46aa23b9e2c6f8c2f2ff36c840e7",
       "title": "Просмотр онтологии в виде дерева и графа",
       "status": null,
       "maturity": "to be",
@@ -10882,7 +10902,7 @@
       "id": "contract-grpc-ai-orchestration",
       "type": "CONTRACT",
       "path": "apps/shared/proto/ai-orchestration/v1/ai_orchestration.proto",
-      "sha256": "bb96d7b47241f888959fe28d0a992d3460b9d6ba81019016409bf5a8c8d56520",
+      "sha256": "3898a84e9ca71ea01f856ad848aedecf4377c5482ae730c4698e07667d775a19",
       "title": "AIOrchestrationService gRPC contract",
       "status": "implemented"
     },
@@ -10898,7 +10918,7 @@
       "id": "contract-grpc-commenting",
       "type": "CONTRACT",
       "path": "apps/shared/proto/commenting/v1/commenting.proto",
-      "sha256": "0078e6af71eae70b384197b8a795166445580de10fa178427cf242702d6e5420",
+      "sha256": "77c9d33727362ab55078ee34fbd586b07c769cdc550a6a4c52b3694d2ae45e85",
       "title": "CommentingService gRPC contract",
       "status": "implemented"
     },
@@ -10906,7 +10926,7 @@
       "id": "contract-grpc-ontology",
       "type": "CONTRACT",
       "path": "apps/shared/proto/ontology/v1/ontology.proto",
-      "sha256": "fb021b46895784259509709053b4c13a34f8dfabd9a0c1a4c8c16691b97d3110",
+      "sha256": "fb5d8460bd40df67057d24ca611009db02779838a43608d3d36fda914d16f12c",
       "title": "OntologyService gRPC contract",
       "status": "implemented"
     },
@@ -10922,7 +10942,7 @@
       "id": "contract-grpc-public-browse",
       "type": "CONTRACT",
       "path": "apps/shared/proto/public_browse/v1/public_browse.proto",
-      "sha256": "981b55cd3af27214c3f288fad198c51155899283fbebd033db14c125df1380f9",
+      "sha256": "7be629377e98b88e84832e552cb60362efd9da69cdc470a3492fcb17cb82fca6",
       "title": "PublicBrowseService gRPC contract",
       "status": "implemented"
     },
@@ -10938,7 +10958,7 @@
       "id": "contract-grpc-versioning",
       "type": "CONTRACT",
       "path": "apps/shared/proto/versioning/v1/versioning.proto",
-      "sha256": "e7c1d4e1543ce3296cda99a3927de6e5ed766bbdba3e2050b845b19d938ac5a2",
+      "sha256": "dd3755948730624e733d230cc4e03bb520d8e4e64498b0c94db7ccbd426d65ac",
       "title": "VersioningService gRPC contract",
       "status": "implemented"
     },

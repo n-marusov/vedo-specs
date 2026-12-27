@@ -20,9 +20,9 @@ topics:
 normativeValues:
 - id: NV1
   metric: Покрытие общими UI-примитивами
-  target: "100% страниц и форм используют общие классы .ui-card/.ui-form/.ui-field/.ui-input/.ui-select/.ui-textarea/.ui-btn-* или UI-kit компоненты"
+  target: "100% страниц и форм используют общие классы .ui-card/.ui-form/.ui-field/.ui-input/.ui-select/.ui-textarea/.ui-btn-*/.ui-list-* или UI-kit компоненты и ListPagePanel"
   phase: as is
-  current: "Введён общий слой src/styles/unification.css; ключевые формы и фильтры переведены на него"
+  current: "Введён общий слой src/styles/unification.css; ключевые формы, фильтры и каталоги Projects/Groups переведены на него"
   source: ADR-DES.UI.design-system-contract
 - id: NV2
   metric: Единые контролы ввода
@@ -48,6 +48,12 @@ normativeValues:
   phase: as is
   current: "Единые контролы сохраняют focus-visible, disabled и error-состояния в обеих темах"
   source: REQ-NFR-ui.usability.accessibility
+- id: NV6
+  metric: Единый визуальный паттерн списочных страниц
+  target: "Списочные страницы (Projects, Groups, Members, Versioning, Merge Requests, Deployments, Releases, Group Detail, Inbox, Comments, Issues, Search, Recent Commits) используют общий ListPagePanel: одну панель с вкладками, toolbar поиска/фильтров/сортировки, строки-разделители и единые row-компоненты без отдельных карточек"
+  phase: as is
+  current: "Ключевые списочные страницы переведены на ListPagePanel и .ui-list-panel/.ui-list-tab/.ui-list-toolbar/.ui-list-row/.ui-table-*"
+  source: ADR-DES.UI.design-system-contract
 tbd: []
 quality:
   characteristic: usability
@@ -92,3 +98,7 @@ acceptanceCriteria:
   metric: a11y-form-states
   target: "Ошибки и подсказки связаны с полями; focus-visible и disabled различимы в dark/light; touch targets ≥ 44 px"
   verification: "pnpm design:validate (token-contrast, token-lint) и Playwright e2e/визуальная проверка"
+- id: AC-5
+  metric: list-page-pattern
+  target: "Списочные страницы (Projects, Groups, Members, Versioning, Merge Requests, Deployments, Releases, Group Detail, Inbox, Comments, Issues, Search, Recent Commits) визуально следуют одному GitLab-подобному паттерну: вкладки, toolbar, список строк внутри одной панели; строки используют общий ui-list-row/ui-table-row без разрозненных карточек"
+  verification: "Визуальная проверка ключевых страниц в dark/light; unit/e2e проверки наличия .ui-list-panel и .ui-list-row"

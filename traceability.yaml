@@ -5671,5 +5671,105 @@ legacy:
     test_path: apps/services/ontology-service/src/annotations.rs
   - requirement: ADR-DES.SECURITY.agent-autonomy-boundary
     test_path: apps/services/ontology-service/src/annotations.rs
+  - requirement: REQ-FR-ui.experience.graph-navigation
+    test_path: apps/services/frontend/src/__tests__/ClassTreeAccessibility.spec.ts
+  - requirement: REQ-NFR-ui.usability.style-unification
+    test_path: apps/services/frontend/src/__tests__/ClassTreeAccessibility.spec.ts
+  - requirement: REQ-NFR-ui.usability.design-system-consistency
+    test_path: apps/services/frontend/src/__tests__/ClassTreeAccessibility.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/CreateClassDialog.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/PropertyPanel.spec.ts
+  - requirement: REQ-NFR-ui.usability.style-unification
+    test_path: apps/services/frontend/src/__tests__/PropertyPanel.spec.ts
+  - requirement: REQ-NFR-ui.usability.design-system-consistency
+    test_path: apps/services/frontend/src/__tests__/PropertyPanel.spec.ts
+  - requirement: REQ-FR-ui.experience.graph-navigation
+    test_path: apps/services/frontend/src/__tests__/GraphVisualizationAccessibility.spec.ts
+  - requirement: REQ-NFR-ui.usability.style-unification
+    test_path: apps/services/frontend/src/__tests__/GraphVisualizationAccessibility.spec.ts
+  - requirement: REQ-NFR-ui.usability.design-system-consistency
+    test_path: apps/services/frontend/src/__tests__/GraphVisualizationAccessibility.spec.ts
+  - requirement: REQ-FR-ui.experience.graph-navigation
+    test_path: apps/services/frontend/src/__tests__/Graph3DCanvas.spec.ts
+  - requirement: REQ-NFR-infra.maintainability.client-environment-support
+    test_path: apps/services/frontend/src/__tests__/Graph3DCanvas.spec.ts
+  - requirement: REQ-FR-ui.experience.graph-navigation
+    test_path: apps/services/frontend/src/__tests__/graphLayout.spec.ts
+  - requirement: REQ-NFR-ui.usability.design-system-consistency
+    test_path: apps/services/frontend/src/__tests__/graphLayout.spec.ts
+  - requirement: REQ-FR-ui.experience.graph-navigation
+    test_path: apps/services/frontend/src/__tests__/graphNeighborhood.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/OntologyToolbar.spec.ts
+  - requirement: REQ-NFR-ui.usability.style-unification
+    test_path: apps/services/frontend/src/__tests__/OntologyToolbar.spec.ts
+  - requirement: REQ-FR-ui.experience.abox-editor
+    test_path: apps/services/frontend/src/__tests__/AboxBulkToolbar.spec.ts
+  - requirement: REQ-NFR-ui.usability.style-unification
+    test_path: apps/services/frontend/src/__tests__/AboxBulkToolbar.spec.ts
+  - requirement: REQ-FR-ui.experience.abox-editor
+    test_path: apps/services/frontend/src/__tests__/AboxObjectsToolbar.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/AboxObjectsToolbar.spec.ts
+  - requirement: REQ-NFR-ui.usability.style-unification
+    test_path: apps/services/frontend/src/__tests__/AboxObjectsToolbar.spec.ts
+  - requirement: REQ-FR-ui.experience.tbox-editor
+    test_path: apps/services/frontend/src/__tests__/WorkspaceResponsive.spec.ts
+  - requirement: REQ-FR-ui.experience.abox-editor
+    test_path: apps/services/frontend/src/__tests__/WorkspaceResponsive.spec.ts
+  - requirement: REQ-FR-ui.experience.graph-navigation
+    test_path: apps/services/frontend/src/__tests__/WorkspaceResponsive.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/WorkspaceResponsive.spec.ts
+  - requirement: REQ-NFR-ui.usability.style-unification
+    test_path: apps/services/frontend/src/__tests__/WorkspaceResponsive.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/WorkspaceResizeHandle.spec.ts
+  - requirement: REQ-NFR-ui.usability.design-system-consistency
+    test_path: apps/services/frontend/src/__tests__/WorkspaceResizeHandle.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/OntologyWorkspaceFullscreen.spec.ts
+  - requirement: REQ-NFR-ui.usability.design-system-consistency
+    test_path: apps/services/frontend/src/__tests__/OntologyWorkspaceFullscreen.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/OntologyWorkspaceViews.spec.ts
+  - requirement: REQ-FR-ui.experience.graph-navigation
+    test_path: apps/services/frontend/src/__tests__/OntologyWorkspaceViews.spec.ts
+  - requirement: REQ-FR-ui.experience.abox-editor
+    test_path: apps/services/frontend/src/__tests__/OntologyWorkspaceViews.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/OntologyWorkspaceInspector.spec.ts
+  - requirement: REQ-FR-ui.experience.graph-navigation
+    test_path: apps/services/frontend/src/__tests__/OntologyWorkspaceInspector.spec.ts
+  - requirement: REQ-FR-ui.experience.abox-editor
+    test_path: apps/services/frontend/src/__tests__/OntologyWorkspaceAbox.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/OntologyWorkspaceAbox.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/OntologyWorkspaceAiPanel.spec.ts
+  - requirement: REQ-NFR-ui.usability.design-system-consistency
+    test_path: apps/services/frontend/src/__tests__/OntologyWorkspaceAiPanel.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/specs/gui/flows/abox-crud.spec.ts
+  - requirement: REQ-FR-ui.experience.abox-editor
+    test_path: tests/e2e/specs/gui/flows/abox-crud.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/specs/gui/flows/graph-visualization.spec.ts
+  - requirement: REQ-FR-ui.experience.graph-navigation
+    test_path: tests/e2e/specs/gui/flows/graph-visualization.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/specs/gui/flows/ui-known-issues.spec.ts
+  - requirement: REQ-FR-ui.experience.abox-editor
+    test_path: tests/e2e/specs/gui/flows/remaining-us-acceptance.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/specs/gui/flows/review-workflow.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/specs/gui/flows/workspace-entity-editing.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/specs/gui/flows/ai-completion.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: tests/e2e/specs/gui/flows/ai-property-suggestions.spec.ts
   unresolvedValidates: 74
   reductionReason: TTL links code and test files that are not SDD artifacts; they are preserved in legacy.verifiedBy and not emitted as relations. SDD relations are generated from the corpus by build_traceability.py.

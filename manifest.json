@@ -3544,7 +3544,7 @@
       "id": "REQ-FR-org.organization.project-fork",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-org.organization.project-fork.yaml",
-      "sha256": "83d512bdbbc63562dd7b81a8fc2b83d17e9328322816c360f8cfd69a6aee5427",
+      "sha256": "6fc23302efce8e5ce4cc491ea5642a136e97b51f361b0729d216583bb09515ac",
       "title": "Fork проекта копирует ветки, коммиты и состояние онтологии",
       "status": "approved",
       "maturity": "as is",

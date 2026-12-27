@@ -22,7 +22,7 @@ keyFacts:
 - id: F3
   fact: "При ошибке копирования новый scope удаляется, membership Owner не создаётся, возвращается 503 FORK_COPY_FAILED; при успехе пользователь становится Owner нового Project."
   source: UC-projects.lifecycle.fork
-tbd: []
+tbd: [TBD-covgeneral1]
 source:
   useCase: UC-projects.lifecycle.fork
   userStory: US-projects.lifecycle.fork

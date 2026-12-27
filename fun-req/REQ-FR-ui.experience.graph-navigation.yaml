@@ -11,7 +11,7 @@ topics:
 - ui
 keyFacts:
 - id: F1
-  fact: Показ выбранного класса + его родители + потомки (3 уровня)
+  fact: '2D scope neighborhood: выбранный класс отображается в центре, его родители, потомки и связанные узлы — до выбранной глубины (по умолчанию 3, опции 1/2/3/5/10); 2D scope full показывает полный граф.'
   source: REQ-USR.UI.graph-navigation
 - id: F2
   fact: '| Начальная загрузка (500 nodes) | < 2 sec |'
@@ -28,6 +28,18 @@ keyFacts:
 - id: F6
   fact: 'Рёбра графа используют семантические токены с контрастом к фону в светлой и тёмной темах; связь отображается только если оба её конца видимы после фильтрации по типу и глубине, а статус-бар показывает visible/total для узлов и связей.'
   source: REQ-USR.UI.graph-navigation
+- id: F7
+  fact: '2D scope toggle (graph-scope-toggle): full — полный граф, neighborhood — окрестность выбранного класса; в neighborhood выбранный класс центрируется (centerNodeId), клик/Enter/Space по узлу прогрессивно раскрывает или сворачивает соседей, общие пути остаются видимыми, циклы завершаются, фильтры типа и глубины исключают скрытые концы и рёбра.'
+  source: REQ-USR.UI.graph-navigation
+- id: F8
+  fact: 'ClassTree — классический рекурсивный TreeView с Lucide chevrons и отступом 24 px (без bullet-глифов), ролью tree/treeitem/group, aria-level/aria-expanded/aria-selected на одной фокусируемой строке, roving tabindex и Arrow/Home/End/Enter/Space; toolbar класса содержит create class, favorites filter, tree/list view, expand all, collapse all; дерево классов доступно на desktop во всех режимах центра (Objects/Graph, TBox/ABox, 2D/3D) и в mobile drawer.'
+  source: REQ-USR.UI.graph-navigation
+- id: F9
+  fact: 'GraphVisualization содержит edge legend (subclass_of — сплошная --primary, object_property — пунктир --status-warning, datatype_property — точечная --text-muted), Lucide-иконки узлов, доступный expand/collapse (graph-expand-toggle, aria-pressed, Escape возвращает фокус), переключатель graph-kind-toggle TBox/ABox и graph-view-toggle 2D/3D: 2D по умолчанию, 3D лениво загружается через Three.js и отключается с пояснением graph.webgl_unavailable при отсутствии WebGL.'
+  source: REQ-USR.UI.graph-navigation
+- id: F10
+  fact: '2D layout вычисляется реальным детерминированным движком: Dagre по умолчанию для направленных онтологических графов, Grid и Circular как альтернативы; учитывается centerNodeId, после relayout выполняется fitView; графы >300 видимых узлов считаются в Web Worker с отменой устаревших запросов и fallback на главный поток.'
+  source: REQ-USR.UI.graph-navigation
 tbd:
 - TBD-process3
 - TBD-trace
@@ -43,9 +55,9 @@ description: 'F1: Просмотр графа и навигация | Атриб
   каждое пользовательское свойство в схеме API. Для этого используются контейнеры propertyValues и outgoingEdges/incomingEdges. TBD-req1 Обход связей произвольного типа API должен поддерживать навигацию по исходящим и входящим связям произвольного типа. Клиент может передать ID или тип связи, если хочет ограничить результат конкретным отношением. TBD-req1 Пагинация на основе курсоров Все операции получения списков должны поддерживать пагинацию на основе курсоров: first, after, endCursor, hasNextPage. Offset-пагинация не используется для навигационных списков, потому что она нестабильна при параллельных изменениях графа. TBD-req1 Аналитические запросы Система должна предоставлять отдельный API для аналитических запросов к онтологии, включая сложные фильтры, агрегации и обход графа переменной глубины. Такие сценарии выполняются через SPARQL, а не через GraphQL-навигацию. Нефункциональные требования TBD-req1 Ограничение '
 acceptanceCriteria:
 - id: AC-1
-  given: система доступна и настроена согласно vision.md §2.7
-  when: Показ выбранного класса + его родители + потомки (3 уровня)
-  then: критерий выполнен и подтверждён проверкой
+  given: открыт 2D граф онтологии в режиме neighborhood, выбран класс
+  when: пользователь выбирает класс или меняет глубину окрестности (по умолчанию 3)
+  then: выбранный класс расположен в центре, связанные узлы и рёбра отображаются до выбранной глубины, layout Dagre применяется по умолчанию, после relayout выполняется fitView, а статус-бар показывает visible/total узлов и связей
 - id: AC-2
   given: система доступна и настроена согласно vision.md §2.7
   when: '| Начальная загрузка (500 nodes) | < 2 sec |'
@@ -60,9 +72,33 @@ acceptanceCriteria:
   then: критерий выполнен и подтверждён проверкой
 - id: AC-5
   given: онтология содержит подкласс, object property domain → range и индивида со ссылкой referenceValues
-  when: пользователь открывает вкладки "Граф TBox" и "Граф ABox"
+  when: пользователь переключает центр на Graph и выбирает graph-kind-toggle TBox или ABox
   then: отображаются связи subClassOf, object property, rdf:type и referenceValues, а статус-бар показывает visible/total узлов и связей
 - id: AC-6
   given: открыт граф онтологии в светлой и тёмной теме
   when: пользователь применяет фильтр по типу или глубине
   then: рёбра остаются контрастными к фону, а связи со скрытым концом не отображаются
+- id: AC-7
+  given: открыт Редактор онтологии
+  when: пользователь работает с ClassTree и его toolbar
+  then: дерево классов доступно на desktop во всех режимах центра; toolbar содержит create class, favorites filter, tree/list view, expand/collapse all с доступными именами; TreeView поддерживает произвольную глубину, chevrons, indentation, role=tree/treeitem/group, aria-level/expanded/selected, roving tabindex и Arrow/Home/End/Enter/Space; bullet-глифы отсутствуют
+- id: AC-8
+  given: открыт 2D граф онтологии
+  when: пользователь просматривает граф и переключает graph-kind-toggle TBox/ABox
+  then: отображается edge legend с семантическими стилями, узлы используют Lucide-иконки, graph-expand-toggle меняет размер области без захвата фокуса и возвращает фокус по Escape, переключение TBox/ABox сохраняет фильтры и статус visible/total
+- id: AC-9
+  given: открыт граф онтологии в браузере с поддержкой или без поддержки WebGL
+  when: пользователь переключает graph-view-toggle 2D/3D
+  then: 2D выбран по умолчанию; 3D лениво загружает Graph3DCanvas, сохраняет node-click и semantic token colors; при отсутствии WebGL опция 3D отключена с пояснением graph.webgl_unavailable, а 2D и таблица продолжают работать; при reduced-motion автоанимация 3D отключена
+- id: AC-10
+  given: открыт 2D граф онтологии
+  when: пользователь меняет layout Dagre/Grid/Circular или обновляются видимые узлы/рёбра/глубина/scope
+  then: позиции пересчитываются детерминированным движком без мутации входных массивов, Dagre выбран по умолчанию, centerNodeId удерживает выбранный класс в центре, fitView вызывается после relayout; граф >300 видимых узлов считается в Web Worker с отменой устаревших запросов и fallback на главный поток, укладываясь в бюджет <1 sec
+- id: AC-11
+  given: открыт 2D граф онтологии и выбран класс
+  when: пользователь переключает graph-scope-toggle между full и neighborhood
+  then: в neighborhood отображается окрестность выбранного класса с центрированным корнем и связанными узлами до выбранной глубины, в full — полный граф; при отсутствии выбранного класса показывается graph.neighborhood_empty; scope/root сохраняются при переключении 2D/3D
+- id: AC-12
+  given: открыт 2D граф в scope neighborhood
+  when: пользователь кликает узел или нажимает Enter/Space на его контроле раскрытия/сворачивания
+  then: соседи узла прогрессивно раскрываются или сворачиваются; общие пути остаются видимыми, циклы завершаются, корень остаётся видимым, фильтры типа/глубины исключают скрытые концы и рёбра, входные данные не мутируются, а node-click продолжает выбирать сущность

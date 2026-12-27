@@ -35,15 +35,15 @@ normativeValues:
   source: REQ-FR-ui.experience.customization
 - id: NV3
   metric: Размеры элементов управления
-  target: "sm 32 px, md 40 px, lg 44 px; touch target ≥ 44×44 px; радиус md 10 px"
+  target: "sm 32 px, md 40 px, lg 44 px; touch target ≥ 44×44 px (включая ClassTree, инспектор и toolbar на mobile); радиус md 10 px; контролы Редактора онтологии следуют единому масштабу"
   phase: as is
-  current: "control-height-sm/md/lg = 32/40/44 px; ui-kit и формы используют единый масштаб"
+  current: "control-height-sm/md/lg = 32/40/44 px; ui-kit, формы и организмы Редактора онтологии используют единый масштаб; mobile touch targets ≥ var(--touch-target)"
   source: ADR-DES.UI.design-system-contract
 - id: NV4
   metric: Контрастность
-  target: "текст ≥ 4.5:1; границы и focus ≥ 3.0:1 в dark и light"
+  target: "текст ≥ 4.5:1; границы и focus ≥ 3.0:1 в dark и light; выбранный класс использует --primary-text на --primary-muted (≥4.5:1 в обеих темах)"
   phase: as is
-  current: "56/56 пар токенов проходят token-contrast"
+  current: "58/58 пар токенов проходят token-contrast, включая пару primary-text/primary-muted; выбранная строка ClassTree использует --primary-text вместо --primary"
   source: REQ-NFR-ui.usability.accessibility
 - id: NV5
   metric: Темы и нативные контролы
@@ -119,12 +119,12 @@ acceptanceCriteria:
   verification: "ревью стилей и grep-гейт: font-family: var(--font-family-mono) только в разрешённых code/ID-селекторах"
 - id: AC-3
   metric: control-consistency
-  target: "sm 32 px, md 40 px, lg 44 px; touch target ≥ 44 px; единые radius-md, surface-sunken и focus-visible"
-  verification: "pnpm design:validate: manifest:check и gui-tree:validate; визуальная проверка форм и ui-kit в dark/light"
+  target: "sm 32 px, md 40 px, lg 44 px; touch target ≥ 44 px на mobile (ClassTree, инспектор, toolbar); единые radius-md, surface-sunken и focus-visible; контролы Редактора онтологии следуют общей геометрии"
+  verification: "pnpm design:validate: manifest:check и gui-tree:validate; визуальная проверка форм, ui-kit и Редактора онтологии в dark/light на 1440/1024/375 px"
 - id: AC-4
   metric: contrast
-  target: "текст ≥ 4.5:1; границы/focus ≥ 3.0:1; 56/56 пар"
-  verification: "pnpm token-contrast: 56/56 pass"
+  target: "текст ≥ 4.5:1; границы/focus ≥ 3.0:1; 58/58 пар, включая primary-text/primary-muted; выбранный класс ClassTree контрастен в dark и light"
+  verification: "pnpm token-contrast: 58/58 pass; визуальная проверка выбранного класса в dark/light"
 - id: AC-5
   metric: theme-and-motion
   target: "dark/light без вспышки; сохранение выбора; reduced-motion отключает анимации"

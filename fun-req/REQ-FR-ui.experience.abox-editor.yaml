@@ -13,6 +13,18 @@ keyFacts:
 - id: F1
   fact: 'API: DELETE with VerifyReference=1'
   source: REQ-USR.UI.abox-editor
+- id: F2
+  fact: 'Центр Редактора онтологии переключается между Objects (список индивидов выбранного класса) и Graph (визуализация TBox/ABox, 2D/3D); выбор сохраняется при смене класса, а список Objects содержит поиск, выбор и контекстную панель массовых действий.'
+  source: REQ-USR.UI.abox-editor
+- id: F3
+  fact: 'AboxObjectsToolbar (role=toolbar) содержит create individual, column chooser (Name/Type/Id, persisted per ontology, default Name+Type), sort (Name/Type/Id asc/desc/reset), filter popover (name search + class selector + clear), page size 10/25/50/100 и pagination prev/next/page info; class-only favorites/tree/expand controls в этой панели отсутствуют.'
+  source: REQ-USR.UI.abox-editor
+- id: F4
+  fact: 'Класс-фильтр (abox-class-select) и выбор класса в ClassTree фильтруют список индивидов и граф ABox; при нуле индивидов у выбранного класса показывается class-aware empty state с действием «Показать всех индивидов», сбрасывающим фильтр.'
+  source: REQ-USR.UI.abox-editor
+- id: F5
+  fact: 'AboxBulkToolbar контекстна списку Objects: скрыта при нулевом выборе и показывает edit/export/delete/clear после выбора; abox-individual-detail — компактный linked-reference preview, а редактирование выполняется в правой entity-card PropertyPanel; клик по узлу ABox-графа открывает индивид.'
+  source: REQ-USR.UI.abox-editor
 tbd:
 - TBD-process3
 - TBD-trace
@@ -32,3 +44,11 @@ acceptanceCriteria:
   given: система доступна и настроена согласно vision.md §2.7
   when: 'API: DELETE with VerifyReference=1'
   then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: открыт Редактор онтологии и выбран класс
+  when: пользователь переключает центр на Objects или Graph и работает с индивидами
+  then: Objects показывает список индивидов выбранного класса с AboxObjectsToolbar (create, columns, sort, filter, class select, page size, pagination), поиском, выбором и контекстной AboxBulkToolbar; Graph показывает GraphVisualization с переключателями TBox/ABox, 2D/3D и scope; правая панель остаётся entity card без списка индивидов и bulk-контролов; при нуле индивидов у класса показывается class-aware empty state с «Показать всех индивидов»
+- id: AC-3
+  given: открыт центр Objects с индивидами
+  when: пользователь меняет столбцы, сортировку, фильтр/поиск, класс или размер страницы
+  then: список и пагинация обновляются детерминированно, выбранные столбцы сохраняются в localStorage по ontologyId, сортировка и смена страницы/фильтра сбрасывают страницу на первую, выбранные ID ограничены видимыми строками, bulk toolbar скрыта при нулевом выборе и появляется после выбора; на 375 px нет горизонтального overflow

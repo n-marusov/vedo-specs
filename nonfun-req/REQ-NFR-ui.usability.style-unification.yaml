@@ -20,9 +20,9 @@ topics:
 normativeValues:
 - id: NV1
   metric: Покрытие общими UI-примитивами
-  target: "100% страниц и форм используют общие классы .ui-card/.ui-form/.ui-field/.ui-input/.ui-select/.ui-textarea/.ui-btn-*/.ui-list-* или UI-kit компоненты и ListPagePanel"
+  target: "100% страниц и форм, а также организмов Редактора онтологии (ClassTree, ClassTreeItem, PropertyPanel, AboxBulkToolbar, AboxObjectsToolbar, OntologyToolbar, GraphVisualization) используют общие классы .ui-card/.ui-form/.ui-field/.ui-input/.ui-select/.ui-textarea/.ui-btn-*/.ui-list-* или UI-kit компоненты (Tab, GhostButton, PrimaryButton, IconButton, Select, Checkbox, SearchInput, DropdownMenu, SegmentedControl, ExpandableSection, Panel); локальные дубли shared-control не допускаются"
   phase: as is
-  current: "Введён общий слой src/styles/unification.css и UI-kit примитивы Panel, StatCard, ListPagePanel, LinkButton, Tab, Checkbox, PrimaryButton, GhostButton, IconButton; проектные страницы переведены на ProjectPage/ProjectContextBar, списки и формы — на Panel/ListPagePanel и shared-контролы, включая страницу Merge Request Detail; гейт style:unification проверяет 173 SFC"
+  current: "Введён общий слой src/styles/unification.css и UI-kit примитивы Panel, StatCard, ListPagePanel, LinkButton, Tab, Checkbox, PrimaryButton, GhostButton, IconButton; проектные страницы переведены на ProjectPage/ProjectContextBar, списки и формы — на Panel/ListPagePanel и shared-контролы, включая страницу Merge Request Detail; организмы Редактора онтологии переведены на shared Tab/кнопки/поля/SegmentedControl; гейт style:unification проверяет все SFC"
   source: ADR-DES.UI.design-system-contract
 - id: NV2
   metric: Единые контролы ввода
@@ -61,10 +61,10 @@ normativeValues:
   current: "apps/services/frontend/scripts/check-style-unification.mjs сканирует все .vue-компоненты, страницы и формы, сортирует нарушения и завершается кодом 1; гейт подключён в package.json и design:validate"
   source: ADR-DES.UI.design-system-contract
 - id: NV8
-  metric: Единый паттерн детальных страниц
-  target: "Детальные страницы (Merge Request Detail, Group Detail, Issues, Releases, Author Profile, Help, Metrics, Ontology Overview) используют PageHeader + Panel/ListPagePanel, shared Tab/Badge/кнопки/поля и строки ui-list-row/ui-table; MR Detail размещает вкладки, комментарии, коммиты, проверки и сайдбар внутри одной панели"
+  metric: Единый паттерн детальных страниц и редактора
+  target: "Детальные страницы (Merge Request Detail, Group Detail, Issues, Releases, Author Profile, Help, Metrics, Ontology Overview) используют PageHeader + Panel/ListPagePanel, shared Tab/Badge/кнопки/поля и строки ui-list-row/ui-table; Редактор онтологии использует shared Tab/кнопки/поля/SegmentedControl/IconButton в ClassTree, PropertyPanel, AboxBulkToolbar, AboxObjectsToolbar и OntologyToolbar без локальных дублей shared-control"
   phase: as is
-  current: "MergeRequestDetailPage, GroupDetailPage, IssuesPage, ReleasesPage, AuthorProfilePage, HelpPage, MetricsPage и OntologyOverviewPage используют PageHeader/Panel/ListPagePanel и shared UI-kit; MR Detail: PageHeader с breadcrumbs и state badge, ListPagePanel с Tab, комментарии/коммиты/проверки — строки ui-list-row, сайдбар — секции внутри панели"
+  current: "MergeRequestDetailPage, GroupDetailPage, IssuesPage, ReleasesPage, AuthorProfilePage, HelpPage, MetricsPage и OntologyOverviewPage используют PageHeader/Panel/ListPagePanel и shared UI-kit; организмы Редактора онтологии используют shared UI-kit примитивы (Tab, GhostButton, PrimaryButton, IconButton, Select, Checkbox, DropdownMenu, SegmentedControl); MR Detail: PageHeader с breadcrumbs и state badge, ListPagePanel с Tab, комментарии/коммиты/проверки — строки ui-list-row, сайдбар — секции внутри панели"
   source: ADR-DES.UI.design-system-contract
 tbd: []
 quality:
@@ -96,8 +96,8 @@ description: >
 acceptanceCriteria:
 - id: AC-1
   metric: shared-primitives-coverage
-  target: "Все формы используют .ui-form/.ui-field/.ui-input/.ui-select/.ui-textarea/.ui-btn-* или UI-kit TextInput/Select/InputGroup/PrimaryButton/GhostButton/LinkButton"
-  verification: "pnpm style:unification: 0 raw form-контролов без shared-класса и 0 локальных дублирующих стилей; визуальная проверка ключевых форм"
+  target: "Все формы и организмы Редактора онтологии используют .ui-form/.ui-field/.ui-input/.ui-select/.ui-textarea/.ui-btn-* или UI-kit TextInput/Select/InputGroup/PrimaryButton/GhostButton/IconButton/Tab/Checkbox/SearchInput/DropdownMenu/SegmentedControl; в PropertyPanel и AboxBulkToolbar нет raw shared-control дублей"
+  verification: "pnpm style:unification: 0 raw form-контролов без shared-класса, 0 локальных дублирующих стилей и 0 raw <button> в PropertyPanel/AboxBulkToolbar; визуальная проверка ключевых форм и редактора"
 - id: AC-2
   metric: control-consistency
   target: "Высота md = var(--control-height-md), радиус = var(--radius-md), фон = surface-sunken/card, focus = var(--focus-ring)"
@@ -120,5 +120,5 @@ acceptanceCriteria:
   verification: "pnpm style:unification возвращает style.unification.ok с files=173; намеренная локальная .btn/.form-input или raw <button> на странице даёт exit 1"
 - id: AC-7
   metric: detail-page-pattern
-  target: "Детальные страницы, включая Merge Request Detail, используют единый каркас PageHeader + Panel/ListPagePanel, общие Tab/Badge/кнопки/поля и строки ui-list-row/ui-table; сайдбар и основная область разделены внутри одной панели"
-  verification: "Визуальная проверка Merge Request Detail, Group Detail, Author Profile, Help, Metrics и Ontology Overview в dark/light; MergeRequestDetailPage.spec.ts, ChecksList.spec.ts, ReviewActions.spec.ts; pnpm style:unification"
+  target: "Детальные страницы, включая Merge Request Detail, используют единый каркас PageHeader + Panel/ListPagePanel, общие Tab/Badge/кнопки/поля и строки ui-list-row/ui-table; сайдбар и основная область разделены внутри одной панели; организмы Редактора онтологии используют shared Tab/кнопки/поля/SegmentedControl и не содержат локальных дублей shared-control"
+  verification: "Визуальная проверка Merge Request Detail, Group Detail, Author Profile, Help, Metrics, Ontology Overview и Редактора онтологии в dark/light; MergeRequestDetailPage.spec.ts, ChecksList.spec.ts, ReviewActions.spec.ts, PropertyPanel.spec.ts, AboxBulkToolbar.spec.ts; pnpm style:unification"

@@ -7544,6 +7544,16 @@ components:
           type: integer
         member_count:
           type: integer
+        project_count:
+          type: integer
+          description: Number of projects in the group, including subgroups
+        created_at:
+          type: string
+          format: date-time
+          description: Group creation timestamp
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+          description: Effective role of the requesting user in this group; omitted when the user is not a member
     GroupDetail:
       type: object
       properties:

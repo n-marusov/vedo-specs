@@ -2,20 +2,20 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 683,
+    "artifacts": 686,
     "contracts": 11,
     "registrations": 324,
     "ADR": 133,
     "BR": 14,
     "C4": 1,
     "DOMAIN": 5,
-    "FR": 165,
+    "FR": 166,
     "GATES": 1,
-    "NFR": 157,
+    "NFR": 158,
     "TC": 8,
     "THREAT": 4,
     "UC": 76,
-    "US": 119
+    "US": 120
   },
   "artifacts": [
     {
@@ -3521,6 +3521,25 @@
         "org"
       ],
       "sources": [
+        "VF17"
+      ]
+    },
+    {
+      "id": "REQ-FR-org.organization.group-dashboard-navigation",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-org.organization.group-dashboard-navigation.yaml",
+      "sha256": "23099b5b4158a1f8f776fc3af933a7a536812a6cab7b53010f8c1bed36a45d3d",
+      "title": "Страница Groups оформлена как панель в стиле GitLab с вкладками, поиском и сортировкой; названия групп ведут на страницу группы, вложенные группы выводятся с отступом 24px за урове",
+      "status": "approved",
+      "maturity": "as is",
+      "priority": "P1",
+      "topics": [
+        "navigation",
+        "org",
+        "ui"
+      ],
+      "sources": [
+        "REQ-FR-org.organization.group-crud",
         "VF17"
       ]
     },
@@ -7481,6 +7500,28 @@
       ]
     },
     {
+      "id": "REQ-NFR-ui.usability.style-unification",
+      "type": "NFR",
+      "path": "specs/nonfun-req/REQ-NFR-ui.usability.style-unification.yaml",
+      "sha256": "a16b15f11daca68c527e7b2c71a7dcd6bdd5a64bc8f874212dd157f4144ee097",
+      "title": "Единый стиль всех страниц и форм через общие UI-примитивы и дизайн-токены.",
+      "status": "approved",
+      "maturity": "as is",
+      "priority": "P1",
+      "topics": [
+        "consistency",
+        "design-system",
+        "forms",
+        "ui"
+      ],
+      "sources": [
+        "REQ-FR-ui.experience.gui-implementation",
+        "REQ-NFR-ui.usability.accessibility",
+        "REQ-NFR-ui.usability.design-system-consistency",
+        "VF1"
+      ]
+    },
+    {
       "id": "REQ-NFR-ui.usability.wcag-mvp-scenarios",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-ui.usability.wcag-mvp-scenarios.yaml",
@@ -8426,7 +8467,7 @@
       "id": "UC-org.groups.manage-group-lifecycle",
       "type": "UC",
       "path": "specs/use-cases/UC-org.groups.manage-group-lifecycle.puml",
-      "sha256": "a78182cf4a52f567f4d2ff736be5d5525152429d18d9e246077b49c7dcc6e6cc",
+      "sha256": "d3748b5e2a30edc9096680d2be9219c19b8d8f10cde6ac33c893931e84fdcb1e",
       "title": "UC-org.groups.manage-group-lifecycle: Управление жизненным циклом групп",
       "status": null,
       "maturity": "as is",
@@ -8434,6 +8475,7 @@
       "sources": [
         "P0",
         "UC-org.groups.manage-group-lifecycle",
+        "US-org.groups.browse-hierarchy",
         "US-org.groups.create",
         "VF17"
       ]
@@ -10272,6 +10314,21 @@
       ]
     },
     {
+      "id": "US-org.groups.browse-hierarchy",
+      "type": "US",
+      "path": "specs/user-stories/US-org.groups.browse-hierarchy.feature",
+      "sha256": "af5e8fc228061ebf8d5a617d78600facfdcc88c6fe6418e254bc302ee7ce142f",
+      "title": "Навигация по группам на странице Groups",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-org.groups.manage-group-lifecycle",
+        "VF17"
+      ]
+    },
+    {
       "id": "US-org.groups.create",
       "type": "US",
       "path": "specs/user-stories/US-org.groups.create.feature",
@@ -10825,7 +10882,7 @@
       "id": "contract-grpc-ai-orchestration",
       "type": "CONTRACT",
       "path": "apps/shared/proto/ai-orchestration/v1/ai_orchestration.proto",
-      "sha256": "bb96d7b47241f888959fe28d0a992d3460b9d6ba81019016409bf5a8c8d56520",
+      "sha256": "3898a84e9ca71ea01f856ad848aedecf4377c5482ae730c4698e07667d775a19",
       "title": "AIOrchestrationService gRPC contract",
       "status": "implemented"
     },
@@ -10841,7 +10898,7 @@
       "id": "contract-grpc-commenting",
       "type": "CONTRACT",
       "path": "apps/shared/proto/commenting/v1/commenting.proto",
-      "sha256": "0078e6af71eae70b384197b8a795166445580de10fa178427cf242702d6e5420",
+      "sha256": "77c9d33727362ab55078ee34fbd586b07c769cdc550a6a4c52b3694d2ae45e85",
       "title": "CommentingService gRPC contract",
       "status": "implemented"
     },
@@ -10849,7 +10906,7 @@
       "id": "contract-grpc-ontology",
       "type": "CONTRACT",
       "path": "apps/shared/proto/ontology/v1/ontology.proto",
-      "sha256": "fb021b46895784259509709053b4c13a34f8dfabd9a0c1a4c8c16691b97d3110",
+      "sha256": "fb5d8460bd40df67057d24ca611009db02779838a43608d3d36fda914d16f12c",
       "title": "OntologyService gRPC contract",
       "status": "implemented"
     },
@@ -10857,7 +10914,7 @@
       "id": "contract-grpc-org",
       "type": "CONTRACT",
       "path": "apps/shared/proto/auth/v1/org.proto",
-      "sha256": "47f0391633e1ffa8879869407051ce8c3144ff54fe1d033200d4c39615760948",
+      "sha256": "d2931690e552c4aeb88a4bfdec649ebc774a381cfc98bfffaa828e65ed9c88a9",
       "title": "OrgService gRPC contract",
       "status": "implemented"
     },
@@ -10865,7 +10922,7 @@
       "id": "contract-grpc-public-browse",
       "type": "CONTRACT",
       "path": "apps/shared/proto/public_browse/v1/public_browse.proto",
-      "sha256": "981b55cd3af27214c3f288fad198c51155899283fbebd033db14c125df1380f9",
+      "sha256": "7be629377e98b88e84832e552cb60362efd9da69cdc470a3492fcb17cb82fca6",
       "title": "PublicBrowseService gRPC contract",
       "status": "implemented"
     },
@@ -10881,7 +10938,7 @@
       "id": "contract-grpc-versioning",
       "type": "CONTRACT",
       "path": "apps/shared/proto/versioning/v1/versioning.proto",
-      "sha256": "e7c1d4e1543ce3296cda99a3927de6e5ed766bbdba3e2050b845b19d938ac5a2",
+      "sha256": "dd3755948730624e733d230cc4e03bb520d8e4e64498b0c94db7ccbd426d65ac",
       "title": "VersioningService gRPC contract",
       "status": "implemented"
     },
@@ -10889,7 +10946,7 @@
       "id": "contract-vedo-rest",
       "type": "CONTRACT",
       "path": "specs/contracts/rest/vedo-api.openapi.yaml",
-      "sha256": "ba9209cc931968839dfe2438361097f49db299b95c5c87d7bfb09d4127e5c406",
+      "sha256": "3d4b3abf33a750aee3510c2fb94b255cce0abe2493d8ceed0dc262d9547e443f",
       "title": "VEDO Core REST API",
       "status": "implemented"
     }

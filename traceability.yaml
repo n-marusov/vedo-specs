@@ -3,9 +3,9 @@ source:
   generated_by: tools/sdd-migration/build_traceability.py
   legacy_ttl: .ai-factory/traceability/traceability.ttl (see Task 27)
   counts:
-    us: 119
+    us: 120
     uc: 76
-    requirements: 321
+    requirements: 323
 relation_types:
 - derives
 - refines
@@ -1556,6 +1556,22 @@ relations:
     id: VF17
     path: specs/vision.md
   to:
+    id: US-org.groups.browse-hierarchy
+    path: specs/user-stories/US-org.groups.browse-hierarchy.feature
+- type: refines
+  status: approved
+  from:
+    id: US-org.groups.browse-hierarchy
+    path: specs/user-stories/US-org.groups.browse-hierarchy.feature
+  to:
+    id: UC-org.groups.manage-group-lifecycle
+    path: specs/use-cases/UC-org.groups.manage-group-lifecycle.puml
+- type: derives
+  status: approved
+  from:
+    id: VF17
+    path: specs/vision.md
+  to:
     id: US-org.groups.create
     path: specs/user-stories/US-org.groups.create.feature
 - type: refines
@@ -2086,6 +2102,22 @@ relations:
   to:
     id: REQ-FR-org.organization.group-crud
     path: specs/fun-req/REQ-FR-org.organization.group-crud.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-org.groups.manage-group-lifecycle
+    path: specs/use-cases/UC-org.groups.manage-group-lifecycle.puml
+  to:
+    id: REQ-FR-org.organization.group-dashboard-navigation
+    path: specs/fun-req/REQ-FR-org.organization.group-dashboard-navigation.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-org.groups.browse-hierarchy
+    path: specs/user-stories/US-org.groups.browse-hierarchy.feature
+  to:
+    id: REQ-FR-org.organization.group-dashboard-navigation
+    path: specs/fun-req/REQ-FR-org.organization.group-dashboard-navigation.yaml
 - type: refines
   status: approved
   from:

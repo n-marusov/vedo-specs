@@ -774,6 +774,9 @@
 {"derived":true,"from":"REQ-FR-org.organization.group-crud","status":"derived","to":"ADR-DES.SECURITY.gitlab-like-organization-model","type":"references"}
 {"derived":true,"from":"REQ-FR-org.organization.group-crud","status":"derived","to":"UC-org.groups.manage-group-lifecycle","type":"references"}
 {"derived":true,"from":"REQ-FR-org.organization.group-crud","status":"derived","to":"US-org.groups.create","type":"references"}
+{"derived":true,"from":"REQ-FR-org.organization.group-dashboard-navigation","status":"derived","to":"REQ-FR-org.organization.group-crud","type":"references"}
+{"derived":true,"from":"REQ-FR-org.organization.group-dashboard-navigation","status":"derived","to":"UC-org.groups.manage-group-lifecycle","type":"references"}
+{"derived":true,"from":"REQ-FR-org.organization.group-dashboard-navigation","status":"derived","to":"US-org.groups.browse-hierarchy","type":"references"}
 {"derived":true,"from":"REQ-FR-org.organization.project-creation","status":"derived","to":"UC-org.projects.manage-project-lifecycle","type":"references"}
 {"derived":true,"from":"REQ-FR-org.organization.project-fork","status":"derived","to":"UC-projects.lifecycle.fork","type":"references"}
 {"derived":true,"from":"REQ-FR-org.organization.project-fork","status":"derived","to":"US-projects.lifecycle.fork","type":"references"}
@@ -1169,6 +1172,10 @@
 {"derived":false,"from":"REQ-NFR-ui.usability.error-feedback","status":"approved","to":"ADR-DES.UI.error-feedback-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-NFR-ui.usability.error-feedback","status":"approved","to":"ADR-DES.UI.ux-delight-implementation-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-NFR-ui.usability.incident-communication-sla","status":"approved","to":"ADR-DES.UI.incident-communication-sla-strategy","type":"decided-by"}
+{"derived":true,"from":"REQ-NFR-ui.usability.style-unification","status":"derived","to":"ADR-DES.UI.design-system-contract","type":"references"}
+{"derived":true,"from":"REQ-NFR-ui.usability.style-unification","status":"derived","to":"REQ-FR-ui.experience.gui-implementation","type":"references"}
+{"derived":true,"from":"REQ-NFR-ui.usability.style-unification","status":"derived","to":"REQ-NFR-ui.usability.accessibility","type":"references"}
+{"derived":true,"from":"REQ-NFR-ui.usability.style-unification","status":"derived","to":"REQ-NFR-ui.usability.design-system-consistency","type":"references"}
 {"derived":true,"from":"TC-api.integration.rest","status":"derived","to":"REQ-FR-api.contract.rest-gitlab-alignment","type":"references"}
 {"derived":true,"from":"TC-api.integration.rest","status":"derived","to":"US-api.ontologies.read-rest","type":"references"}
 {"derived":true,"from":"TC-api.sparql.execute","status":"derived","to":"REQ-FR-api.contract.rest-gitlab-alignment","type":"references"}
@@ -1251,8 +1258,10 @@
 {"derived":true,"from":"UC-io.reports.generate-ontology-reports","status":"derived","to":"US-io.reports.generate","type":"references"}
 {"derived":true,"from":"UC-metrics.analytics.view-ontology-complexity-trends","status":"derived","to":"US-metrics.analytics.complexity","type":"references"}
 {"derived":true,"from":"UC-metrics.analytics.view-ontology-metrics","status":"derived","to":"US-metrics.analytics.complexity","type":"references"}
+{"derived":true,"from":"UC-org.groups.manage-group-lifecycle","status":"derived","to":"US-org.groups.browse-hierarchy","type":"references"}
 {"derived":true,"from":"UC-org.groups.manage-group-lifecycle","status":"derived","to":"US-org.groups.create","type":"references"}
 {"derived":false,"from":"UC-org.groups.manage-group-lifecycle","status":"approved","to":"REQ-FR-org.organization.group-crud","type":"refines"}
+{"derived":false,"from":"UC-org.groups.manage-group-lifecycle","status":"approved","to":"REQ-FR-org.organization.group-dashboard-navigation","type":"refines"}
 {"derived":true,"from":"UC-org.projects.manage-project-lifecycle","status":"derived","to":"US-org.projects.create","type":"references"}
 {"derived":false,"from":"UC-org.projects.manage-project-lifecycle","status":"approved","to":"REQ-FR-ui.experience.ontology-overview","type":"refines"}
 {"derived":true,"from":"UC-platform.landing.first-visit-and-signup","status":"derived","to":"US-platform.landing.first-visit","type":"references"}
@@ -1490,6 +1499,9 @@
 {"derived":false,"from":"US-metrics.analytics.complexity","status":"approved","to":"UC-metrics.analytics.view-ontology-metrics","type":"refines"}
 {"derived":true,"from":"US-metrics.analytics.feedback","status":"derived","to":"UC-support.feedback.review-feedback-analytics","type":"references"}
 {"derived":false,"from":"US-metrics.analytics.feedback","status":"approved","to":"UC-support.feedback.review-feedback-analytics","type":"refines"}
+{"derived":true,"from":"US-org.groups.browse-hierarchy","status":"derived","to":"UC-org.groups.manage-group-lifecycle","type":"references"}
+{"derived":false,"from":"US-org.groups.browse-hierarchy","status":"approved","to":"REQ-FR-org.organization.group-dashboard-navigation","type":"refines"}
+{"derived":false,"from":"US-org.groups.browse-hierarchy","status":"approved","to":"UC-org.groups.manage-group-lifecycle","type":"refines"}
 {"derived":true,"from":"US-org.groups.create","status":"derived","to":"UC-org.groups.manage-group-lifecycle","type":"references"}
 {"derived":false,"from":"US-org.groups.create","status":"approved","to":"REQ-FR-org.organization.group-crud","type":"refines"}
 {"derived":false,"from":"US-org.groups.create","status":"approved","to":"UC-org.groups.manage-group-lifecycle","type":"refines"}
@@ -1605,6 +1617,7 @@
 {"derived":false,"from":"VF15.2","status":"approved","to":"US-browse.search.execute-sparql-query","type":"derives"}
 {"derived":false,"from":"VF15.3","status":"approved","to":"US-browse.search.save-sparql-query","type":"derives"}
 {"derived":false,"from":"VF15.4","status":"approved","to":"US-browse.search.export-sparql-results","type":"derives"}
+{"derived":false,"from":"VF17","status":"approved","to":"US-org.groups.browse-hierarchy","type":"derives"}
 {"derived":false,"from":"VF17","status":"approved","to":"US-org.groups.create","type":"derives"}
 {"derived":false,"from":"VF17","status":"approved","to":"US-org.projects.create","type":"derives"}
 {"derived":false,"from":"VF17.4","status":"approved","to":"US-a11y.account.close-confirm","type":"derives"}

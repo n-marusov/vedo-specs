@@ -1,0 +1,94 @@
+id: REQ-NFR-ui.usability.style-unification
+title: "Единый стиль всех страниц и форм через общие UI-примитивы и дизайн-токены."
+status: approved
+class: as is
+priority: P1
+area: ui
+function:
+- VF1
+domain: ui
+summary: >
+  Все страницы и формы используют единый визуальный контракт: общие карточки,
+  поля ввода, select, textarea, подписи, подсказки, ошибки, группы действий и
+  кнопки. Дублирующие scoped-определения контролов не допускаются; значения
+  берутся из семантических токенов Lattice v3.
+topics:
+- ui
+- design-system
+- forms
+- consistency
+normativeValues:
+- id: NV1
+  metric: Покрытие общими UI-примитивами
+  target: "100% страниц и форм используют общие классы .ui-card/.ui-form/.ui-field/.ui-input/.ui-select/.ui-textarea/.ui-btn-* или UI-kit компоненты"
+  phase: as is
+  current: "Введён общий слой src/styles/unification.css; ключевые формы и фильтры переведены на него"
+  source: ADR-DES.UI.design-system-contract
+- id: NV2
+  metric: Единые контролы ввода
+  target: "Высота md 40 px, радиус md 10 px, border-subtle, фон surface-sunken/card, focus-ring и disabled-состояния одинаковы во всех формах"
+  phase: as is
+  current: "TextInput, Select, InputGroup, create-формы, фильтры и диалоги используют единые значения"
+  source: REQ-NFR-ui.usability.design-system-consistency
+- id: NV3
+  metric: Единые карточки и действия формы
+  target: "Форма размещается в ui-form-card с padding 24 px и gap 24 px; действия — в ui-form-actions с выравниванием вправо; primary/secondary/danger действия используют общие ui-btn-*"
+  phase: as is
+  current: "CreateGroupPage, CreateProjectPage, MembersPage, IssuesPage, CommentsPage, SearchPage и диалоги унифицированы"
+  source: ADR-DES.UI.design-system-contract
+- id: NV4
+  metric: Отсутствие дублирующих стилей
+  target: "0 дублирующих scoped-определений .form-input/.form-select/.form-textarea/.form-label/.form-group в диалогах и страницах"
+  phase: as is
+  current: "Общие .form-* алиасы вынесены в unification.css; scoped-дубли удалены из диалогов"
+  source: ADR-DES.UI.design-system-contract
+- id: NV5
+  metric: Accessibility и темы
+  target: "Все поля имеют label/aria-label, ошибки связаны с aria-describedby, focus-visible виден в dark и light, touch-target ≥ 44 px"
+  phase: as is
+  current: "Единые контролы сохраняют focus-visible, disabled и error-состояния в обеих темах"
+  source: REQ-NFR-ui.usability.accessibility
+tbd: []
+quality:
+  characteristic: usability
+  subcharacteristic: user-interface-aesthetics
+  metric: style-unification
+  target: "100% страниц и форм используют общие UI-примитивы; 0 дублирующих scoped-определений контролов"
+  measurement: "Аудит SFC и стилей: наличие общих классов/компонентов, token-lint, design:validate, визуальная проверка dark/light"
+  conditions: "dark и light темы; ширины 320–1440 px; клавиатурная навигация; prefers-reduced-motion"
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related:
+- REQ-NFR-ui.usability.design-system-consistency
+- REQ-NFR-ui.usability.accessibility
+- REQ-FR-ui.experience.gui-implementation
+description: >
+  Страницы и формы VEDO Core должны выглядеть и вести себя предсказуемо: одна
+  геометрия полей, одна типографика подписей и подсказок, один стиль карточек,
+  один стиль основных и вторичных действий, одинаковые состояния hover, focus-visible,
+  disabled и error. Общие примитивы находятся в UI-kit и
+  src/styles/unification.css; страница или диалог не создаёт собственный вариант
+  input/select/textarea/button, если он не требуется доменным поведением.
+acceptanceCriteria:
+- id: AC-1
+  metric: shared-primitives-coverage
+  target: "Все формы используют .ui-form/.ui-field/.ui-input/.ui-select/.ui-textarea/.ui-btn-* или UI-kit TextInput/Select/InputGroup/PrimaryButton/GhostButton"
+  verification: "Аудит SFC: поиск raw form-контролов и локальных дублирующих стилей; визуальная проверка ключевых форм"
+- id: AC-2
+  metric: control-consistency
+  target: "Высота md = var(--control-height-md), радиус = var(--radius-md), фон = surface-sunken/card, focus = var(--focus-ring)"
+  verification: "pnpm token-lint и ревью scoped-стилей; отсутствие raw hex/rgba и hardcoded font stacks"
+- id: AC-3
+  metric: form-card-and-actions-consistency
+  target: "Форма использует ui-form-card/ui-form-actions; primary/secondary/danger кнопки визуально едины"
+  verification: "Скриншоты CreateGroupPage, CreateProjectPage, MembersPage и диалогов в dark/light"
+- id: AC-4
+  metric: a11y-form-states
+  target: "Ошибки и подсказки связаны с полями; focus-visible и disabled различимы в dark/light; touch targets ≥ 44 px"
+  verification: "pnpm design:validate (token-contrast, token-lint) и Playwright e2e/визуальная проверка"

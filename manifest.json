@@ -7292,7 +7292,7 @@
       "id": "REQ-NFR-stack.functional-suitability.publishing-extension",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-stack.functional-suitability.publishing-extension.yaml",
-      "sha256": "eabb4be5f83a64a6662fa519f92435935d8f61706bb09cc84244cd94eed01c50",
+      "sha256": "ef1a4abd27f4b69c22e6d42ae32e4ad4a8468345eae4d3c4f540281e468013b8",
       "title": "Расширить базовое требование публикации онтологий (REQ-CON.STACK.ontology-publishing) моделью CQRS, бинарной моделью доступа и maintainer-гейтом публикации.",
       "status": "proposed",
       "maturity": "to be",

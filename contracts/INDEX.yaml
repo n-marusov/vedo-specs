@@ -185,6 +185,9 @@
   - name: GET /deployments/{deploymentId}
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: DELETE /deployments/{deploymentId}
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
   - name: GET /projects/{id}/deployments
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment

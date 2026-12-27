@@ -2281,6 +2281,28 @@ paths:
           $ref: '#/components/responses/404Response'
       security:
       - bearerAuth: []
+    delete:
+      summary: Delete a deployment record (maintainer+)
+      operationId: deleteDeployment
+      tags:
+      - Publishing
+      parameters:
+      - name: deploymentId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: Deployment deleted
+        '401':
+          $ref: '#/components/responses/401Response'
+        '403':
+          $ref: '#/components/responses/403Response'
+        '404':
+          $ref: '#/components/responses/404Response'
+      security:
+      - bearerAuth: []
   /projects/{id}/deployments:
     get:
       summary: List deployments for a project

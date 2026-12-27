@@ -5318,6 +5318,18 @@ legacy:
   - requirement: REQ-FR-ui.experience.abox-editor
     test_path: apps/services/ontology-service/tests/individual_integration_test.rs
   - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/AppShellStandalone.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/ShellPermissions.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/Panel.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/ProjectPage.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/ProjectContextBar.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/StatCard.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
     test_path: apps/services/frontend/src/__tests__/useI18n.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
     test_path: apps/services/frontend/src/__tests__/AnnotationDialog.spec.ts

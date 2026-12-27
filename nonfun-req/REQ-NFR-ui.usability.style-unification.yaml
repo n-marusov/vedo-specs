@@ -22,7 +22,7 @@ normativeValues:
   metric: Покрытие общими UI-примитивами
   target: "100% страниц и форм используют общие классы .ui-card/.ui-form/.ui-field/.ui-input/.ui-select/.ui-textarea/.ui-btn-*/.ui-list-* или UI-kit компоненты и ListPagePanel"
   phase: as is
-  current: "Введён общий слой src/styles/unification.css и UI-kit примитивы Panel, StatCard, LinkButton, Tab, Checkbox, PrimaryButton, GhostButton, IconButton; проектные страницы переведены на ProjectPage/ProjectContextBar, списки и формы — на Panel и shared-контролы; гейт style:unification проверяет 173 SFC"
+  current: "Введён общий слой src/styles/unification.css и UI-kit примитивы Panel, StatCard, ListPagePanel, LinkButton, Tab, Checkbox, PrimaryButton, GhostButton, IconButton; проектные страницы переведены на ProjectPage/ProjectContextBar, списки и формы — на Panel/ListPagePanel и shared-контролы, включая страницу Merge Request Detail; гейт style:unification проверяет 173 SFC"
   source: ADR-DES.UI.design-system-contract
 - id: NV2
   metric: Единые контролы ввода
@@ -52,13 +52,19 @@ normativeValues:
   metric: Единый визуальный паттерн списочных страниц
   target: "Списочные страницы (Projects, Groups, Members, Versioning, Merge Requests, Deployments, Releases, Group Detail, Inbox, Comments, Issues, Search, Recent Commits) используют общий ListPagePanel: одну панель с вкладками, toolbar поиска/фильтров/сортировки, строки-разделители и единые row-компоненты без отдельных карточек"
   phase: as is
-  current: "Списочные страницы используют Panel/ListPagePanel и общие Tab/кнопки; Groups, Inbox, Deployments, Group Detail, Releases, SPARQL, Merge Requests и Versioning переведены на shared-поверхности и контролы"
+  current: "Списочные страницы используют Panel/ListPagePanel, общие Tab/кнопки и строки ui-list-row/ui-table; Groups, Projects, Inbox, Deployments, Releases, Issues, Comments, Members, Search, Recent Commits, Versioning, Merge Requests, Metrics landing, Group Detail и Agent Sandbox переведены на shared-поверхности и контролы"
   source: ADR-DES.UI.design-system-contract
 - id: NV7
   metric: Детерминированный гейт унификации стилей
   target: "pnpm design:validate включает style:unification; 0 нарушений local-shared-control-style, page-frame, page-raw-button, page-form-control, form-wrapper, form-raw-button, form-control и shared-primitive-missing"
   phase: as is
   current: "apps/services/frontend/scripts/check-style-unification.mjs сканирует все .vue-компоненты, страницы и формы, сортирует нарушения и завершается кодом 1; гейт подключён в package.json и design:validate"
+  source: ADR-DES.UI.design-system-contract
+- id: NV8
+  metric: Единый паттерн детальных страниц
+  target: "Детальные страницы (Merge Request Detail, Group Detail, Issues, Releases, Author Profile, Help, Metrics, Ontology Overview) используют PageHeader + Panel/ListPagePanel, shared Tab/Badge/кнопки/поля и строки ui-list-row/ui-table; MR Detail размещает вкладки, комментарии, коммиты, проверки и сайдбар внутри одной панели"
+  phase: as is
+  current: "MergeRequestDetailPage, GroupDetailPage, IssuesPage, ReleasesPage, AuthorProfilePage, HelpPage, MetricsPage и OntologyOverviewPage используют PageHeader/Panel/ListPagePanel и shared UI-kit; MR Detail: PageHeader с breadcrumbs и state badge, ListPagePanel с Tab, комментарии/коммиты/проверки — строки ui-list-row, сайдбар — секции внутри панели"
   source: ADR-DES.UI.design-system-contract
 tbd: []
 quality:
@@ -106,9 +112,13 @@ acceptanceCriteria:
   verification: "pnpm design:validate (token-contrast, token-lint) и Playwright e2e/визуальная проверка"
 - id: AC-5
   metric: list-page-pattern
-  target: "Списочные страницы (Projects, Groups, Members, Versioning, Merge Requests, Deployments, Releases, Group Detail, Inbox, Comments, Issues, Search, Recent Commits) визуально следуют одному GitLab-подобному паттерну: вкладки, toolbar, список строк внутри одной панели; строки используют общий ui-list-row/ui-table-row без разрозненных карточек"
-  verification: "Визуальная проверка ключевых страниц в dark/light; unit/e2e проверки наличия .ui-list-panel и .ui-list-row; pnpm style:unification"
+  target: "Списочные страницы (Projects, Groups, Members, Versioning, Merge Requests, Deployments, Releases, Group Detail, Inbox, Comments, Issues, Search, Recent Commits) визуально следуют одному GitLab-подобному паттерну: вкладки, toolbar, список строк внутри одной панели; строки используют общий ui-list-row, таблицы — ui-table, без разрозненных карточек"
+  verification: "Визуальная проверка ключевых страниц в dark/light; pnpm style:unification; unit-тесты затронутых страниц"
 - id: AC-6
   metric: deterministic-style-gate
   target: "Детерминированный гейт проверяет все компоненты, страницы и формы на shared-примитивы и отсутствие локальных control-дублей; гейт включён в design:validate"
   verification: "pnpm style:unification возвращает style.unification.ok с files=173; намеренная локальная .btn/.form-input или raw <button> на странице даёт exit 1"
+- id: AC-7
+  metric: detail-page-pattern
+  target: "Детальные страницы, включая Merge Request Detail, используют единый каркас PageHeader + Panel/ListPagePanel, общие Tab/Badge/кнопки/поля и строки ui-list-row/ui-table; сайдбар и основная область разделены внутри одной панели"
+  verification: "Визуальная проверка Merge Request Detail, Group Detail, Author Profile, Help, Metrics и Ontology Overview в dark/light; MergeRequestDetailPage.spec.ts, ChecksList.spec.ts, ReviewActions.spec.ts; pnpm style:unification"

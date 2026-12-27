@@ -25,6 +25,9 @@ keyFacts:
 - id: F4
   fact: "Конфликт с целевой веткой отображается как блокирующее состояние и ведёт в ConflictResolver; merge недоступен до разрешения."
   source: UC-team.reviews.review-merge-request
+- id: F5
+  fact: "Страница MR использует общий визуальный паттерн дизайн-системы: PageHeader с breadcrumbs и state badge, ListPagePanel с вкладками, строки ui-list-row для комментариев/коммитов/проверок, секции сайдбара внутри панели и общие кнопки/бейджи/поля."
+  source: ADR-DES.UI.merge-request-review-ui-strategy
 tbd: []
 source:
   useCase:
@@ -47,12 +50,17 @@ related:
 - REQ-FR-ui.experience.merge-request-checks
 - REQ-FR-ui.experience.review-decisions
 - REQ-FR-ui.experience.gui-implementation
+- ADR-DES.UI.merge-request-review-ui-strategy
+- ADR-DES.UI.design-system-contract
 description: >
   Merge Request имеет отдельную страницу. В шапке отображаются заголовок, статус,
   автор, ревьюеры и ветки source → target. Вкладки Conversation, Commits, Changes и
   Checks покрывают обсуждение, историю коммитов, Semantic Diff и результаты проверок.
   Правая колонка содержит метаданные и связанный контекст; внизу расположен merge box
-  с причиной блокировки и ссылкой на разрешение конфликтов.
+  с причиной блокировки и ссылкой на разрешение конфликтов. Визуально страница следует
+  единому паттерну дизайн-системы: общая шапка PageHeader, панель ListPagePanel с
+  вкладками Tab, строки ui-list-row и общие кнопки/бейджи/поля; сайдбар и основная
+  область разделены внутри одной панели.
 acceptanceCriteria:
 - id: AC-1
   given: "существует Merge Request"
@@ -78,3 +86,7 @@ acceptanceCriteria:
   given: "страница MR открыта с клавиатуры или на узком экране"
   when: "пользователь переключает вкладки или прокручивает страницу"
   then: "табы доступны с клавиатуры и имеют ARIA-роли; при ширине 320 px нет горизонтального скролла страницы"
+- id: AC-7
+  given: "открыта страница MR"
+  when: "проверяются её поверхности и элементы управления"
+  then: "используются общие PageHeader/ListPagePanel/Tab/Badge/PrimaryButton/GhostButton/TextInput и строки ui-list-row; сайдбар и основная область разделены внутри панели; style:unification, manifest:check и typecheck проходят"

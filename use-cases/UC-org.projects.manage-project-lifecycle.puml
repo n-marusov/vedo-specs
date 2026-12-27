@@ -43,8 +43,8 @@ A -> S: auth-service назначает пользователя Owner созд�
 A -> S: auth-service фиксирует аудиторское событие `project.created`.
 A -> S: API Gateway возвращает `201 Created` с объектом проекта: `{ id, name, type, parent_id, visibility, ontology_id }`.
 A -> S: Фронтенд отображает Toast-уведомление об успехе: «Project created successfully».
-A -> S: Фронтенд перенаправляет в workspace проекта: `/project/:id/workspace`.
-A -> S: Пользователь видит workspace созданного проекта.
+A -> S: Фронтенд перенаправляет в редактор онтологии проекта: `/project/:id/workspace`.
+A -> S: Пользователь видит редактор онтологии созданного проекта.
 
 
 note over S

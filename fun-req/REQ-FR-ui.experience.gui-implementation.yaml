@@ -16,13 +16,13 @@ topics:
 - navigation
 keyFacts:
 - id: F1
-  fact: "Shell содержит topbar (поиск, счётчики MR/комментариев, меню создания, тема, язык), сайдбар 240/64 px, мобильный drawer <1024 px, skip-link, Command Palette Ctrl+K / / и переключатель темы; маршруты покрывают Login, Dashboard, Projects, Groups, Members, Ontology Workspace, Versioning/Commits, Merge Requests, Inbox, Comments, SPARQL, SHACL, Validation, Metrics, Releases, Deployments и Public Ontology."
+  fact: "Shell содержит topbar (поиск, счётчики MR/комментариев, меню создания, тема, язык), сайдбар 240/64 px, мобильный drawer <1024 px, skip-link, Command Palette Ctrl+K / / и переключатель темы; маршруты покрывают Login, Dashboard, Projects, Groups, Members, Редактор онтологии (Ontology Editor), Versioning/Commits, Merge Requests, Inbox, Comments, SPARQL, SHACL, Validation, Metrics, Releases, Deployments и Public Ontology."
   source: REQ-USR.UI.gui-implementation
 - id: F2
   fact: "Все экраны используют токены Lattice v3 (semantic colors, surfaces, status/diff/graph роли), Inter для UI и JetBrains Mono только для кода/ID/SHA/IRI/SPARQL/SHACL/diff/kbd; поля, select, кнопки, tabs и фильтры используют control-height 32/40/44 px и единые focus/disabled/loading состояния."
   source: REQ-NFR-ui.usability.design-system-consistency
 - id: F3
-  fact: "Ontology Workspace включает переключатель ревизий, AI Import Panel (Document Uploader, Batch Uploader, NL→OWL, Sequence Preview, Apply Progress/Conflict Resolver), панели классов/графа/свойств и bulk-операции ABox."
+  fact: "Редактор онтологии (Ontology Editor) включает переключатель ревизий, AI Import Panel (Document Uploader, Batch Uploader, NL→OWL, Sequence Preview, Apply Progress/Conflict Resolver), панели классов/графа/свойств и bulk-операции ABox."
   source: REQ-FR-ui.experience.gui-implementation
 - id: F4
   fact: "Клиент вызывает типизированные REST/GraphQL API; при отсутствии серверного метода отображается явное состояние недоступности или ошибка с retry, без постоянных фейковых данных."
@@ -33,6 +33,9 @@ keyFacts:
 - id: F6
   fact: "При открытом конкретном проекте (/project/:id/... или /ontology/:id/...) сайдбар и мобильный drawer показывают только раздел «Проект» с проектными пунктами, а глобальный блок «Рабочее пространство» скрыт; на глобальных маршрутах блок «Рабочее пространство» отображается."
   source: REQ-FR-ui.experience.gui-implementation
+- id: F7
+  fact: "Терминология: «Рабочее пространство» / Workspace — пользовательская область /dashboard/* (Главная, Входящие, Группы, Проекты, Все запросы, Коммиты, Комментарии, Развёртывания); пункт проектного сайдбара — «Редактор» / Editor; заголовок экрана — «Редактор онтологии» / Ontology Editor; маршрут /project/:id/workspace не меняется."
+  source: UC-org.projects.manage-project-lifecycle
 tbd:
 - TBD-process3
 - TBD-trace
@@ -52,8 +55,7 @@ description: >
   Визуальная основа — Lattice v3: семантические токены, self-hosted Inter для интерфейса,
   JetBrains Mono только для технических значений, единые высоты элементов управления
   32/40/44 px и общие состояния hover/focus-visible/disabled/loading. Оболочка включает
-  topbar, сайдбар, мобильный drawer, Command Palette и переключатель темы; рабочая область
-  онтологии — дерево классов, граф, инспектор свойств, переключатель ревизий и AI Import
+  topbar, сайдбар, мобильный drawer, Command Palette и переключатель темы; редактор онтологии (Ontology Editor) — дерево классов, граф, инспектор свойств, переключатель ревизий и AI Import
   Panel. Остальные поверхности — Dashboard, Projects, Groups, Members, Versioning/Commits,
   Merge Requests, Inbox, Comments, SPARQL, SHACL, Validation, Metrics, Releases,
   Deployments и публичный просмотр онтологии. В контексте выбранного проекта сайдбар и
@@ -67,11 +69,11 @@ acceptanceCriteria:
 - id: AC-1
   given: открыто приложение
   when: пользователь переходит по маршрутам
-  then: доступные страницы и маршруты соответствуют design/gui-tree.yaml, включая Login, Dashboard, Projects, Groups, Members, Ontology Workspace, Versioning/Commits, Merge Requests, Inbox, Comments, SPARQL, SHACL, Validation, Metrics, Releases, Deployments и Public Ontology
+  then: доступные страницы и маршруты соответствуют design/gui-tree.yaml, включая Login, Dashboard, Projects, Groups, Members, Редактор онтологии (Ontology Editor), Versioning/Commits, Merge Requests, Inbox, Comments, SPARQL, SHACL, Validation, Metrics, Releases, Deployments и Public Ontology
 - id: AC-2
   given: отображается любой экран или диалог
   when: проверяются стили и элементы управления
-  then: используются токены Lattice v3, Inter/JetBrains Mono по контракту, control-height 32/40/44 px, единые focus-visible/disabled/loading состояния; token-lint, manifest:check, style:unification и gui-tree:validate проходят
+  then: используются токены Lattice v3, Inter/JetBrains Mono по контракту, control-height 32/40/44 px, единые focus-visible/disabled/loading состояния; все страницы, включая Merge Request Detail, используют PageHeader/ListPagePanel и строки ui-list-row/ui-table, формы — ui-form/ui-field/ui-input; token-lint, manifest:check, style:unification и gui-tree:validate проходят
 - id: AC-3
   given: пользователь выполняет действие, требующее API
   when: backend-метод доступен или отсутствует
@@ -88,3 +90,7 @@ acceptanceCriteria:
   given: пользователь открыл страницу конкретного проекта (/project/:id/...)
   when: отображается оболочка приложения
   then: в сайдбаре и мобильном drawer показан только раздел «Проект» с проектными пунктами, а глобальный блок «Рабочее пространство» (Главная, Входящие, Группы, Проекты, Все запросы, Коммиты, Комментарии, Развёртывания) скрыт; при переходе на глобальный маршрут блок «Рабочее пространство» отображается снова
+- id: AC-7
+  given: пользователь открывает глобальный или проектный маршрут
+  when: отображаются заголовки и навигация
+  then: пользовательская область /dashboard/* называется «Рабочее пространство» / Workspace, пункт проектного сайдбара — «Редактор» / Editor, заголовок экрана — «Редактор онтологии» / Ontology Editor, маршрут /project/:id/workspace остаётся неизменным

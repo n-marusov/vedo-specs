@@ -854,6 +854,7 @@
 {"derived":true,"from":"REQ-FR-ui.experience.gui-implementation","status":"derived","to":"REQ-FR-ui.experience.customization","type":"references"}
 {"derived":true,"from":"REQ-FR-ui.experience.gui-implementation","status":"derived","to":"REQ-NFR-ui.usability.accessibility","type":"references"}
 {"derived":true,"from":"REQ-FR-ui.experience.gui-implementation","status":"derived","to":"REQ-NFR-ui.usability.design-system-consistency","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.gui-implementation","status":"derived","to":"UC-org.projects.manage-project-lifecycle","type":"references"}
 {"derived":false,"from":"REQ-FR-ui.experience.import-export","status":"approved","to":"ADR-DES.UI.import-export-safety-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.max-suggestions","status":"approved","to":"ADR-DES.UI.ai-suggestion-ux-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.merge-request-checks","status":"approved","to":"BR-action.merge-request-workflow","type":"constrained-by"}
@@ -869,6 +870,8 @@
 {"derived":false,"from":"REQ-FR-ui.experience.merge-request-detail","status":"approved","to":"BR-action.merge-request-workflow","type":"constrained-by"}
 {"derived":true,"from":"REQ-FR-ui.experience.merge-request-detail","status":"derived","to":"ADR-DES.API.rest-gitlab-alignment","type":"references"}
 {"derived":true,"from":"REQ-FR-ui.experience.merge-request-detail","status":"derived","to":"ADR-DES.PROCESS.merge-request-strategy","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.merge-request-detail","status":"derived","to":"ADR-DES.UI.design-system-contract","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.merge-request-detail","status":"derived","to":"ADR-DES.UI.merge-request-review-ui-strategy","type":"references"}
 {"derived":true,"from":"REQ-FR-ui.experience.merge-request-detail","status":"derived","to":"BR-action.merge-request-workflow","type":"references"}
 {"derived":true,"from":"REQ-FR-ui.experience.merge-request-detail","status":"derived","to":"REQ-FR-ui.experience.gui-implementation","type":"references"}
 {"derived":true,"from":"REQ-FR-ui.experience.merge-request-detail","status":"derived","to":"REQ-FR-ui.experience.merge-request-checks","type":"references"}

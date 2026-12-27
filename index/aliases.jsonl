@@ -232,6 +232,8 @@
 {"aliases":["Dry-run","пробный прогон"],"ids":[],"term":"Пробный прогон"}
 {"aliases":["Project","ontology project","проект"],"ids":["ADR-DES.DATA.uuid-identifiers-for-groups-projects-mandate","BR-action.hitl-approval","BR-auth.publish-visibility-gate","REQ-FR-api.contract.rest-gitlab-alignment","REQ-FR-data.model.ontology-visibility-levels","REQ-FR-org.organization.project-creation","REQ-FR-org.organization.project-fork","REQ-FR-ui.experience.project-breadcrumb-origin","REQ-NFR-security.functional-suitability.organization-access-model","UC-org.projects.manage-project-lifecycle","UC-projects.lifecycle.fork","UC-team.comments.view-project-comment-feed","US-org.projects.create","US-projects.lifecycle.fork","US-team.comments.feed","vision"],"term":"Проект"}
 {"aliases":["Blank Node","пустой узел"],"ids":["REQ-NFR-security.functional-suitability.fuzz-fz-p-p1","REQ-NFR-security.functional-suitability.fuzz-fz-p-p4"],"term":"Пустой узел"}
+{"aliases":["Workspace","рабочее пространство"],"ids":["REQ-FR-ui.experience.project-breadcrumb-origin","UC-projects.lifecycle.fork","US-projects.lifecycle.fork"],"term":"Рабочее пространство"}
+{"aliases":["Ontology Editor","редактор","редактор онтологии"],"ids":["REQ-FR-ui.experience.tbox-editor"],"term":"Редактор онтологии"}
 {"aliases":["Diff Mode","режим сравнения версий"],"ids":[],"term":"Режим сравнения версий"}
 {"aliases":["Reification","реификация"],"ids":[],"term":"Реификация"}
 {"aliases":["Reflow","рефлоу"],"ids":[],"term":"Рефлоу"}

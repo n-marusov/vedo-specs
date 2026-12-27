@@ -107,7 +107,7 @@ VEDO Core использует GitLab-like модель организации (
 
 Fork является **VEDO-специфичным расширением** поверх GitLab-модели. GitLab имеет `forked_from` как свойство Project, но не имеет explicit fork endpoint в REST API (fork создаётся через UI или import). Явный REST-endpoint для fork упрощает автоматизацию, CLI-интеграцию и механизм демо-проектов.
 
-VEDO сохраняет жёсткое соотношение 1:1: один Project содержит ровно одну Ontology, и наоборот. Это **VEDO-специфичное расширение** поверх GitLab-модели: в GitLab Project *является* репозиторием, в VEDO Project — это workspace-контейнер, а Ontology — его графовое содержимое. GitLab не имеет аналога этой связи (см. `.ai-factory/references/gitlab-projects-groups-api.md` § «Create a project» для GitLab-базовой линии).
+VEDO сохраняет жёсткое соотношение 1:1: один Project содержит ровно одну Ontology, и наоборот. Это **VEDO-специфичное расширение** поверх GitLab-модели: в GitLab Project *является* репозиторием, в VEDO Project — это контейнер проекта (project container), а Ontology — его графовое содержимое. GitLab не имеет аналога этой связи (см. `.ai-factory/references/gitlab-projects-groups-api.md` § «Create a project» для GitLab-базовой линии).
 
 Правила:
 

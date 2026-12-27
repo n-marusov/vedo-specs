@@ -58,7 +58,7 @@ acceptanceCriteria:
   then: критерий выполнен и подтверждён проверкой
 - id: AC-8
   given: система доступна и настроена согласно vision.md §2.7
-  when: После успеха показывается Toast и redirect на /project/:id/workspace.
+  when: После успеха показывается Toast и redirect в редактор онтологии (/project/:id/workspace).
   then: критерий выполнен и подтверждён проверкой
 - id: AC-9
   given: система доступна и настроена согласно vision.md §2.7

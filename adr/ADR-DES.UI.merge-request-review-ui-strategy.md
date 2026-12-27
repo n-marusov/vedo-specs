@@ -4,6 +4,7 @@
 
 **Статус:** ПРЕДЛОЖЕНО
 **Дата:** 2026-12-22
+**Обновлено:** 2026-12-27 — страница Merge Request Detail использует общие PageHeader, ListPagePanel/Tab, строки ui-list-row и shared UI-kit кнопки/бейджи/поля; сайдбар встроен секциями в панель.
 **Домен:** platform
 **Поддомен:** architecture
 **Область (AREA):** UI
@@ -54,7 +55,7 @@
 
 ### 3. Страница Merge Request и Semantic Diff
 
-1. Merge Request имеет отдельный маршрут и страницу. Шапка показывает заголовок, state badge (draft / open / approved / merged / closed), автора, ревьюеров и пару source → target.
+1. Merge Request имеет отдельный маршрут и страницу. Шапка использует общий PageHeader: breadcrumbs, заголовок, state badge (draft / open / approved / merged / closed), автора, ревьюеров и пару source → target. Вкладки встроены в общий ListPagePanel как shared Tab, а Conversation, Commits, Changes, Checks и правая колонка располагаются внутри одной панели; комментарии, коммиты и проверки используют строки `ui-list-row`, сайдбар — секции, разделённые линиями панели.
 2. Вкладки страницы: Conversation (обсуждение и timeline), Commits, Changes и Checks. Правая колонка содержит assignees, reviewers, связанный тикет, статус валидации и доступные метаданные; merge box показывает причину блокировки.
 3. Вкладка Changes использует Semantic Diff как основное представление. Изменения группируются по классам, свойствам, индивидам и аксиомам; показываются счётчики added / removed / modified, IRI и label сущности, детали изменённых атрибутов и связей. Доступны фильтры, swap base/target, inline-комментарии с resolve/unresolve, отметка Viewed и вторичный raw Turtle/OWL режим.
 4. Сравнение веток из версионирования использует тот же Semantic Diff и предлагает создать Merge Request.
@@ -86,7 +87,7 @@
 ### 7. Доступность и дизайн-контракт
 
 1. Целевой уровень доступности MVP — WCAG 2.1 Level AA для критических категорий по `ADR-DES.UI.wcag-accessibility-strategy`, `REQ-NFR-ui.usability.accessibility` и `REQ-NFR-ui.usability.wcag-mvp-scenarios`; проверки `design/UI-ACCEPTANCE.md` (включая axe-гейт) выполняются как обязательный инженерный гейт и не заменяют целевую планку спецификации. WCAG 2.2 AA остаётся целью Release 1.0.
-2. Новые компоненты используют только токены из `design/tokens.json` (через генерацию `tokens.css`), существующие `ui-kit`/`organisms`, `@lucide/vue` и i18n-ключи из `locales/ru.json` и `locales/en.json`.
+2. Новые компоненты используют только токены из `design/tokens.json` (через генерацию `tokens.css`), существующие layout/UI-kit/организмы (`PageShell`, `PageHeader`, `ListPagePanel`, `Tab`, `Badge`, `PrimaryButton`, `GhostButton`, `TextInput`), `@lucide/vue` и i18n-ключи из `locales/ru.json` и `locales/en.json`; страница MR не создаёт собственную систему вкладок, карточек и кнопок.
 3. Обязательны состояния loading / empty / error / disabled / focus-visible, видимый фокус, skip-link, возврат фокуса из диалогов, touch targets не менее 44×44 px, отсутствие горизонтального скролла на 320 px (кроме внутренних контейнеров diff), поддержка `prefers-reduced-motion` и `prefers-contrast: high`.
 
 ### 8. API и модель данных

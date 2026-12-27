@@ -61,7 +61,7 @@ normativeValues:
   metric: Единый каркас страницы
   target: "Все страницы оболочки используют PageShell/ProjectPage (padding clamp(20px, 2.6vw, 32px), gap 24 px, левый край как у Главной), PageHeader с Breadcrumbs, пиктограммой, заголовком и слотом действий; проектные страницы — ProjectPage + ProjectContextBar, хлебные крошки — единый компонент с ChevronRight, gap 4 px и ссылками высотой ≥ 24 px"
   phase: as is
-  current: "PageShell, PageHeader, Breadcrumbs и InfoHint внедрены на всех страницах shell; проектные страницы переведены на ProjectPage/ProjectContextBar, поверхности — на Panel/StatCard; style:unification проверяет каркас и контролы"
+  current: "PageShell, PageHeader, Breadcrumbs и InfoHint внедрены на всех страницах shell; проектные страницы переведены на ProjectPage/ProjectContextBar, поверхности — на Panel/StatCard/ListPagePanel, включая Merge Request Detail; style:unification проверяет каркас и контролы"
   source: ADR-DES.UI.design-system-contract
 - id: NV8
   metric: Пояснения через (i)-подсказки
@@ -71,9 +71,9 @@ normativeValues:
   source: REQ-FR-ui.experience.gui-implementation
 - id: NV9
   metric: Единые состояния списков и эргономика Inbox
-  target: "Empty/error панели списков используют общую карточку page-state-card с EmptyState/ErrorState; фильтры Inbox показывают счётчики и пояснение, карточки уведомлений — иконку типа, unread-индикатор и контекстные действия"
+  target: "Empty/error состояния списков используют общий Panel/ListPagePanel и .ui-list-state с EmptyState/ErrorState; фильтры Inbox показывают счётчики и пояснение, строки уведомлений — иконку типа, unread-индикатор и контекстные действия"
   phase: as is
-  current: "Groups и Projects используют page-state-card и общие EmptyState/ErrorState; Inbox получил описание, фильтры со счётчиками, refresh и контекстные действия"
+  current: "Groups, Projects и другие списочные страницы используют Panel/ListPagePanel + .ui-list-state и общие EmptyState/ErrorState; Inbox получил описание, фильтры со счётчиками, refresh и контекстные действия"
   source: REQ-FR-ui.experience.gui-implementation
 tbd: []
 quality:
@@ -81,7 +81,7 @@ quality:
   subcharacteristic: user-interface-aesthetics
   metric: design-system-consistency
   target: "100% UI-элементов на токенах Lattice v3; единый PageShell/PageHeader/Breadcrumbs/InfoHint; 0 нарушений token-lint"
-  measurement: "pnpm design:validate: token-contrast 56/56, token-lint ok, manifest:check, style:unification ok, gui-tree:validate; аудит страниц: PageShell/ProjectPage/PageHeader/icon/hint и page-state-card"
+  measurement: "pnpm design:validate: token-contrast 56/56, token-lint ok, manifest:check, style:unification ok, gui-tree:validate; аудит страниц: PageShell/ProjectPage/PageHeader/icon/hint, ListPagePanel/Panel и .ui-list-state"
   conditions: "dark и light темы; ширины 320–1440 px; prefers-reduced-motion; prefers-contrast: high; клавиатурная навигация"
 source:
   goals: []
@@ -106,8 +106,8 @@ description: >
   отступы, радиусы, цвета и motion берутся из канонических дизайн-токенов. Страницы
   оболочки имеют единый каркас: одинаковые внешние отступы и вертикальный ритм,
   хлебные крошки, пиктограмму и заголовок, слот действий; длинные пояснения скрыты
-  под доступным бейджем (i), а пустые/ошибочные состояния списков оформлены общей
-  карточкой page-state-card.
+  под доступным бейджем (i), а пустые/ошибочные состояния списков оформлены общим
+  Panel/ListPagePanel с .ui-list-state.
 acceptanceCriteria:
 - id: AC-1
   metric: token-coverage
@@ -139,5 +139,5 @@ acceptanceCriteria:
   verification: "клавиатурный smoke-тест InfoHint и проверка наличия hint на страницах"
 - id: AC-8
   metric: list-states
-  target: "Empty/error панели Groups и Projects визуально идентичны (page-state-card + EmptyState/ErrorState); Inbox показывает счётчики фильтров, пояснение и действия уведомлений"
+  target: "Empty/error состояния Groups, Projects и других списков визуально идентичны (.ui-list-state внутри Panel/ListPagePanel + EmptyState/ErrorState); Inbox показывает счётчики фильтров, пояснение и действия уведомлений"
   verification: "визуальная проверка Groups/Projects/Inbox в dark/light и тесты страниц"

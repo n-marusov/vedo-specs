@@ -4,7 +4,7 @@
 
 **Статус:** ПРИНЯТО
 **Дата:** 2026-12-22
-**Обновлено:** 2026-12-27 — добавлен детерминированный style-unification гейт для всех компонентов, страниц и форм; зафиксированы общие примитивы ProjectPage, ProjectContextBar, Panel, StatCard, LinkButton и общий слой unification.css.
+**Обновлено:** 2026-12-27 — добавлен детерминированный style-unification гейт для всех компонентов, страниц и форм; зафиксированы общие примитивы ProjectPage, ProjectContextBar, ListPagePanel, Panel, StatCard, LinkButton, общие списки `.ui-list-*`/`.ui-table` и общий слой `unification.css`; эталон списков — GroupsPage, включая страницу Merge Request Detail.
 **Обновлено:** 2026-12-24 — зафиксирован фактический baseline Lattice v3: control-height 32/40/44, Inter для UI и JetBrains Mono только для технических значений, theme persistence, color-scheme/accent-color, UI-ACCEPTANCE gates.
 **Домен:** platform
 **Поддомен:** architecture
@@ -61,7 +61,7 @@
 - **Элементы управления:** ui-kit и формы используют единый масштаб `sm 32 px / md 40 px / lg 44 px`, фон `surface-sunken`, hover `primary-border`, focus-visible 2 px, disabled/loading и touch target ≥ 44×44 px.
 - **Темы:** dark/light через `data-theme`, сохранение выбора, системная тема до первого рендера без вспышки, `color-scheme` и `accent-color` для нативных контролов.
 - **Состояния:** loading/empty/error/disabled для экранов и контролов; `prefers-reduced-motion` отключает transitions, animations и spinner; dialog/palette удерживают фокус, закрываются по Esc и возвращают фокус.
-- **Общие поверхности и контролы:** UI-kit `PrimaryButton`, `GhostButton`, `LinkButton`, `IconButton`, `Panel`, `StatCard`, `Tab`, `Checkbox`, `TextInput`, `Select`, `InputGroup`, `SearchInput`; layout `PageShell`, `PageHeader`, `ProjectPage`, `ProjectContextBar`; общий слой `src/styles/unification.css`; страницы/формы не дублируют базовые `.btn*`, `.tab*`, `.form-*`, `.ui-*` scoped-стили.
+- **Общие поверхности и контролы:** UI-kit `PrimaryButton`, `GhostButton`, `LinkButton`, `IconButton`, `Panel`, `StatCard`, `Tab`, `Checkbox`, `TextInput`, `Select`, `InputGroup`, `SearchInput`; layout `PageShell`, `PageHeader`, `ProjectPage`, `ProjectContextBar`, `ListPagePanel`; общий слой `src/styles/unification.css` задаёт плоские `.ui-card`/`.ui-panel`/`.ui-form-card`, списки `.ui-list-panel`/`.ui-list-row`/`.ui-table`, `.ui-link` и формы; эталон списочного паттерна — GroupsPage (панель, вкладки, toolbar, строки-разделители), страницы/формы не дублируют базовые `.btn*`, `.tab*`, `.form-*`, `.ui-*` scoped-стили.
 - **Гейты:** `tokens:check`, `token-contrast` (56/56), `token-lint`, `manifest:check`, `style:unification`, `gui-tree:validate`, `design:refs`, `typecheck`, `build`, Playwright visual/axe. `style:unification` детерминированно проверяет все `.vue`-компоненты, страницы и формы: локальные shared-control стили, каркас страниц, raw-кнопки/контролы на страницах и в формах, наличие обязательных примитивов в manifest.
 
 ## Рассмотренные альтернативы

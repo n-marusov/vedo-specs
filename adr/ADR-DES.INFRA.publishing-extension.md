@@ -16,7 +16,7 @@ ADR-DES.INFRA.ontology-publishing
 **Revision of:** [ADR-DES.INFRA.ontology-publishing.md](ADR-DES.INFRA.ontology-publishing.md)
 
 **Решение (кратко):** Расширить модель публикации: CQRS, бинарный access model, maintainer gate.
-**Ключевые ограничения:** Чёткое разделение read-heavy serving от editing workspace.; Бинарный access model покрывает реальные сценарии (public share + restricted partner access).; Visibility декорреляция даёт гибкость публикации.
+**Ключевые ограничения:** Чёткое разделение read-heavy serving от редактора онтологии.; Бинарный access model покрывает реальные сценарии (public share + restricted partner access).; Visibility декорреляция даёт гибкость публикации.
 
 ## Контекст
 
@@ -26,7 +26,7 @@ ADR-DES.INFRA.ontology-publishing
 - **Access control:** нет бинарной модели public/restricted (только «без авторизации»).
 - **Visibility:** visibility снэпшота привязана к Project visibility — не всегда желательно.
 - **Gate model:** нет явного publish gate; неясно, кто может публиковать.
-- **Serving layer:** нет CQRS-разделения read-heavy serving от editing workspace.
+- **Serving layer:** нет CQRS-разделения read-heavy serving от редактора онтологии.
 
 ## Требование-источник
 
@@ -74,7 +74,7 @@ ADR-DES.INFRA.ontology-publishing
 ## Последствия
 
 **Положительные:**
-- Чёткое разделение read-heavy serving от editing workspace.
+- Чёткое разделение read-heavy serving от редактора онтологии.
 - Бинарный access model покрывает реальные сценарии (public share + restricted partner access).
 - Visibility декорреляция даёт гибкость публикации.
 - Publish gate упрощает RBAC (нет отдельной роли).

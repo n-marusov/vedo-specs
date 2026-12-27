@@ -101,7 +101,7 @@ REST-эндпоинты сами уже есть в `routes.go` (строки 12
 
 | Мутация | Целевой REST-эндпоинт | Обоснование |
 |---------|-------------------------|-------------|
-| `updateDraft(ontologyId, changes)` | `PUT /api/v1/ontologies/{id}/draft` | Координация dirty-state — write-операция на workspace, должна попадать под auth/audit/idempotency |
+| `updateDraft(ontologyId, changes)` | `PUT /api/v1/ontologies/{id}/draft` | Координация dirty-state — write-операция в редакторе онтологии, должна попадать под auth/audit/idempotency |
 | `updateMemberRole(ontologyId, userId, role)` | `PUT /api/v1/projects/{id}/members/{userId}` | Управление членством — запись в орг. модель, REST эндпоинт канонизирован в ADR-DES.API.organization-rest-endpoints.md |
 | `removeMember(ontologyId, userId)` | `DELETE /api/v1/projects/{id}/members/{userId}` | Удаление членства — REST эндпоинт канонизирован в ADR-DES.API.organization-rest-endpoints.md |
 

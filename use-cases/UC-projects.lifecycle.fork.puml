@@ -9,12 +9,13 @@
 ' Канал: GUI
 ' Класс: to be
 ' Источник: US-projects.lifecycle.fork; VF13.1, VF14.5
-' Постусловия: Не зафиксированы.
+' Постусловия: Новый Project содержит копии веток и коммитов исходной Ontology, состояние основной ветки материализовано в Neo4j.
 ' Краткий сценарий:
 '   1. Пользователь открывает страницу source Project.
 '   2. Пользователь нажимает «Fork».
 '   3. Система проверяет read-доступ к source Project (membership resolver).
-' Ключевые факты: Не зафиксированы.
+'   4. Versioning Service копирует ветки/коммиты и материализует main-ветку, затем пользователь становится Owner нового Project.
+' Ключевые факты: Fork копирует ветки и коммиты с переназначением ID; при ошибке копирования новый scope удаляется и возвращается 503 FORK_COPY_FAILED.
 
 title UC-projects.lifecycle.fork: Fork demo project into user workspace
 
@@ -22,18 +23,26 @@ autonumber
 
 participant "A" as A
 participant "S" as S
+participant "V" as V
 
 == Основной поток ==
 A -> S: Пользователь открывает страницу source Project.
 A -> S: Пользователь нажимает «Fork».
 A -> S: Система проверяет read-доступ к source Project (membership resolver).
-A -> S: Система создаёт новый Project:
-A -> S: Система создаёт парную запись в `ontologies` (1:1).
-A -> S: Система назначает пользователю роль Owner нового Project.
-A -> S: Система вызывает Versioning Service gRPC `CopyBranch(source_ontology_id, "main", new_ontology_id)`.
-A -> S: Система возвращает `201 Created` с `{project_id, ontology_id, upstream_project_id}`.
-A -> S: Пользователь перенаправляется на страницу нового Project.
+A -> S: Система создаёт новый Project и парную запись в `ontologies` (1:1).
+A -> S: Система вызывает Versioning Service `POST /api/v1/versioning/ontologies/{source_ontology_id}/fork` с `{target_ontology_id}`.
+S -> V: Запрос копирования веток и истории коммитов
+V -> V: Копирует ветки и коммиты с переназначением ID, обновляет head-коммиты и материализует main-ветку в Neo4j
+V --> S: 201 Created с количеством скопированных веток и коммитов
 
+alt Ошибка копирования
+    S -> S: Удаляет созданный scope
+    S --> A: 503 Service Unavailable с FORK_COPY_FAILED
+else Успех
+    S -> S: Назначает пользователю роль Owner нового Project
+    S --> A: 201 Created с `{project_id, ontology_id, upstream_project_id}`
+    A -> S: Пользователь перенаправляется на страницу нового Project
+end
 
 note over S
     Класс UC: as is

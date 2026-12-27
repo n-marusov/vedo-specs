@@ -23,6 +23,12 @@ keyFacts:
 - id: F4
   fact: "Публикацию выполняет роль Maintainer+; при ошибке пользователь получает уведомление и может повторить попытку."
   source: ADR-DES.SECURITY.gitlab-like-organization-model
+- id: F5
+  fact: "Раздел Deployments показывает записи развёртываний и позволяет удалить запись после подтверждения; удаление доступно роли Maintainer+, вызывает DELETE /api/v1/deployments/{deploymentId} и после 204 обновляет список."
+  source: REQ-FR-api.contract.rest-gitlab-alignment
+- id: F6
+  fact: "Publisher-service удаляет deployment и возвращает 204; для отсутствующей записи возвращается 404 DEPLOYMENT_NOT_FOUND; gateway проксирует DELETE /deployments/{deploymentId}."
+  source: REQ-FR-api.contract.rest-gitlab-alignment
 tbd: []
 source:
   useCase:
@@ -64,3 +70,11 @@ acceptanceCriteria:
   given: "пользователь не имеет роли Maintainer+"
   when: "он открывает Releases"
   then: "действие публикации недоступно с объяснением; просмотр истории релизов доступен согласно правам"
+- id: AC-6
+  given: "пользователь с ролью Maintainer+ открыл раздел Deployments и выбрал запись"
+  when: "он подтверждает удаление"
+  then: "вызывается DELETE /api/v1/deployments/{deploymentId}, возвращается 204, список перезагружается, запись исчезает"
+- id: AC-7
+  given: "пользователь без роли Maintainer+ или запись deployment отсутствует"
+  when: "выполняется удаление deployment"
+  then: "возвращается 403 или 404 DEPLOYMENT_NOT_FOUND, запись не удаляется"

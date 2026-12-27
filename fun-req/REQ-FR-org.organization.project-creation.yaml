@@ -13,6 +13,9 @@ keyFacts:
 - id: F1
   fact: Определить требования к функциональности создания проекта в рамках группы организации. Проект является контейнером для онтологии (1:1 Project ↔ Ontology) и основным объектом разграничения доступа.
   source: REQ-FUN.ORG.project-creation
+- id: F2
+  fact: "Создание проекта или группы требует непустой organization_id: gateway передаёт tenant из claims tenant_id или organization_id, auth-service разрешает tenant из запроса или членства пользователя; без tenant возвращается ORGANIZATION_ID_REQUIRED."
+  source: UC-org.projects.manage-project-lifecycle
 tbd:
 - TBD-trace
 source:
@@ -61,3 +64,11 @@ acceptanceCriteria:
   given: система доступна и настроена согласно vision.md §2.7
   when: Проект отображается в списке с человеко-читаемым name.
   then: критерий выполнен и подтверждён проверкой
+- id: AC-10
+  given: пользователь создаёт проект или группу без organization_id в запросе
+  when: у пользователя нет членства с tenant и запрос не содержит tenant
+  then: auth-service отклоняет создание с ORGANIZATION_ID_REQUIRED (InvalidArgument), scope не создаётся
+- id: AC-11
+  given: токен пользователя содержит tenant_id или organization_id
+  when: пользователь создаёт проект или группу
+  then: созданный scope сохраняет этот tenant

@@ -665,6 +665,7 @@
 {"derived":true,"from":"REQ-FR-agent.sandbox.create-draft","status":"derived","to":"REQ-FR-agent.assist.propose-changes","type":"references"}
 {"derived":true,"from":"REQ-FR-agent.sandbox.create-draft","status":"derived","to":"REQ-NFR-security.security.deterministic-gate","type":"references"}
 {"derived":false,"from":"REQ-FR-api.contract.cypher-query-language","status":"approved","to":"ADR-DES.API.cypher-query-language-adoption","type":"decided-by"}
+{"derived":true,"from":"REQ-FR-api.contract.cypher-query-language","status":"derived","to":"UC-api.integration.execute-graph-query","type":"references"}
 {"derived":false,"from":"REQ-FR-api.contract.deprecation-notification","status":"approved","to":"ADR-DES.API.deprecation-policy-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-api.contract.doc-extract-flow","status":"approved","to":"ADR-DES.INFRA.doc-extractor-service-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-api.contract.doc-extract-sequence-schema","status":"approved","to":"ADR-DES.INFRA.doc-extractor-service-strategy","type":"decided-by"}
@@ -773,6 +774,9 @@
 {"derived":true,"from":"REQ-FR-org.organization.group-crud","status":"derived","to":"ADR-DES.SECURITY.gitlab-like-organization-model","type":"references"}
 {"derived":true,"from":"REQ-FR-org.organization.group-crud","status":"derived","to":"UC-org.groups.manage-group-lifecycle","type":"references"}
 {"derived":true,"from":"REQ-FR-org.organization.group-crud","status":"derived","to":"US-org.groups.create","type":"references"}
+{"derived":true,"from":"REQ-FR-org.organization.project-creation","status":"derived","to":"UC-org.projects.manage-project-lifecycle","type":"references"}
+{"derived":true,"from":"REQ-FR-org.organization.project-fork","status":"derived","to":"UC-projects.lifecycle.fork","type":"references"}
+{"derived":true,"from":"REQ-FR-org.organization.project-fork","status":"derived","to":"US-projects.lifecycle.fork","type":"references"}
 {"derived":false,"from":"REQ-FR-process.workflow.architecture-decomposition","status":"approved","to":"ADR-DES.INFRA.monolith-vs-microservices","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-process.workflow.architecture-documentation","status":"approved","to":"ADR-IMPL.PROCESS.c4-notation-adoption","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-process.workflow.ci-cd-procedures","status":"approved","to":"ADR-DES.PROCESS.deployment-integrity-strategy","type":"decided-by"}
@@ -819,6 +823,7 @@
 {"derived":true,"from":"REQ-FR-ui.experience.customization","status":"derived","to":"REQ-FR-ui.experience.gui-implementation","type":"references"}
 {"derived":true,"from":"REQ-FR-ui.experience.customization","status":"derived","to":"REQ-NFR-ui.usability.design-system-consistency","type":"references"}
 {"derived":false,"from":"REQ-FR-ui.experience.dangerous-actions-recovery","status":"approved","to":"ADR-DES.UI.dangerous-actions-recovery-strategy","type":"decided-by"}
+{"derived":true,"from":"REQ-FR-ui.experience.dangerous-actions-recovery","status":"derived","to":"UC-editor.classes.manage-class-lifecycle","type":"references"}
 {"derived":false,"from":"REQ-FR-ui.experience.decommission-usability","status":"approved","to":"ADR-DES.PROCESS.decommission-drill-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.degraded-mode-ux","status":"approved","to":"ADR-DES.UI.degraded-mode-ux-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.delight-features","status":"approved","to":"ADR-DES.UI.ux-delight-implementation-strategy","type":"decided-by"}
@@ -1072,6 +1077,9 @@
 {"derived":false,"from":"REQ-NFR-security.functional-suitability.organization-access-model","status":"approved","to":"ADR-DES.SECURITY.gitlab-like-organization-model","type":"decided-by"}
 {"derived":false,"from":"REQ-NFR-security.functional-suitability.organization-access-model","status":"approved","to":"ADR-DES.SECURITY.mfa-critical-ops-mandate","type":"decided-by"}
 {"derived":false,"from":"REQ-NFR-security.functional-suitability.organization-access-model","status":"approved","to":"ADR-DES.SECURITY.public-ontology-access","type":"decided-by"}
+{"derived":true,"from":"REQ-NFR-security.functional-suitability.organization-access-model","status":"derived","to":"ADR-DES.API.organization-rest-endpoints","type":"references"}
+{"derived":true,"from":"REQ-NFR-security.functional-suitability.organization-access-model","status":"derived","to":"ADR-DES.SECURITY.gitlab-like-organization-model","type":"references"}
+{"derived":true,"from":"REQ-NFR-security.functional-suitability.organization-access-model","status":"derived","to":"REQ-FR-org.organization.project-creation","type":"references"}
 {"derived":false,"from":"REQ-NFR-security.functional-suitability.privileged-access-control","status":"approved","to":"ADR-DES.SECURITY.privileged-access-jit-pam-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-NFR-security.functional-suitability.security-requirements","status":"approved","to":"ADR-DES.SECURITY.break-glass-access-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-NFR-security.reliability.emergency-policy-disable","status":"approved","to":"ADR-DES.SECURITY.emergency-policy-disable-strategy","type":"decided-by"}

@@ -10,7 +10,25 @@ domain: security
 summary: 'VEDO Core использует упрощённую модель организации, основанную на концепциях GitLab: Group, Project, Members. В VEDO Core аналогом GitLab Project является **Project**. **Ontology** — содержимое Project (граф понятий: TBox/ABox, классы, свойства, индивиды, аксиомы). Соответствие 1:1: один Project содержит ровно одну Ontology.'
 topics:
 - security
-normativeValues: []
+normativeValues:
+- id: NV1
+  metric: auth-service JWT verification
+  target: "Каждый org gRPC RPC требует валидный RS256 Bearer JWT, проверенный локально по PEM/JWKS; отсутствие верификатора — fail-closed; токены без подписи, с alg=none, истёкшим exp или без user_id/sub отклоняются UNAUTHENTICATED"
+  phase: as is
+  current: implemented
+  source: ADR-DES.SECURITY.gitlab-like-organization-model
+- id: NV2
+  metric: scope read authorization
+  target: "ListGroups, ListProjects и ListChildGroups возвращают только scopes с правом read_scope; ListMembers требует read_members, GetVisibility — read_scope, ListPolicies — read_policies, DeletePolicy — save_policy"
+  phase: as is
+  current: implemented
+  source: ADR-DES.API.organization-rest-endpoints
+- id: NV3
+  metric: tenant isolation
+  target: "Создание группы/проекта/форка требует непустой organization_id из запроса, исходного scope или членства пользователя; gateway передаёт tenant из claims и отклоняет отсутствие пользователя с 403"
+  phase: as is
+  current: implemented
+  source: REQ-FR-org.organization.project-creation
 tbd:
 - TBD-process3
 quality:
@@ -37,3 +55,15 @@ acceptanceCriteria:
   metric: TBD-process3
   target: TBD-process3
   verification: TBD-process3
+- id: AC-2
+  metric: unauthenticated org RPC rejection
+  target: "100% org RPC без валидного JWT возвращают UNAUTHENTICATED"
+  verification: "auth-service unit tests: JWT verifier and ListMembers unauthenticated/foreign user"
+- id: AC-3
+  metric: scope list filtering
+  target: "ListProjects/ListGroups возвращают только доступные scopes; viewer видит только public"
+  verification: "auth-service server tests TestHandleListProjects_FiltersInaccessibleScopes и TestListGroups_FiltersInaccessibleScopes"
+- id: AC-4
+  metric: tenant required
+  target: "CreateProject/CreateGroup без tenant возвращают ORGANIZATION_ID_REQUIRED; scope не создаётся"
+  verification: "auth-service server tests TestCreateProjectAndGroup_RequireTenant"

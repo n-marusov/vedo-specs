@@ -12,9 +12,9 @@
 ' Постусловия: Клиент получил результат read-only запроса или структурированную ошибку.
 ' Краткий сценарий:
 '   1. Клиент отправляет POST-запрос на /api/v1/sparql или /api/v1/cypher.
-'   2. API Gateway проверяет аутентификацию и read-only ограничения.
-'   3. Система выполняет запрос и возвращает результаты.
-' Ключевые факты: Оба endpoint read-only; мутации, некорректный синтаксис и запросы без аутентификации отклоняются.
+'   2. API Gateway проверяет аутентификацию, read-only ограничения и размер тела (≤ 1 MiB).
+'   3. Ontology Service применяет ontology scope и возвращает результаты.
+' Ключевые факты: Оба endpoint read-only; тело запроса ограничено 1 MiB; CYPHER автоматически ограничивается ontology_id и отклоняет $vedo_ontology_id, WITH/UNION/CALL/OPTIONAL/подзапросы.
 
 title UC-api.integration.execute-graph-query: Выполнять read-only SPARQL и CYPHER запросы через API
 
@@ -26,16 +26,22 @@ participant "O" as O
 
 == 1. Основной поток ==
 A -> G: POST /api/v1/sparql или /api/v1/cypher с Bearer JWT
-G -> G: Проверка аутентификации и read-only ограничений
-G -> O: Выполнение запроса
-O --> G: Результаты выполнения
-G --> A: 200 OK с результатами и метриками
+G -> G: Проверка аутентификации, read-only ограничений и размера тела (≤ 1 MiB)
+G -> O: gRPC ExecuteSPARQL/ExecuteCYPHER с ontology_id из контекста
+O -> O: Для CYPHER: запрет $vedo_ontology_id, WITH/UNION/CALL/OPTIONAL/подзапросов и автоматическая scope-привязка
+O --> G: ResultsJson + ResultCount или Error
+G --> A: 200 OK с {results, triple_count}
 
 == Альтернативный поток A1 ==
 alt A1: Модифицирующий запрос
     G --> A: 400 Bad Request с кодом GATEWAY-QUERY-READONLY
-else A1: Некорректный синтаксис
-    G --> A: 400 Bad Request с кодом ошибки
+else A1: Тело запроса > 1 MiB
+    G --> A: 400 Bad Request
+else A1: Небезопасный CYPHER-запрос
+    O --> G: Error
+    G --> A: 400 Bad Request
+else A1: Ошибка gRPC
+    G --> A: HTTP-ошибка
 else A1: Запрос без аутентификации
     G --> A: 401 Unauthorized
 end

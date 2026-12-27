@@ -9,12 +9,12 @@
 ' Канал: API
 ' Класс: to be
 ' Источник: US-api.auth.jwt; VF6.2
-' Постусловия: Доступ к API осуществляется через валидный JWT.
+' Постусловия: Доступ к API осуществляется через валидный JWT; auth-service проверяет токен независимо от gateway.
 ' Краткий сценарий:
 '   1. Клиент получает JWT-токен у провайдера аутентификации.
 '   2. Клиент отправляет API-запрос с Bearer-токеном.
-'   3. API Gateway валидирует токен.
-' Ключевые факты: Получение и валидация JWT-токенов через Keycloak для доступа к API. Доступ к API осуществляется через валидный JWT.
+'   3. API Gateway и auth-service проверяют подпись и claims токена.
+' Ключевые факты: RS256-токен проверяется по PEM/JWKS; отсутствие верификатора fail-closed; невалидный токен, alg=none и отсутствие metadata отклоняются.
 
 title UC-api.auth.issue-and-validate-jwt-tokens: Выдавать и валидировать JWT через Keycloak
 
@@ -22,13 +22,21 @@ autonumber
 
 participant "A" as A
 participant "S" as S
+participant "AUTH" as AUTH
 
 == Основной поток ==
 A -> S: Клиент получает JWT-токен у провайдера аутентификации.
 A -> S: Клиент отправляет API-запрос с Bearer-токеном.
-A -> S: API Gateway валидирует токен.
-A -> S: Gateway маршрутизирует запрос только после успешной проверки.
+S -> S: API Gateway проверяет подпись RS256 и claims (exp, user_id/sub).
+S -> AUTH: gRPC-вызов с Bearer-токеном в metadata.
+AUTH -> AUTH: Проверяет подпись RS256 по PEM/JWKS, exp и user_id/sub; без верификатора fail-closed.
+AUTH --> S: Идентификатор пользователя или UNAUTHENTICATED.
+S --> A: Маршрутизация запроса только после успешной проверки.
 
+alt Невалидный/просроченный токен, alg=none или нет metadata
+    AUTH --> S: UNAUTHENTICATED
+    S --> A: 401 Unauthorized
+end
 
 note over S
     Класс UC: to be

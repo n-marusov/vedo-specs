@@ -1,0 +1,51 @@
+id: REQ-FR-org.organization.project-fork
+title: "Fork проекта копирует ветки, коммиты и состояние онтологии"
+status: approved
+class: as is
+priority: P0
+function:
+- VF13.1
+- VF14.5
+channel: GUI
+summary: >
+  Fork проекта проверяет доступ к исходному проекту, создаёт новый Project с
+  парной Ontology и копирует в него ветки, коммиты и материализованное
+  состояние основной ветки. При ошибке копирования новый scope удаляется.
+topics: [org, projects, versioning]
+keyFacts:
+- id: F1
+  fact: "Fork проверяет read-доступ к source Project и создаёт новый Project с парной Ontology и upstream_project_id."
+  source: US-projects.lifecycle.fork
+- id: F2
+  fact: "Versioning Service по POST /api/v1/versioning/ontologies/{source_ontology_id}/fork копирует все ветки и коммиты с переназначением ID, обновляет head-коммиты и материализует main-ветку в Neo4j."
+  source: UC-projects.lifecycle.fork
+- id: F3
+  fact: "При ошибке копирования новый scope удаляется, membership Owner не создаётся, возвращается 503 FORK_COPY_FAILED; при успехе пользователь становится Owner нового Project."
+  source: UC-projects.lifecycle.fork
+tbd: []
+source:
+  useCase: UC-projects.lifecycle.fork
+  userStory: US-projects.lifecycle.fork
+  problems: []
+  businessRules: []
+events:
+- ProjectCreated
+related: []
+description: >
+  Fork проекта создаёт независимую копию проекта и онтологии: переносит
+  ветки и историю коммитов с новыми идентификаторами, материализует
+  состояние основной ветки и сохраняет связь upstream_project_id с исходным
+  проектом. При невозможности скопировать состояние новый проект не остаётся.
+acceptanceCriteria:
+- id: AC-1
+  given: пользователь имеет read-доступ к source Project
+  when: он запускает Fork
+  then: создаётся новый Project с парной Ontology, upstream_project_id и ролью Owner у пользователя
+- id: AC-2
+  given: у source Project есть ветки и коммиты
+  when: Versioning Service выполняет fork
+  then: все ветки и коммиты скопированы с новыми ID, head-коммиты обновлены, состояние main-ветки материализовано в Neo4j
+- id: AC-3
+  given: копирование веток или состояния завершилось ошибкой
+  when: auth-service обрабатывает Fork
+  then: новый scope удаляется, membership Owner не создаётся, возвращается 503 FORK_COPY_FAILED

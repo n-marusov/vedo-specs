@@ -13,6 +13,15 @@ keyFacts:
 - id: F1
   fact: 'VEDO Core должен предоставлять CYPHER как нативный язык запросов к графу знаний (Neo4j) в трёх режимах:'
   source: REQ-FUN.API.cypher-query-language
+- id: F2
+  fact: "Все CYPHER-запросы автоматически ограничиваются ontology_id текущей онтологии; клиент не может передать или переопределить зарезервированный параметр $vedo_ontology_id."
+  source: UC-api.integration.execute-graph-query
+- id: F3
+  fact: "Запросы с WITH, UNION, CALL, OPTIONAL, подзапросами или блоками {} отклоняются fail-closed; существующий WHERE оборачивается в скобки перед добавлением scope-предиката, чтобы OR не обходил ограничение."
+  source: UC-api.integration.execute-graph-query
+- id: F4
+  fact: "Тело запроса к /api/v1/cypher и /api/v1/sparql ограничено 1 MiB; при превышении возвращается 400 без выполнения. Результаты gRPC ontology-service возвращаются как JSON {results, triple_count}; ошибка gRPC преобразуется в HTTP-ошибку."
+  source: UC-api.integration.execute-graph-query
 tbd:
 - TBD-process3
 - TBD-trace
@@ -31,3 +40,15 @@ acceptanceCriteria:
   given: система доступна и настроена согласно vision.md §2.7
   when: 'VEDO Core должен предоставлять CYPHER как нативный язык запросов к графу знаний (Neo4j) в трёх режимах:'
   then: критерий выполнен и подтверждён проверкой
+- id: AC-2
+  given: пользователь выполняет CYPHER-запрос в контексте онтологии
+  when: запрос содержит $vedo_ontology_id, WITH, UNION, CALL, OPTIONAL, подзапрос или блок {}
+  then: запрос отклоняется с 400 до выполнения; данные других онтологий недоступны
+- id: AC-3
+  given: пользователь выполняет graph-query запрос
+  when: размер тела превышает 1 MiB
+  then: gateway возвращает 400 и запрос не выполняется
+- id: AC-4
+  given: ontology-service вернул результат или ошибку через gRPC
+  when: gateway формирует HTTP-ответ
+  then: при успехе возвращается 200 с {results, triple_count}, при ошибке gRPC — HTTP-ошибка без подмены результата

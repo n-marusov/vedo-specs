@@ -33,7 +33,8 @@ A -> S: Пользователь выбирает группу, вводит nam
 A -> S: Пользователь нажимает «Create project».
 A -> S: Система валидирует ввод:
 A -> S: Система отправляет `POST /api/v1/projects` с телом: `{ name, description?, group_id, visibility? }`.
-A -> S: API Gateway принимает запрос, маппит `name` (с fallback на `label` для обратной совместимости), передаёт gRPC вызов в auth-service.
+A -> S: API Gateway принимает запрос, маппит `name` (с fallback на `label` для обратной совместимости), передаёт tenant из claims и gRPC вызов в auth-service.
+A -> S: auth-service разрешает tenant (запрос, членство или исходный scope) и отклоняет отсутствие tenant с ORGANIZATION_ID_REQUIRED.
 A -> S: auth-service проверяет права пользователя в родительской группе (требуется Maintainer или Owner).
 A -> S: auth-service валидирует видимость проекта относительно родительской группы (проект не может быть более публичным, чем группа).
 A -> S: auth-service создаёт ScopeNode типа `project`:

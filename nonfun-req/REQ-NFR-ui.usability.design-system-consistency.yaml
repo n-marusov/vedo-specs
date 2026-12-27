@@ -59,9 +59,9 @@ normativeValues:
   source: REQ-NFR-ui.usability.accessibility
 - id: NV7
   metric: Единый каркас страницы
-  target: "Все страницы оболочки используют PageShell (padding clamp(20px, 2.6vw, 32px), gap 24 px, левый край как у Главной) и PageHeader с Breadcrumbs, пиктограммой 22 px, заголовком 24 px semibold и слотом действий; хлебные крошки — единый компонент с ChevronRight, gap 4 px и ссылками высотой ≥ 24 px"
+  target: "Все страницы оболочки используют PageShell/ProjectPage (padding clamp(20px, 2.6vw, 32px), gap 24 px, левый край как у Главной), PageHeader с Breadcrumbs, пиктограммой, заголовком и слотом действий; проектные страницы — ProjectPage + ProjectContextBar, хлебные крошки — единый компонент с ChevronRight, gap 4 px и ссылками высотой ≥ 24 px"
   phase: as is
-  current: "PageShell, PageHeader, Breadcrumbs и InfoHint внедрены на всех страницах shell; группы, проекты и формы выровнены по левому краю контента"
+  current: "PageShell, PageHeader, Breadcrumbs и InfoHint внедрены на всех страницах shell; проектные страницы переведены на ProjectPage/ProjectContextBar, поверхности — на Panel/StatCard; style:unification проверяет каркас и контролы"
   source: ADR-DES.UI.design-system-contract
 - id: NV8
   metric: Пояснения через (i)-подсказки
@@ -81,7 +81,7 @@ quality:
   subcharacteristic: user-interface-aesthetics
   metric: design-system-consistency
   target: "100% UI-элементов на токенах Lattice v3; единый PageShell/PageHeader/Breadcrumbs/InfoHint; 0 нарушений token-lint"
-  measurement: "pnpm design:validate: token-contrast 56/56, token-lint ok, manifest:check, gui-tree:validate; аудит страниц: PageShell/PageHeader/icon/hint и page-state-card"
+  measurement: "pnpm design:validate: token-contrast 56/56, token-lint ok, manifest:check, style:unification ok, gui-tree:validate; аудит страниц: PageShell/ProjectPage/PageHeader/icon/hint и page-state-card"
   conditions: "dark и light темы; ширины 320–1440 px; prefers-reduced-motion; prefers-contrast: high; клавиатурная навигация"
 source:
   goals: []
@@ -131,8 +131,8 @@ acceptanceCriteria:
   verification: "ручная проверка переключения темы и prefers-reduced-motion; Playwright/axe гейт"
 - id: AC-6
   metric: page-frame
-  target: "100% страниц оболочки используют PageShell/PageHeader/Breadcrumbs; левый край контента и вертикальный ритм совпадают с Главной; у каждой шапки есть пиктограмма 22 px"
-  verification: "аудит шаблонов страниц и визуальная проверка на 1440/768/375 px"
+  target: "100% страниц оболочки используют PageShell/ProjectPage/PageHeader/Breadcrumbs; левый край контента и вертикальный ритм совпадают с Главной; у каждой шапки есть пиктограмма 22 px"
+  verification: "pnpm style:unification (page-frame, page-raw-button, page-form-control) и визуальная проверка на 1440/768/375 px"
 - id: AC-7
   metric: info-hints
   target: "Пояснения страниц доступны через (i): открываются hover/focus/click, закрываются Escape/кликом вне, имеют aria-expanded и role=tooltip; подсказки есть у страниц списков и деталей"

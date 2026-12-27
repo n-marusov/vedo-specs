@@ -4,6 +4,7 @@
 
 **Статус:** ПРИНЯТО
 **Дата:** 2026-12-22
+**Обновлено:** 2026-12-27 — добавлен детерминированный style-unification гейт для всех компонентов, страниц и форм; зафиксированы общие примитивы ProjectPage, ProjectContextBar, Panel, StatCard, LinkButton и общий слой unification.css.
 **Обновлено:** 2026-12-24 — зафиксирован фактический baseline Lattice v3: control-height 32/40/44, Inter для UI и JetBrains Mono только для технических значений, theme persistence, color-scheme/accent-color, UI-ACCEPTANCE gates.
 **Домен:** platform
 **Поддомен:** architecture
@@ -47,7 +48,7 @@
 3. **Управление изменениями:** новые `.pen`-файлы не создаются. Существующие `.pen` замораживаются, проходят parity-аудит и переносятся в `design/archive/pen/` как read-only исторический артефакт. Живые ссылки на `.pen`, `design/frontend.pen` и `ui-kit.lib.pen` удаляются из правил, спецификаций, кода, документации и traceability.
 4. **Проверяемость:** миграция и последующие изменения проходят через:
    - `tokens:check` и token-lint/contrast (текст ≥ 4.5:1, границы/focus ≥ 3.0:1);
-   - `manifest:check` и `gui-tree:validate`;
+   - `manifest:check`, `style:unification` и `gui-tree:validate`;
    - Playwright visual regression и axe для ключевых маршрутов;
    - проверку отсутствия живых `.pen`-ссылок вне архива и исторических записей.
 5. **Порядок миграции:** выполняется по плану `.ai-factory/plans/pen-to-design-system-contract-migration.md`; он опирается на задачи `feature-ui-design-system-contract.md` и задаёт gating для архивирования `.pen`.
@@ -60,7 +61,8 @@
 - **Элементы управления:** ui-kit и формы используют единый масштаб `sm 32 px / md 40 px / lg 44 px`, фон `surface-sunken`, hover `primary-border`, focus-visible 2 px, disabled/loading и touch target ≥ 44×44 px.
 - **Темы:** dark/light через `data-theme`, сохранение выбора, системная тема до первого рендера без вспышки, `color-scheme` и `accent-color` для нативных контролов.
 - **Состояния:** loading/empty/error/disabled для экранов и контролов; `prefers-reduced-motion` отключает transitions, animations и spinner; dialog/palette удерживают фокус, закрываются по Esc и возвращают фокус.
-- **Гейты:** `tokens:check`, `token-contrast` (56/56), `token-lint`, `manifest:check`, `gui-tree:validate`, `design:refs`, `typecheck`, `build`, Playwright visual/axe.
+- **Общие поверхности и контролы:** UI-kit `PrimaryButton`, `GhostButton`, `LinkButton`, `IconButton`, `Panel`, `StatCard`, `Tab`, `Checkbox`, `TextInput`, `Select`, `InputGroup`, `SearchInput`; layout `PageShell`, `PageHeader`, `ProjectPage`, `ProjectContextBar`; общий слой `src/styles/unification.css`; страницы/формы не дублируют базовые `.btn*`, `.tab*`, `.form-*`, `.ui-*` scoped-стили.
+- **Гейты:** `tokens:check`, `token-contrast` (56/56), `token-lint`, `manifest:check`, `style:unification`, `gui-tree:validate`, `design:refs`, `typecheck`, `build`, Playwright visual/axe. `style:unification` детерминированно проверяет все `.vue`-компоненты, страницы и формы: локальные shared-control стили, каркас страниц, raw-кнопки/контролы на страницах и в формах, наличие обязательных примитивов в manifest.
 
 ## Рассмотренные альтернативы
 

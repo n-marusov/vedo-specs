@@ -22,7 +22,7 @@ normativeValues:
   metric: Покрытие общими UI-примитивами
   target: "100% страниц и форм используют общие классы .ui-card/.ui-form/.ui-field/.ui-input/.ui-select/.ui-textarea/.ui-btn-*/.ui-list-* или UI-kit компоненты и ListPagePanel"
   phase: as is
-  current: "Введён общий слой src/styles/unification.css; ключевые формы, фильтры и каталоги Projects/Groups переведены на него"
+  current: "Введён общий слой src/styles/unification.css и UI-kit примитивы Panel, StatCard, LinkButton, Tab, Checkbox, PrimaryButton, GhostButton, IconButton; проектные страницы переведены на ProjectPage/ProjectContextBar, списки и формы — на Panel и shared-контролы; гейт style:unification проверяет 173 SFC"
   source: ADR-DES.UI.design-system-contract
 - id: NV2
   metric: Единые контролы ввода
@@ -34,13 +34,13 @@ normativeValues:
   metric: Единые карточки и действия формы
   target: "Форма размещается в ui-form-card с padding 24 px и gap 24 px; действия — в ui-form-actions с выравниванием вправо; primary/secondary/danger действия используют общие ui-btn-*"
   phase: as is
-  current: "CreateGroupPage, CreateProjectPage, MembersPage, IssuesPage, CommentsPage, SearchPage и диалоги унифицированы"
+  current: "CreateGroupPage, CreateProjectPage, MembersPage, IssuesPage, CommentsPage, SearchPage, диалоги и ticket-формы используют ui-form/ui-form-actions и PrimaryButton/GhostButton/LinkButton; локальные .btn*/.tab*/.form-* scoped-дубли удалены"
   source: ADR-DES.UI.design-system-contract
 - id: NV4
   metric: Отсутствие дублирующих стилей
-  target: "0 дублирующих scoped-определений .form-input/.form-select/.form-textarea/.form-label/.form-group в диалогах и страницах"
+  target: "0 дублирующих scoped-определений .form-input/.form-select/.form-textarea/.form-label/.form-group и базовых .btn*/.tab*/.badge*/.ui-* control-классов в компонентах, диалогах и страницах"
   phase: as is
-  current: "Общие .form-* алиасы вынесены в unification.css; scoped-дубли удалены из диалогов"
+  current: "Общие .form-* алиасы и модификаторы вынесены в unification.css; scoped-дубли удалены из CreateClassDialog, CreatePropertyDialog, CreateIndividualDialog, MfaChallengeDialog и ticket-компонентов; гейт style:unification запрещает новые базовые определения shared control-классов"
   source: ADR-DES.UI.design-system-contract
 - id: NV5
   metric: Accessibility и темы
@@ -52,7 +52,13 @@ normativeValues:
   metric: Единый визуальный паттерн списочных страниц
   target: "Списочные страницы (Projects, Groups, Members, Versioning, Merge Requests, Deployments, Releases, Group Detail, Inbox, Comments, Issues, Search, Recent Commits) используют общий ListPagePanel: одну панель с вкладками, toolbar поиска/фильтров/сортировки, строки-разделители и единые row-компоненты без отдельных карточек"
   phase: as is
-  current: "Ключевые списочные страницы переведены на ListPagePanel и .ui-list-panel/.ui-list-tab/.ui-list-toolbar/.ui-list-row/.ui-table-*"
+  current: "Списочные страницы используют Panel/ListPagePanel и общие Tab/кнопки; Groups, Inbox, Deployments, Group Detail, Releases, SPARQL, Merge Requests и Versioning переведены на shared-поверхности и контролы"
+  source: ADR-DES.UI.design-system-contract
+- id: NV7
+  metric: Детерминированный гейт унификации стилей
+  target: "pnpm design:validate включает style:unification; 0 нарушений local-shared-control-style, page-frame, page-raw-button, page-form-control, form-wrapper, form-raw-button, form-control и shared-primitive-missing"
+  phase: as is
+  current: "apps/services/frontend/scripts/check-style-unification.mjs сканирует все .vue-компоненты, страницы и формы, сортирует нарушения и завершается кодом 1; гейт подключён в package.json и design:validate"
   source: ADR-DES.UI.design-system-contract
 tbd: []
 quality:
@@ -60,7 +66,7 @@ quality:
   subcharacteristic: user-interface-aesthetics
   metric: style-unification
   target: "100% страниц и форм используют общие UI-примитивы; 0 дублирующих scoped-определений контролов"
-  measurement: "Аудит SFC и стилей: наличие общих классов/компонентов, token-lint, design:validate, визуальная проверка dark/light"
+  measurement: "Аудит SFC и стилей: наличие общих классов/компонентов, token-lint, style:unification, design:validate, визуальная проверка dark/light"
   conditions: "dark и light темы; ширины 320–1440 px; клавиатурная навигация; prefers-reduced-motion"
 source:
   goals: []
@@ -84,8 +90,8 @@ description: >
 acceptanceCriteria:
 - id: AC-1
   metric: shared-primitives-coverage
-  target: "Все формы используют .ui-form/.ui-field/.ui-input/.ui-select/.ui-textarea/.ui-btn-* или UI-kit TextInput/Select/InputGroup/PrimaryButton/GhostButton"
-  verification: "Аудит SFC: поиск raw form-контролов и локальных дублирующих стилей; визуальная проверка ключевых форм"
+  target: "Все формы используют .ui-form/.ui-field/.ui-input/.ui-select/.ui-textarea/.ui-btn-* или UI-kit TextInput/Select/InputGroup/PrimaryButton/GhostButton/LinkButton"
+  verification: "pnpm style:unification: 0 raw form-контролов без shared-класса и 0 локальных дублирующих стилей; визуальная проверка ключевых форм"
 - id: AC-2
   metric: control-consistency
   target: "Высота md = var(--control-height-md), радиус = var(--radius-md), фон = surface-sunken/card, focus = var(--focus-ring)"
@@ -101,4 +107,8 @@ acceptanceCriteria:
 - id: AC-5
   metric: list-page-pattern
   target: "Списочные страницы (Projects, Groups, Members, Versioning, Merge Requests, Deployments, Releases, Group Detail, Inbox, Comments, Issues, Search, Recent Commits) визуально следуют одному GitLab-подобному паттерну: вкладки, toolbar, список строк внутри одной панели; строки используют общий ui-list-row/ui-table-row без разрозненных карточек"
-  verification: "Визуальная проверка ключевых страниц в dark/light; unit/e2e проверки наличия .ui-list-panel и .ui-list-row"
+  verification: "Визуальная проверка ключевых страниц в dark/light; unit/e2e проверки наличия .ui-list-panel и .ui-list-row; pnpm style:unification"
+- id: AC-6
+  metric: deterministic-style-gate
+  target: "Детерминированный гейт проверяет все компоненты, страницы и формы на shared-примитивы и отсутствие локальных control-дублей; гейт включён в design:validate"
+  verification: "pnpm style:unification возвращает style.unification.ok с files=173; намеренная локальная .btn/.form-input или raw <button> на странице даёт exit 1"

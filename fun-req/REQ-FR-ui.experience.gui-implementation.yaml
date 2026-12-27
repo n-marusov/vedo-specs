@@ -71,7 +71,7 @@ acceptanceCriteria:
 - id: AC-2
   given: отображается любой экран или диалог
   when: проверяются стили и элементы управления
-  then: используются токены Lattice v3, Inter/JetBrains Mono по контракту, control-height 32/40/44 px, единые focus-visible/disabled/loading состояния; token-lint, manifest:check и gui-tree:validate проходят
+  then: используются токены Lattice v3, Inter/JetBrains Mono по контракту, control-height 32/40/44 px, единые focus-visible/disabled/loading состояния; token-lint, manifest:check, style:unification и gui-tree:validate проходят
 - id: AC-3
   given: пользователь выполняет действие, требующее API
   when: backend-метод доступен или отсутствует

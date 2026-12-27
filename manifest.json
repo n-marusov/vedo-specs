@@ -4235,7 +4235,7 @@
       "id": "REQ-FR-ui.experience.gui-implementation",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.gui-implementation.yaml",
-      "sha256": "ad0bba567f50f2a2d3b020ed7d42254fb615ddb149178ac544e866fcb09c4b1c",
+      "sha256": "45b6389e8882f1f28d0385a530d9690c159d187718789fa1bbb3193cdc0af707",
       "title": "Реализация GUI на основе дизайн-системы Lattice v3: экраны gui-tree, ui-kit и вызовы API.",
       "status": "approved",
       "maturity": "as is",
@@ -10882,7 +10882,7 @@
       "id": "contract-grpc-ai-orchestration",
       "type": "CONTRACT",
       "path": "apps/shared/proto/ai-orchestration/v1/ai_orchestration.proto",
-      "sha256": "3898a84e9ca71ea01f856ad848aedecf4377c5482ae730c4698e07667d775a19",
+      "sha256": "bb96d7b47241f888959fe28d0a992d3460b9d6ba81019016409bf5a8c8d56520",
       "title": "AIOrchestrationService gRPC contract",
       "status": "implemented"
     },
@@ -10898,7 +10898,7 @@
       "id": "contract-grpc-commenting",
       "type": "CONTRACT",
       "path": "apps/shared/proto/commenting/v1/commenting.proto",
-      "sha256": "77c9d33727362ab55078ee34fbd586b07c769cdc550a6a4c52b3694d2ae45e85",
+      "sha256": "0078e6af71eae70b384197b8a795166445580de10fa178427cf242702d6e5420",
       "title": "CommentingService gRPC contract",
       "status": "implemented"
     },
@@ -10906,7 +10906,7 @@
       "id": "contract-grpc-ontology",
       "type": "CONTRACT",
       "path": "apps/shared/proto/ontology/v1/ontology.proto",
-      "sha256": "fb5d8460bd40df67057d24ca611009db02779838a43608d3d36fda914d16f12c",
+      "sha256": "fb021b46895784259509709053b4c13a34f8dfabd9a0c1a4c8c16691b97d3110",
       "title": "OntologyService gRPC contract",
       "status": "implemented"
     },
@@ -10922,7 +10922,7 @@
       "id": "contract-grpc-public-browse",
       "type": "CONTRACT",
       "path": "apps/shared/proto/public_browse/v1/public_browse.proto",
-      "sha256": "7be629377e98b88e84832e552cb60362efd9da69cdc470a3492fcb17cb82fca6",
+      "sha256": "981b55cd3af27214c3f288fad198c51155899283fbebd033db14c125df1380f9",
       "title": "PublicBrowseService gRPC contract",
       "status": "implemented"
     },
@@ -10938,7 +10938,7 @@
       "id": "contract-grpc-versioning",
       "type": "CONTRACT",
       "path": "apps/shared/proto/versioning/v1/versioning.proto",
-      "sha256": "dd3755948730624e733d230cc4e03bb520d8e4e64498b0c94db7ccbd426d65ac",
+      "sha256": "e7c1d4e1543ce3296cda99a3927de6e5ed766bbdba3e2050b845b19d938ac5a2",
       "title": "VersioningService gRPC contract",
       "status": "implemented"
     },

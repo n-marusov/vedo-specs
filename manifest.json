@@ -2,20 +2,20 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 702,
+    "artifacts": 713,
     "contracts": 11,
     "registrations": 329,
     "ADR": 134,
     "BR": 14,
     "C4": 1,
     "DOMAIN": 5,
-    "FR": 170,
+    "FR": 171,
     "GATES": 1,
-    "NFR": 161,
+    "NFR": 162,
     "TC": 8,
     "THREAT": 4,
-    "UC": 80,
-    "US": 124
+    "UC": 81,
+    "US": 132
   },
   "artifacts": [
     {
@@ -3892,6 +3892,37 @@
       ]
     },
     {
+      "id": "REQ-FR-ui.experience.click-efficiency",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml",
+      "sha256": "b96b2a69d9fbe9476132b5d5e24e99eb01b37cff1dfe73cc7ffeb3c12e803dff",
+      "title": "Сокращение числа кликов до ключевых целей редактора онтологий",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "abox",
+        "click-budget",
+        "editor",
+        "ui",
+        "usability",
+        "versioning"
+      ],
+      "sources": [
+        "P4",
+        "REQ-FR-ui.experience.abox-editor",
+        "REQ-FR-ui.experience.command-palette",
+        "REQ-FR-ui.experience.dangerous-actions-recovery",
+        "REQ-FR-ui.experience.graph-navigation",
+        "REQ-FR-ui.experience.gui-implementation",
+        "REQ-NFR-ui.usability.click-budget",
+        "VF1",
+        "VF2",
+        "VF3",
+        "VF4"
+      ]
+    },
+    {
       "id": "REQ-FR-ui.experience.command-palette",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.command-palette.yaml",
@@ -7570,6 +7601,38 @@
       ]
     },
     {
+      "id": "REQ-NFR-ui.usability.click-budget",
+      "type": "NFR",
+      "path": "specs/nonfun-req/REQ-NFR-ui.usability.click-budget.yaml",
+      "sha256": "f74a56bb9ec0e2eaf747fbbccb2a814ae40cdad58108558cad67dc0622a14083",
+      "title": "Бюджет кликов до ключевых целей редактора онтологий",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "abox",
+        "click-budget",
+        "editor",
+        "ui",
+        "usability"
+      ],
+      "sources": [
+        "G1",
+        "G5",
+        "P4",
+        "REQ-FR-ui.experience.abox-editor",
+        "REQ-FR-ui.experience.click-efficiency",
+        "REQ-FR-ui.experience.command-palette",
+        "REQ-FR-ui.experience.graph-navigation",
+        "REQ-FR-ui.experience.gui-implementation",
+        "REQ-FR-ui.experience.usability-metrics",
+        "REQ-NFR-cross.usability.usability-metrics",
+        "VF1",
+        "VF2",
+        "VF4"
+      ]
+    },
+    {
       "id": "REQ-NFR-ui.usability.design-system-consistency",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-ui.usability.design-system-consistency.yaml",
@@ -8400,6 +8463,22 @@
         "UC-editor.properties.manage-property-lifecycle",
         "US-editor.properties.create-datatype",
         "VF2.2"
+      ]
+    },
+    {
+      "id": "UC-editor.workspace.adjust-workspace-layout",
+      "type": "UC",
+      "path": "specs/use-cases/UC-editor.workspace.adjust-workspace-layout.puml",
+      "sha256": "6994f37706268284d29531bac47fbf3e3d7a7e7fb0aa04555c22cb03a776e89b",
+      "title": "UC-editor.workspace.adjust-workspace-layout: Настраивать компоновку панелей редактора",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-editor.workspace.adjust-workspace-layout",
+        "US-editor.workspace.layout",
+        "VF2"
       ]
     },
     {
@@ -9453,6 +9532,21 @@
       ]
     },
     {
+      "id": "US-abox.individuals.configure-columns",
+      "type": "US",
+      "path": "specs/user-stories/US-abox.individuals.configure-columns.feature",
+      "sha256": "867944d8ce04d154faaffbcbf56c86883d6231535abf4764c366fc280db4f7a1",
+      "title": "Настройка отображения списка индивидов",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-abox.individuals.manage-individual-lifecycle",
+        "VF4.5"
+      ]
+    },
+    {
       "id": "US-abox.individuals.create",
       "type": "US",
       "path": "specs/user-stories/US-abox.individuals.create.feature",
@@ -9922,6 +10016,22 @@
       ]
     },
     {
+      "id": "US-browse.search.command-palette",
+      "type": "US",
+      "path": "specs/user-stories/US-browse.search.command-palette.feature",
+      "sha256": "a03f628b3b2f6e3f156d9bf2fca64ea68fdc049ddb2c1dc74c99cb826d5c5696",
+      "title": "Command palette для поиска и быстрых действий",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-browse.search.search-ontology-elements",
+        "VF1.4",
+        "VF2.6"
+      ]
+    },
+    {
       "id": "US-browse.search.construct-sparql-query",
       "type": "US",
       "path": "specs/user-stories/US-browse.search.construct-sparql-query.feature",
@@ -10012,6 +10122,37 @@
       ]
     },
     {
+      "id": "US-browse.tree.expand-collapse",
+      "type": "US",
+      "path": "specs/user-stories/US-browse.tree.expand-collapse.feature",
+      "sha256": "c1b393cfc21402e85291ea8757e59f803eda1a168a9ad063d98b7f08cac91044",
+      "title": "Разворачивание, сворачивание и переключение вида дерева классов",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-browse.tree.view-ontology-tree-and-graph",
+        "VF2.5"
+      ]
+    },
+    {
+      "id": "US-browse.tree.favorites",
+      "type": "US",
+      "path": "specs/user-stories/US-browse.tree.favorites.feature",
+      "sha256": "2b42179cf589c78e6e9caca6b756451d7506d85d5e8f70a872c97b2d7e608180",
+      "title": "Отметка классов избранными и фильтр избранных",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-browse.tree.view-ontology-tree-and-graph",
+        "VF1.1",
+        "VF2.5"
+      ]
+    },
+    {
       "id": "US-browse.tree.graph-view",
       "type": "US",
       "path": "specs/user-stories/US-browse.tree.graph-view.feature",
@@ -10069,6 +10210,22 @@
         "P1",
         "UC-editor.properties.manage-ontology-annotations",
         "VF2"
+      ]
+    },
+    {
+      "id": "US-editor.classes.context-actions",
+      "type": "US",
+      "path": "specs/user-stories/US-editor.classes.context-actions.feature",
+      "sha256": "50a8cbfa91017f08654b8adfd948bf68e0051b03e6c5af0030ce47b5076eb2fe",
+      "title": "Контекстные действия и inline-редактирование класса",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-editor.classes.manage-class-lifecycle",
+        "VF2.1",
+        "VF2.5"
       ]
     },
     {
@@ -10222,6 +10379,21 @@
       ]
     },
     {
+      "id": "US-editor.workspace.layout",
+      "type": "US",
+      "path": "specs/user-stories/US-editor.workspace.layout.feature",
+      "sha256": "ce273e192d1ba78444bc9413cce7e97aaf88d7e2c2fc78d3767534af2ae34ae3",
+      "title": "Управление компоновкой панелей редактора онтологии",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-editor.workspace.adjust-workspace-layout",
+        "VF2"
+      ]
+    },
+    {
       "id": "US-git.branches.create-merge",
       "type": "US",
       "path": "specs/user-stories/US-git.branches.create-merge.feature",
@@ -10265,6 +10437,21 @@
         "P2",
         "UC-git.commits.compare-ontology-versions",
         "VF3.5"
+      ]
+    },
+    {
+      "id": "US-git.commits.copy-reference",
+      "type": "US",
+      "path": "specs/user-stories/US-git.commits.copy-reference.feature",
+      "sha256": "3099a4d4abf7778504b42d760241bae574ed2095415d961d983da872cbe393cf",
+      "title": "Копирование IRI сущности и постоянной ссылки",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-git.commits.view-entity-history-and-blame",
+        "VF3.8"
       ]
     },
     {
@@ -10356,6 +10543,21 @@
         "P1",
         "UC-git.commits.manage-commit-history",
         "VF3.6"
+      ]
+    },
+    {
+      "id": "US-git.commits.save-draft",
+      "type": "US",
+      "path": "specs/user-stories/US-git.commits.save-draft.feature",
+      "sha256": "0e62db90e9268a4d80aa5462f7cb69e1f941e3044db6f325d140ea2b6e96a919",
+      "title": "Ручное сохранение черновика изменений",
+      "status": null,
+      "maturity": "as is",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-git.commits.manage-commit-history",
+        "VF3.12"
       ]
     },
     {

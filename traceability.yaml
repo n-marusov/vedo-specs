@@ -3,9 +3,9 @@ source:
   generated_by: tools/sdd-migration/build_traceability.py
   legacy_ttl: .ai-factory/traceability/traceability.ttl (see Task 27)
   counts:
-    us: 120
-    uc: 76
-    requirements: 323
+    us: 132
+    uc: 81
+    requirements: 333
 relation_types:
 - derives
 - refines
@@ -334,6 +334,22 @@ relations:
   to:
     id: UC-abox.individuals.manage-individuals-in-bulk
     path: specs/use-cases/UC-abox.individuals.manage-individuals-in-bulk.puml
+- type: derives
+  status: approved
+  from:
+    id: VF4.5
+    path: specs/vision.md
+  to:
+    id: US-abox.individuals.configure-columns
+    path: specs/user-stories/US-abox.individuals.configure-columns.feature
+- type: refines
+  status: approved
+  from:
+    id: US-abox.individuals.configure-columns
+    path: specs/user-stories/US-abox.individuals.configure-columns.feature
+  to:
+    id: UC-abox.individuals.manage-individual-lifecycle
+    path: specs/use-cases/UC-abox.individuals.manage-individual-lifecycle.puml
 - type: derives
   status: approved
   from:
@@ -865,6 +881,30 @@ relations:
 - type: derives
   status: approved
   from:
+    id: VF1.4
+    path: specs/vision.md
+  to:
+    id: US-browse.search.command-palette
+    path: specs/user-stories/US-browse.search.command-palette.feature
+- type: derives
+  status: approved
+  from:
+    id: VF2.6
+    path: specs/vision.md
+  to:
+    id: US-browse.search.command-palette
+    path: specs/user-stories/US-browse.search.command-palette.feature
+- type: refines
+  status: approved
+  from:
+    id: US-browse.search.command-palette
+    path: specs/user-stories/US-browse.search.command-palette.feature
+  to:
+    id: UC-browse.search.search-ontology-elements
+    path: specs/use-cases/UC-browse.search.search-ontology-elements.puml
+- type: derives
+  status: approved
+  from:
     id: VF15.1
     path: specs/vision.md
   to:
@@ -961,6 +1001,46 @@ relations:
 - type: derives
   status: approved
   from:
+    id: VF2.5
+    path: specs/vision.md
+  to:
+    id: US-browse.tree.expand-collapse
+    path: specs/user-stories/US-browse.tree.expand-collapse.feature
+- type: refines
+  status: approved
+  from:
+    id: US-browse.tree.expand-collapse
+    path: specs/user-stories/US-browse.tree.expand-collapse.feature
+  to:
+    id: UC-browse.tree.view-ontology-tree-and-graph
+    path: specs/use-cases/UC-browse.tree.view-ontology-tree-and-graph.puml
+- type: derives
+  status: approved
+  from:
+    id: VF1.1
+    path: specs/vision.md
+  to:
+    id: US-browse.tree.favorites
+    path: specs/user-stories/US-browse.tree.favorites.feature
+- type: derives
+  status: approved
+  from:
+    id: VF2.5
+    path: specs/vision.md
+  to:
+    id: US-browse.tree.favorites
+    path: specs/user-stories/US-browse.tree.favorites.feature
+- type: refines
+  status: approved
+  from:
+    id: US-browse.tree.favorites
+    path: specs/user-stories/US-browse.tree.favorites.feature
+  to:
+    id: UC-browse.tree.view-ontology-tree-and-graph
+    path: specs/use-cases/UC-browse.tree.view-ontology-tree-and-graph.puml
+- type: derives
+  status: approved
+  from:
     id: VF1
     path: specs/vision.md
   to:
@@ -1022,6 +1102,30 @@ relations:
   to:
     id: UC-editor.properties.manage-ontology-annotations
     path: specs/use-cases/UC-editor.properties.manage-ontology-annotations.puml
+- type: derives
+  status: approved
+  from:
+    id: VF2.1
+    path: specs/vision.md
+  to:
+    id: US-editor.classes.context-actions
+    path: specs/user-stories/US-editor.classes.context-actions.feature
+- type: derives
+  status: approved
+  from:
+    id: VF2.5
+    path: specs/vision.md
+  to:
+    id: US-editor.classes.context-actions
+    path: specs/user-stories/US-editor.classes.context-actions.feature
+- type: refines
+  status: approved
+  from:
+    id: US-editor.classes.context-actions
+    path: specs/user-stories/US-editor.classes.context-actions.feature
+  to:
+    id: UC-editor.classes.manage-class-lifecycle
+    path: specs/use-cases/UC-editor.classes.manage-class-lifecycle.puml
 - type: derives
   status: approved
   from:
@@ -1185,6 +1289,22 @@ relations:
 - type: derives
   status: approved
   from:
+    id: VF2
+    path: specs/vision.md
+  to:
+    id: US-editor.workspace.layout
+    path: specs/user-stories/US-editor.workspace.layout.feature
+- type: refines
+  status: approved
+  from:
+    id: US-editor.workspace.layout
+    path: specs/user-stories/US-editor.workspace.layout.feature
+  to:
+    id: UC-editor.workspace.adjust-workspace-layout
+    path: specs/use-cases/UC-editor.workspace.adjust-workspace-layout.puml
+- type: derives
+  status: approved
+  from:
     id: VF3
     path: specs/vision.md
   to:
@@ -1201,7 +1321,15 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF3
+    id: VF3.2
+    path: specs/vision.md
+  to:
+    id: US-git.branches.create-switch
+    path: specs/user-stories/US-git.branches.create-switch.feature
+- type: derives
+  status: approved
+  from:
+    id: VF3.12
     path: specs/vision.md
   to:
     id: US-git.branches.create-switch
@@ -1217,7 +1345,7 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF3
+    id: VF3.5
     path: specs/vision.md
   to:
     id: US-git.commits.compare
@@ -1233,7 +1361,31 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF3
+    id: VF3.8
+    path: specs/vision.md
+  to:
+    id: US-git.commits.copy-reference
+    path: specs/user-stories/US-git.commits.copy-reference.feature
+- type: refines
+  status: approved
+  from:
+    id: US-git.commits.copy-reference
+    path: specs/user-stories/US-git.commits.copy-reference.feature
+  to:
+    id: UC-git.commits.view-entity-history-and-blame
+    path: specs/use-cases/UC-git.commits.view-entity-history-and-blame.puml
+- type: derives
+  status: approved
+  from:
+    id: VF3.1
+    path: specs/vision.md
+  to:
+    id: US-git.commits.create
+    path: specs/user-stories/US-git.commits.create.feature
+- type: derives
+  status: approved
+  from:
+    id: VF3.12
     path: specs/vision.md
   to:
     id: US-git.commits.create
@@ -1249,7 +1401,71 @@ relations:
 - type: derives
   status: approved
   from:
-    id: VF3
+    id: VF3.11
+    path: specs/vision.md
+  to:
+    id: US-git.commits.export-revision
+    path: specs/user-stories/US-git.commits.export-revision.feature
+- type: refines
+  status: approved
+  from:
+    id: US-git.commits.export-revision
+    path: specs/user-stories/US-git.commits.export-revision.feature
+  to:
+    id: UC-git.commits.export-revision
+    path: specs/use-cases/UC-git.commits.export-revision.puml
+- type: derives
+  status: approved
+  from:
+    id: VF3.8
+    path: specs/vision.md
+  to:
+    id: US-git.commits.history-blame
+    path: specs/user-stories/US-git.commits.history-blame.feature
+- type: refines
+  status: approved
+  from:
+    id: US-git.commits.history-blame
+    path: specs/user-stories/US-git.commits.history-blame.feature
+  to:
+    id: UC-git.commits.view-entity-history-and-blame
+    path: specs/use-cases/UC-git.commits.view-entity-history-and-blame.puml
+- type: derives
+  status: approved
+  from:
+    id: VF3.10
+    path: specs/vision.md
+  to:
+    id: US-git.commits.readonly-revision
+    path: specs/user-stories/US-git.commits.readonly-revision.feature
+- type: refines
+  status: approved
+  from:
+    id: US-git.commits.readonly-revision
+    path: specs/user-stories/US-git.commits.readonly-revision.feature
+  to:
+    id: UC-git.commits.view-readonly-revision
+    path: specs/use-cases/UC-git.commits.view-readonly-revision.puml
+- type: derives
+  status: approved
+  from:
+    id: VF3.9
+    path: specs/vision.md
+  to:
+    id: US-git.commits.recent-changes
+    path: specs/user-stories/US-git.commits.recent-changes.feature
+- type: refines
+  status: approved
+  from:
+    id: US-git.commits.recent-changes
+    path: specs/user-stories/US-git.commits.recent-changes.feature
+  to:
+    id: UC-git.commits.view-recent-changes
+    path: specs/use-cases/UC-git.commits.view-recent-changes.puml
+- type: derives
+  status: approved
+  from:
+    id: VF3.6
     path: specs/vision.md
   to:
     id: US-git.commits.rollback
@@ -1259,6 +1475,22 @@ relations:
   from:
     id: US-git.commits.rollback
     path: specs/user-stories/US-git.commits.rollback.feature
+  to:
+    id: UC-git.commits.manage-commit-history
+    path: specs/use-cases/UC-git.commits.manage-commit-history.puml
+- type: derives
+  status: approved
+  from:
+    id: VF3.12
+    path: specs/vision.md
+  to:
+    id: US-git.commits.save-draft
+    path: specs/user-stories/US-git.commits.save-draft.feature
+- type: refines
+  status: approved
+  from:
+    id: US-git.commits.save-draft
+    path: specs/user-stories/US-git.commits.save-draft.feature
   to:
     id: UC-git.commits.manage-commit-history
     path: specs/use-cases/UC-git.commits.manage-commit-history.puml
@@ -1993,6 +2225,14 @@ relations:
 - type: refines
   status: approved
   from:
+    id: US-git.branches.create-switch
+    path: specs/user-stories/US-git.branches.create-switch.feature
+  to:
+    id: UC-git.commits.manage-commit-history
+    path: specs/use-cases/UC-git.commits.manage-commit-history.puml
+- type: refines
+  status: approved
+  from:
     id: US-metrics.analytics.complexity
     path: specs/user-stories/US-metrics.analytics.complexity.feature
   to:
@@ -2070,6 +2310,22 @@ relations:
   to:
     id: BR-action.hitl-approval
     path: specs/business-rules/BR-action.hitl-approval.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-git.commits.manage-commit-history
+    path: specs/use-cases/UC-git.commits.manage-commit-history.puml
+  to:
+    id: REQ-FR-data.model.rollback-semantics
+    path: specs/fun-req/REQ-FR-data.model.rollback-semantics.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-git.commits.rollback
+    path: specs/user-stories/US-git.commits.rollback.feature
+  to:
+    id: REQ-FR-data.model.rollback-semantics
+    path: specs/fun-req/REQ-FR-data.model.rollback-semantics.yaml
 - type: constrained-by
   status: approved
   from:
@@ -2118,6 +2374,134 @@ relations:
   to:
     id: REQ-FR-org.organization.group-dashboard-navigation
     path: specs/fun-req/REQ-FR-org.organization.group-dashboard-navigation.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-editor.classes.manage-class-lifecycle
+    path: specs/use-cases/UC-editor.classes.manage-class-lifecycle.puml
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-editor.properties.manage-property-lifecycle
+    path: specs/use-cases/UC-editor.properties.manage-property-lifecycle.puml
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-editor.properties.manage-ontology-annotations
+    path: specs/use-cases/UC-editor.properties.manage-ontology-annotations.puml
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-editor.workspace.adjust-workspace-layout
+    path: specs/use-cases/UC-editor.workspace.adjust-workspace-layout.puml
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-abox.individuals.manage-individual-lifecycle
+    path: specs/use-cases/UC-abox.individuals.manage-individual-lifecycle.puml
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-abox.individuals.manage-individuals-in-bulk
+    path: specs/use-cases/UC-abox.individuals.manage-individuals-in-bulk.puml
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-git.commits.manage-commit-history
+    path: specs/use-cases/UC-git.commits.manage-commit-history.puml
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-git.commits.compare-ontology-versions
+    path: specs/use-cases/UC-git.commits.compare-ontology-versions.puml
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-browse.search.search-ontology-elements
+    path: specs/use-cases/UC-browse.search.search-ontology-elements.puml
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-browse.graph.view-ontology-graph-with-pagination
+    path: specs/use-cases/UC-browse.graph.view-ontology-graph-with-pagination.puml
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-editor.classes.context-actions
+    path: specs/user-stories/US-editor.classes.context-actions.feature
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-editor.annotations.add-label
+    path: specs/user-stories/US-editor.annotations.add-label.feature
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-abox.individuals.bulk-edit
+    path: specs/user-stories/US-abox.individuals.bulk-edit.feature
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-git.commits.compare
+    path: specs/user-stories/US-git.commits.compare.feature
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-browse.graph.paginated
+    path: specs/user-stories/US-browse.graph.paginated.feature
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-browse.search.command-palette
+    path: specs/user-stories/US-browse.search.command-palette.feature
+  to:
+    id: REQ-FR-ui.experience.click-efficiency
+    path: specs/fun-req/REQ-FR-ui.experience.click-efficiency.yaml
 - type: refines
   status: approved
   from:
@@ -2211,6 +2595,14 @@ relations:
   from:
     id: US-a11y.versioning.commit-history
     path: specs/user-stories/US-a11y.versioning.commit-history.feature
+  to:
+    id: REQ-FR-ui.experience.entity-history
+    path: specs/fun-req/REQ-FR-ui.experience.entity-history.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-git.commits.history-blame
+    path: specs/user-stories/US-git.commits.history-blame.feature
   to:
     id: REQ-FR-ui.experience.entity-history
     path: specs/fun-req/REQ-FR-ui.experience.entity-history.yaml
@@ -2340,14 +2732,6 @@ relations:
     id: UC-org.projects.manage-project-lifecycle
     path: specs/use-cases/UC-org.projects.manage-project-lifecycle.puml
   to:
-    id: REQ-FR-ui.experience.project-breadcrumb-origin
-    path: specs/fun-req/REQ-FR-ui.experience.project-breadcrumb-origin.yaml
-- type: refines
-  status: approved
-  from:
-    id: UC-org.projects.manage-project-lifecycle
-    path: specs/use-cases/UC-org.projects.manage-project-lifecycle.puml
-  to:
     id: REQ-FR-ui.experience.ontology-overview
     path: specs/fun-req/REQ-FR-ui.experience.ontology-overview.yaml
 - type: refines
@@ -2358,6 +2742,30 @@ relations:
   to:
     id: REQ-FR-ui.experience.ontology-overview
     path: specs/fun-req/REQ-FR-ui.experience.ontology-overview.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-org.projects.manage-project-lifecycle
+    path: specs/use-cases/UC-org.projects.manage-project-lifecycle.puml
+  to:
+    id: REQ-FR-ui.experience.project-breadcrumb-origin
+    path: specs/fun-req/REQ-FR-ui.experience.project-breadcrumb-origin.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-git.commits.view-recent-changes
+    path: specs/use-cases/UC-git.commits.view-recent-changes.puml
+  to:
+    id: REQ-FR-ui.experience.recent-changes
+    path: specs/fun-req/REQ-FR-ui.experience.recent-changes.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-git.commits.recent-changes
+    path: specs/user-stories/US-git.commits.recent-changes.feature
+  to:
+    id: REQ-FR-ui.experience.recent-changes
+    path: specs/fun-req/REQ-FR-ui.experience.recent-changes.yaml
 - type: refines
   status: approved
   from:
@@ -2438,6 +2846,14 @@ relations:
   to:
     id: REQ-FR-ui.experience.revision-context
     path: specs/fun-req/REQ-FR-ui.experience.revision-context.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-git.commits.readonly-revision
+    path: specs/user-stories/US-git.commits.readonly-revision.feature
+  to:
+    id: REQ-FR-ui.experience.revision-context
+    path: specs/fun-req/REQ-FR-ui.experience.revision-context.yaml
 - type: constrained-by
   status: approved
   from:
@@ -2446,6 +2862,22 @@ relations:
   to:
     id: BR-integrity.branch-protection
     path: specs/business-rules/BR-integrity.branch-protection.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-git.commits.export-revision
+    path: specs/use-cases/UC-git.commits.export-revision.puml
+  to:
+    id: REQ-FR-ui.experience.revision-export
+    path: specs/fun-req/REQ-FR-ui.experience.revision-export.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-git.commits.export-revision
+    path: specs/user-stories/US-git.commits.export-revision.feature
+  to:
+    id: REQ-FR-ui.experience.revision-export
+    path: specs/fun-req/REQ-FR-ui.experience.revision-export.yaml
 - type: refines
   status: approved
   from:
@@ -3534,6 +3966,70 @@ relations:
   to:
     id: ADR-DES.DATA.storage-stack-strategy
     path: specs/adr/ADR-DES.DATA.storage-stack-strategy.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-FR-ui.experience.entity-history
+    path: specs/fun-req/REQ-FR-ui.experience.entity-history.yaml
+  to:
+    id: ADR-DES.DATA.versioning-history-revision-access
+    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-FR-ui.experience.recent-changes
+    path: specs/fun-req/REQ-FR-ui.experience.recent-changes.yaml
+  to:
+    id: ADR-DES.DATA.versioning-history-revision-access
+    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-FR-ui.experience.revision-context
+    path: specs/fun-req/REQ-FR-ui.experience.revision-context.yaml
+  to:
+    id: ADR-DES.DATA.versioning-history-revision-access
+    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-FR-ui.experience.revision-export
+    path: specs/fun-req/REQ-FR-ui.experience.revision-export.yaml
+  to:
+    id: ADR-DES.DATA.versioning-history-revision-access
+    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-FR-data.model.rollback-semantics
+    path: specs/fun-req/REQ-FR-data.model.rollback-semantics.yaml
+  to:
+    id: ADR-DES.DATA.versioning-history-revision-access
+    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-NFR-ui.performance-efficiency.versioning-history-latency
+    path: specs/nonfun-req/REQ-NFR-ui.performance-efficiency.versioning-history-latency.yaml
+  to:
+    id: ADR-DES.DATA.versioning-history-revision-access
+    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-NFR-ui.usability.versioning-history-accessibility
+    path: specs/nonfun-req/REQ-NFR-ui.usability.versioning-history-accessibility.yaml
+  to:
+    id: ADR-DES.DATA.versioning-history-revision-access
+    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
+- type: decided-by
+  status: approved
+  from:
+    id: REQ-NFR-security.security.revision-export-access
+    path: specs/nonfun-req/REQ-NFR-security.security.revision-export-access.yaml
+  to:
+    id: ADR-DES.DATA.versioning-history-revision-access
+    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
 - type: decided-by
   status: approved
   from:
@@ -5230,214 +5726,6 @@ relations:
   to:
     id: TC-team.comments.parallel
     path: specs/qa/TC-team.comments.parallel.feature
-- type: derives
-  status: proposed
-  from:
-    id: VF3
-    path: specs/vision.md
-  to:
-    id: US-git.commits.history-blame
-    path: specs/user-stories/US-git.commits.history-blame.feature
-- type: derives
-  status: proposed
-  from:
-    id: VF3
-    path: specs/vision.md
-  to:
-    id: US-git.commits.recent-changes
-    path: specs/user-stories/US-git.commits.recent-changes.feature
-- type: derives
-  status: proposed
-  from:
-    id: VF3
-    path: specs/vision.md
-  to:
-    id: US-git.commits.readonly-revision
-    path: specs/user-stories/US-git.commits.readonly-revision.feature
-- type: derives
-  status: proposed
-  from:
-    id: VF3
-    path: specs/vision.md
-  to:
-    id: US-git.commits.export-revision
-    path: specs/user-stories/US-git.commits.export-revision.feature
-- type: refines
-  status: proposed
-  from:
-    id: US-git.commits.history-blame
-    path: specs/user-stories/US-git.commits.history-blame.feature
-  to:
-    id: UC-git.commits.view-entity-history-and-blame
-    path: specs/use-cases/UC-git.commits.view-entity-history-and-blame.puml
-- type: refines
-  status: proposed
-  from:
-    id: US-git.commits.recent-changes
-    path: specs/user-stories/US-git.commits.recent-changes.feature
-  to:
-    id: UC-git.commits.view-recent-changes
-    path: specs/use-cases/UC-git.commits.view-recent-changes.puml
-- type: refines
-  status: proposed
-  from:
-    id: US-git.commits.readonly-revision
-    path: specs/user-stories/US-git.commits.readonly-revision.feature
-  to:
-    id: UC-git.commits.view-readonly-revision
-    path: specs/use-cases/UC-git.commits.view-readonly-revision.puml
-- type: refines
-  status: proposed
-  from:
-    id: US-git.commits.export-revision
-    path: specs/user-stories/US-git.commits.export-revision.feature
-  to:
-    id: UC-git.commits.export-revision
-    path: specs/use-cases/UC-git.commits.export-revision.puml
-- type: refines
-  status: proposed
-  from:
-    id: UC-git.commits.view-entity-history-and-blame
-    path: specs/use-cases/UC-git.commits.view-entity-history-and-blame.puml
-  to:
-    id: REQ-FR-ui.experience.entity-history
-    path: specs/fun-req/REQ-FR-ui.experience.entity-history.yaml
-- type: refines
-  status: proposed
-  from:
-    id: UC-git.commits.view-recent-changes
-    path: specs/use-cases/UC-git.commits.view-recent-changes.puml
-  to:
-    id: REQ-FR-ui.experience.recent-changes
-    path: specs/fun-req/REQ-FR-ui.experience.recent-changes.yaml
-- type: refines
-  status: proposed
-  from:
-    id: UC-git.commits.view-readonly-revision
-    path: specs/use-cases/UC-git.commits.view-readonly-revision.puml
-  to:
-    id: REQ-FR-ui.experience.revision-context
-    path: specs/fun-req/REQ-FR-ui.experience.revision-context.yaml
-- type: refines
-  status: proposed
-  from:
-    id: UC-git.commits.export-revision
-    path: specs/use-cases/UC-git.commits.export-revision.puml
-  to:
-    id: REQ-FR-ui.experience.revision-export
-    path: specs/fun-req/REQ-FR-ui.experience.revision-export.yaml
-- type: refines
-  status: proposed
-  from:
-    id: UC-git.commits.manage-commit-history
-    path: specs/use-cases/UC-git.commits.manage-commit-history.puml
-  to:
-    id: REQ-FR-data.model.rollback-semantics
-    path: specs/fun-req/REQ-FR-data.model.rollback-semantics.yaml
-- type: refines
-  status: proposed
-  from:
-    id: US-git.commits.history-blame
-    path: specs/user-stories/US-git.commits.history-blame.feature
-  to:
-    id: REQ-FR-ui.experience.entity-history
-    path: specs/fun-req/REQ-FR-ui.experience.entity-history.yaml
-- type: refines
-  status: proposed
-  from:
-    id: US-git.commits.recent-changes
-    path: specs/user-stories/US-git.commits.recent-changes.feature
-  to:
-    id: REQ-FR-ui.experience.recent-changes
-    path: specs/fun-req/REQ-FR-ui.experience.recent-changes.yaml
-- type: refines
-  status: proposed
-  from:
-    id: US-git.commits.readonly-revision
-    path: specs/user-stories/US-git.commits.readonly-revision.feature
-  to:
-    id: REQ-FR-ui.experience.revision-context
-    path: specs/fun-req/REQ-FR-ui.experience.revision-context.yaml
-- type: refines
-  status: proposed
-  from:
-    id: US-git.commits.export-revision
-    path: specs/user-stories/US-git.commits.export-revision.feature
-  to:
-    id: REQ-FR-ui.experience.revision-export
-    path: specs/fun-req/REQ-FR-ui.experience.revision-export.yaml
-- type: refines
-  status: proposed
-  from:
-    id: US-git.commits.rollback
-    path: specs/user-stories/US-git.commits.rollback.feature
-  to:
-    id: REQ-FR-data.model.rollback-semantics
-    path: specs/fun-req/REQ-FR-data.model.rollback-semantics.yaml
-- type: decided-by
-  status: proposed
-  from:
-    id: REQ-FR-ui.experience.entity-history
-    path: specs/fun-req/REQ-FR-ui.experience.entity-history.yaml
-  to:
-    id: ADR-DES.DATA.versioning-history-revision-access
-    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
-- type: decided-by
-  status: proposed
-  from:
-    id: REQ-FR-ui.experience.recent-changes
-    path: specs/fun-req/REQ-FR-ui.experience.recent-changes.yaml
-  to:
-    id: ADR-DES.DATA.versioning-history-revision-access
-    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
-- type: decided-by
-  status: proposed
-  from:
-    id: REQ-FR-ui.experience.revision-context
-    path: specs/fun-req/REQ-FR-ui.experience.revision-context.yaml
-  to:
-    id: ADR-DES.DATA.versioning-history-revision-access
-    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
-- type: decided-by
-  status: proposed
-  from:
-    id: REQ-FR-ui.experience.revision-export
-    path: specs/fun-req/REQ-FR-ui.experience.revision-export.yaml
-  to:
-    id: ADR-DES.DATA.versioning-history-revision-access
-    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
-- type: decided-by
-  status: proposed
-  from:
-    id: REQ-FR-data.model.rollback-semantics
-    path: specs/fun-req/REQ-FR-data.model.rollback-semantics.yaml
-  to:
-    id: ADR-DES.DATA.versioning-history-revision-access
-    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
-- type: decided-by
-  status: proposed
-  from:
-    id: REQ-NFR-ui.performance-efficiency.versioning-history-latency
-    path: specs/nonfun-req/REQ-NFR-ui.performance-efficiency.versioning-history-latency.yaml
-  to:
-    id: ADR-DES.DATA.versioning-history-revision-access
-    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
-- type: decided-by
-  status: proposed
-  from:
-    id: REQ-NFR-ui.usability.versioning-history-accessibility
-    path: specs/nonfun-req/REQ-NFR-ui.usability.versioning-history-accessibility.yaml
-  to:
-    id: ADR-DES.DATA.versioning-history-revision-access
-    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
-- type: decided-by
-  status: proposed
-  from:
-    id: REQ-NFR-security.security.revision-export-access
-    path: specs/nonfun-req/REQ-NFR-security.security.revision-export-access.yaml
-  to:
-    id: ADR-DES.DATA.versioning-history-revision-access
-    path: specs/adr/ADR-DES.DATA.versioning-history-revision-access.md
 unresolved: []
 legacy:
   source: .ai-factory/traceability/traceability.ttl

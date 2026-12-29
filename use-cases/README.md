@@ -8,7 +8,7 @@
 - Матрица US→UC: [`../traceability.yaml`](../traceability.yaml); правила покрытия и команды — в разделе [«Матрица US → UC»](#матрица-us--uc).
 
 В этой директории находятся отдельные файлы прецедентов использования
-(Use Cases) проекта **VEDO Core** — 76 файлов `UC-*.puml`. Каждый файл
+(Use Cases) проекта **VEDO Core** — 81 файл `UC-*.puml`. Каждый файл
 соответствует одному UC и назван по шаблону `<UC-ID>.puml`.
 
 **Место UC в модели требований:** US ([user-stories/](../user-stories/README.md))
@@ -23,7 +23,7 @@
 UC ведётся одним PlantUML-файлом `UC-<L1>.<L2>.<L3>.puml` по шаблону
 [`_template.puml`](_template.puml): метаданные в комментариях, сообщения —
 шаги основного потока, `alt`/`else` — альтернативы. Актуальный состав и
-покрытие US→UC — в разделах [«Реестр прецедентов»](#реестр-прецедентов-76-uc)
+покрытие US→UC — в разделах [«Реестр прецедентов»](#реестр-прецедентов-81-uc)
 и [«Матрица US → UC»](#матрица-us--uc).
 
 ## Для AI-агента
@@ -120,8 +120,8 @@ Markdown-карточки нет: метаданные и потоки фикс�
 | `auth` | `VF17` | `login` | 0 | Аутентификация через Keycloak/OIDC (US-only; UC — в других доменах) |
 | `browse` | `VF1` | `graph`, `individuals`, `public`, `search`, `tree` | 7 | Просмотр и поиск: дерево, граф, публичный просмотр |
 | `diagnostics` | `VF9` | `trace` | 1 | Диагностика инцидентов по trace_id |
-| `editor` | `VF2` | `annotations`, `classes`, `properties`, `rules` | 5 | Редактор TBox: классы, свойства, аннотации, правила |
-| `git` | `VF3` | `branches`, `commits` | 3 | Версионирование: коммиты, ветки, diff, rollback |
+| `editor` | `VF2` | `annotations`, `classes`, `properties`, `rules`, `workspace` | 6 | Редактор TBox: классы, свойства, аннотации, правила, компоновка рабочего пространства |
+| `git` | `VF3` | `branches`, `commits` | 7 | Версионирование: коммиты, ветки, diff, rollback |
 | `io` | `VF8` | `document`, `export`, `forms`, `import`, `ontology`, `publish`, `reports`, `xlsx` | 10 | Импорт/экспорт: документы, XLSX, Turtle, публикация, отчёты, LLM-генерация |
 | `metrics` | `VF7` | `analytics` | 2 | Метрики и аналитика онтологии |
 | `ops` | `VF9` | `operations` | 0 | Эксплуатационные операции (резерв L1, пока нет US/UC) |
@@ -133,7 +133,7 @@ Markdown-карточки нет: метаданные и потоки фикс�
 | `support` | `VF12` | `community`, `feedback`, `knowledge`, `roadmap`, `status`, `telemetry`, `tickets` | 9 | Поддержка: тикеты, база знаний, feedback, roadmap, статус |
 | `team` | `VF5` | `comments`, `reviews` | 4 | Командная работа: комментарии и ревью Merge Request |
 
-**Фактическое покрытие:** 76 UC в 17 доменах. Домены `a11y` и `auth` сейчас
+**Фактическое покрытие:** 81 UC в 17 доменах. Домены `a11y` и `auth` сейчас
 содержат только US (их `Анализ-UC` ведёт в UC других доменов), `ops`
 зарезервирован. Поддомены `admin.endpoints`, `api.classes`, `api.cypher`,
 `api.ontologies`, `api.sparql`, `browse.individuals`, `editor.annotations`,
@@ -175,7 +175,7 @@ Markdown-карточки нет: метаданные и потоки фикс�
 
 ---
 
-## Реестр прецедентов (76 UC)
+## Реестр прецедентов (81 UC)
 
 Реестр сгенерирован по файлам `specs/use-cases/UC-*.puml`; при добавлении или
 удалении UC обновите список и пересоберите матрицу US→UC.
@@ -218,15 +218,16 @@ Markdown-карточки нет: метаданные и потоки фикс�
 
 - `trace`: [`UC-diagnostics.trace.diagnose-incident-by-trace-id`](UC-diagnostics.trace.diagnose-incident-by-trace-id.puml)
 
-### `editor` (5)
+### `editor` (6)
 
 - `classes`: [`UC-editor.classes.manage-class-lifecycle`](UC-editor.classes.manage-class-lifecycle.puml), [`UC-editor.classes.manage-data-quality-rules`](UC-editor.classes.manage-data-quality-rules.puml), [`UC-editor.classes.validate-ontology-with-shacl`](UC-editor.classes.validate-ontology-with-shacl.puml)
 - `properties`: [`UC-editor.properties.manage-ontology-annotations`](UC-editor.properties.manage-ontology-annotations.puml), [`UC-editor.properties.manage-property-lifecycle`](UC-editor.properties.manage-property-lifecycle.puml)
+- `workspace`: [`UC-editor.workspace.adjust-workspace-layout`](UC-editor.workspace.adjust-workspace-layout.puml)
 
-### `git` (3)
+### `git` (7)
 
 - `branches`: [`UC-git.branches.manage-branch-workflow`](UC-git.branches.manage-branch-workflow.puml)
-- `commits`: [`UC-git.commits.compare-ontology-versions`](UC-git.commits.compare-ontology-versions.puml), [`UC-git.commits.manage-commit-history`](UC-git.commits.manage-commit-history.puml)
+- `commits`: [`UC-git.commits.compare-ontology-versions`](UC-git.commits.compare-ontology-versions.puml), [`UC-git.commits.export-revision`](UC-git.commits.export-revision.puml), [`UC-git.commits.manage-commit-history`](UC-git.commits.manage-commit-history.puml), [`UC-git.commits.view-entity-history-and-blame`](UC-git.commits.view-entity-history-and-blame.puml), [`UC-git.commits.view-readonly-revision`](UC-git.commits.view-readonly-revision.puml), [`UC-git.commits.view-recent-changes`](UC-git.commits.view-recent-changes.puml)
 
 ### `io` (10)
 

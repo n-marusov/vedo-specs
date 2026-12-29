@@ -1,0 +1,114 @@
+id: REQ-FR-ui.experience.click-efficiency
+title: "Сокращение числа кликов до ключевых целей редактора онтологий"
+status: proposed
+class: to be
+priority: P1
+function:
+- VF1
+- VF2
+- VF3
+- VF4
+channel: GUI
+summary: >
+  Редактор онтологий сокращает путь до ключевых целей: контекстные действия и
+  inline-редактирование в дереве классов, поисковые combobox и пикеры вместо
+  свободного ввода IRI, видимый поиск и массовые операции в ABox, пикеры и
+  действия в версионировании. Числовые цели закреплены в
+  REQ-NFR-ui.usability.click-budget.
+topics: [ui, usability, click-budget, editor, abox, versioning]
+keyFacts:
+- id: F1
+  fact: "Строка класса в дереве открывает контекстные действия «Создать подкласс», «Создать свойство», «Добавить аннотацию», «Удалить» без перехода в инспектор."
+  source: US-editor.classes.context-actions
+- id: F2
+  fact: "Label и comment класса редактируются inline по двойному клику или Enter; Enter сохраняет, Escape отменяет."
+  source: US-editor.classes.context-actions
+- id: F3
+  fact: "Выбор родителя, domain/range свойства, значения свойства индивида и целевого индивида выполняется через поисковый combobox или пикер, а не свободным вводом идентификатора."
+  source: REQ-FR-ui.experience.abox-editor
+- id: F4
+  fact: "Диалог аннотации поддерживает выбор языка и несколько строк в одном диалоге; поиск индивида видим в тулбаре; массовое редактирование поддерживает свойство и значение и выбор всех индивидов."
+  source: US-editor.annotations.add-label
+- id: F5
+  fact: "Версионирование предоставляет выбор base/target для сравнения, действия read-only/откат/экспорт в строках коммитов, создание и merge веток, а также ссылку на последние изменения из редактора."
+  source: US-git.commits.compare
+- id: F6
+  fact: "Поповеры закрываются по Escape и клику вне с возвратом фокуса; команды command palette выполняют действие, а не только навигацию."
+  source: REQ-FR-ui.experience.command-palette
+- id: F7
+  fact: "Граф онтологии использует курсорную пагинацию и ленивую подгрузку узлов вместо загрузки всего графа."
+  source: US-browse.graph.paginated
+tbd: []
+source:
+  useCase:
+  - UC-editor.classes.manage-class-lifecycle
+  - UC-editor.properties.manage-property-lifecycle
+  - UC-editor.properties.manage-ontology-annotations
+  - UC-editor.workspace.adjust-workspace-layout
+  - UC-abox.individuals.manage-individual-lifecycle
+  - UC-abox.individuals.manage-individuals-in-bulk
+  - UC-git.commits.manage-commit-history
+  - UC-git.commits.compare-ontology-versions
+  - UC-browse.search.search-ontology-elements
+  - UC-browse.graph.view-ontology-graph-with-pagination
+  userStory:
+  - US-editor.classes.context-actions
+  - US-editor.annotations.add-label
+  - US-abox.individuals.bulk-edit
+  - US-git.commits.compare
+  - US-browse.graph.paginated
+  - US-browse.search.command-palette
+  problems: [P4]
+  businessRules: []
+events: []
+related:
+- REQ-NFR-ui.usability.click-budget
+- REQ-FR-ui.experience.command-palette
+- REQ-FR-ui.experience.gui-implementation
+- REQ-FR-ui.experience.abox-editor
+- REQ-FR-ui.experience.graph-navigation
+- REQ-FR-ui.experience.dangerous-actions-recovery
+description: >
+  Редактор онтологий предоставляет короткие пути к ключевым целям без изменения
+  модели данных. Дерево классов даёт контекстные действия и inline-редактирование;
+  все выборы сущностей используют поисковые combobox и пикеры; аннотации
+  добавляются с языком и несколькими строками в одном диалоге; список индивидов
+  имеет видимый поиск, настройку столбцов, массовое редактирование свойства и
+  действия «Выбрать все»; версионирование предоставляет выбор сравниваемых ревизий,
+  действия в строках коммитов и управление ветками из одного места. Command palette
+  выполняет команды, а не только переходит на страницы; поповеры и панели
+  закрываются по Escape и клику вне с возвратом фокуса. Каждая цель измеряется
+  числом кликов по REQ-NFR-ui.usability.click-budget.
+acceptanceCriteria:
+- id: AC-1
+  given: "в дереве классов выбран класс «Person»"
+  when: "пользователь открывает контекстное меню класса и выбирает «Создать подкласс»"
+  then: "открывается диалог с предзаполненным родителем «Person»; путь до диалога — не более 2 кликов без учёта ввода текста"
+- id: AC-2
+  given: "класс «Person» отображается в дереве классов"
+  when: "пользователь дважды кликает по label или нажимает Enter на строке"
+  then: "label становится доступен для inline-редактирования; Enter сохраняет значение, Escape отменяет без изменения"
+- id: AC-3
+  given: "пользователь создаёт или редактирует свойство либо значение свойства индивида"
+  when: "он выбирает domain, range, property или целевой индивид"
+  then: "используется поисковый combobox или пикер сущностей; свободный ввод IRI не требуется для штатного сценария"
+- id: AC-4
+  given: "открыт диалог аннотации класса"
+  when: "пользователь добавляет rdfs:label"
+  then: "диалог позволяет выбрать язык «ru»/«en» и добавить несколько строк за одно открытие"
+- id: AC-5
+  given: "открыт список индивидов класса"
+  when: "пользователь ищет индивида, выбирает свойство для массового редактирования или выбирает всех"
+  then: "поле поиска видно в тулбаре без открытия поповера; массовое редактирование принимает свойство и значение; «Выбрать все» выбирает все строки текущей выборки"
+- id: AC-6
+  given: "открыта страница версионирования"
+  when: "пользователь сравнивает ревизии, откатывает или экспортирует коммит либо создаёт ветку"
+  then: "base и target выбираются из пикеров; действия доступны в строках коммитов; создание и merge веток доступны из раздела веток; из редактора есть переход к последним изменениям"
+- id: AC-7
+  given: "открыт поповер фильтра, столбцов или command palette"
+  when: "пользователь нажимает Escape или кликает вне поповера"
+  then: "поповер закрывается, фокус возвращается на элемент, открывший его; команда command palette выполняет действие или показывает причину недоступности"
+- id: AC-8
+  given: "открыт граф онтологии с числом узлов больше 300"
+  when: "пользователь раскрывает узел или переходит к следующей порции"
+  then: "граф подгружает узлы и связи курсорной пагинацией, а не загружает всю онтологию целиком"

@@ -1,36 +1,36 @@
 {
   "contract_schema": 1,
-  "corpus_sha256": "8c97a8279a3ba205f11ce9921ae92d16fb968d0a295a9e2b0cd25fefe34d2572",
+  "corpus_sha256": "bb8d7ac000557d5fe054821ef7e9b8131fa3e8ce07d258bec7a360a3be28f532",
   "counts": {
     "aliases": 266,
-    "artifacts": 702,
+    "artifacts": 713,
     "contract_operations": 491,
     "contracts": 11,
-    "fragments": 8020,
-    "gaps": 440,
-    "graph": 1870,
-    "records": 717,
+    "fragments": 8103,
+    "gaps": 442,
+    "graph": 1944,
+    "records": 728,
     "root_docs": 4,
-    "slices": 80
+    "slices": 81
   },
   "coverage": {
     "by_kind": {
-      "background": 125,
+      "background": 133,
       "contract": 11,
-      "criterion": 1498,
-      "description": 331,
-      "document": 345,
+      "criterion": 1525,
+      "description": 333,
+      "document": 347,
       "element": 39,
       "event": 32,
       "gate": 7,
-      "header": 704,
+      "header": 715,
       "heading": 1277,
       "message": 225,
       "operation": 266,
-      "refs": 1895,
-      "relationship": 217,
-      "scenario": 281,
-      "section": 297,
+      "refs": 1906,
+      "relationship": 219,
+      "scenario": 298,
+      "section": 300,
       "statement": 14,
       "table": 11,
       "table-row": 433,
@@ -38,6 +38,7 @@
       "view": 5
     },
     "by_topic": {
+      "abox": 2,
       "accessibility": 2,
       "agent": 11,
       "api": 86,
@@ -49,6 +50,7 @@
       "biz": 4,
       "branching": 2,
       "checks": 1,
+      "click-budget": 2,
       "commit": 1,
       "con": 1,
       "consistency": 1,
@@ -58,6 +60,7 @@
       "design-system": 4,
       "doc": 5,
       "docs": 5,
+      "editor": 2,
       "entity": 1,
       "ergonomics": 1,
       "export": 2,
@@ -108,9 +111,10 @@
       "support": 1,
       "tests": 1,
       "typography": 2,
-      "ui": 81,
+      "ui": 83,
+      "usability": 2,
       "validation": 3,
-      "versioning": 18,
+      "versioning": 19,
       "visibility": 1
     },
     "by_type": {
@@ -119,16 +123,16 @@
       "C4": 1,
       "CONTRACT": 11,
       "DOMAIN": 5,
-      "FR": 170,
+      "FR": 171,
       "GATES": 1,
       "GLOSSARY": 1,
       "KI": 1,
-      "NFR": 161,
+      "NFR": 162,
       "TBD": 1,
       "TC": 8,
       "THREAT": 4,
-      "UC": 80,
-      "US": 124,
+      "UC": 81,
+      "US": 132,
       "VISION": 1
     },
     "fallback_files": 0
@@ -140,6 +144,6 @@
   "schema": 1,
   "tokens": {
     "max_fragment": 22666,
-    "total": 790758
+    "total": 798046
   }
 }

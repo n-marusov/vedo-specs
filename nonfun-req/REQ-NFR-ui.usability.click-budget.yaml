@@ -1,0 +1,120 @@
+id: REQ-NFR-ui.usability.click-budget
+title: "Бюджет кликов до ключевых целей редактора онтологий"
+status: proposed
+class: to be
+priority: P1
+area: ui
+function:
+- VF1
+- VF2
+- VF4
+domain: ui
+summary: >
+  Для ключевых целей редактора онтологий задан измеримый бюджет кликов: создание
+  класса — ≤ 2 клика без учёта ввода, редактирование класса — ≤ 2, создание
+  свойства — ≤ 3, добавление аннотации — ≤ 3, создание индивида со свойством —
+  ≤ 3, редактирование значения — ≤ 2, массовое редактирование N индивидов — ≤ 3
+  независимо от N, переход к связанному индивиду — ≤ 1. Бюджет измеряется от
+  состояния «ничего не выбрано» и фиксируется как дефект UX при превышении.
+topics: [ui, usability, click-budget, editor, abox]
+normativeValues:
+- id: NV1
+  metric: clicks-to-create-class
+  target: "≤ 2 клика (выбор класса + действие) без учёта ввода текста"
+  phase: to be
+  current: "3 клика: выбор класса → «+» → «Создать»"
+  source: REQ-FR-ui.experience.click-efficiency
+- id: NV2
+  metric: clicks-to-edit-class
+  target: "≤ 2 клика (inline-редактирование или открытие формы)"
+  phase: to be
+  current: "3 клика: выбор класса → «Редактировать» → «Сохранить»"
+  source: REQ-FR-ui.experience.click-efficiency
+- id: NV3
+  metric: clicks-to-create-property
+  target: "≤ 3 клика без учёта ввода"
+  phase: to be
+  current: "4 клика: выбор класса → «Свойство» → выбор типа → «Создать»"
+  source: REQ-FR-ui.experience.click-efficiency
+- id: NV4
+  metric: clicks-to-add-annotation
+  target: "≤ 3 клика на аннотацию без учёта ввода"
+  phase: to be
+  current: "4 клика: выбор класса → «Добавить аннотацию» → выбор свойства → «Сохранить»"
+  source: REQ-FR-ui.experience.click-efficiency
+- id: NV5
+  metric: clicks-to-create-individual-with-property
+  target: "≤ 3 клика без учёта ввода"
+  phase: to be
+  current: "4 клика: выбор класса → «Индивид» → «Добавить свойство» → «Создать»"
+  source: REQ-FR-ui.experience.click-efficiency
+- id: NV6
+  metric: clicks-to-edit-individual-property
+  target: "≤ 2 клика без учёта ввода"
+  phase: to be
+  current: "3 клика: открыть индивид → «Свойства» → «Добавить значение»"
+  source: REQ-FR-ui.experience.click-efficiency
+- id: NV7
+  metric: clicks-to-bulk-edit
+  target: "≤ 3 клика после выбора индивидов, независимо от N"
+  phase: to be
+  current: "N+2 клика: N чекбоксов → «Изменить выбранные» → подтверждение"
+  source: REQ-FR-ui.experience.click-efficiency
+- id: NV8
+  metric: clicks-to-navigate-linked-individual
+  target: "≤ 1 клик до карточки связанного индивида"
+  phase: to be
+  current: "2 клика: открыть индивид → ссылка в preview"
+  source: REQ-FR-ui.experience.click-efficiency
+- id: NV9
+  metric: clicks-to-focus-individual-search
+  target: "≤ 1 клик до фокуса в поле поиска индивидов"
+  phase: to be
+  current: "2 клика: «Фильтр» → поле поиска"
+  source: REQ-FR-ui.experience.click-efficiency
+tbd: []
+quality:
+  characteristic: usability
+  subcharacteristic: operability
+  metric: clicks-to-goal
+  target: "≤ 3 клика для ключевых целей редактора; массовое редактирование — ≤ 3 независимо от N"
+  measurement: "Playwright-сценарий считает pointer-клики от /project/:id/workspace; ввод текста и выбор в нативном select учитываются отдельно; используется трассировка кликов или счётчик событий"
+  conditions: "desktop 1440×900; пользователь авторизован; исходное состояние — «ничего не выбрано»; профиль ENVO (262 класса) и Product (4 индивида); для целей с выбранным классом учитывается 1 клик выбора класса"
+source:
+  goals: [G1, G5]
+  problems: [P4]
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related:
+- REQ-FR-ui.experience.click-efficiency
+- REQ-FR-ui.experience.command-palette
+- REQ-FR-ui.experience.gui-implementation
+- REQ-FR-ui.experience.abox-editor
+- REQ-FR-ui.experience.graph-navigation
+- REQ-FR-ui.experience.usability-metrics
+- REQ-NFR-cross.usability.usability-metrics
+description: >
+  Бюджет кликов задаёт измеримую границу трудоёмкости основных целей в редакторе
+  онтологий. Цель считается достигнутой, если путь от исходного состояния до
+  результата укладывается в нормативное значение NV1–NV9, а ввод текста и выбор
+  в нативном контроле не маскируют лишние шаги. Превышение бюджета фиксируется как
+  UX-дефект и устраняется через контекстные действия, inline-редактирование,
+  поисковые combobox и пикеры, видимый поиск и массовые действия. Метрика
+  дополняет SUS/SEQ из REQ-NFR-cross.usability.usability-metrics и не заменяет
+  их.
+acceptanceCriteria:
+- id: AC-1
+  metric: clicks-to-goal
+  target: "NV1–NV9 выполнены на сценариях Playwright для редактора онтологий"
+  verification: "Playwright/трейс кликов: для каждой цели число pointer-кликов ≤ нормативного значения; иначе тест падает с указанием цели и фактического числа кликов"
+- id: AC-2
+  metric: bulk-edit-clicks
+  target: "≤ 3 клика независимо от числа выбранных индивидов N"
+  verification: "Playwright-сценарий массового редактирования для N = 2 и N = 10 показывает одинаковое число кликов ≤ 3 после выбора"
+- id: AC-3
+  metric: keyboard-parity
+  target: "100% действий контекстного меню и inline-редактирования доступны с клавиатуры"
+  verification: "клавиатурный smoke-тест: открытие контекстного меню, выбор действия, inline-правка и отмена выполняются без указателя"

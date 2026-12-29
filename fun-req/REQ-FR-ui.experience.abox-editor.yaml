@@ -14,7 +14,7 @@ keyFacts:
   fact: 'API: DELETE with VerifyReference=1'
   source: REQ-USR.UI.abox-editor
 - id: F2
-  fact: 'Центр Редактора онтологии переключается между Objects (список индивидов выбранного класса) и Graph (визуализация TBox/ABox, 2D/3D); выбор сохраняется при смене класса, а список Objects содержит поиск, выбор и контекстную панель массовых действий.'
+  fact: 'Центральная панель Редактора онтологии имеет вкладки «Объекты» и «Навигация»; «Объекты» показывает сущности выбранного класса (объекты-индивиды, литеральные свойства, ссылочные свойства) и содержит поиск, выбор и контекстную панель массовых действий; «Навигация» показывает окрестность выбранной сущности в представлениях ABox/TBox и 2D/3D/Таблица; выбор сохраняется при смене класса.'
   source: REQ-USR.UI.abox-editor
 - id: F3
   fact: 'AboxObjectsToolbar (role=toolbar) содержит create individual, column chooser (Name/Type/Id, persisted per ontology, default Name+Type), sort (Name/Type/Id asc/desc/reset), filter popover (name search + class selector + clear), page size 10/25/50/100 и pagination prev/next/page info; class-only favorites/tree/expand controls в этой панели отсутствуют.'
@@ -46,8 +46,8 @@ acceptanceCriteria:
   then: критерий выполнен и подтверждён проверкой
 - id: AC-2
   given: открыт Редактор онтологии и выбран класс
-  when: пользователь переключает центр на Objects или Graph и работает с индивидами
-  then: Objects показывает список индивидов выбранного класса с AboxObjectsToolbar (create, columns, sort, filter, class select, page size, pagination), поиском, выбором и контекстной AboxBulkToolbar; Graph показывает GraphVisualization с переключателями TBox/ABox, 2D/3D и scope; правая панель остаётся entity card без списка индивидов и bulk-контролов; при нуле индивидов у класса показывается class-aware empty state с «Показать всех индивидов»
+  when: пользователь переключает центральную панель между «Объектами» и «Навигацией» и работает с индивидами
+  then: '«Объекты» показывает подвкладки «Объекты» (список индивидов выбранного класса с AboxObjectsToolbar: create, columns, sort, filter, class select, page size, pagination; поиск, выбор, контекстная AboxBulkToolbar), «Литералы» и «Ссылки» (свойства, непосредственно применимые к выбранному классу); «Навигация» показывает GraphVisualization с переключателями ABox/TBox и 2D/3D/Таблица, глубиной окрестности; правая панель остаётся entity card без списка индивидов и bulk-контролов; при нуле индивидов у класса показывается class-aware empty state с «Показать всех индивидов»'
 - id: AC-3
   given: открыт центр Objects с индивидами
   when: пользователь меняет столбцы, сортировку, фильтр/поиск, класс или размер страницы

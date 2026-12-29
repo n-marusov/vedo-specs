@@ -22,7 +22,7 @@ keyFacts:
   fact: "Все экраны используют токены Lattice v3 (semantic colors, surfaces, status/diff/graph роли), Inter для UI и JetBrains Mono только для кода/ID/SHA/IRI/SPARQL/SHACL/diff/kbd; поля, select, кнопки, tabs и фильтры используют control-height 32/40/44 px и единые focus/disabled/loading состояния."
   source: REQ-NFR-ui.usability.design-system-consistency
 - id: F3
-  fact: "Редактор онтологии (Ontology Editor) построен по three-panel ArchiGraph.MIR-inspired модели: слева ClassTree с toolbar (create/favorites/tree-list/expand-collapse), в центре переключатель Objects/Graph (TBox/ABox, 2D/3D, 2D full/neighborhood), справа entity-card PropertyPanel с Back-контекстом и AI suggestions; включает переключатель ревизий, AI Import Panel (Document Uploader, Batch Uploader, NL→OWL, Sequence Preview, Apply Progress/Conflict Resolver), функциональные resize-ручки и fullscreen toggle."
+  fact: "Редактор онтологии (Ontology Editor) построен по three-panel ArchiGraph.MIR-модели: слева панель классов ClassTree (избранное, дерево/список, создание класса), в центре вкладки «Объекты» (объекты, литеральные и ссылочные свойства выбранного класса) и «Навигация» (ABox/TBox, 2D/3D/Таблица, глубина, радиальная окрестность), справа entity-card PropertyPanel (карточка класса, свойства или индивида с атрибутами, Back-контекстом и AI suggestions); включает переключатель ревизий, AI Import Panel (Document Uploader, Batch Uploader, NL→OWL, Sequence Preview, Apply Progress/Conflict Resolver), функциональные resize-ручки и fullscreen toggle."
   source: REQ-FR-ui.experience.gui-implementation
 - id: F4
   fact: "Клиент вызывает типизированные REST/GraphQL API; при отсутствии серверного метода отображается явное состояние недоступности или ошибка с retry, без постоянных фейковых данных."
@@ -37,7 +37,7 @@ keyFacts:
   fact: "Терминология: «Рабочее пространство» / Workspace — пользовательская область /dashboard/* (Главная, Входящие, Группы, Проекты, Все запросы, Коммиты, Комментарии, Развёртывания); пункт проектного сайдбара — «Редактор» / Editor; заголовок экрана — «Редактор онтологии» / Ontology Editor; маршрут /project/:id/workspace не меняется."
   source: UC-org.projects.manage-project-lifecycle
 - id: F8
-  fact: "Редактор онтологии сохраняет full-bleed shell без ProjectPage; legacy toolbar «Иерархия классов / Граф TBox / Граф ABox» удалён, generic dropdown «Создать» удалён; создание класса/индивида/свойства перенесено в контекстные панели (workspace-create-class, workspace-create-individual, workspace-create-property); OntologyToolbar показывает AI trigger с aria-expanded/aria-controls, fullscreen toggle (aria-pressed, Escape выходит и возвращает фокус), Publish/Commit inline на ≥1280 px и в overflow workspace-more ниже 1280 px, Save остаётся единственным primary действием; AI Import panel имеет id=workspace-ai-panel, close с возвратом фокуса и mode toggle над uploader."
+  fact: "Редактор онтологии сохраняет full-bleed shell без ProjectPage; legacy toolbar «Иерархия классов / Граф TBox / Граф ABox» удалён, generic dropdown «Создать» удалён; создание класса/индивида/свойства перенесено в контекстные панели (workspace-create-class, workspace-create-individual, workspace-create-property); верхний OntologyToolbar содержит только три действия: «Ветка» (RevisionContextSwitcher), «ИИ-импорт» (AI trigger с aria-expanded/aria-controls) и «Коммит»; overview link, Publish, Save, fullscreen toggle и overflow удалены из верхнего тулбара; fullscreen toggle (aria-pressed, Escape выходит и возвращает фокус) доступен в центральной панели; AI Import panel имеет id=workspace-ai-panel, close с возвратом фокуса и mode toggle над uploader."
   source: REQ-FR-ui.experience.gui-implementation
 tbd:
 - TBD-process3
@@ -76,7 +76,7 @@ acceptanceCriteria:
 - id: AC-2
   given: отображается любой экран или диалог
   when: проверяются стили и элементы управления
-  then: используются токены Lattice v3, Inter/JetBrains Mono по контракту, control-height 32/40/44 px, единые focus-visible/disabled/loading состояния; все страницы, включая Merge Request Detail, используют PageHeader/ListPagePanel и строки ui-list-row/ui-table, формы — ui-form/ui-field/ui-input; Редактор онтологии использует three-panel layout, shared UI-kit примитивы в ClassTree/PropertyPanel/AboxBulkToolbar/AboxObjectsToolbar и entity-card правую панель; token-lint, manifest:check, style:unification и gui-tree:validate проходят
+  then: используются токены Lattice v3, Inter/JetBrains Mono по контракту, control-height 32/40/44 px, единые focus-visible/disabled/loading состояния; все страницы, включая Merge Request Detail, используют PageHeader/ListPagePanel и строки ui-list-row/ui-table, формы — ui-form/ui-field/ui-input; Редактор онтологии использует three-panel layout, центральные вкладки «Объекты» и «Навигация», shared UI-kit примитивы в ClassTree/PropertyPanel/AboxBulkToolbar/AboxObjectsToolbar и entity-card правую панель; token-lint, manifest:check, style:unification и gui-tree:validate проходят
 - id: AC-3
   given: пользователь выполняет действие, требующее API
   when: backend-метод доступен или отсутствует
@@ -100,4 +100,4 @@ acceptanceCriteria:
 - id: AC-8
   given: открыт Редактор онтологии
   when: пользователь работает с панелями, fullscreen, AI Import panel и toolbar
-  then: три панели доступны на desktop (ClassTree видим во всех режимах центра), legacy view tabs и generic «Создать» отсутствуют, resize-ручки меняют ширины pointer drag/клавиатурой и сбрасываются double-click, fullscreen toggle добавляет workspace-page--fullscreen, Escape выходит и возвращает фокус на workspace-fullscreen-toggle, AI panel закрывается с возвратом фокуса на workspace-ai-import, mode toggle расположен выше uploader, а Publish/Commit доступны inline на 1280 px и через workspace-more ниже 1280 px
+  then: три панели доступны на desktop (ClassTree видим во всех режимах центра), legacy view tabs и generic «Создать» отсутствуют, resize-ручки меняют ширины pointer drag/клавиатурой и сбрасываются double-click, верхний OntologyToolbar содержит только «Ветку», «ИИ-импорт» и «Коммит», центральная панель содержит вкладки «Объекты» и «Навигация», fullscreen toggle добавляет workspace-page--fullscreen, Escape выходит и возвращает фокус на workspace-fullscreen-toggle, AI panel закрывается с возвратом фокуса на workspace-ai-import, mode toggle расположен выше uploader

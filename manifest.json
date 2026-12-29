@@ -4,7 +4,7 @@
   "counts": {
     "artifacts": 713,
     "contracts": 11,
-    "registrations": 329,
+    "registrations": 343,
     "ADR": 134,
     "BR": 14,
     "C4": 1,
@@ -4294,7 +4294,7 @@
       "id": "REQ-FR-ui.experience.graph-navigation",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.graph-navigation.yaml",
-      "sha256": "3870c46f22fd8dc3e62c4a2a6358eccee8eaae6f28ec445b5bd0834b0a833b7c",
+      "sha256": "15da1addf934f36beb01d44673f3a36b76f14940d6e3e8fa4eab44fc4f3b2a13",
       "title": "Визуализация и навигация по онтологии: интерактивное дерево классов, поиск, фильтрация, просмотр связей и графа.",
       "status": "approved",
       "maturity": "as is",
@@ -12111,6 +12111,104 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Releases: один релиз показан двумя карточками и техническим сообщением",
+      "status": "open"
+    },
+    {
+      "id": "KI-100",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Overview: запрос классов с `page=0` возвращает 400",
+      "status": "open"
+    },
+    {
+      "id": "KI-101",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Workspace: имя индивида дублируется в каждой строке таблицы",
+      "status": "open"
+    },
+    {
+      "id": "KI-102",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Граф: переключение TBox↔ABox не пересчитывает масштаб",
+      "status": "open"
+    },
+    {
+      "id": "KI-103",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Инспектор: «История» и «Авторство» дублируют записи, «База» показывает UUID",
+      "status": "open"
+    },
+    {
+      "id": "KI-104",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Вкладка «Связи» индивида пуста при наличии ссылочных свойств",
+      "status": "open"
+    },
+    {
+      "id": "KI-105",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Коммиты не изолированы по проекту: видны коммиты других онтологий",
+      "status": "open"
+    },
+    {
+      "id": "KI-106",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "SPARQL: успешный SELECT возвращает строки, но UI показывает «Нет результатов»",
+      "status": "open"
+    },
+    {
+      "id": "KI-107",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Комментарии: страница показывает «Комментариев пока нет» при 11 комментариях",
+      "status": "open"
+    },
+    {
+      "id": "KI-108",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Validation: «Последняя валидация» и «Валидация ещё не запускалась» одновременно",
+      "status": "open"
+    },
+    {
+      "id": "KI-109",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Deployments: новое развёртывание без имени онтологии, дубль версии и SHA",
+      "status": "open"
+    },
+    {
+      "id": "KI-110",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Лента /commits: сырой UUID ветки, строки не кликабельны, «Мои проекты» пуст",
+      "status": "open"
+    },
+    {
+      "id": "KI-111",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "MR detail: дата комментария в формате en-US и «Validation passed»",
+      "status": "open"
+    },
+    {
+      "id": "KI-112",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "ABox-тулбар: поповеры «Столбцы» и «Фильтр» перекрываются и не закрываются по Esc",
+      "status": "open"
+    },
+    {
+      "id": "KI-113",
+      "type": "KI",
+      "path": "specs/known-issues.md",
+      "title": "Agent Sandbox: «Новая песочница» создаёт дубликаты без диалога",
       "status": "open"
     },
     {

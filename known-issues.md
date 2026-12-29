@@ -84,6 +84,20 @@
 | [`KI-097`](#ki-097) | Профиль автора: онтологии не кликабельны, заголовок и описание слиты | Minor | AuthorProfilePage | `open` | ux-owner |
 | [`KI-098`](#ki-098) | Отсутствуют GUI-экраны для части US (support, admin, account, annotations) | Major | router, AppShell, AnnotationDialog, ticket components | `open` | specs-maintainer |
 | [`KI-099`](#ki-099) | Releases: один релиз показан двумя карточками и техническим сообщением | Minor | ReleasesPage, ReleaseList | `open` | ux-owner |
+| [`KI-100`](#ki-100) | Overview: запрос классов с `page=0` возвращает 400 | Minor | OntologyOverviewPage, api/ontology, api-gateway | `open` | platform-owner |
+| [`KI-101`](#ki-101) | Workspace: имя индивида дублируется в каждой строке таблицы | Minor | OntologyWorkspace, ABox-таблица | `open` | ux-owner |
+| [`KI-102`](#ki-102) | Граф: переключение TBox↔ABox не пересчитывает масштаб | Major | GraphVisualization, OntologyWorkspace | `open` | ux-owner |
+| [`KI-103`](#ki-103) | Инспектор: «История» и «Авторство» дублируют записи, «База» показывает UUID | Major | PropertyPanel, EntityHistoryPanel, versioning-service | `open` | ux-owner |
+| [`KI-104`](#ki-104) | Вкладка «Связи» индивида пуста при наличии ссылочных свойств | Minor | PropertyPanel | `open` | ux-owner |
+| [`KI-105`](#ki-105) | Коммиты не изолированы по проекту: видны коммиты других онтологий | Critical | VersioningPage, RevisionContextSwitcher, versioning-service, api-gateway | `open` | platform-owner |
+| [`KI-106`](#ki-106) | SPARQL: успешный SELECT возвращает строки, но UI показывает «Нет результатов» | Major | SPARQLPage, api/sparql, api-gateway | `open` | platform-owner |
+| [`KI-107`](#ki-107) | Комментарии: страница показывает «Комментариев пока нет» при 11 комментариях | Major | CommentsPage, commenting-service, api-gateway | `open` | platform-owner |
+| [`KI-108`](#ki-108) | Validation: «Последняя валидация» и «Валидация ещё не запускалась» одновременно | Major | ValidationPage | `open` | platform-owner |
+| [`KI-109`](#ki-109) | Deployments: новое развёртывание без имени онтологии, дубль версии и SHA | Minor | DeploymentsPage, publisher-service | `open` | platform-owner |
+| [`KI-110`](#ki-110) | Лента /commits: сырой UUID ветки, строки не кликабельны, «Мои проекты» пуст | Minor | RecentCommits, RecentCommitsPage | `open` | ux-owner |
+| [`KI-111`](#ki-111) | MR detail: дата комментария в формате en-US и «Validation passed» | Minor | MergeRequestDetailPage | `open` | ux-owner |
+| [`KI-112`](#ki-112) | ABox-тулбар: поповеры «Столбцы» и «Фильтр» перекрываются и не закрываются по Esc | Minor | AboxObjectsToolbar | `open` | ux-owner |
+| [`KI-113`](#ki-113) | Agent Sandbox: «Новая песочница» создаёт дубликаты без диалога | Minor | AgentSandboxPage | `open` | ux-owner |
 
 ## KI-001
 
@@ -154,6 +168,14 @@ Merge Request теряют смысл; аудит неполон. Это бло�
 
 [versioning-service](../apps/services/versioning-service),
 [ontology-service](../apps/services/ontology-service).
+
+### Актуализация (2026-12-29)
+
+В GUI подтверждено: создание класса в Workspace (`POST /ontologies/:id/classes`)
+возвращает `201` и записывает коммит `05ff8c03` («Ontology mutation commit
+recorded; Neo4j materialization deferred to merge/checkout»), но класс
+`AuditProbe` не появляется в списке и в графе (`GET .../classes/AuditProbe` →
+`404`); диалог закрывается без ошибки.
 
 ## KI-004
 
@@ -322,6 +344,16 @@ Validation для любого проекта.
 `apps/services/frontend/src/api/validation.ts`,
 [ValidationPage.vue](../apps/services/frontend/src/pages/ValidationPage.vue).
 
+### Актуализация (2026-12-29)
+
+`GET /projects/:id/repository/validation/checks` и
+`POST .../validation/checks/rerun` по-прежнему возвращают
+`{"success":true,"data":{"items":[]},"metadata":{"total":0}}`. Страница
+Validation больше не показывает вкладку/список проверок — в UI остался только
+отчёт; при этом страница одновременно выводит «Последняя валидация:
+26.12.2026, 20:10» и пустое состояние «Валидация ещё не запускалась»
+(см. KI-108).
+
 ## KI-046
 
 ### Суть проблемы
@@ -347,6 +379,15 @@ API Gateway возвращают `404` с телом `{"detail":"Not Found"}`. �
 [metrics-service](../apps/services/metrics-service/main.py),
 `apps/services/frontend/src/api/metrics.ts`,
 [MetricsPage.vue](../apps/services/frontend/src/pages/MetricsPage.vue).
+
+### Актуализация (2026-12-29)
+
+`GET /metrics/ontologies/:id` теперь возвращает живые счётчики
+(`class_count:4, property_count:6, individual_count:4, axiom_count:14`), и
+Overview/карточки онтологии их показывают. Но `GET /metrics/ontologies` —
+заглушка `{"items":[],"total":0}`, а `listAllMetrics()` в
+`api/metrics.ts` ожидает массив (`Array.isArray(data)`), поэтому лендинг
+`/metrics` всегда пишет «Пока нет онтологий с метриками.».
 
 ## KI-047
 
@@ -1352,6 +1393,19 @@ apps/services/api-gateway/routes.go,
 [api/sparql.ts](../apps/services/frontend/src/api/sparql.ts),
 обработчик `/sparql` в apps/services/api-gateway.
 
+### Актуализация (2026-12-29)
+
+- Сохранённый запрос «Organizations with departments» — это Cypher
+  (`MATCH (o:Organization)-[:hasDepartment]->(d:Department) ...`), отправляется
+  в `POST /api/v1/sparql` и получает `400 GATEWAY-QUERY-READONLY` с сообщением
+  «Разрешены только SPARQL-запросы на чтение».
+- Визуальный построитель (класс `Employee` + свойство `employee name`)
+  генерирует `SELECT ?subject ?object WHERE { ?subject a <Employee> .
+  ?subject <employeeName> ?object . }` (bare id и два паттерна) →
+  `501 ONT-SPARQL-UNSUPPORTED`, UI показывает «Функция пока недоступна.».
+- Обычный `SELECT` возвращает `200`, но результаты не отображаются
+  (см. KI-106).
+
 ## KI-077
 
 ### Суть проблемы
@@ -1462,6 +1516,13 @@ class» открывает `/dashboard/merge_requests`, а не MR !1.
 [InboxPage.vue](../apps/services/frontend/src/pages/InboxPage.vue)
 (`deepLink`), apps/services/api-gateway/handlers/dev_seed.go,
 apps/services/api-gateway/handlers/inbox_handler.go.
+
+### Актуализация (2026-12-29)
+
+В списке «Входящих» появился контекст («VEDO Hub Domain · merge request !11»,
+«VEDO Hub Domain · ontology discussion»), но клик по «Review requested: Add
+review note class» по-прежнему ведёт на `/dashboard/merge_requests` (общий
+список), а не к конкретному MR; MR с `!11` в списке нет (показаны `!1`–`!3`).
 
 ## KI-081
 
@@ -1587,6 +1648,12 @@ false` у всех пяти веток.
 [BranchList.vue](../apps/services/frontend/src/components/organisms/BranchList.vue),
 `apps/services/versioning-service`.
 
+### Актуализация (2026-12-29)
+
+Без изменений: у всех веток бейдж `default`, вкладка «Активные» пуста (без
+пустого состояния), кнопок создания/переключения/merge нет; у строк есть
+только «Удалить».
+
 ## KI-085
 
 ### Суть проблемы
@@ -1660,6 +1727,13 @@ endpoint does not exist."}}`. Страница Versioning → «Граф» по�
 [CommitHistory.vue](../apps/services/frontend/src/components/organisms/CommitHistory.vue),
 [VersioningPage.vue](../apps/services/frontend/src/pages/VersioningPage.vue).
 
+### Актуализация (2026-12-29)
+
+Без изменений: в колонке «Автор» только инициалы (`S`, `U`, `AR`), у
+большинства строк в колонке «Ветка» стоит `—` (при том что `branch_id` у
+коммитов есть). Дополнительно список коммитов проекта содержит коммиты
+других онтологий (см. KI-105).
+
 ## KI-088
 
 ### Суть проблемы
@@ -1710,6 +1784,12 @@ endpoint does not exist."}}`. Страница Versioning → «Граф» по�
 
 [DeploymentsPage.vue](../apps/services/frontend/src/pages/DeploymentsPage.vue).
 
+### Актуализация (2026-12-29)
+
+Дублированный фильтр удалён (остался один чекбокс). Однако у нового
+развёртывания `ontology_name` равен UUID проекта — UI показывает обезличенное
+«Онтология», см. KI-109.
+
 ## KI-090
 
 ### Суть проблемы
@@ -1742,6 +1822,14 @@ endpoint does not exist."}}`. Страница Versioning → «Граф» по�
 [locales/ru.json](../apps/services/frontend/src/locales/ru.json)
 (`merge_requests.tab_all`).
 
+### Актуализация (2026-12-29)
+
+Третья вкладка переименована в «Все», статусы локализованы («Открыт»,
+«Слит», «Закрыт»), ветки отделены стрелкой. Но «MergeRequests» по-прежнему
+рендерит все три секции на каждой вкладке: на «Активные» видны пустые
+«Слитые 0» и «Закрытые 0» с сообщением «Нет запросов на слияние по этому
+фильтру.».
+
 ## KI-091
 
 ### Суть проблемы
@@ -1768,6 +1856,12 @@ US-git.commits.compare недоступен из ленты; фильтры не
 (`commits`, `filteredCommits`),
 [RecentCommitsPage.vue](../apps/services/frontend/src/pages/RecentCommitsPage.vue),
 [CommitItem.vue](../apps/services/frontend/src/components/organisms/CommitItem.vue).
+
+### Актуализация (2026-12-29)
+
+Лента `/commits` переведена на реальный API и вкладки фильтруют, но строки
+показывают сырой UUID ветки и не кликабельны, а «Мои проекты» пуст — см.
+KI-110.
 
 ## KI-092
 
@@ -2032,4 +2126,414 @@ Show/hide truncated section [ 42 lines of 105 lines elided; read the next line o
 
 [ReleasesPage.vue](../apps/services/frontend/src/pages/ReleasesPage.vue),
 [ReleaseList.vue](../apps/services/frontend/src/components/organisms/ReleaseList.vue).
+
+### Актуализация (2026-12-29)
+
+Без изменений: на `/project/:id/releases` релиз `v1.0.0` по-прежнему показан
+двумя карточками (сводка «Открыть публичный снимок» и «Initial release
+v1.0.0» с DOI-блоком).
+
+## KI-100
+
+### Суть проблемы
+
+`OntologyOverviewPage.fetchAll` вызывает
+`listOntologyClasses(resolvedProjectId, { page: 0, perPage: 1 })`: в качестве
+`ontologyId` передаётся id проекта, а `page=0` нарушает пагинацию шлюза.
+`GET /api/v1/ontologies/:id/classes?page=0&per_page=1` отвечает
+`400 GATEWAY-INVALID-PAGINATION` («Page must be >= 1, per_page must be 1-100»).
+
+### Влияние
+
+Резервный подсчёт классов на Overview всегда падает; при недоступности
+метрик счётчик «Классы» останется «—». Каждое открытие Overview пишет ошибку
+`api.ontology.listClasses ... 400` в консоль и структурный лог.
+
+### Условия проявления
+
+Открытие `/project/:id/overview` (Organization, VEDO Hub Domain), 1365×768.
+
+### Связанные артефакты
+
+[OntologyOverviewPage.vue](../apps/services/frontend/src/pages/OntologyOverviewPage.vue)
+(`listOntologyClasses(resolvedProjectId, { page: 0, perPage: 1 })`),
+[api/ontology.ts](../apps/services/frontend/src/api/ontology.ts)
+(`listOntologyClasses`), `apps/services/api-gateway` (валидация пагинации).
+
+## KI-101
+
+### Суть проблемы
+
+В таблице индивидов Workspace (вкладка «Индивиды») имя каждого индивида
+выводится дважды подряд в колонке «Имя»: как подпись чекбокса
+(`label.checkbox > span.checkbox__label`) и как кнопка открытия деталей
+(`button.indiv-row__open` внутри `span.i-name`). Строки выглядят как
+«Acme Knowledge Systems / Acme Knowledge Systems», «Alice Researcher /
+Alice Researcher», «VEDO Hub Domain Ontology / VEDO Hub Domain Ontology».
+
+### Влияние
+
+Колонка «Имя» визуально зашумлена, длинные имена занимают две строки, строки
+таблицы выглядят сломанными; screen reader озвучивает имя дважды.
+
+### Условия проявления
+
+`/project/:id/workspace`, вкладка «Индивиды», любой проект (Organization,
+VEDO Hub Domain), 1365×768.
+
+### Связанные артефакты
+
+[OntologyWorkspace.vue](../apps/services/frontend/src/pages/OntologyWorkspace.vue)
+(`.indiv-row`, `.checkbox__label`, `.indiv-row__open`).
+
+## KI-102
+
+### Суть проблемы
+
+В режиме графа «Окрестность класса» переключение TBox ↔ ABox не
+пересчитывает масштаб (`fitView`): узлы рисуются в увеличенном виде
+(407×124 … 610×124 px вместо ~153×47 … 230×47) и выходят за пределы
+канваса 488×390 — на экране виден один обрезанный узел `Employee`, остальные
+узлы (Alice Researcher, Research Lead, Research Department) находятся за
+границами панели. Переключение на «Полный граф» возвращает нормальный
+масштаб.
+
+### Влияние
+
+ABox-граф (и TBox после обратного переключения) выглядит пустым/сломанным;
+пользователь не видит связи и узлы, пока вручную не сменит режим.
+
+### Условия проявления
+
+`/project/:id/workspace` → «Граф» → «Окрестность класса» → переключение
+`TBox`/`ABox` (Organization, 1365×768).
+
+### Связанные артефакты
+
+[GraphVisualization.vue](../apps/services/frontend/src/components/organisms/GraphVisualization.vue)
+(`fitView`, переключение `graphType`),
+[OntologyWorkspace.vue](../apps/services/frontend/src/pages/OntologyWorkspace.vue).
+
+## KI-103
+
+### Суть проблемы
+
+Во вкладках «История» и «Авторство» инспектора сущности записи дублируются:
+
+- `GET /projects/:id/repository/entities/:entityId/blame` возвращает по
+  записи на аксиому (для `acme` — 7 записей с одним и тем же `commitId`,
+  автором и сообщением); панель «Авторство» рисует 7 одинаковых карточек
+  «Bob Analyst · 24.12.2026 Add sample individuals: organization e141303»;
+- семантический diff в «Истории» выводит 7 одинаковых строк «Acme Knowledge
+  Systems добавлено» без поля и значения (rdf:type, rdfs:label, rdfs:comment,
+  founded year, has department, employs, …);
+- поле «База» показывает полный UUID коммита
+  (`e141303d-fc0f-43e2-aeaf-2f73baaf8cab`), а не короткий SHA/сообщение.
+
+### Влияние
+
+История и авторство сущности нечитаемы: одна и та же запись повторяется
+много раз, непонятно, какая аксиома изменилась; технический UUID занимает
+место человекочитаемой ревизии.
+
+### Условия проявления
+
+Workspace → выбрать класс/индивида → инспектор → «История» / «Авторство»,
+1365×768.
+
+### Связанные артефакты
+
+[PropertyPanel.vue](../apps/services/frontend/src/components/organisms/PropertyPanel.vue),
+[EntityHistoryPanel.vue](../apps/services/frontend/src/components/organisms/EntityHistoryPanel.vue),
+[SemanticDiffView.vue](../apps/services/frontend/src/components/organisms/SemanticDiffView.vue),
+`apps/services/versioning-service` (entity history/blame handlers).
+
+## KI-104
+
+### Суть проблемы
+
+У индивида `Acme Knowledge Systems` во вкладке «Свойства» есть ссылочные
+значения `has department → Research Department` и `employs → Alice
+Researcher`, карточка деталей показывает кнопки «Открыть связанного
+индивида …», но вкладка «Связи» выводит «Связей нет».
+
+### Влияние
+
+Пользователь не может увидеть связи индивида в предназначенной для этого
+вкладке; данные выглядят противоречивыми.
+
+### Условия проявления
+
+Workspace → «Индивиды» → открыть `Acme Knowledge Systems` → вкладка «Связи»,
+Organization, 1365×768.
+
+### Связанные артефакты
+
+[PropertyPanel.vue](../apps/services/frontend/src/components/organisms/PropertyPanel.vue)
+(вкладка `relations`/«Связи»), [api/abox.ts](../apps/services/frontend/src/api/abox.ts).
+
+## KI-105
+
+### Суть проблемы
+
+Коммиты не изолированы по проекту/онтологии:
+
+- `GET /projects/:id/repository/commits` и `GET /versioning/commits`
+  возвращают все 56 коммитов хранилища; обработчик
+  `list_project_commits_handler` игнорирует `project_id`, а
+  `ListCommitsParams` не содержит фильтра по онтологии/ветке проекта;
+- в Organization (ветки `main`, `feature/department-head`,
+  `branches/ontology-bot/review-assistant`) в «Ревизии» и «Истории коммитов»
+  видны коммиты других онтологий: «Add classes: ENVO», «Add properties:
+  ENVO», «Add sample individuals: VEDO Core Dev», `ReviewNote` и т. д.;
+- те же чужие коммиты попадают в «Последние коммиты» Overview.
+
+### Влияние
+
+Нарушена изоляция данных между проектами: пользователь видит историю чужих
+онтологий, может выбрать чужой коммит в «Ревизии» и сравнивать его с текущей;
+аудит и навигация по ревизиям недостоверны.
+
+### Условия проявления
+
+`/project/:id/versioning/commits`, кнопка «Ревизия» в Workspace, Overview →
+«Последние коммиты» для Organization; API
+`GET /api/v1/projects/e5717df6-.../repository/commits?per_page=30`
+(`total: 56`).
+
+### Связанные артефакты
+
+`apps/services/api-gateway/routes.go` (проксирование repository/versioning
+commits), `apps/services/versioning-service/src/handlers/project_scoped_handler.rs`
+(`list_project_commits_handler`), `src/models/commit.rs`
+(`ListCommitsParams`), [useVersionContext.ts](../apps/services/frontend/src/composables/useVersionContext.ts),
+[RevisionContextSwitcher.vue](../apps/services/frontend/src/components/organisms/RevisionContextSwitcher.vue),
+[VersioningPage.vue](../apps/services/frontend/src/pages/VersioningPage.vue).
+
+## KI-106
+
+### Суть проблемы
+
+При выполнении корректного `SELECT ?s ?p ?o WHERE { ?s ?p ?o } LIMIT 5`
+через страницу SPARQL `POST /api/v1/sparql` отвечает `200` и возвращает
+`{"results":[{"s":{...},"p":{},"o":{...}}, ...]}`, но таблица результатов
+показывает «Нет результатов для отображения.». Клиент
+`executeSparql()` ожидает `{columns, rows, total, executionTimeMs}` и не
+разворачивает фактический ответ `{results}`.
+
+### Влияние
+
+Пользователь не видит результатов ни одного успешного SPARQL-запроса, хотя
+данные возвращаются; страница выглядит нерабочей.
+
+### Условия проявления
+
+`/project/:id/query` → ввести SELECT в редактор → «Запустить», 1365×768.
+
+### Связанные артефакты
+
+[api/sparql.ts](../apps/services/frontend/src/api/sparql.ts)
+(`SparqlResult`, `executeSparql`),
+[SPARQLPage.vue](../apps/services/frontend/src/pages/SPARQLPage.vue),
+обработчик `/sparql` в `apps/services/api-gateway`.
+
+## KI-107
+
+### Суть проблемы
+
+Страница «Комментарии» с валидным контекстом проекта/онтологии
+(`/comments?projectId=<id>`, `/comments?ontologyId=<id>`) всегда показывает
+«Комментариев пока нет», хотя счётчик в сайдбаре и `GET /api/v1/comments/count`
+возвращают 11, а в БД `vedo_comments` есть 11 комментариев у сущностей
+(`Commit`, `hasBranch`, `vedoHub`, `Organization`, `Product`). Страница
+запрашивает `GET /api/v1/projects/:id/comments?entity_id=<id проекта/онтологии>`,
+то есть комментарии конкретной сущности, а не ленту онтологии;
+`/comment-feed` в шлюзе не маршрутизирован.
+
+### Влияние
+
+Лента комментариев проекта пуста при наличии обсуждений; пользователь не
+видит комментарии, счётчик в сайдбаре противоречит странице.
+
+### Условия проявления
+
+`/comments?projectId=e5717df6-...` или
+`/comments?ontologyId=1a9c540c-...`, 1365×768.
+
+### Связанные артефакты
+
+[CommentsPage.vue](../apps/services/frontend/src/pages/CommentsPage.vue),
+`apps/services/api-gateway/handlers/comment_handler.go`,
+`apps/services/commenting-service/handlers.go` (`listCommentFeed`),
+`deploy/seeds/dev/seed.mjs`.
+
+## KI-108
+
+### Суть проблемы
+
+На странице Validation одновременно выводится «Последняя валидация:
+26.12.2026, 20:10» (из `repository/validation/history`) и пустое состояние
+«Валидация ещё не запускалась / Запустите проверку, чтобы увидеть нарушения
+правил.». После нажатия «Запустить валидацию» (`POST /ontologies/:id/validate`
+→ `200`) результат показывается («Последняя валидация: 29.12.2026, 06:45,
+Пройдено: 1»), но в `repository/validation/history` новая запись не появляется
+— после перехода на другую страницу и возврата снова выводится дата
+26.12.2026 и пустое состояние.
+
+### Влияние
+
+Противоречивый экран: пользователь не понимает, запускалась ли валидация и
+есть ли у неё результат; результат последнего запуска не сохраняется в
+истории и в UI между навигациями.
+
+### Условия проявления
+
+`/project/:id/validation` для Organization, 1365×768; повторное открытие
+после запуска.
+
+### Связанные артефакты
+
+[ValidationPage.vue](../apps/services/frontend/src/pages/ValidationPage.vue)
+(`lastValidatedAt`, `validationResult`, `validation-empty`),
+[api/validation.ts](../apps/services/frontend/src/api/validation.ts).
+
+## KI-109
+
+### Суть проблемы
+
+На странице Deployments:
+
+- у нового развёртывания (создаётся после коммита в Organization)
+  `ontology_name` в API равен UUID проекта (`e5717df6-...`), поэтому строка
+  показывает обезличенное «Онтология» вместо «Organization», а в URL —
+  UUID;
+- в мета-строке версия и SHA дублируются: `v05ff8c0 · 05ff8c0 · system ·
+  сегодня`;
+- «Предыдущая версия» смешивает тег и SHA (`v1.0.0` vs `5021382`).
+
+### Влияние
+
+Строки развёртываний не позволяют понять, какая онтология развёрнута;
+метаданные выглядят задублированными и несогласованными.
+
+### Условия проявления
+
+`/dashboard/deployments`, 1365×768; API `GET /api/v1/deployments`
+(`ontology_name: "e5717df6-..."`).
+
+### Связанные артефакты
+
+[DeploymentsPage.vue](../apps/services/frontend/src/pages/DeploymentsPage.vue),
+`apps/services/publisher-service` (запись развёртывания),
+`apps/services/api-gateway` (проксирование `/deployments`).
+
+## KI-110
+
+### Суть проблемы
+
+На странице `/commits`:
+
+- каждая строка содержит сырой UUID ветки: «зафиксировал изменения в
+  b8633ad0-6f68-4a5d-9c6c-424dd0e1be49»;
+- строки, SHA и сообщения не являются ссылками/кнопками — нет перехода к
+  проекту, коммиту или сравнению;
+- вкладка «Мои проекты» показывает «Нет ваших коммитов по этому фильтру»,
+  хотя у `user-123` есть коммиты; «Избранные проекты» пуста.
+
+### Влияние
+
+Лента коммитов не даёт перейти к источнику изменений и содержит технические
+идентификаторы вместо имён веток/проектов; фильтр «Мои проекты» скрывает
+коммиты пользователя.
+
+### Условия проявления
+
+`/commits` (и `/recent-commits`), 1365×768.
+
+### Связанные артефакты
+
+[RecentCommits.vue](../apps/services/frontend/src/components/organisms/RecentCommits.vue),
+[RecentCommitsPage.vue](../apps/services/frontend/src/pages/RecentCommitsPage.vue),
+[CommitItem.vue](../apps/services/frontend/src/components/organisms/CommitItem.vue).
+
+## KI-111
+
+### Суть проблемы
+
+На странице MR !2 (VEDO Hub Domain):
+
+- дата комментария в обсуждении выводится в формате en-US 12-часового
+  времени: `12/24/2026, 9:58:04 PM`, тогда как остальные даты страницы —
+  `24.12.2026, 21:58`;
+- во вкладке «Проверки» статус проверки показан как «Validation passed» на
+  английском в русскоязычном интерфейсе.
+
+### Влияние
+
+Нарушена единая локализация дат и статусов; даты читаются вперемешку в двух
+форматах.
+
+### Условия проявления
+
+`/project/d48eb845-.../merge_requests/2`, вкладки «Обсуждение» и «Проверки»,
+1365×768.
+
+### Связанные артефакты
+
+[MergeRequestDetailPage.vue](../apps/services/frontend/src/pages/MergeRequestDetailPage.vue),
+`apps/services/frontend/src/utils/presentation.ts`,
+`apps/services/frontend/src/locales/ru.json`.
+
+## KI-112
+
+### Суть проблемы
+
+В тулбаре индивидов Workspace:
+
+- поповеры «Столбцы» и «Фильтр» открываются одновременно и перекрывают друг
+  друга и таблицу; открытие «Сортировка» поверх открытых поповеров не
+  закрывает предыдущие;
+- клавиша Escape не закрывает поповеры (они остаются открытыми);
+- поповер «Фильтр» обрезается по правому краю панели: кнопка «Очистить
+  фильтр» видна как «Очи…».
+
+### Влияние
+
+Пользователь не может нормально выбрать столбцы/фильтр: элементы управления
+накладываются и обрезаются; Escape не работает как ожидаемое закрытие.
+
+### Условия проявления
+
+Workspace → «Индивиды» → последовательно нажать «Столбцы» и «Фильтр»,
+1365×768.
+
+### Связанные артефакты
+
+[AboxObjectsToolbar.vue](../apps/services/frontend/src/components/organisms/AboxObjectsToolbar.vue)
+(`.abox-objects-toolbar__popover`),
+[OntologyWorkspace.vue](../apps/services/frontend/src/pages/OntologyWorkspace.vue).
+
+## KI-113
+
+### Суть проблемы
+
+Кнопка «Новая песочница» на странице «Агент» создаёт песочницу сразу по
+клику — без диалога, поля имени и подтверждения. Имя генерируется
+автоматически (`sandbox-2`, `sandbox-3`, …), ветка —
+`branches/user-123/sandbox-N`; два клика подряд создали две песочницы
+(`sandbox-2` и `sandbox-3`).
+
+### Влияние
+
+Имя и ветка песочницы не задаются пользователем; случайный клик создаёт
+лишнюю песочницу без возможности отменить действие до его выполнения.
+
+### Условия проявления
+
+`/project/:id/agent` → «Новая песочница», 1365×768.
+
+### Связанные артефакты
+
+[AgentSandboxPage.vue](../apps/services/frontend/src/pages/AgentSandboxPage.vue),
+`apps/services/api-gateway` (обработчик песочниц).
 

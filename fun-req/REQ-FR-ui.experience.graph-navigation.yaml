@@ -32,7 +32,7 @@ keyFacts:
   fact: '2D scope toggle (graph-scope-toggle): full — полный граф, neighborhood — окрестность выбранного класса; в neighborhood выбранный класс центрируется (centerNodeId), клик/Enter/Space по узлу прогрессивно раскрывает или сворачивает соседей, общие пути остаются видимыми, циклы завершаются, фильтры типа и глубины исключают скрытые концы и рёбра.'
   source: REQ-USR.UI.graph-navigation
 - id: F8
-  fact: 'ClassTree — классический рекурсивный TreeView с Lucide chevrons и отступом 24 px (без bullet-глифов), ролью tree/treeitem/group, aria-level/aria-expanded/aria-selected на одной фокусируемой строке, roving tabindex и Arrow/Home/End/Enter/Space; toolbar класса содержит create class, favorites filter, tree/list view, expand all, collapse all; дерево классов доступно на desktop во всех режимах центра (Objects/Graph, TBox/ABox, 2D/3D) и в mobile drawer.'
+  fact: 'ClassTree — классический рекурсивный TreeView в стиле Vuetify с Lucide chevrons, иконками классов, направляющими линиями и компактным spacer листьев (без bullet-глифов), ролью tree/treeitem/group, aria-level/aria-expanded/aria-selected на одной фокусируемой строке, roving tabindex и Arrow/Home/End/Enter/Space; toolbar класса содержит create class, favorites filter, tree/list view, единый expand/collapse toggle; дерево классов доступно на desktop во всех режимах центра (Objects/Graph, TBox/ABox, 2D/3D) и в mobile drawer.'
   source: REQ-USR.UI.graph-navigation
 - id: F9
   fact: 'GraphVisualization содержит edge legend (subclass_of — сплошная --primary, object_property — пунктир --status-warning, datatype_property — точечная --text-muted), Lucide-иконки узлов, доступный expand/collapse (graph-expand-toggle, aria-pressed, Escape возвращает фокус), переключатель graph-kind-toggle TBox/ABox и graph-view-toggle 2D/3D: 2D по умолчанию, 3D лениво загружается через Three.js и отключается с пояснением graph.webgl_unavailable при отсутствии WebGL.'
@@ -45,6 +45,9 @@ keyFacts:
   source: REQ-USR.UI.graph-navigation
 - id: F12
   fact: 'При изменении глубины окрестности в тулбоксе (toolbox) граф перерисовывается для выбранной глубины: пересчитываются видимые узлы, рёбра и layout, после чего выполняется fitView, а статус-бар обновляет visible/total.'
+  source: REQ-USR.UI.graph-navigation
+- id: F13
+  fact: 'Режим «Список» панели классов использует тот же межстрочный интервал (высоту строки), что и режим «Дерево»: на desktop 32 px, на touch-устройствах и мобильных — 44 px (touch target), без дополнительных вертикальных отступов строки.'
   source: REQ-USR.UI.graph-navigation
 tbd:
 - TBD-process3
@@ -87,7 +90,7 @@ acceptanceCriteria:
 - id: AC-7
   given: открыт Редактор онтологии
   when: пользователь работает с ClassTree и его toolbar
-  then: дерево классов доступно на desktop во всех режимах центра; toolbar содержит create class, favorites filter, tree/list view, expand/collapse all с доступными именами; TreeView поддерживает произвольную глубину, chevrons, indentation, role=tree/treeitem/group, aria-level/expanded/selected, roving tabindex и Arrow/Home/End/Enter/Space; bullet-глифы отсутствуют
+  then: дерево классов доступно на desktop во всех режимах центра; toolbar содержит create class, favorites filter, tree/list view, единый expand/collapse toggle с доступным именем; TreeView поддерживает произвольную глубину, chevrons, indentation, role=tree/treeitem/group, aria-level/expanded/selected, roving tabindex и Arrow/Home/End/Enter/Space; bullet-глифы отсутствуют
 - id: AC-8
   given: открыт 2D граф онтологии
   when: пользователь просматривает граф и переключает graph-kind-toggle TBox/ABox
@@ -116,3 +119,7 @@ acceptanceCriteria:
   given: открыт граф онтологии с тулбоксом глубины
   when: пользователь изменяет глубину в тулбоксе (например, 1/2/3/5/10)
   then: 'граф перерисовывается для выбранной глубины: отображаются узлы и рёбра в пределах новой глубины от выбранного класса, layout и fitView пересчитываются, статус-бар обновляет visible/total, а выбранный узел остаётся выделенным'
+- id: AC-15
+  given: открыт Редактор онтологии с панелью классов
+  when: пользователь переключает режим отображения между «Деревом» и «Списком»
+  then: 'высота строки (межстрочный интервал) в режиме «Список» совпадает с высотой строки режима «Дерево» на том же viewport: 32 px на desktop и 44 px на touch-устройствах'

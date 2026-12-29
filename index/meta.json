@@ -1,13 +1,13 @@
 {
   "contract_schema": 1,
-  "corpus_sha256": "bb8d7ac000557d5fe054821ef7e9b8131fa3e8ce07d258bec7a360a3be28f532",
+  "corpus_sha256": "e2e6ee4104ff65df04ab56064923ecf25254c7bf38e2abac5c189f1ac9829d45",
   "counts": {
     "aliases": 266,
     "artifacts": 713,
     "contract_operations": 491,
     "contracts": 11,
-    "fragments": 8103,
-    "gaps": 442,
+    "fragments": 8200,
+    "gaps": 456,
     "graph": 1944,
     "records": 728,
     "root_docs": 4,
@@ -17,14 +17,14 @@
     "by_kind": {
       "background": 133,
       "contract": 11,
-      "criterion": 1525,
+      "criterion": 1527,
       "description": 333,
       "document": 347,
       "element": 39,
       "event": 32,
       "gate": 7,
       "header": 715,
-      "heading": 1277,
+      "heading": 1358,
       "message": 225,
       "operation": 266,
       "refs": 1906,
@@ -33,7 +33,7 @@
       "section": 300,
       "statement": 14,
       "table": 11,
-      "table-row": 433,
+      "table-row": 447,
       "threat": 7,
       "view": 5
     },
@@ -144,6 +144,6 @@
   "schema": 1,
   "tokens": {
     "max_fragment": 22666,
-    "total": 798046
+    "total": 808235
   }
 }

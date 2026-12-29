@@ -1,0 +1,55 @@
+id: REQ-NFR-ui.usability.versioning-history-accessibility
+title: "Доступность History/Blame, последних изменений и read-only ревизии"
+status: proposed
+class: to be
+priority: P1
+area: ui
+function:
+- VF3.8
+- VF3.9
+- VF3.10
+- VF3.11
+domain: ui
+summary: >
+  History/Blame, лента последних изменений, переключатель ревизий, баннер read-only
+  и действие экспорта доступны с клавиатуры и screen reader; статусы не передаются
+  только цветом.
+topics: [ui, accessibility, versioning, history]
+normativeValues:
+- id: NV1
+  metric: wcag-conformance
+  target: "WCAG 2.2 Level AA для критических сценариев"
+  phase: "Фаза M10"
+  current: TBD
+  source: REQ-NFR-ui.usability.accessibility
+tbd: []
+quality:
+  characteristic: usability
+  subcharacteristic: accessibility
+  metric: keyboard-screen-reader
+  target: "100% критических сценариев"
+  measurement: "axe-core + ручной keyboard/screen-reader прогон"
+  conditions: "Chrome/Firefox, NVDA/VoiceOver"
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related:
+- REQ-FR-ui.experience.entity-history
+- REQ-FR-ui.experience.recent-changes
+- REQ-FR-ui.experience.revision-context
+- REQ-FR-ui.experience.revision-export
+description: >
+  History/Blame, список последних изменений, переключатель ревизий, баннер read-only
+  и действие экспорта должны быть доступны с клавиатуры, иметь доступные имена,
+  объявлять выбранную ревизию и статус read-only screen reader и не передавать
+  статус только цветом.
+acceptanceCriteria:
+- id: AC-1
+  metric: keyboard-screen-reader
+  target: "100% критических сценариев"
+  verification: "axe-core без critical violations; ручной прогон keyboard-only и screen reader"

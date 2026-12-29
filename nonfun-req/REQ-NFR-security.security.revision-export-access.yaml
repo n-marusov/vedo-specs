@@ -1,0 +1,53 @@
+id: REQ-NFR-security.security.revision-export-access
+title: "Контроль доступа и аудит read-only ревизии и экспорта"
+status: proposed
+class: to be
+priority: P1
+area: security
+function:
+- VF3.10
+- VF3.11
+domain: security
+summary: >
+  Доступ к read-only ревизии и экспорту проверяется по правам проекта; экспорт
+  не изменяет граф или ветку и фиксируется в аудите.
+topics: [security, versioning, export, audit]
+normativeValues:
+- id: NV1
+  metric: unauthorized-revision-export
+  target: "0 успешных запросов без права чтения проекта"
+  phase: "Фаза M11"
+  current: TBD
+  source: REQ-FR-ui.experience.revision-export
+tbd: []
+quality:
+  characteristic: security
+  subcharacteristic: confidentiality
+  metric: policy-enforcement
+  target: "100% запросов проходят RBAC и аудит"
+  measurement: "негативные тесты BOLA/BFLA и проверка audit log"
+  conditions: "профиль ролей проекта Owner/Maintainer/Developer/Reporter/Guest"
+source:
+  goals: []
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related:
+- REQ-FR-ui.experience.revision-context
+- REQ-FR-ui.experience.revision-export
+description: >
+  Read-only ревизия и экспорт выбранной ревизии используют те же права чтения
+  проекта, что и просмотр онтологии. Запросы без права чтения отклоняются;
+  успешный экспорт не изменяет граф или рабочую ветку и фиксируется в audit log.
+acceptanceCriteria:
+- id: AC-1
+  metric: unauthorized-revision-export
+  target: "0 успешных запросов без права чтения проекта"
+  verification: "BOLA/BFLA негативные тесты: экспорт и read-only ревизия возвращают 403 без права чтения"
+- id: AC-2
+  metric: audit-coverage
+  target: "100% запросов read-only ревизии и экспорта"
+  verification: "проверка audit log: запись содержит пользователя, проект, ref и результат"

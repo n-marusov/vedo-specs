@@ -1,0 +1,52 @@
+id: REQ-NFR-ui.performance-efficiency.versioning-history-latency
+title: "Задержка истории, последних изменений и read-only ревизии"
+status: proposed
+class: to be
+priority: P1
+area: ui
+function:
+- VF3.8
+- VF3.9
+- VF3.10
+domain: ui
+summary: >
+  UI-операции History/Blame, последних изменений и открытия read-only ревизии
+  укладываются в p95 ≤ 1 с на каноническом профиле 1M аксиом.
+topics: [ui, performance, versioning, history]
+normativeValues:
+- id: NV1
+  metric: p95-latency
+  target: "≤ 1 сек"
+  phase: "Фаза M10"
+  current: TBD
+  source: REQ-NFR-perf.performance-efficiency.performance
+tbd: []
+quality:
+  characteristic: performance-efficiency
+  subcharacteristic: time-behaviour
+  metric: p95-latency
+  target: "≤ 1 сек"
+  measurement: "Playwright/API benchmark на каноническом профиле нагрузки, p95 по 20 запускам"
+  conditions: "1M аксиом / 4M триплетов, 5 параллельных редакторов, 10 API rps; см. vision.md §2.7"
+source:
+  goals: [G1]
+  problems: []
+  constraints:
+  - vision.md §2.7
+  assumptions:
+  - vision.md §2.8
+  businessRules: []
+related:
+- REQ-FR-ui.experience.entity-history
+- REQ-FR-ui.experience.recent-changes
+- REQ-FR-ui.experience.revision-context
+description: >
+  Операции чтения History/Blame сущности, ленты последних изменений и открытия
+  read-only снимка ревизии должны оставаться интерактивными на каноническом
+  профиле нагрузки. Замер выполняется на API/UI-профиле 1M аксиом и 4M триплетов;
+  p95 не должен превышать 1 секунду.
+acceptanceCriteria:
+- id: AC-1
+  metric: p95-latency
+  target: "≤ 1 сек"
+  verification: "Playwright/API benchmark на профиле 1M аксиом, p95 по 20 запускам; блокировка при превышении"

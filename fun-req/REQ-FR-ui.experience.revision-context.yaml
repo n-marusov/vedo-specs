@@ -6,6 +6,7 @@ priority: P1
 function:
 - VF3.2
 - VF3.4
+- VF3.10
 channel: GUI
 summary: >
   Переключатель ревизии в редакторе онтологии показывает ветки, теги и коммиты с поиском;
@@ -33,6 +34,7 @@ source:
   userStory:
   - US-git.branches.create-switch
   - US-a11y.versioning.switch-branch
+  - US-git.commits.readonly-revision
   problems: []
   businessRules:
   - BR-integrity.branch-protection
@@ -40,6 +42,7 @@ events: []
 related:
 - REQ-FR-ui.experience.gui-implementation
 - REQ-FR-api.contract.rest-gitlab-alignment
+- REQ-FR-ui.experience.revision-export
 description: >
   В редакторе онтологии пользователь выбирает ветку, тег или коммит через
   searchable-переключатель. Выбор не-HEAD ревизии открывает read-only снимок:

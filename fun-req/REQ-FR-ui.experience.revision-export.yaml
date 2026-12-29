@@ -1,0 +1,52 @@
+id: REQ-FR-ui.experience.revision-export
+title: "Скачивание выбранной ревизии онтологии"
+status: proposed
+class: to be
+priority: P2
+function:
+- VF3.11
+channel: GUI
+summary: >
+  Пользователь может скачать выбранный коммит, тег или предыдущую ревизию
+  онтологии в Turtle/RDF без изменения рабочей ветки.
+topics: [ui, versioning, export, revision]
+keyFacts:
+- id: F1
+  fact: "Экспорт выполняется для выбранного коммита или тега и использует read-only снимок ревизии."
+  source: US-git.commits.export-revision
+- id: F2
+  fact: "Экспорт не изменяет рабочую ветку и не создаёт коммит."
+  source: UC-git.commits.export-revision
+- id: F3
+  fact: "При недоступной ревизии система показывает ошибку и не формирует файл."
+  source: US-git.commits.export-revision
+tbd: []
+source:
+  useCase:
+  - UC-git.commits.export-revision
+  userStory:
+  - US-git.commits.export-revision
+  problems: []
+  businessRules: []
+events: []
+related:
+- REQ-FR-ui.experience.revision-context
+- REQ-FR-ui.experience.import-export
+description: >
+  В истории коммитов или переключателе ревизий пользователь выбирает коммит или тег
+  и запускает скачивание ревизии в Turtle/RDF. Система формирует файл из
+  read-only снимка выбранной ревизии; рабочая ветка и текущее состояние онтологии
+  не изменяются. Для недоступной ревизии показывается ошибка «Ревизия недоступна».
+acceptanceCriteria:
+- id: AC-1
+  given: "история коммитов содержит коммит abc123"
+  when: "пользователь выбирает коммит abc123, действие «Скачать ревизию» и формат Turtle"
+  then: "система формирует файл с состоянием онтологии на коммите abc123 и предлагает его скачать"
+- id: AC-2
+  given: "открыта рабочая ветка с текущим состоянием онтологии"
+  when: "пользователь скачивает предыдущую ревизию"
+  then: "рабочая ветка и текущее состояние онтологии не изменяются; новый коммит не создаётся"
+- id: AC-3
+  given: "выбранная ревизия удалена или недоступна"
+  when: "пользователь запускает скачивание"
+  then: "система показывает ошибку «Ревизия недоступна» и не формирует файл"

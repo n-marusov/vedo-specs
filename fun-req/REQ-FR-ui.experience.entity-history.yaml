@@ -6,6 +6,7 @@ priority: P1
 function:
 - VF3.4
 - VF3.5
+- VF3.8
 channel: GUI
 summary: >
   Для класса, свойства и индивида доступны вкладка History с коммитами и Semantic Diff,
@@ -25,6 +26,9 @@ keyFacts:
 - id: F4
   fact: "Действия Copy IRI и Permalink копируют IRI сущности и URL ревизии с сущностью."
   source: ADR-DES.UI.navigation-state-strategy
+- id: F5
+  fact: "История сущности и Blame строятся по коммитам онтологии; для каждой аксиомы показывается последний изменивший её коммит."
+  source: US-git.commits.history-blame
 tbd: []
 source:
   useCase:
@@ -32,6 +36,7 @@ source:
   - UC-git.commits.compare-ontology-versions
   userStory:
   - US-a11y.versioning.commit-history
+  - US-git.commits.history-blame
   - US-git.commits.compare
   problems: []
   businessRules: []
@@ -41,6 +46,7 @@ related:
 - ADR-DES.UI.navigation-state-strategy
 - REQ-FR-ui.experience.revision-context
 - REQ-FR-ui.experience.semantic-diff-review
+- REQ-FR-ui.experience.recent-changes
 description: >
   У класса, свойства и индивида доступна вкладка History: список коммитов с автором,
   временем и сообщением; выбор коммита показывает Semantic Diff изменения сущности.

@@ -1,0 +1,53 @@
+id: REQ-FR-data.model.rollback-semantics
+title: "Откат онтологии к выбранному коммиту создаёт новый коммит"
+status: proposed
+class: to be
+priority: P1
+function:
+- VF3.6
+channel: GUI
+summary: >
+  Откат выбирается по коммиту и создаёт новый коммит с инвертированным diff;
+  точечное восстановление отдельной сущности на дату не поддерживается.
+topics: [data, versioning, rollback, history]
+keyFacts:
+- id: F1
+  fact: "Откат выполняется выбором коммита в истории и создаёт новый коммит."
+  source: US-git.commits.rollback
+- id: F2
+  fact: "История коммитов не перезаписывается; выбранное состояние становится текущим через новый коммит."
+  source: UC-git.commits.manage-commit-history
+- id: F3
+  fact: "Выбор даты и точечное восстановление отдельной сущности не входят в сценарий отката."
+  source: US-git.commits.rollback
+tbd: []
+source:
+  useCase:
+  - UC-git.commits.manage-commit-history
+  userStory:
+  - US-git.commits.rollback
+  problems: []
+  businessRules: []
+events:
+- CommitCreated
+related:
+- REQ-FR-data.model.versioning
+- REQ-FR-ui.experience.entity-history
+description: >
+  Пользователь выбирает коммит в истории и подтверждает откат. Система показывает
+  diff отката, создаёт новый коммит с инвертированным diff и обновляет активную
+  ветку. История сохраняется; выбор даты и точечное восстановление отдельной
+  сущности не предлагаются.
+acceptanceCriteria:
+- id: AC-1
+  given: "история содержит коммит abc123 с классом Vehicle и предыдущий коммит def456 без Vehicle"
+  when: "пользователь выбирает коммит def456 и подтверждает откат"
+  then: "система показывает diff отката, создаёт новый коммит Rollback to def456; класс Vehicle отсутствует"
+- id: AC-2
+  given: "пользователь открыл историю коммитов"
+  when: "пользователь выбирает действие отката"
+  then: "система предлагает выбрать коммит и не предлагает выбор даты или точечное восстановление отдельной сущности"
+- id: AC-3
+  given: "откат выполнен"
+  when: "пользователь открывает историю коммитов"
+  then: "предыдущие коммиты сохранены, а откат представлен новым коммитом"

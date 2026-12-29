@@ -2,20 +2,20 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 687,
+    "artifacts": 702,
     "contracts": 11,
-    "registrations": 324,
-    "ADR": 133,
+    "registrations": 329,
+    "ADR": 134,
     "BR": 14,
     "C4": 1,
     "DOMAIN": 5,
-    "FR": 167,
+    "FR": 170,
     "GATES": 1,
-    "NFR": 158,
+    "NFR": 161,
     "TC": 8,
     "THREAT": 4,
-    "UC": 76,
-    "US": 120
+    "UC": 80,
+    "US": 124
   },
   "artifacts": [
     {
@@ -471,6 +471,26 @@
       "sources": [
         "ADR-DES.API.organization-rest-endpoints",
         "ADR-DES.INFRA.ontology-publishing"
+      ]
+    },
+    {
+      "id": "ADR-DES.DATA.versioning-history-revision-access",
+      "type": "ADR",
+      "path": "specs/adr/ADR-DES.DATA.versioning-history-revision-access.md",
+      "sha256": "4110819ca4122a9af429a5c085ba0545bdf33d8b896399f9258fcaa9452df7d6",
+      "title": "# ADR-DES.DATA.versioning-history-revision-access",
+      "status": "ПРЕДЛОЖЕНО",
+      "maturity": null,
+      "priority": null,
+      "sources": [
+        "REQ-FR-data.model.rollback-semantics",
+        "REQ-FR-ui.experience.entity-history",
+        "REQ-FR-ui.experience.recent-changes",
+        "REQ-FR-ui.experience.revision-context",
+        "REQ-FR-ui.experience.revision-export",
+        "REQ-NFR-security.security.revision-export-access",
+        "REQ-NFR-ui.performance-efficiency.versioning-history-latency",
+        "REQ-NFR-ui.usability.versioning-history-accessibility"
       ]
     },
     {
@@ -3111,6 +3131,27 @@
       ]
     },
     {
+      "id": "REQ-FR-data.model.rollback-semantics",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-data.model.rollback-semantics.yaml",
+      "sha256": "9c98e937e91fb562bd1fc0291806c24dba4f97209fbec3ffe4cffe944447b06c",
+      "title": "Откат онтологии к выбранному коммиту создаёт новый коммит",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "data",
+        "history",
+        "rollback",
+        "versioning"
+      ],
+      "sources": [
+        "REQ-FR-data.model.versioning",
+        "REQ-FR-ui.experience.entity-history",
+        "VF3.6"
+      ]
+    },
+    {
       "id": "REQ-FR-data.model.storage-stack",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-data.model.storage-stack.yaml",
@@ -3877,7 +3918,7 @@
       "id": "REQ-FR-ui.experience.commit-propose-changes",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.commit-propose-changes.yaml",
-      "sha256": "d168b188e89a1a24b682038cdde650c276a160d66e17eef6be749d7bb44af315",
+      "sha256": "8da25d8f2e2e1b11c93d443ff35b95317c0db9be8a2583895fe5dd98377c1659",
       "title": "Диалог фиксации изменений с сообщением коммита, сводкой Semantic Diff, выбором ветки и созданием Merge Request",
       "status": "proposed",
       "maturity": "to be",
@@ -3895,6 +3936,7 @@
         "REQ-FR-api.contract.validation-pr",
         "REQ-FR-ui.experience.revision-context",
         "VF3.1",
+        "VF3.12",
         "VF3.2"
       ]
     },
@@ -4052,7 +4094,7 @@
       "id": "REQ-FR-ui.experience.entity-history",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.entity-history.yaml",
-      "sha256": "6404634b091758a7e32aed4de9e15fe527ed1e64500bc86af7a134381ad98944",
+      "sha256": "08927fca0eb4101aa7c32ceaff27b827c8644ab958f4bcc4fccecd5c70159f5e",
       "title": "История изменений сущности (History / Blame), постоянные ссылки и Copy IRI",
       "status": "proposed",
       "maturity": "to be",
@@ -4065,10 +4107,12 @@
       ],
       "sources": [
         "ADR-DES.UI.navigation-state-strategy",
+        "REQ-FR-ui.experience.recent-changes",
         "REQ-FR-ui.experience.revision-context",
         "REQ-FR-ui.experience.semantic-diff-review",
         "VF3.4",
-        "VF3.5"
+        "VF3.5",
+        "VF3.8"
       ]
     },
     {
@@ -4674,6 +4718,27 @@
       ]
     },
     {
+      "id": "REQ-FR-ui.experience.recent-changes",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.recent-changes.yaml",
+      "sha256": "9fddb8882b4c72a4e7493ca2466fb9da11d543373680aaf4e0cb1319947dbfe5",
+      "title": "Лента последних изменений онтологии с фильтрами",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "history",
+        "recent-changes",
+        "ui",
+        "versioning"
+      ],
+      "sources": [
+        "REQ-FR-ui.experience.entity-history",
+        "REQ-FR-ui.experience.revision-context",
+        "VF3.9"
+      ]
+    },
+    {
       "id": "REQ-FR-ui.experience.release-publishing",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.release-publishing.yaml",
@@ -4725,7 +4790,7 @@
       "id": "REQ-FR-ui.experience.revision-context",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.revision-context.yaml",
-      "sha256": "84d8c6132575e022d543478322b8f33dfa54dba3ee88ac872e87887477a13fa5",
+      "sha256": "b205221828f8ec8cf57ea647bc5694147a28d7e23b4677495a3ae8714b9040da",
       "title": "Переключатель контекста ревизии (ветка, тег, коммит) и read-only снимок",
       "status": "proposed",
       "maturity": "to be",
@@ -4739,8 +4804,31 @@
         "BR-integrity.branch-protection",
         "REQ-FR-api.contract.rest-gitlab-alignment",
         "REQ-FR-ui.experience.gui-implementation",
+        "REQ-FR-ui.experience.revision-export",
+        "VF3.10",
         "VF3.2",
         "VF3.4"
+      ]
+    },
+    {
+      "id": "REQ-FR-ui.experience.revision-export",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.revision-export.yaml",
+      "sha256": "0df5fc570a2a970353e9c30055d06beb2018024eb2c9e30ad23c7dcc0cd169e8",
+      "title": "Скачивание выбранной ревизии онтологии",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P2",
+      "topics": [
+        "export",
+        "revision",
+        "ui",
+        "versioning"
+      ],
+      "sources": [
+        "REQ-FR-ui.experience.import-export",
+        "REQ-FR-ui.experience.revision-context",
+        "VF3.11"
       ]
     },
     {
@@ -7209,6 +7297,28 @@
       ]
     },
     {
+      "id": "REQ-NFR-security.security.revision-export-access",
+      "type": "NFR",
+      "path": "specs/nonfun-req/REQ-NFR-security.security.revision-export-access.yaml",
+      "sha256": "5054e777aa519bfab45b64a57eb14d404b0436cc52b9d73f735c131196bff89d",
+      "title": "Контроль доступа и аудит read-only ревизии и экспорта",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "audit",
+        "export",
+        "security",
+        "versioning"
+      ],
+      "sources": [
+        "REQ-FR-ui.experience.revision-context",
+        "REQ-FR-ui.experience.revision-export",
+        "VF3.10",
+        "VF3.11"
+      ]
+    },
+    {
       "id": "REQ-NFR-security.security.sandbox-mode",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-security.security.sandbox-mode.yaml",
@@ -7403,6 +7513,31 @@
       ]
     },
     {
+      "id": "REQ-NFR-ui.performance-efficiency.versioning-history-latency",
+      "type": "NFR",
+      "path": "specs/nonfun-req/REQ-NFR-ui.performance-efficiency.versioning-history-latency.yaml",
+      "sha256": "3cb62507d4f780cc72637b1c4e9f577efab53a9fbeaf4f6dde76be7c6faf4a7d",
+      "title": "Задержка истории, последних изменений и read-only ревизии",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "history",
+        "performance",
+        "ui",
+        "versioning"
+      ],
+      "sources": [
+        "G1",
+        "REQ-FR-ui.experience.entity-history",
+        "REQ-FR-ui.experience.recent-changes",
+        "REQ-FR-ui.experience.revision-context",
+        "VF3.10",
+        "VF3.8",
+        "VF3.9"
+      ]
+    },
+    {
       "id": "REQ-NFR-ui.reliability.data-loss-prevention",
       "type": "NFR",
       "path": "specs/nonfun-req/REQ-NFR-ui.reliability.data-loss-prevention.yaml",
@@ -7541,6 +7676,32 @@
         "REQ-NFR-ui.usability.accessibility",
         "REQ-NFR-ui.usability.design-system-consistency",
         "VF1"
+      ]
+    },
+    {
+      "id": "REQ-NFR-ui.usability.versioning-history-accessibility",
+      "type": "NFR",
+      "path": "specs/nonfun-req/REQ-NFR-ui.usability.versioning-history-accessibility.yaml",
+      "sha256": "3b3100ff01acb7e2e1f722e465134cc9ad96df16d30ae5bdd474314cfc158740",
+      "title": "Доступность History/Blame, последних изменений и read-only ревизии",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "accessibility",
+        "history",
+        "ui",
+        "versioning"
+      ],
+      "sources": [
+        "REQ-FR-ui.experience.entity-history",
+        "REQ-FR-ui.experience.recent-changes",
+        "REQ-FR-ui.experience.revision-context",
+        "REQ-FR-ui.experience.revision-export",
+        "VF3.10",
+        "VF3.11",
+        "VF3.8",
+        "VF3.9"
       ]
     },
     {
@@ -8245,7 +8406,7 @@
       "id": "UC-git.branches.manage-branch-workflow",
       "type": "UC",
       "path": "specs/use-cases/UC-git.branches.manage-branch-workflow.puml",
-      "sha256": "8ace36d41aa68d07bb7ee7e9eced5860ddc041616d03ba9a2e156fd2ffdbf6fa",
+      "sha256": "a3cbc751752eb531f167cf445d5e2c530c77269a647f9c7ac4924636c153abe9",
       "title": "UC-git.branches.manage-branch-workflow: Управлять ветками",
       "status": null,
       "maturity": "as is",
@@ -8254,6 +8415,8 @@
         "P2",
         "UC-git.branches.manage-branch-workflow",
         "US-git.branches.create-merge",
+        "US-git.branches.create-switch",
+        "VF3.12",
         "VF3.2"
       ]
     },
@@ -8261,7 +8424,7 @@
       "id": "UC-git.commits.compare-ontology-versions",
       "type": "UC",
       "path": "specs/use-cases/UC-git.commits.compare-ontology-versions.puml",
-      "sha256": "ff2ff9416a47e5c9e16debdf00ccb110442a4954acdd2ef039630858c139eca9",
+      "sha256": "182cf4b513827d2ef7207dc937a8dd8c5cbcfbce965dd000f5188ac547fed046",
       "title": "UC-git.commits.compare-ontology-versions: Сравнивать версии",
       "status": null,
       "maturity": "as is",
@@ -8274,10 +8437,26 @@
       ]
     },
     {
+      "id": "UC-git.commits.export-revision",
+      "type": "UC",
+      "path": "specs/use-cases/UC-git.commits.export-revision.puml",
+      "sha256": "d09f766ead817b9a6950def1a1583117d30e879cfc372b0698e38033eef5a293",
+      "title": "UC-git.commits.export-revision: Экспортировать выбранную ревизию",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-git.commits.export-revision",
+        "US-git.commits.export-revision",
+        "VF3.11"
+      ]
+    },
+    {
       "id": "UC-git.commits.manage-commit-history",
       "type": "UC",
       "path": "specs/use-cases/UC-git.commits.manage-commit-history.puml",
-      "sha256": "e3951e4c4eab43f693562b469807f41bdc1ab61a46c0d55365d34df516153c51",
+      "sha256": "a1650b898b77b759131bc69747342867174d0eac12cdf4ee922fdf738a571ab7",
       "title": "UC-git.commits.manage-commit-history: Управлять версиями",
       "status": null,
       "maturity": "as is",
@@ -8285,8 +8464,60 @@
       "sources": [
         "P1",
         "UC-git.commits.manage-commit-history",
+        "US-git.branches.create-switch",
         "US-git.commits.create",
-        "VF3.1"
+        "US-git.commits.rollback",
+        "VF3.1",
+        "VF3.12",
+        "VF3.6"
+      ]
+    },
+    {
+      "id": "UC-git.commits.view-entity-history-and-blame",
+      "type": "UC",
+      "path": "specs/use-cases/UC-git.commits.view-entity-history-and-blame.puml",
+      "sha256": "3fe56f104593cdeee0db02da1a0ed7832a244a49650728368d21ad9d27e7651e",
+      "title": "UC-git.commits.view-entity-history-and-blame: Просматривать историю сущности и Blame",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-git.commits.view-entity-history-and-blame",
+        "US-git.commits.history-blame",
+        "VF3.8"
+      ]
+    },
+    {
+      "id": "UC-git.commits.view-readonly-revision",
+      "type": "UC",
+      "path": "specs/use-cases/UC-git.commits.view-readonly-revision.puml",
+      "sha256": "6069459c47b1a0fd91a7bf0293949fffe493788be34c59ce94ccf94e79ac3571",
+      "title": "UC-git.commits.view-readonly-revision: Просматривать ревизию только для чтения",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-git.commits.view-readonly-revision",
+        "US-git.commits.readonly-revision",
+        "VF3.10"
+      ]
+    },
+    {
+      "id": "UC-git.commits.view-recent-changes",
+      "type": "UC",
+      "path": "specs/use-cases/UC-git.commits.view-recent-changes.puml",
+      "sha256": "7edc130e6467a38d396c01f18600020be7d06a9b3d6a1c1d88a1cdf1589a3557",
+      "title": "UC-git.commits.view-recent-changes: Просматривать последние изменения",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-git.commits.view-recent-changes",
+        "US-git.commits.recent-changes",
+        "VF3.9"
       ]
     },
     {
@@ -10009,7 +10240,7 @@
       "id": "US-git.branches.create-switch",
       "type": "US",
       "path": "specs/user-stories/US-git.branches.create-switch.feature",
-      "sha256": "a780ea1f18ada9c904b11ff1f3c39a202c69f020c2d49d570a9b1ce6976ebb5e",
+      "sha256": "6e00a52ba4fbc1da10c47618c648a88266788fe1f6cac6b6846d3330bbf39709",
       "title": "Создание и переключение между ветками",
       "status": null,
       "maturity": "to be",
@@ -10017,14 +10248,15 @@
       "sources": [
         "P1",
         "UC-git.branches.manage-branch-workflow",
-        "VF3"
+        "VF3.12",
+        "VF3.2"
       ]
     },
     {
       "id": "US-git.commits.compare",
       "type": "US",
       "path": "specs/user-stories/US-git.commits.compare.feature",
-      "sha256": "801fb6f25eabae4c5dc389bfda27c2a70caac3b21d16d0fb11b6a83b40c152f1",
+      "sha256": "78c3b578e80a8ffe78c02b3246e01dbbeeffc0d660f61886c845e45e96fe2ea8",
       "title": "Сравнение двух версий онтологии",
       "status": null,
       "maturity": "to be",
@@ -10032,14 +10264,14 @@
       "sources": [
         "P2",
         "UC-git.commits.compare-ontology-versions",
-        "VF3"
+        "VF3.5"
       ]
     },
     {
       "id": "US-git.commits.create",
       "type": "US",
       "path": "specs/user-stories/US-git.commits.create.feature",
-      "sha256": "3c65d99305598cba56436a8d5a908b31812ae1d1fb1f80bbd2854880f8d4c135",
+      "sha256": "2f2cf7dcc3bce0841b26f13a8ad1b8afde01d0015dadd30305ef91a0f9c38fd4",
       "title": "Фиксация изменений с сообщением коммита",
       "status": null,
       "maturity": "to be",
@@ -10047,22 +10279,83 @@
       "sources": [
         "P1",
         "UC-git.commits.manage-commit-history",
-        "VF3"
+        "VF3.1",
+        "VF3.12"
+      ]
+    },
+    {
+      "id": "US-git.commits.export-revision",
+      "type": "US",
+      "path": "specs/user-stories/US-git.commits.export-revision.feature",
+      "sha256": "acd5965a9d0e597d8295981d06d0bdfbe817dcd5bc5bf31b294f90c6add4b32a",
+      "title": "Скачивание предыдущей ревизии онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P2",
+      "sources": [
+        "P2",
+        "UC-git.commits.export-revision",
+        "VF3.11"
+      ]
+    },
+    {
+      "id": "US-git.commits.history-blame",
+      "type": "US",
+      "path": "specs/user-stories/US-git.commits.history-blame.feature",
+      "sha256": "9a6105114f9e578709f5a0b8791c740efe98a27dc4e18b3882d2acb2c760a926",
+      "title": "История изменений сущности и Blame",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-git.commits.view-entity-history-and-blame",
+        "VF3.8"
+      ]
+    },
+    {
+      "id": "US-git.commits.readonly-revision",
+      "type": "US",
+      "path": "specs/user-stories/US-git.commits.readonly-revision.feature",
+      "sha256": "91749cf8317629a3ec135b53ecb07b21b4ed7a1de9b14dca129741462820fa35",
+      "title": "Просмотр предыдущей ревизии только для чтения",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-git.commits.view-readonly-revision",
+        "VF3.10"
+      ]
+    },
+    {
+      "id": "US-git.commits.recent-changes",
+      "type": "US",
+      "path": "specs/user-stories/US-git.commits.recent-changes.feature",
+      "sha256": "b5a0a935da0e11f3264e7accd4dd5419eb63df16a1b916528304fa78e3d5936d",
+      "title": "Последние изменения онтологии",
+      "status": null,
+      "maturity": "to be",
+      "priority": "P1",
+      "sources": [
+        "P1",
+        "UC-git.commits.view-recent-changes",
+        "VF3.9"
       ]
     },
     {
       "id": "US-git.commits.rollback",
       "type": "US",
       "path": "specs/user-stories/US-git.commits.rollback.feature",
-      "sha256": "4b5639587126b8a523c668ceb74fc0888903da8709e45e8b496c42d4e2fa751b",
-      "title": "Откат онтологии к предыдущему коммиту",
+      "sha256": "dbcd356f11c700396288636fea3d4cc3282bb2b8de4821232a654ce2e2310d8f",
+      "title": "Откат онтологии к выбранному коммиту",
       "status": null,
       "maturity": "to be",
       "priority": "P1",
       "sources": [
         "P1",
         "UC-git.commits.manage-commit-history",
-        "VF3"
+        "VF3.6"
       ]
     },
     {
@@ -10859,7 +11152,7 @@
       "id": "workspace",
       "type": "C4",
       "path": "specs/c4/workspace.dsl",
-      "sha256": "44dd4a71c8209b9b2954800233875162a69b72c612b88dc504104d7d9e9ea02c",
+      "sha256": "4add78f34c9bee8d4fc72a1bab1bc51b7d17b51a43aaf187da72dfcb365e9e6f",
       "title": "VEDO Hub",
       "status": null,
       "maturity": null,
@@ -12928,6 +13221,27 @@
       "status": null
     },
     {
+      "id": "VF3.10",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Ревизии только для чтения",
+      "status": null
+    },
+    {
+      "id": "VF3.11",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Экспорт ревизии",
+      "status": null
+    },
+    {
+      "id": "VF3.12",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Управление изменениями и метаданными",
+      "status": null
+    },
+    {
       "id": "VF3.2",
       "type": "VISION",
       "path": "specs/vision.md",
@@ -12967,6 +13281,20 @@
       "type": "VISION",
       "path": "specs/vision.md",
       "title": "Материализованный кэш",
+      "status": null
+    },
+    {
+      "id": "VF3.8",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "История сущности (History/Blame)",
+      "status": null
+    },
+    {
+      "id": "VF3.9",
+      "type": "VISION",
+      "path": "specs/vision.md",
+      "title": "Последние изменения",
       "status": null
     },
     {

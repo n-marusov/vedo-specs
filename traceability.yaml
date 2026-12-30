@@ -6267,5 +6267,23 @@ legacy:
     test_path: tests/e2e/specs/gui/flows/ai-completion.spec.ts
   - requirement: REQ-FR-ui.experience.gui-implementation
     test_path: tests/e2e/specs/gui/flows/ai-property-suggestions.spec.ts
+  - requirement: REQ-FR-api.contract.cypher-query-language
+    test_path: apps/services/frontend/src/__tests__/CypherBuilder.spec.ts
+  - requirement: REQ-FR-api.contract.cypher-query-language
+    test_path: apps/services/frontend/src/__tests__/query-result.spec.ts
+  - requirement: REQ-FR-ui.experience.external-llm-consent
+    test_path: apps/services/frontend/src/__tests__/NlQueryOptInDialog.spec.ts
+  - requirement: US-query.results.unified-response
+    test_path: apps/services/frontend/src/__tests__/query-result.spec.ts
+  - requirement: REQ-FR-ui.experience.command-palette
+    test_path: apps/services/frontend/src/__tests__/CommandPalette.spec.ts
+  - requirement: REQ-FR-ui.experience.command-palette
+    test_path: apps/services/frontend/src/__tests__/SearchFlow.spec.ts
+  - requirement: US-a11y.search.fulltext-keyboard
+    test_path: apps/services/frontend/src/__tests__/CommandPalette.spec.ts
+  - requirement: US-browse.search.construct-sparql-query
+    test_path: apps/services/frontend/src/__tests__/sparql-builder-results.spec.ts
+  - requirement: US-browse.search.export-sparql-results
+    test_path: apps/services/frontend/src/__tests__/sparql-builder-results.spec.ts
   unresolvedValidates: 74
   reductionReason: TTL links code and test files that are not SDD artifacts; they are preserved in legacy.verifiedBy and not emitted as relations. SDD relations are generated from the corpus by build_traceability.py.

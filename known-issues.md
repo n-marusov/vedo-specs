@@ -1406,6 +1406,16 @@ apps/services/api-gateway/routes.go,
 - Обычный `SELECT` возвращает `200`, но результаты не отображаются
   (см. KI-106).
 
+### Статус: fixed (2026-12-30)
+
+Прокси-валидация шлюза учитывает PREFIX/prologue и несколько triple patterns;
+SPARQL-транслятор ontology-service поддерживает BGP, `rdf:type`,
+`rdfs:subClassOf`, свойства-значения и FILTER. Нормализованный ответ
+`{results, triple_count, execution_time_ms}` отображается в `QueryResultView`.
+Evidence: `services/query_service_test.go`, `handlers/query_handler_test.go`,
+`ontology-service` query handler tests, `query-result.spec.ts`,
+`SPARQLPage.spec.ts`, `sparql-builder-results.spec.ts`.
+
 ## KI-077
 
 ### Суть проблемы
@@ -1466,6 +1476,13 @@ US-a11y.search.fulltext-keyboard) не работают; найти сущнос
 [useCommandPalette.ts](../apps/services/frontend/src/composables/useCommandPalette.ts),
 [SearchPage.vue](../apps/services/frontend/src/pages/SearchPage.vue).
 
+### Статус: fixed (2026-12-30)
+
+Палитра фильтрует команды и результаты по введённому запросу; `/search`
+всегда рендерит inline-форму и результаты без автооткрытия палитры.
+Evidence: `CommandPalette.spec.ts`, `SearchFlow.spec.ts`,
+`useCommandPalette.ts`, `SearchPage.vue`.
+
 ## KI-079
 
 ### Суть проблемы
@@ -1489,6 +1506,12 @@ US-a11y.search.fulltext-keyboard) не работают; найти сущнос
 
 [CommandPalette.vue](../apps/services/frontend/src/components/organisms/CommandPalette.vue),
 [useCommandPalette.ts](../apps/services/frontend/src/composables/useCommandPalette.ts).
+
+### Статус: fixed (2026-12-30)
+
+Проектные команды доступны только в контексте проекта (`isProjectContext`);
+вне проекта палитра показывает объяснение и не предлагает проектные действия.
+Evidence: `CommandPalette.spec.ts`, `useCommandPalette.ts`.
 
 ## KI-080
 
@@ -2336,6 +2359,14 @@ commits), `apps/services/versioning-service/src/handlers/project_scoped_handler.
 (`SparqlResult`, `executeSparql`),
 [SPARQLPage.vue](../apps/services/frontend/src/pages/SPARQLPage.vue),
 обработчик `/sparql` в `apps/services/api-gateway`.
+
+### Статус: fixed (2026-12-30)
+
+`executeSparql()` нормализует ответы `{results, triple_count,
+execution_time_ms}`, legacy `{results}` и SPARQL JSON; `QueryResultView`
+показывает строки, экспорт и графическое представление.
+Evidence: `query-result.spec.ts`, `sparql-builder-results.spec.ts`,
+`SPARQLPage.spec.ts`.
 
 ## KI-107
 

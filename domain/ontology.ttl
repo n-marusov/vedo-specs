@@ -4,37 +4,140 @@
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 @prefix vedo: <https://vedo.atol.tech/ontology#> .
 
 vedo:Ontology
     a owl:Ontology ;
     rdfs:label "VEDO Hub — доменная онтология"@ru ;
-    rdfs:comment "Понятия организации, онтологий, версионирования, публикации и поддержки."@ru .
+    rdfs:comment "Понятия организации, онтологий, версионирования, ревью, публикации, совместной работы, ИИ и поддержки."@ru .
 
 vedo:ScopeNode a owl:Class ;
     rdfs:label "Узел области"@ru ;
-    rdfs:comment "Группа или проект в иерархии организации."@ru .
+    rdfs:comment "Группа или проект в иерархии организации."@ru ;
+    skos:altLabel "Область"@ru .
 
-vedo:Group a owl:Class ; rdfs:subClassOf vedo:ScopeNode .
-vedo:Project a owl:Class ; rdfs:subClassOf vedo:ScopeNode .
+vedo:Group a owl:Class ;
+    rdfs:label "Группа"@ru ;
+    rdfs:comment "Организационная группа, объединяющая проекты и подгруппы."@ru ;
+    rdfs:subClassOf vedo:ScopeNode .
+
+vedo:Project a owl:Class ;
+    rdfs:label "Проект"@ru ;
+    rdfs:comment "Проект с одной парной онтологией (1:1)."@ru ;
+    rdfs:subClassOf vedo:ScopeNode ;
+    skos:altLabel "Репозиторий"@ru .
+
+vedo:User a owl:Class ;
+    rdfs:label "Пользователь"@ru ;
+    rdfs:comment "Учётная запись участника платформы."@ru .
+
+vedo:Membership a owl:Class ;
+    rdfs:label "Членство"@ru ;
+    rdfs:comment "Связь пользователя с областью и его роль."@ru .
+
+vedo:AuthorProfile a owl:Class ;
+    rdfs:label "Профиль автора"@ru ;
+    rdfs:comment "Публичный профиль автора онтологий."@ru .
 
 vedo:OntologyArtifact a owl:Class ;
     rdfs:label "Онтология"@ru ;
-    rdfs:comment "Контейнер классов, свойств и индивидов проекта."@ru .
+    rdfs:comment "Контейнер классов, свойств и индивидов проекта."@ru ;
+    skos:altLabel "Граф знаний"@ru .
 
-vedo:Class a owl:Class ; rdfs:label "Класс"@ru .
-vedo:Property a owl:Class ; rdfs:label "Свойство"@ru .
-vedo:Individual a owl:Class ; rdfs:label "Индивид"@ru .
+vedo:Class a owl:Class ;
+    rdfs:label "Класс"@ru ;
+    rdfs:comment "Понятие предметной области в онтологии."@ru .
+
+vedo:Property a owl:Class ;
+    rdfs:label "Свойство"@ru ;
+    rdfs:comment "Бинарное отношение или атрибут класса."@ru .
+
+vedo:Individual a owl:Class ;
+    rdfs:label "Индивид"@ru ;
+    rdfs:comment "Экземпляр класса (ABox)."@ru .
+
+vedo:Branch a owl:Class ;
+    rdfs:label "Ветка"@ru ;
+    rdfs:comment "Именованная линия истории коммитов."@ru .
 
 vedo:Commit a owl:Class ;
     rdfs:label "Коммит"@ru ;
-    rdfs:comment "Атомарное изменение онтологии в ветке."@ru .
-vedo:Branch a owl:Class ; rdfs:label "Ветка"@ru .
-vedo:MergeRequest a owl:Class ; rdfs:label "Запрос на слияние"@ru .
-vedo:Release a owl:Class ; rdfs:label "Релиз"@ru .
-vedo:Comment a owl:Class ; rdfs:label "Комментарий"@ru .
-vedo:SupportTicket a owl:Class ; rdfs:label "Тикет поддержки"@ru .
+    rdfs:comment "Атомарное изменение онтологии в ветке."@ru ;
+    skos:altLabel "Ревизия"@ru .
+
+vedo:MergeRequest a owl:Class ;
+    rdfs:label "Запрос на слияние"@ru ;
+    rdfs:comment "Предложение изменить защищённую ветку через ревью."@ru ;
+    skos:altLabel "MR"@ru .
+
+vedo:Release a owl:Class ;
+    rdfs:label "Релиз"@ru ;
+    rdfs:comment "Опубликованный снимок онтологии с версией и DOI."@ru ;
+    skos:altLabel "Публикация"@ru .
+
+vedo:Snapshot a owl:Class ;
+    rdfs:label "Снимок"@ru ;
+    rdfs:comment "Неизменяемое представление онтологии для публичного чтения."@ru .
+
+vedo:ApiKey a owl:Class ;
+    rdfs:label "API-ключ"@ru ;
+    rdfs:comment "Ключ доступа к ограниченному снимку."@ru .
+
+vedo:Comment a owl:Class ;
+    rdfs:label "Комментарий"@ru ;
+    rdfs:comment "Обсуждение сущности онтологии или запроса на слияние."@ru .
+
+vedo:Issue a owl:Class ;
+    rdfs:label "Задача"@ru ;
+    rdfs:comment "Вопрос или задача по проекту."@ru .
+
+vedo:SavedQuery a owl:Class ;
+    rdfs:label "Сохранённый запрос"@ru ;
+    rdfs:comment "Именованный SPARQL- или Cypher-запрос проекта."@ru .
+
+vedo:AttributePolicy a owl:Class ;
+    rdfs:label "Политика атрибутов"@ru ;
+    rdfs:comment "Правило доступа к атрибутам онтологии."@ru .
+
+vedo:ValidationRun a owl:Class ;
+    rdfs:label "Запуск валидации"@ru ;
+    rdfs:comment "Результат проверки онтологии на коммите."@ru .
+
+vedo:AgentSandbox a owl:Class ;
+    rdfs:label "Песочница агента"@ru ;
+    rdfs:comment "Изолированная ветка для предложений ИИ-агента."@ru .
+
+vedo:AgentProposal a owl:Class ;
+    rdfs:label "Предложение агента"@ru ;
+    rdfs:comment "Черновик изменения онтологии от ИИ-агента."@ru .
+
+vedo:AuditRecord a owl:Class ;
+    rdfs:label "Запись аудита"@ru ;
+    rdfs:comment "Журнал значимых действий в платформе."@ru .
+
+vedo:Star a owl:Class ;
+    rdfs:label "Звезда"@ru ;
+    rdfs:comment "Отметка «нравится» на проекте."@ru .
+
+vedo:Fork a owl:Class ;
+    rdfs:label "Форк"@ru ;
+    rdfs:comment "Копия проекта в личном пространстве пользователя."@ru .
+
+vedo:SupportTicket a owl:Class ;
+    rdfs:label "Тикет поддержки"@ru ;
+    rdfs:comment "Обращение пользователя в службу поддержки."@ru .
+
+vedo:parentScope a owl:ObjectProperty ;
+    rdfs:label "родительская область"@ru ;
+    rdfs:domain vedo:ScopeNode ;
+    rdfs:range vedo:ScopeNode .
+
+vedo:hasProject a owl:ObjectProperty ;
+    rdfs:label "содержит проект"@ru ;
+    rdfs:domain vedo:Group ;
+    rdfs:range vedo:Project .
 
 vedo:belongsTo a owl:ObjectProperty ;
     rdfs:label "принадлежит"@ru ;
@@ -42,43 +145,263 @@ vedo:belongsTo a owl:ObjectProperty ;
     rdfs:range vedo:ScopeNode .
 
 vedo:hasBranch a owl:ObjectProperty ;
+    rdfs:label "имеет ветку"@ru ;
     rdfs:domain vedo:OntologyArtifact ;
     rdfs:range vedo:Branch .
 
 vedo:hasCommit a owl:ObjectProperty ;
+    rdfs:label "имеет коммит"@ru ;
     rdfs:domain vedo:Branch ;
     rdfs:range vedo:Commit .
 
-vedo:mergesInto a owl:ObjectProperty ;
+vedo:sourceBranch a owl:ObjectProperty ;
+    rdfs:label "исходная ветка"@ru ;
     rdfs:domain vedo:MergeRequest ;
     rdfs:range vedo:Branch .
 
+vedo:mergesInto a owl:ObjectProperty ;
+    rdfs:label "сливается в"@ru ;
+    rdfs:domain vedo:MergeRequest ;
+    rdfs:range vedo:Branch .
+
+vedo:approvedBy a owl:ObjectProperty ;
+    rdfs:label "утверждён участником"@ru ;
+    rdfs:domain vedo:MergeRequest ;
+    rdfs:range vedo:Membership .
+
 vedo:publishedAs a owl:ObjectProperty ;
+    rdfs:label "опубликован как"@ru ;
     rdfs:domain vedo:Commit ;
     rdfs:range vedo:Release .
 
+vedo:hasRelease a owl:ObjectProperty ;
+    rdfs:label "имеет релиз"@ru ;
+    rdfs:domain vedo:Project ;
+    rdfs:range vedo:Release .
+
+vedo:hasSnapshot a owl:ObjectProperty ;
+    rdfs:label "содержит снимок"@ru ;
+    rdfs:domain vedo:Release ;
+    rdfs:range vedo:Snapshot .
+
+vedo:hasApiKey a owl:ObjectProperty ;
+    rdfs:label "защищён ключом"@ru ;
+    rdfs:domain vedo:Snapshot ;
+    rdfs:range vedo:ApiKey .
+
 vedo:hasMember a owl:ObjectProperty ;
+    rdfs:label "имеет участника"@ru ;
     rdfs:domain vedo:ScopeNode ;
     rdfs:range vedo:Membership .
 
-vedo:Membership a owl:Class ;
-    rdfs:label "Членство"@ru .
+vedo:memberUser a owl:ObjectProperty ;
+    rdfs:label "пользователь членства"@ru ;
+    rdfs:domain vedo:Membership ;
+    rdfs:range vedo:User .
+
+vedo:hasProfile a owl:ObjectProperty ;
+    rdfs:label "имеет профиль автора"@ru ;
+    rdfs:domain vedo:User ;
+    rdfs:range vedo:AuthorProfile .
+
+vedo:hasClass a owl:ObjectProperty ;
+    rdfs:label "содержит класс"@ru ;
+    rdfs:domain vedo:OntologyArtifact ;
+    rdfs:range vedo:Class .
+
+vedo:hasProperty a owl:ObjectProperty ;
+    rdfs:label "содержит свойство"@ru ;
+    rdfs:domain vedo:OntologyArtifact ;
+    rdfs:range vedo:Property .
+
+vedo:hasIndividual a owl:ObjectProperty ;
+    rdfs:label "содержит индивид"@ru ;
+    rdfs:domain vedo:OntologyArtifact ;
+    rdfs:range vedo:Individual .
+
+vedo:hasComment a owl:ObjectProperty ;
+    rdfs:label "имеет комментарий"@ru ;
+    rdfs:domain vedo:Commit, vedo:MergeRequest, vedo:Issue, vedo:Release, vedo:Class, vedo:Property, vedo:Individual ;
+    rdfs:range vedo:Comment .
+
+vedo:repliesTo a owl:ObjectProperty ;
+    rdfs:label "ответ на комментарий"@ru ;
+    rdfs:domain vedo:Comment ;
+    rdfs:range vedo:Comment .
+
+vedo:hasIssue a owl:ObjectProperty ;
+    rdfs:label "имеет задачу"@ru ;
+    rdfs:domain vedo:Project ;
+    rdfs:range vedo:Issue .
+
+vedo:hasSavedQuery a owl:ObjectProperty ;
+    rdfs:label "имеет сохранённый запрос"@ru ;
+    rdfs:domain vedo:Project ;
+    rdfs:range vedo:SavedQuery .
+
+vedo:hasPolicy a owl:ObjectProperty ;
+    rdfs:label "имеет политику атрибутов"@ru ;
+    rdfs:domain vedo:Project ;
+    rdfs:range vedo:AttributePolicy .
+
+vedo:hasValidationRun a owl:ObjectProperty ;
+    rdfs:label "имеет запуск валидации"@ru ;
+    rdfs:domain vedo:Project ;
+    rdfs:range vedo:ValidationRun .
+
+vedo:validatesCommit a owl:ObjectProperty ;
+    rdfs:label "проверяет коммит"@ru ;
+    rdfs:domain vedo:ValidationRun ;
+    rdfs:range vedo:Commit .
+
+vedo:hasSandbox a owl:ObjectProperty ;
+    rdfs:label "имеет песочницу агента"@ru ;
+    rdfs:domain vedo:Project ;
+    rdfs:range vedo:AgentSandbox .
+
+vedo:hasProposal a owl:ObjectProperty ;
+    rdfs:label "содержит предложение"@ru ;
+    rdfs:domain vedo:AgentSandbox ;
+    rdfs:range vedo:AgentProposal .
+
+vedo:hasAuditRecord a owl:ObjectProperty ;
+    rdfs:label "имеет запись аудита"@ru ;
+    rdfs:domain vedo:Project ;
+    rdfs:range vedo:AuditRecord .
+
+vedo:actor a owl:ObjectProperty ;
+    rdfs:label "субъект действия"@ru ;
+    rdfs:domain vedo:AuditRecord ;
+    rdfs:range vedo:User .
+
+vedo:hasStar a owl:ObjectProperty ;
+    rdfs:label "имеет звезду"@ru ;
+    rdfs:domain vedo:Project ;
+    rdfs:range vedo:Star .
+
+vedo:starredBy a owl:ObjectProperty ;
+    rdfs:label "поставлена пользователем"@ru ;
+    rdfs:domain vedo:Star ;
+    rdfs:range vedo:User .
+
+vedo:hasFork a owl:ObjectProperty ;
+    rdfs:label "имеет форк"@ru ;
+    rdfs:domain vedo:Project ;
+    rdfs:range vedo:Fork .
+
+vedo:upstreamProject a owl:ObjectProperty ;
+    rdfs:label "форк проекта"@ru ;
+    rdfs:domain vedo:Fork ;
+    rdfs:range vedo:Project .
+
+vedo:forkedBy a owl:ObjectProperty ;
+    rdfs:label "форкнут пользователем"@ru ;
+    rdfs:domain vedo:Fork ;
+    rdfs:range vedo:User .
+
+vedo:hasSupportTicket a owl:ObjectProperty ;
+    rdfs:label "имеет тикет поддержки"@ru ;
+    rdfs:domain vedo:Project ;
+    rdfs:range vedo:SupportTicket .
+
+vedo:createdBy a owl:ObjectProperty ;
+    rdfs:label "создан пользователем"@ru ;
+    rdfs:domain vedo:Commit, vedo:MergeRequest, vedo:Comment, vedo:Issue, vedo:Release, vedo:ValidationRun, vedo:AgentSandbox, vedo:AgentProposal, vedo:AuditRecord, vedo:SupportTicket ;
+    rdfs:range vedo:User .
 
 vedo:role a owl:DatatypeProperty ;
+    rdfs:label "роль"@ru ;
     rdfs:domain vedo:Membership ;
     rdfs:range xsd:string .
 
 vedo:visibility a owl:DatatypeProperty ;
+    rdfs:label "видимость"@ru ;
     rdfs:domain vedo:ScopeNode ;
     rdfs:range xsd:string .
 
 vedo:isProtected a owl:DatatypeProperty ;
+    rdfs:label "защищена"@ru ;
     rdfs:domain vedo:Branch ;
     rdfs:range xsd:boolean .
 
 vedo:doi a owl:DatatypeProperty ;
+    rdfs:label "DOI"@ru ;
     rdfs:domain vedo:Release ;
     rdfs:range xsd:string .
 
+vedo:version a owl:DatatypeProperty ;
+    rdfs:label "версия"@ru ;
+    rdfs:domain vedo:Release ;
+    rdfs:range xsd:string .
+
+vedo:tagName a owl:DatatypeProperty ;
+    rdfs:label "тег релиза"@ru ;
+    rdfs:domain vedo:Release ;
+    rdfs:range xsd:string .
+
+vedo:message a owl:DatatypeProperty ;
+    rdfs:label "сообщение коммита"@ru ;
+    rdfs:domain vedo:Commit ;
+    rdfs:range xsd:string .
+
+vedo:state a owl:DatatypeProperty ;
+    rdfs:label "состояние"@ru ;
+    rdfs:domain vedo:MergeRequest, vedo:Issue ;
+    rdfs:range xsd:string .
+
+vedo:status a owl:DatatypeProperty ;
+    rdfs:label "статус"@ru ;
+    rdfs:domain vedo:ValidationRun, vedo:AgentProposal, vedo:AgentSandbox ;
+    rdfs:range xsd:string .
+
+vedo:severity a owl:DatatypeProperty ;
+    rdfs:label "важность"@ru ;
+    rdfs:domain vedo:SupportTicket, vedo:Issue ;
+    rdfs:range xsd:string .
+
+vedo:body a owl:DatatypeProperty ;
+    rdfs:label "текст"@ru ;
+    rdfs:domain vedo:Comment, vedo:Issue ;
+    rdfs:range xsd:string .
+
+vedo:queryText a owl:DatatypeProperty ;
+    rdfs:label "текст запроса"@ru ;
+    rdfs:domain vedo:SavedQuery ;
+    rdfs:range xsd:string .
+
+vedo:dialect a owl:DatatypeProperty ;
+    rdfs:label "диалект запроса"@ru ;
+    rdfs:domain vedo:SavedQuery ;
+    rdfs:range xsd:string .
+
+vedo:pattern a owl:DatatypeProperty ;
+    rdfs:label "шаблон"@ru ;
+    rdfs:domain vedo:AttributePolicy ;
+    rdfs:range xsd:string .
+
+vedo:right a owl:DatatypeProperty ;
+    rdfs:label "право доступа"@ru ;
+    rdfs:domain vedo:AttributePolicy ;
+    rdfs:range xsd:string .
+
+vedo:keyPrefix a owl:DatatypeProperty ;
+    rdfs:label "префикс ключа"@ru ;
+    rdfs:domain vedo:ApiKey ;
+    rdfs:range xsd:string .
+
+vedo:handle a owl:DatatypeProperty ;
+    rdfs:label "идентификатор автора"@ru ;
+    rdfs:domain vedo:AuthorProfile ;
+    rdfs:range xsd:string .
+
+vedo:createdAt a owl:DatatypeProperty ;
+    rdfs:label "создано"@ru ;
+    rdfs:domain vedo:Commit, vedo:Release, vedo:Issue, vedo:Comment, vedo:ValidationRun, vedo:AuditRecord, vedo:SupportTicket, vedo:Star, vedo:Fork ;
+    rdfs:range xsd:dateTime .
+
 vedo:isAggregateRoot a owl:DatatypeProperty ;
+    rdfs:label "агрегатный корень"@ru ;
     rdfs:range xsd:boolean .
+
+skos:altLabel a owl:AnnotationProperty ;
+    rdfs:label "синоним"@ru .

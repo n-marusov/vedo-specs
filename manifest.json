@@ -11312,7 +11312,7 @@
       "id": "ontology",
       "type": "DOMAIN",
       "path": "specs/domain/ontology.ttl",
-      "sha256": "8c408a8f9314c6b12a487e481b89f977f28a36dce6ca99d0bc22c5b910e46ed7",
+      "sha256": "cfe9d47bb23138682891270c7875385261fdd8a5ca492df10f7a21e973b7a872",
       "title": null,
       "status": null,
       "maturity": null,

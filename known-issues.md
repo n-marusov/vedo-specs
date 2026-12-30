@@ -60,10 +60,10 @@
 | [`KI-073`](#ki-073) | Drag-and-drop иерархии классов не сохраняется | Major | ClassTree, OntologyWorkspace, US-editor.classes.hierarchy-drag-drop | `fixed` | ux-owner |
 | [`KI-074`](#ki-074) | CreateClassDialog: родитель ограничен owl:Thing / none | Major | CreateClassDialog, US-editor.classes.create-parents | `fixed` | ux-owner |
 | [`KI-075`](#ki-075) | SPARQL endpoint игнорирует ontologyId и смешивает данные онтологий | Critical | api-gateway, ontology-service, SPARQLPage | `fixed` | platform-owner |
-| [`KI-076`](#ki-076) | Штатные SPARQL-запросы отклоняются, ошибка неинформативна | Major | SPARQLPage, api/sparql, api-gateway, ontology-service | `open` | platform-owner |
+| [`KI-076`](#ki-076) | Штатные SPARQL-запросы отклоняются, ошибка неинформативна | Major | SPARQLPage, api/sparql, api-gateway, ontology-service | `fixed` | platform-owner |
 | [`KI-077`](#ki-077) | Форк демо-проекта недоступен: пустой quick start и 404 | Major | DashboardPage, ForkQuickStart, fork.ts, api-gateway | `fixed` | platform-owner |
-| [`KI-078`](#ki-078) | Палитра команд не фильтрует результаты поиска | Major | CommandPalette, SearchPage, useCommandPalette | `open` | ux-owner |
-| [`KI-079`](#ki-079) | Проектные команды палитры доступны без контекста проекта | Minor | CommandPalette, useCommandPalette | `open` | ux-owner |
+| [`KI-078`](#ki-078) | Палитра команд не фильтрует результаты поиска | Major | CommandPalette, SearchPage, useCommandPalette | `fixed` | ux-owner |
+| [`KI-079`](#ki-079) | Проектные команды палитры доступны без контекста проекта | Minor | CommandPalette, useCommandPalette | `fixed` | ux-owner |
 | [`KI-080`](#ki-080) | Входящие: пункты не ведут к целевым объектам | Major | InboxPage, dev_seed.go, inbox_handler | `open` | platform-owner |
 | [`KI-081`](#ki-081) | Страница комментариев недоступна без query-параметра проекта | Major | CommentsPage, router, InboxPage | `open` | ux-owner |
 | [`KI-082`](#ki-082) | Group detail: проектная навигация с groupId, группа недостижима из списка | Major | GroupDetailPage, GroupsPage, WorkspaceSidebar | `fixed` | ux-owner |
@@ -90,7 +90,7 @@
 | [`KI-103`](#ki-103) | Инспектор: «История» и «Авторство» дублируют записи, «База» показывает UUID | Major | PropertyPanel, EntityHistoryPanel, versioning-service | `open` | ux-owner |
 | [`KI-104`](#ki-104) | Вкладка «Связи» индивида пуста при наличии ссылочных свойств | Minor | PropertyPanel | `open` | ux-owner |
 | [`KI-105`](#ki-105) | Коммиты не изолированы по проекту: видны коммиты других онтологий | Critical | VersioningPage, RevisionContextSwitcher, versioning-service, api-gateway | `open` | platform-owner |
-| [`KI-106`](#ki-106) | SPARQL: успешный SELECT возвращает строки, но UI показывает «Нет результатов» | Major | SPARQLPage, api/sparql, api-gateway | `open` | platform-owner |
+| [`KI-106`](#ki-106) | SPARQL: успешный SELECT возвращает строки, но UI показывает «Нет результатов» | Major | SPARQLPage, api/sparql, api-gateway | `fixed` | platform-owner |
 | [`KI-107`](#ki-107) | Комментарии: страница показывает «Комментариев пока нет» при 11 комментариях | Major | CommentsPage, commenting-service, api-gateway | `open` | platform-owner |
 | [`KI-108`](#ki-108) | Validation: «Последняя валидация» и «Валидация ещё не запускалась» одновременно | Major | ValidationPage | `open` | platform-owner |
 | [`KI-109`](#ki-109) | Deployments: новое развёртывание без имени онтологии, дубль версии и SHA | Minor | DeploymentsPage, publisher-service | `open` | platform-owner |

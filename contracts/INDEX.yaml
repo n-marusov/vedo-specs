@@ -62,6 +62,15 @@
   - name: POST /cypher
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: GET /projects/{id}/query/nl-policy
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/query/generate
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
+  - name: POST /projects/{id}/query/nl-consent
+    requirements:
+    - REQ-FR-api.contract.rest-gitlab-alignment
   - name: GET /projects/{id}/introspection
     requirements:
     - REQ-FR-api.contract.rest-gitlab-alignment

@@ -6279,11 +6279,55 @@ legacy:
     test_path: apps/services/frontend/src/__tests__/CommandPalette.spec.ts
   - requirement: REQ-FR-ui.experience.command-palette
     test_path: apps/services/frontend/src/__tests__/SearchFlow.spec.ts
+  - requirement: REQ-FR-ui.experience.gui-implementation
+    test_path: apps/services/frontend/src/__tests__/SearchFlow.spec.ts
+  - requirement: REQ-NFR-ui.usability.error-feedback
+    test_path: apps/services/frontend/src/__tests__/SearchFlow.spec.ts
   - requirement: US-a11y.search.fulltext-keyboard
     test_path: apps/services/frontend/src/__tests__/CommandPalette.spec.ts
   - requirement: US-browse.search.construct-sparql-query
     test_path: apps/services/frontend/src/__tests__/sparql-builder-results.spec.ts
   - requirement: US-browse.search.export-sparql-results
     test_path: apps/services/frontend/src/__tests__/sparql-builder-results.spec.ts
+  - requirement: REQ-FR-api.contract.cypher-query-language
+    test_path: apps/services/frontend/src/__tests__/query-api.spec.ts
+  - requirement: US-query.results.unified-response
+    test_path: apps/services/frontend/src/__tests__/query-api.spec.ts
+  - requirement: REQ-FR-ui.experience.external-llm-consent
+    test_path: apps/services/frontend/src/__tests__/query-api.spec.ts
+  - requirement: REQ-FR-api.contract.cypher-query-language
+    test_path: tests/e2e/specs/gui/flows/query-cypher-nl.spec.ts
+  - requirement: REQ-FR-ui.experience.external-llm-consent
+    test_path: tests/e2e/specs/gui/flows/query-cypher-nl.spec.ts
+  - requirement: US-query.results.unified-response
+    test_path: tests/e2e/specs/gui/flows/query-cypher-nl.spec.ts
+  - requirement: US-browse.search.execute-sparql-query
+    test_path: tests/e2e/specs/gui/flows/query-cypher-nl.spec.ts
+  - requirement: US-api.cypher.execute
+    test_path: tests/e2e/specs/gui/flows/query-cypher-nl.spec.ts
+  - requirement: REQ-FR-ui.experience.command-palette
+    test_path: tests/e2e/specs/gui/flows/search-command-palette.spec.ts
+  - requirement: US-a11y.search.fulltext-keyboard
+    test_path: tests/e2e/specs/gui/flows/search-command-palette.spec.ts
+  - requirement: US-browse.search.command-palette
+    test_path: tests/e2e/specs/gui/flows/search-command-palette.spec.ts
+  - requirement: US-api.sparql.execute
+    test_path: tests/e2e/specs/api/rest/query-execution.spec.ts
+  - requirement: US-api.cypher.execute
+    test_path: tests/e2e/specs/api/rest/query-execution.spec.ts
+  - requirement: REQ-FR-ui.experience.external-llm-consent
+    test_path: tests/e2e/specs/api/rest/query-execution.spec.ts
+  - requirement: REQ-FR-ui.experience.external-llm-consent
+    test_path: apps/services/api-gateway/proxy/grpc_client_test.go
+  - requirement: US-api.sparql.execute
+    test_path: apps/services/auth-service/internal/grpc/server_test.go
+  - requirement: US-browse.search.construct-sparql-query
+    test_path: tests/e2e/specs/gui/flows/sparql-builder.spec.ts
+  - requirement: US-browse.search.execute-sparql-query
+    test_path: tests/e2e/specs/gui/flows/sparql-builder.spec.ts
+  - requirement: US-browse.search.export-sparql-results
+    test_path: tests/e2e/specs/gui/flows/sparql-builder.spec.ts
+  - requirement: US-query.results.unified-response
+    test_path: tests/e2e/specs/gui/flows/sparql-builder.spec.ts
   unresolvedValidates: 74
   reductionReason: TTL links code and test files that are not SDD artifacts; they are preserved in legacy.verifiedBy and not emitted as relations. SDD relations are generated from the corpus by build_traceability.py.

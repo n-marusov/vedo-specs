@@ -5726,6 +5726,22 @@ relations:
   to:
     id: TC-team.comments.parallel
     path: specs/qa/TC-team.comments.parallel.feature
+- type: refines
+  status: approved
+  from:
+    id: UC-editor.workspace.adjust-workspace-layout
+    path: specs/use-cases/UC-editor.workspace.adjust-workspace-layout.puml
+  to:
+    id: REQ-FR-ui.experience.tooltips
+    path: specs/fun-req/REQ-FR-ui.experience.tooltips.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-editor.workspace.layout
+    path: specs/user-stories/US-editor.workspace.layout.feature
+  to:
+    id: REQ-FR-ui.experience.tooltips
+    path: specs/fun-req/REQ-FR-ui.experience.tooltips.yaml
 unresolved: []
 legacy:
   source: .ai-factory/traceability/traceability.ttl

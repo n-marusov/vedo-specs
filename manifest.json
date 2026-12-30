@@ -2,14 +2,14 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 713,
+    "artifacts": 714,
     "contracts": 11,
     "registrations": 343,
     "ADR": 134,
     "BR": 14,
     "C4": 1,
     "DOMAIN": 5,
-    "FR": 171,
+    "FR": 172,
     "GATES": 1,
     "NFR": 162,
     "TC": 8,
@@ -4980,6 +4980,30 @@
       ],
       "sources": [
         "VF1"
+      ]
+    },
+    {
+      "id": "REQ-FR-ui.experience.tooltips",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.tooltips.yaml",
+      "sha256": "fc9c6f56515f686a235ab19c2698c77824a71eed896ee677ef75ee12b192a150",
+      "title": "Всплывающие подсказки с пояснениями в пользовательском интерфейсе",
+      "status": "proposed",
+      "maturity": "to be",
+      "priority": "P2",
+      "topics": [
+        "accessibility",
+        "editor",
+        "localization",
+        "tooltips",
+        "ui"
+      ],
+      "sources": [
+        "REQ-FR-ui.experience.abox-editor",
+        "REQ-FR-ui.experience.gui-implementation",
+        "REQ-NFR-ui.usability.accessibility",
+        "REQ-NFR-ui.usability.design-system-consistency",
+        "VF2"
       ]
     },
     {

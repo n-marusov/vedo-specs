@@ -1000,6 +1000,13 @@
 {"derived":false,"from":"REQ-FR-ui.experience.suggestion-confirmation","status":"approved","to":"ADR-DES.UI.ai-suggestion-ux-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.suggestion-interaction","status":"approved","to":"ADR-DES.UI.ai-suggestion-ux-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.suggestion-ranking","status":"approved","to":"ADR-DES.UI.ai-suggestion-ux-strategy","type":"decided-by"}
+{"derived":true,"from":"REQ-FR-ui.experience.tooltips","status":"derived","to":"REQ-FR-ui.experience.abox-editor","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.tooltips","status":"derived","to":"REQ-FR-ui.experience.gui-implementation","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.tooltips","status":"derived","to":"REQ-NFR-doc.usability.localization-language-policy","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.tooltips","status":"derived","to":"REQ-NFR-ui.usability.accessibility","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.tooltips","status":"derived","to":"REQ-NFR-ui.usability.design-system-consistency","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.tooltips","status":"derived","to":"UC-editor.workspace.adjust-workspace-layout","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.tooltips","status":"derived","to":"US-editor.workspace.layout","type":"references"}
 {"derived":false,"from":"REQ-FR-ui.experience.usability-metrics","status":"approved","to":"ADR-DES.UI.usability-release-gates-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.usability-metrics","status":"approved","to":"ADR-DES.UI.ux-delight-implementation-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.validation-feedback","status":"approved","to":"ADR-DES.DATA.owl-validation-strategy","type":"decided-by"}
@@ -1321,6 +1328,7 @@
 {"derived":false,"from":"UC-editor.properties.manage-property-lifecycle","status":"approved","to":"REQ-FR-ui.experience.click-efficiency","type":"refines"}
 {"derived":true,"from":"UC-editor.workspace.adjust-workspace-layout","status":"derived","to":"US-editor.workspace.layout","type":"references"}
 {"derived":false,"from":"UC-editor.workspace.adjust-workspace-layout","status":"approved","to":"REQ-FR-ui.experience.click-efficiency","type":"refines"}
+{"derived":false,"from":"UC-editor.workspace.adjust-workspace-layout","status":"approved","to":"REQ-FR-ui.experience.tooltips","type":"refines"}
 {"derived":true,"from":"UC-git.branches.manage-branch-workflow","status":"derived","to":"US-git.branches.create-merge","type":"references"}
 {"derived":true,"from":"UC-git.branches.manage-branch-workflow","status":"derived","to":"US-git.branches.create-switch","type":"references"}
 {"derived":false,"from":"UC-git.branches.manage-branch-workflow","status":"approved","to":"REQ-FR-ui.experience.revision-context","type":"refines"}
@@ -1562,6 +1570,7 @@
 {"derived":true,"from":"US-editor.rules.deduplicate","status":"derived","to":"UC-editor.classes.manage-data-quality-rules","type":"references"}
 {"derived":false,"from":"US-editor.rules.deduplicate","status":"approved","to":"UC-editor.classes.manage-data-quality-rules","type":"refines"}
 {"derived":true,"from":"US-editor.workspace.layout","status":"derived","to":"UC-editor.workspace.adjust-workspace-layout","type":"references"}
+{"derived":false,"from":"US-editor.workspace.layout","status":"approved","to":"REQ-FR-ui.experience.tooltips","type":"refines"}
 {"derived":false,"from":"US-editor.workspace.layout","status":"approved","to":"UC-editor.workspace.adjust-workspace-layout","type":"refines"}
 {"derived":true,"from":"US-git.branches.create-merge","status":"derived","to":"UC-git.branches.manage-branch-workflow","type":"references"}
 {"derived":false,"from":"US-git.branches.create-merge","status":"approved","to":"UC-git.branches.manage-branch-workflow","type":"refines"}

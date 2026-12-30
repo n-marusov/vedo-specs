@@ -37,10 +37,10 @@
 {"affects":["US-editor.classes.hierarchy-drag-drop"],"id":"KI-073","lines":[60,60],"path":"specs/known-issues.md","status":"fixed","type":"ki"}
 {"affects":["US-editor.classes.create-parents"],"id":"KI-074","lines":[61,61],"path":"specs/known-issues.md","status":"fixed","type":"ki"}
 {"affects":[],"id":"KI-075","lines":[62,62],"path":"specs/known-issues.md","status":"fixed","type":"ki"}
-{"affects":[],"id":"KI-076","lines":[63,63],"path":"specs/known-issues.md","status":"open","type":"ki"}
+{"affects":[],"id":"KI-076","lines":[63,63],"path":"specs/known-issues.md","status":"fixed","type":"ki"}
 {"affects":[],"id":"KI-077","lines":[64,64],"path":"specs/known-issues.md","status":"fixed","type":"ki"}
-{"affects":[],"id":"KI-078","lines":[65,65],"path":"specs/known-issues.md","status":"open","type":"ki"}
-{"affects":[],"id":"KI-079","lines":[66,66],"path":"specs/known-issues.md","status":"open","type":"ki"}
+{"affects":[],"id":"KI-078","lines":[65,65],"path":"specs/known-issues.md","status":"fixed","type":"ki"}
+{"affects":[],"id":"KI-079","lines":[66,66],"path":"specs/known-issues.md","status":"fixed","type":"ki"}
 {"affects":[],"id":"KI-080","lines":[67,67],"path":"specs/known-issues.md","status":"open","type":"ki"}
 {"affects":[],"id":"KI-081","lines":[68,68],"path":"specs/known-issues.md","status":"open","type":"ki"}
 {"affects":[],"id":"KI-082","lines":[69,69],"path":"specs/known-issues.md","status":"fixed","type":"ki"}
@@ -67,7 +67,7 @@
 {"affects":[],"id":"KI-103","lines":[90,90],"path":"specs/known-issues.md","status":"open","type":"ki"}
 {"affects":[],"id":"KI-104","lines":[91,91],"path":"specs/known-issues.md","status":"open","type":"ki"}
 {"affects":[],"id":"KI-105","lines":[92,92],"path":"specs/known-issues.md","status":"open","type":"ki"}
-{"affects":[],"id":"KI-106","lines":[93,93],"path":"specs/known-issues.md","status":"open","type":"ki"}
+{"affects":[],"id":"KI-106","lines":[93,93],"path":"specs/known-issues.md","status":"fixed","type":"ki"}
 {"affects":[],"id":"KI-107","lines":[94,94],"path":"specs/known-issues.md","status":"open","type":"ki"}
 {"affects":[],"id":"KI-108","lines":[95,95],"path":"specs/known-issues.md","status":"open","type":"ki"}
 {"affects":[],"id":"KI-109","lines":[96,96],"path":"specs/known-issues.md","status":"open","type":"ki"}

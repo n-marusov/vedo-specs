@@ -11399,7 +11399,7 @@
       "id": "contract-grpc-ai-orchestration",
       "type": "CONTRACT",
       "path": "apps/shared/proto/ai-orchestration/v1/ai_orchestration.proto",
-      "sha256": "3898a84e9ca71ea01f856ad848aedecf4377c5482ae730c4698e07667d775a19",
+      "sha256": "f997c4db9b90c5adf6981a552bfc5539a9154b2fb568b545d175503e7b9a532d",
       "title": "AIOrchestrationService gRPC contract",
       "status": "implemented"
     },
@@ -11463,7 +11463,7 @@
       "id": "contract-vedo-rest",
       "type": "CONTRACT",
       "path": "specs/contracts/rest/vedo-api.openapi.yaml",
-      "sha256": "3d4b3abf33a750aee3510c2fb94b255cce0abe2493d8ceed0dc262d9547e443f",
+      "sha256": "72f1126e0006cf292fa4e61d208d8348d451192f3a22e143877d8fefed0ddf09",
       "title": "VEDO Core REST API",
       "status": "implemented"
     }
@@ -11950,7 +11950,7 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Штатные SPARQL-запросы отклоняются, ошибка неинформативна",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-077",
@@ -11964,14 +11964,14 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Палитра команд не фильтрует результаты поиска",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-079",
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "Проектные команды палитры доступны без контекста проекта",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-080",
@@ -12160,7 +12160,7 @@
       "type": "KI",
       "path": "specs/known-issues.md",
       "title": "SPARQL: успешный SELECT возвращает строки, но UI показывает «Нет результатов»",
-      "status": "open"
+      "status": "fixed"
     },
     {
       "id": "KI-107",

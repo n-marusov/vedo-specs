@@ -2,14 +2,14 @@
   "schema": 1,
   "generator": "scripts/ci/build_manifest.py",
   "counts": {
-    "artifacts": 714,
+    "artifacts": 715,
     "contracts": 11,
     "registrations": 343,
     "ADR": 134,
     "BR": 14,
     "C4": 1,
     "DOMAIN": 5,
-    "FR": 172,
+    "FR": 173,
     "GATES": 1,
     "NFR": 162,
     "TC": 8,
@@ -4698,6 +4698,27 @@
       ],
       "sources": [
         "VF1"
+      ]
+    },
+    {
+      "id": "REQ-FR-ui.experience.query-builder-class-properties",
+      "type": "FR",
+      "path": "specs/fun-req/REQ-FR-ui.experience.query-builder-class-properties.yaml",
+      "sha256": "2a4d3c580d8f1ec3b3cde04ec1cd3548baaaa110f4d4b27dd5b612872f5fc0a3",
+      "title": "Визуальный конструктор запросов показывает только свойства, доступные для выбранного класса",
+      "status": "approved",
+      "maturity": "to be",
+      "priority": "P1",
+      "topics": [
+        "builder",
+        "ontology",
+        "query",
+        "sparql",
+        "ui"
+      ],
+      "sources": [
+        "REQ-FR-ui.experience.sparql-gui-search",
+        "VF15.1"
       ]
     },
     {
@@ -10059,7 +10080,7 @@
       "id": "US-browse.search.construct-sparql-query",
       "type": "US",
       "path": "specs/user-stories/US-browse.search.construct-sparql-query.feature",
-      "sha256": "02ed3c84a16873feaf45f8e064f7fb682355daebb0481214eea7d66f9f994399",
+      "sha256": "049acfd99e27397f2c184f511114c1c1b309c36fb301d2a10f2641588c0a6f75",
       "title": "Конструирование SPARQL-запроса через drag-n-drop построитель",
       "status": null,
       "maturity": "to be",

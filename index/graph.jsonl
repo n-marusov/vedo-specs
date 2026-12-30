@@ -941,6 +941,9 @@
 {"derived":true,"from":"REQ-FR-ui.experience.public-landing-deployment","status":"derived","to":"ADR-DES.UI.public-landing-architecture","type":"references"}
 {"derived":true,"from":"REQ-FR-ui.experience.public-landing-user-flow","status":"derived","to":"UC-platform.landing.first-visit-and-signup","type":"references"}
 {"derived":true,"from":"REQ-FR-ui.experience.public-landing-user-flow","status":"derived","to":"US-platform.landing.first-visit","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.query-builder-class-properties","status":"derived","to":"REQ-FR-ui.experience.sparql-gui-search","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.query-builder-class-properties","status":"derived","to":"UC-browse.search.execute-sparql-query-through-gui","type":"references"}
+{"derived":true,"from":"REQ-FR-ui.experience.query-builder-class-properties","status":"derived","to":"US-browse.search.construct-sparql-query","type":"references"}
 {"derived":false,"from":"REQ-FR-ui.experience.query-export-availability","status":"approved","to":"ADR-DES.DATA.query-export-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.query-export-localization","status":"approved","to":"ADR-DES.DATA.query-export-strategy","type":"decided-by"}
 {"derived":false,"from":"REQ-FR-ui.experience.query-export-notifications","status":"approved","to":"ADR-DES.DATA.query-export-strategy","type":"decided-by"}
@@ -1308,6 +1311,7 @@
 {"derived":true,"from":"UC-browse.public.view-published-ontology","status":"derived","to":"US-browse.public.view","type":"references"}
 {"derived":true,"from":"UC-browse.search.execute-sparql-query-through-gui","status":"derived","to":"US-browse.search.construct-sparql-query","type":"references"}
 {"derived":true,"from":"UC-browse.search.execute-sparql-query-through-gui","status":"derived","to":"US-browse.search.execute-sparql-query","type":"references"}
+{"derived":false,"from":"UC-browse.search.execute-sparql-query-through-gui","status":"approved","to":"REQ-FR-ui.experience.query-builder-class-properties","type":"refines"}
 {"derived":true,"from":"UC-browse.search.export-sparql-results","status":"derived","to":"US-browse.search.export-sparql-results","type":"references"}
 {"derived":true,"from":"UC-browse.search.save-sparql-query","status":"derived","to":"US-browse.search.save-sparql-query","type":"references"}
 {"derived":true,"from":"UC-browse.search.search-ontology-elements","status":"derived","to":"US-browse.search.fulltext","type":"references"}
@@ -1520,6 +1524,7 @@
 {"derived":false,"from":"US-browse.search.command-palette","status":"approved","to":"REQ-FR-ui.experience.click-efficiency","type":"refines"}
 {"derived":false,"from":"US-browse.search.command-palette","status":"approved","to":"UC-browse.search.search-ontology-elements","type":"refines"}
 {"derived":true,"from":"US-browse.search.construct-sparql-query","status":"derived","to":"UC-browse.search.execute-sparql-query-through-gui","type":"references"}
+{"derived":false,"from":"US-browse.search.construct-sparql-query","status":"approved","to":"REQ-FR-ui.experience.query-builder-class-properties","type":"refines"}
 {"derived":false,"from":"US-browse.search.construct-sparql-query","status":"approved","to":"UC-browse.search.execute-sparql-query-through-gui","type":"refines"}
 {"derived":true,"from":"US-browse.search.execute-sparql-query","status":"derived","to":"UC-browse.search.execute-sparql-query-through-gui","type":"references"}
 {"derived":false,"from":"US-browse.search.execute-sparql-query","status":"approved","to":"UC-browse.search.execute-sparql-query-through-gui","type":"refines"}

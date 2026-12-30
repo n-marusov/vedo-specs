@@ -5742,6 +5742,22 @@ relations:
   to:
     id: REQ-FR-ui.experience.tooltips
     path: specs/fun-req/REQ-FR-ui.experience.tooltips.yaml
+- type: refines
+  status: approved
+  from:
+    id: UC-browse.search.execute-sparql-query-through-gui
+    path: specs/use-cases/UC-browse.search.execute-sparql-query-through-gui.puml
+  to:
+    id: REQ-FR-ui.experience.query-builder-class-properties
+    path: specs/fun-req/REQ-FR-ui.experience.query-builder-class-properties.yaml
+- type: refines
+  status: approved
+  from:
+    id: US-browse.search.construct-sparql-query
+    path: specs/user-stories/US-browse.search.construct-sparql-query.feature
+  to:
+    id: REQ-FR-ui.experience.query-builder-class-properties
+    path: specs/fun-req/REQ-FR-ui.experience.query-builder-class-properties.yaml
 unresolved: []
 legacy:
   source: .ai-factory/traceability/traceability.ttl

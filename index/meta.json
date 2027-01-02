@@ -1,12 +1,12 @@
 {
   "contract_schema": 1,
-  "corpus_sha256": "a37778e8bfe294b10100dcd5091af36bc23927f95507ed0a23adc7022aeb1292",
+  "corpus_sha256": "9511a406b0ca72d7279d9a8c1f8f78ca938430cc36a2d42d1764045a513cc719",
   "counts": {
     "aliases": 272,
     "artifacts": 715,
     "contract_operations": 501,
     "contracts": 11,
-    "fragments": 8347,
+    "fragments": 8357,
     "gaps": 458,
     "graph": 1958,
     "records": 730,
@@ -17,7 +17,7 @@
     "by_kind": {
       "background": 133,
       "contract": 11,
-      "criterion": 1576,
+      "criterion": 1586,
       "description": 335,
       "document": 349,
       "element": 39,
@@ -149,6 +149,6 @@
   "schema": 1,
   "tokens": {
     "max_fragment": 22666,
-    "total": 821057
+    "total": 822369
   }
 }

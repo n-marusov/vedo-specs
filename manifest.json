@@ -4294,7 +4294,7 @@
       "id": "REQ-FR-ui.experience.graph-navigation",
       "type": "FR",
       "path": "specs/fun-req/REQ-FR-ui.experience.graph-navigation.yaml",
-      "sha256": "578a347355212b23468545baa1642783029ed7dc468dfcba1b71ac9cea7911fc",
+      "sha256": "cb2d3354bb46fd1a3054b64a4d194a0edee20f2c5a04e3fa94eaff97773d9837",
       "title": "Визуализация и навигация по онтологии: интерактивное дерево классов, поиск, фильтрация, просмотр связей и графа.",
       "status": "approved",
       "maturity": "as is",
